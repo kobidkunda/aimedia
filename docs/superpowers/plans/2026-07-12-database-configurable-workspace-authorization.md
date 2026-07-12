@@ -505,7 +505,7 @@ git commit -m "Recheck authorization in user job workers"
 - Produces: `replaceRolePermissions(actorId, roleName, permissions)`.
 - Consumes: Task 2 capability vocabulary/cache and existing system-admin authentication.
 
-- [ ] **Step 1: Write failing mutation, rollback, and route tests**
+- [x] **Step 1: Write failing mutation, rollback, and route tests**
 
 Test valid replacement, unknown role, unknown capability, audit metadata, version increment, immediate new authorization result, audit insertion failure rollback, Redis invalidation failure, unauthenticated 401, non-admin 403, and workspace owner 403. Assert the mutation result shape:
 
@@ -517,7 +517,7 @@ expect(result).toEqual({
 });
 ```
 
-- [ ] **Step 2: Run focused tests and verify failure**
+- [x] **Step 2: Run focused tests and verify failure**
 
 ```bash
 corepack pnpm vitest run tests/integration/stage3-authorization.test.ts tests/api/routes.test.ts
@@ -525,7 +525,7 @@ corepack pnpm vitest run tests/integration/stage3-authorization.test.ts tests/ap
 
 Expected: FAIL because the service and route are absent.
 
-- [ ] **Step 3: Implement transactional permission replacement**
+- [x] **Step 3: Implement transactional permission replacement**
 
 Expose:
 
@@ -539,15 +539,15 @@ export async function replaceRolePermissions(input: {
 
 Inside one Prisma transaction: lock/load the role, validate all permission rows, capture previous grants, replace mappings, increment `authorizationVersion`, and insert `security.role-permissions.replace` audit metadata containing previous/new sorted capability arrays. After commit, invalidate the role cache. If invalidation fails, emit a sanitized alert and return success because the new version makes old-version keys unreachable.
 
-- [ ] **Step 4: Add the system-admin-only route**
+- [x] **Step 4: Add the system-admin-only route**
 
 `PUT /api/admin/roles/:roleName/permissions` accepts only `{ permissions: string[] }`, derives `actorId` from `resolveAdminUser`, validates with the capability tuple, calls the service, and returns the result. It never accepts workspace roles as system-admin authority.
 
-- [ ] **Step 5: Write the operations runbook**
+- [x] **Step 5: Write the operations runbook**
 
 Document the default matrix, permission-change command/API, audit action, cache key/version/TTL, invalidation behavior, rollback procedure, Redis/PostgreSQL failure behavior, alerts, and an emergency revocation verification query. Do not claim unimplemented UI behavior.
 
-- [ ] **Step 6: Run focused tests and package gates**
+- [x] **Step 6: Run focused tests and package gates**
 
 ```bash
 corepack pnpm vitest run tests/integration/stage3-authorization.test.ts tests/api/routes.test.ts
@@ -557,7 +557,7 @@ corepack pnpm --filter @iss/web typecheck
 
 Expected: PASS.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add packages/auth/src applications/web/src/app/api/admin/roles tests/integration/stage3-authorization.test.ts tests/api/routes.test.ts docs/operations/workspace-authorization.md
