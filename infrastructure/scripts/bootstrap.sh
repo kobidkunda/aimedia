@@ -47,6 +47,7 @@ if [[ -f "${ENV_FILE}" ]]; then
   append_if_missing FREE_TOOL_DAILY_LIMIT 20
   append_if_missing BETTER_AUTH_SECRET "$(openssl rand -hex 32)"
   append_if_missing BETTER_AUTH_URL "http://localhost:3000"
+  append_if_missing SESSION_SECURE_COOKIES "false"
   append_if_missing ADMIN_EMAIL "admin@iss.media"
   append_if_missing ADMIN_PASSWORD "admin-secure-password-2026"
   append_if_missing CUSTOMER_EMAIL "customer@iss.media"
@@ -112,6 +113,7 @@ CREDIT_GRACE_LIMIT=0
 FREE_TOOL_DAILY_LIMIT=20
 BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
 BETTER_AUTH_URL=http://localhost:3000
+SESSION_SECURE_COOKIES=false
 AUTHORIZATION_CONTEXT_SECRET=${AUTHORIZATION_CONTEXT_SECRET}
 ADMIN_EMAIL=admin@iss.media
 ADMIN_PASSWORD=admin-secure-password-2026

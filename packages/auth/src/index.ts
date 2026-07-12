@@ -62,7 +62,7 @@ export const auth = betterAuth({
     },
   },
   advanced: {
-    useSecureCookies: process.env.NODE_ENV === 'production',
+    useSecureCookies: process.env.SESSION_SECURE_COOKIES === 'true',
     cookiePrefix: 'iss',
     defaultCookieAttributes: {
       sameSite: 'lax',
