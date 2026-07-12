@@ -160,7 +160,7 @@ git commit -m "Add database-backed workspace capabilities"
 - Produces: `createWorkspaceAuthorizer(deps)`, `workspaceAuthorizer`, `requireWorkspaceCapability(userId, workspaceId, capability)`.
 - Consumes: Task 1 schema fields and permission names.
 
-- [ ] **Step 1: Write failing pure resolver and cache tests**
+- [x] **Step 1: Write failing pure resolver and cache tests**
 
 Cover allow, missing grant, missing membership, revoked membership, unknown database capability, corrupt cache, Redis read/write failure, cache version mismatch, and PostgreSQL failure. Use injected fakes and assert PostgreSQL is consulted on cache miss/Redis failure and that a store failure rejects with status 403 without returning cached data from a mismatched version.
 
@@ -170,7 +170,7 @@ await expect(authorizer.requireCapability('user-1', 'workspace-1', 'asset.write'
   .rejects.toMatchObject({ status: 403, code: 'WORKSPACE_PERMISSION_DENIED' });
 ```
 
-- [ ] **Step 2: Run tests and verify failure**
+- [x] **Step 2: Run tests and verify failure**
 
 ```bash
 corepack pnpm vitest run tests/unit/authorization.test.ts
@@ -178,7 +178,7 @@ corepack pnpm vitest run tests/unit/authorization.test.ts
 
 Expected: FAIL because the modules do not exist.
 
-- [ ] **Step 3: Define the public capability contract**
+- [x] **Step 3: Define the public capability contract**
 
 In `permissions.ts` define one stable tuple and derive its type:
 
@@ -192,7 +192,7 @@ export type WorkspaceCapability = (typeof workspaceCapabilities)[number];
 export const workspaceCapabilitySet = new Set<string>(workspaceCapabilities);
 ```
 
-- [ ] **Step 4: Implement a validating cache adapter**
+- [x] **Step 4: Implement a validating cache adapter**
 
 Expose:
 
@@ -208,7 +208,7 @@ export function createRedisAuthorizationCache(redis: Pick<Redis, 'get' | 'set' |
 
 Use keys `iss:authz:v1:role:<roleName>:<authorizationVersion>`, JSON arrays, the capability set for validation, and `EX 30`. Any malformed/unknown value returns `null`; Redis exceptions are caught by the authorizer, sanitized, and treated as cache misses.
 
-- [ ] **Step 5: Implement database-backed authorization**
+- [x] **Step 5: Implement database-backed authorization**
 
 Expose dependency-injected interfaces:
 
@@ -230,11 +230,11 @@ export interface WorkspaceAuthorizer {
 
 The Prisma store must resolve the member and matching `SecurityRole` by canonical mapped role name, reject revoked records, validate every permission name, and never use rank comparisons. Export a default authorizer wired to Prisma and Redis, plus the convenience function `requireWorkspaceCapability`.
 
-- [ ] **Step 6: Remove rank authorization and export the deep interface**
+- [x] **Step 6: Remove rank authorization and export the deep interface**
 
 Delete `hasWorkspaceRole` and role-threshold behavior from `packages/auth/src/index.ts`. Re-export the new contracts and retain temporary compatibility only by changing `requireWorkspaceMember` to accept a `WorkspaceCapability`, never a role name.
 
-- [ ] **Step 7: Run unit and package gates**
+- [x] **Step 7: Run unit and package gates**
 
 ```bash
 corepack pnpm vitest run tests/unit/authorization.test.ts tests/unit/auth.test.ts
@@ -245,7 +245,7 @@ corepack pnpm --filter @iss/auth build
 
 Expected: all commands PASS and no assertion says a viewer satisfies billing-manager.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add packages/auth/src packages/auth/package.json tests/unit/authorization.test.ts tests/unit/auth.test.ts pnpm-lock.yaml
