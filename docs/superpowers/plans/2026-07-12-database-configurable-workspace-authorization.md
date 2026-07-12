@@ -334,7 +334,7 @@ git commit -m "Add tenant-scoped resource authorization"
 - Consumes: Task 2 workspace capability guard and Task 3 resource guards.
 - Produces: route behavior where authenticated identity is the only actor authority.
 
-- [ ] **Step 1: Expand failing route tests**
+- [x] **Step 1: Expand failing route tests**
 
 Use the explicit `installApiAuthTestResolver` seam and mocked auth guards. For each route, cover unauthenticated, allowed, denied, and cross-workspace cases. At minimum assert:
 
@@ -349,7 +349,7 @@ expect(prismaMock.project.create).toHaveBeenCalledWith({
 
 Add explicit billing-manager allow tests and viewer/editor billing-deny tests. Ensure no Prisma mutation, queue enqueue, payment call, or audit write occurs after denial.
 
-- [ ] **Step 2: Run route tests and verify failure**
+- [x] **Step 2: Run route tests and verify failure**
 
 ```bash
 corepack pnpm vitest run tests/api/routes.test.ts
@@ -357,7 +357,7 @@ corepack pnpm vitest run tests/api/routes.test.ts
 
 Expected: FAIL on missing capability calls and unsafe owner-only query behavior.
 
-- [ ] **Step 3: Replace owner-only checks with scoped authorization**
+- [x] **Step 3: Replace owner-only checks with scoped authorization**
 
 Apply this mapping:
 
@@ -378,11 +378,11 @@ const routeCapabilities = {
 
 List routes must derive accessible workspace IDs from active memberships with the required capability; detail/mutation routes must use Task 3 guards. Remove `userId` and `actorId` as authorization inputs. Keep them only as rejected compatibility fields when they mismatch the session.
 
-- [ ] **Step 4: Add safe error mapping**
+- [x] **Step 4: Add safe error mapping**
 
 Map authentication to 401, capability denial to 403 only when no foreign resource identifier is involved, scoped resource denial to 404, validation to 400/422, and unexpected failures to a sanitized 500. Do not log raw request bodies, headers, tokens, provider credentials, or Prisma error objects.
 
-- [ ] **Step 5: Run focused tests and web gates**
+- [x] **Step 5: Run focused tests and web gates**
 
 ```bash
 corepack pnpm vitest run tests/api/routes.test.ts tests/unit/web-routes.test.ts
@@ -393,7 +393,7 @@ corepack pnpm --filter @iss/web build
 
 Expected: all PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add applications/web/src/app/api applications/web/src/lib/api-auth.ts tests/api/routes.test.ts
