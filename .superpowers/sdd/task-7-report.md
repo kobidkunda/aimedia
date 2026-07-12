@@ -56,3 +56,18 @@ No authorization-slice regression was found and no implementation fix was needed
 - B.5 auditability/privacy remains unchecked.
 - Full Stage 3 owner/reviewer/next-stage sign-offs remain open.
 - The worktree contained unrelated application/UI/provider changes throughout verification; all passed the gates and were preserved, not committed here.
+
+## Evidence review correction
+
+Follow-up evidence review narrowed two universal claims that the current tests do
+not prove:
+
+- The checklist item requiring ownership checks at **every** data boundary remains
+  open. Current tests cover representative project, asset, job, web route and worker
+  boundaries; the independent broad call-site review is still pending.
+- The checklist item requiring the authorization matrix for **every role across**
+  projects, assets, billing, members and admin actions remains open. The clean drill
+  proves the exact six seeded grant mappings, while focused integration and API tests
+  prove representative behavior rather than the complete role-by-action cross-product.
+
+The drill results and complete repository gate results are unchanged.

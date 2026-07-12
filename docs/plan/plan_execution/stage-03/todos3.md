@@ -55,7 +55,7 @@
 - [x] Implement workspace-scoped authorization and role-based access controls. — `e07fcb6`, `63f35ae`
 - [x] Define owner, admin, editor, reviewer, viewer and billing-manager capabilities. — clean 6-role drill, `e07fcb6`
 - [x] Create reusable authorization guards that can be called from Route Handlers and workers. — `364aaf5`, `78df3ef`, `e9ae377`
-- [x] Prevent insecure direct object references through ownership checks at every data boundary. — `364aaf5`, `131df11`, `8790f34`
+- [ ] Prevent insecure direct object references through ownership checks at every data boundary. — representative project/asset/job and web-route boundaries are tested (`364aaf5`, `131df11`, `8790f34`); broad independent call-site review remains pending
 - [x] Add unit and integration tests for this workstream. — 18 files/134 tests pass; focused authorization test 12/12
 - [x] Add failure-state, permission and recovery tests for this workstream. — `2fae87e`, `131df11`, `d00b8c9`
 - [x] Update documentation and runbooks for this workstream. — `docs/operations/workspace-authorization.md`
@@ -91,7 +91,7 @@
 - [ ] Run migration up/down tests against a clean PostgreSQL instance.
 - [x] Run schema constraint tests for duplicate users, invalid balances, invalid status transitions and orphaned records. — 81-test suite pass, `acaaa8f`
 - [ ] Run authentication tests for signup, verification, login, logout, reset, session expiry and revocation.
-- [x] Run authorization matrix tests for every role across projects, assets, billing, members and admin actions. — clean 6-role drill; 12/12 focused tests; 41/41 API tests
+- [ ] Run authorization matrix tests for every role across projects, assets, billing, members and admin actions. — exact seeded grants and representative resource/API behavior are verified, but the full role-by-action cross-product is not tested
 - [x] Run tenant-isolation tests proving one workspace cannot read or mutate another workspace. — `stage3-authorization.test.ts`, `routes.test.ts`
 - [x] Run query-plan checks for high-volume tables and required indexes. — `stage3-schema.test.ts`, `acaaa8f`
 

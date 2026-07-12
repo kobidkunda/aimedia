@@ -2,8 +2,11 @@
 
 > Gate reopened on 2026-07-12 after an independent evidence audit found that
 > required domain entities, authentication lifecycle coverage, privacy workflows,
-> rollback tests, and query-plan evidence were not present. The historical notes
-> below describe the earlier implementation attempt; they are not current sign-off.
+> rollback tests, and query-plan evidence were not present. The legacy implementation
+> notes and superseded gate below describe the earlier attempt; they are not current
+> sign-off. Current authorization evidence begins at **Current authorization evidence**.
+
+## Legacy implementation notes (historical)
 
 ## Owner and Reviewers
 
@@ -36,7 +39,9 @@
 
 - Schema structural changes are backward-compatible. Database rollback can be triggered by reverting the Prisma migrations manually or running the migration rollback command to the previous state.
 
-## Verification Commands
+## Current authorization evidence
+
+### Verification commands
 
 Authorization-slice verification completed on 2026-07-12 against commit `5e37048`
 and the current working tree. This is not complete Stage 3 sign-off.
