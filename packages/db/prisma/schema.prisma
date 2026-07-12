@@ -454,32 +454,34 @@ model ProviderWebhook {
 }
 
 model Job {
-  id             String              @id @default(cuid())
-  projectId      String
-  type           JobType
-  status         JobStatus           @default(QUEUED)
-  modelId        String?
-  input          Json
-  output         Json?
-  error          String?
-  costCredits    Int                 @default(0)
-  attempts       Int                 @default(0)
-  correlationId  String?
-  idempotencyKey String?
-  providerId     String?
-  queuedJobId    String?
-  assetId        String?
-  createdAt      DateTime            @default(now())
-  updatedAt      DateTime            @updatedAt
-  startedAt      DateTime?
-  finishedAt     DateTime?
-  scheduledFor   DateTime?
-  project        Project             @relation(fields: [projectId], references: [id])
-  events         QueueEvent[]
-  provider       Provider?           @relation(fields: [providerId], references: [id])
-  asset          Asset?              @relation(fields: [assetId], references: [id])
-  jobAttempts    JobAttempt[]
-  reservations   CreditReservation[]
+  id                  String                    @id @default(cuid())
+  projectId           String
+  type                JobType
+  status              JobStatus                 @default(QUEUED)
+  modelId             String?
+  input               Json
+  output              Json?
+  error               String?
+  costCredits         Int                       @default(0)
+  attempts            Int                       @default(0)
+  correlationId       String?
+  idempotencyKey      String?
+  providerId          String?
+  queuedJobId         String?
+  assetId             String?
+  createdAt           DateTime                  @default(now())
+  updatedAt           DateTime                  @updatedAt
+  startedAt           DateTime?
+  finishedAt          DateTime?
+  scheduledFor        DateTime?
+  project             Project                   @relation(fields: [projectId], references: [id])
+  events              QueueEvent[]
+  provider            Provider?                 @relation(fields: [providerId], references: [id])
+  asset               Asset?                    @relation(fields: [assetId], references: [id])
+  jobAttempts         JobAttempt[]
+  reservations        CreditReservation[]
+  outbox              QueueOutbox?
+  authorizationNonces QueueAuthorizationNonce[]
 
   @@index([projectId])
   @@index([status])
@@ -487,6 +489,54 @@ model Job {
   @@index([idempotencyKey])
   @@index([scheduledFor])
   @@index([status, scheduledFor, createdAt])
+}
+
+model QueueOutbox {
+  id            String    @id @default(cuid())
+  jobId         String    @unique
+  queueName     String
+  jobName       String
+  actorId       String
+  workspaceId   String?
+  capability    String
+  status        String    @default("PENDING")
+  attempts      Int       @default(0)
+  lastError     String?
+  publishedAt   DateTime?
+  nextAttemptAt DateTime  @default(now())
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  job           Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextAttemptAt])
+}
+
+model QueueAuthorizationNonce {
+  id         String   @id @default(cuid())
+  jobId      String
+  nonce      String   @unique
+  consumedAt DateTime @default(now())
+  job        Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+}
+
+model PaymentWebhookEvent {
+  id             String    @id @default(cuid())
+  gateway        String
+  gatewayEventId String
+  eventType      String
+  payload        Json
+  signatureHash  String
+  status         String    @default("PENDING")
+  attempts       Int       @default(0)
+  lastError      String?
+  processedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([gateway, gatewayEventId])
+  @@index([status, createdAt])
 }
 
 model QueueEvent {
@@ -515,12 +565,15 @@ model CreditLedger {
   providerId    String?
   reservation   CreditReservation? @relation(fields: [reservationId], references: [id])
   reservationId String?
+  workspaceId   String?
+  workspace     Workspace?         @relation(fields: [workspaceId], references: [id])
 
   @@index([userId])
   @@index([reference])
   @@index([createdAt])
   @@index([userId, createdAt])
   @@index([reservationId])
+  @@index([workspaceId, userId, createdAt])
 }
 
 model Subscription {
@@ -567,10 +620,13 @@ model Payment {
   updatedAt        DateTime      @updatedAt
   user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   refunds          Refund[]
+  workspaceId      String?
+  workspace        Workspace?    @relation(fields: [workspaceId], references: [id])
 
   @@index([userId])
   @@index([status])
   @@index([gateway, gatewayPaymentId])
+  @@index([workspaceId, userId, createdAt])
 }
 
 model Refund {
@@ -668,10 +724,13 @@ model Invoice {
   updatedAt       DateTime      @updatedAt
   user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   creditNotes     CreditNote[]
+  workspaceId     String?
+  workspace       Workspace?    @relation(fields: [workspaceId], references: [id])
 
   @@index([userId])
   @@index([status])
   @@index([number])
+  @@index([workspaceId, userId, createdAt])
 }
 
 model CreditNote {
@@ -718,19 +777,22 @@ model AbuseEvent {
 }
 
 model Workspace {
-  id          String                @id @default(cuid())
-  name        String
-  createdAt   DateTime              @default(now())
-  updatedAt   DateTime              @updatedAt
-  members     WorkspaceMember[]
-  projects    Project[]
-  invitations WorkspaceInvitation[]
-  collections Collection[]
-  brandKits   BrandKit[]
-  folders     Folder[]
-  products    Product[]
-  characters  Character[]
-  voices      Voice[]
+  id           String                @id @default(cuid())
+  name         String
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  members      WorkspaceMember[]
+  projects     Project[]
+  invitations  WorkspaceInvitation[]
+  collections  Collection[]
+  brandKits    BrandKit[]
+  folders      Folder[]
+  products     Product[]
+  characters   Character[]
+  voices       Voice[]
+  payments     Payment[]
+  creditLedger CreditLedger[]
+  invoices     Invoice[]
 }
 
 model WorkspaceMember {

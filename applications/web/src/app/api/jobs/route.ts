@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
 import type { Job, Prisma } from '@prisma/client';
 
 import prisma from '@iss/db';
+import { signQueueAuthorizationContext } from '@iss/auth';
 import { QueueName, enqueue } from '@iss/queue';
 import { validateProviderRequest } from '@iss/providers';
 import { accessibleWorkspaceIds, apiError, authorizeProjectAccess, resolveApiUser } from '../../../lib/api-auth';
@@ -133,25 +135,40 @@ export async function POST(request: Request) {
       idempotencyKey,
     };
 
-    const job = await prisma.job.create({
-      data: {
+    const { job, outbox } = await prisma.$transaction(async (tx) => {
+      const created = await tx.job.create({ data: {
         projectId,
         type: 'GENERATION',
         status: 'QUEUED',
         modelId,
         input: jobInput as Prisma.JsonObject,
         costCredits,
-      },
+      } });
+      const pending = await tx.queueOutbox.create({ data: {
+        jobId: created.id, queueName: QueueName.generation, jobName: 'generate',
+        actorId: user.id, workspaceId: authorizedProject.workspaceId ?? null,
+        capability: 'project.write',
+      } });
+      return { job: created, outbox: pending };
     });
 
-    await enqueue(QueueName.generation, 'generate', {
-      jobId: job.id,
-      authorization: {
-        actorId: user.id,
-        workspaceId: authorizedProject.workspaceId ?? null,
-        capability: 'project.write',
-      },
-    });
+    const authorization = signQueueAuthorizationContext({
+      actorId: user.id, workspaceId: authorizedProject.workspaceId ?? null,
+      resourceId: job.id, capability: 'project.write', issuedAt: Date.now(),
+      nonce: randomUUID(), version: 1,
+    }, process.env.AUTHORIZATION_CONTEXT_SECRET ?? '');
+    try {
+      await enqueue(QueueName.generation, 'generate', { jobId: job.id, authorization }, { jobId: `outbox:${outbox.id}` });
+      await prisma.queueOutbox.update({ where: { id: outbox.id }, data: {
+        status: 'PUBLISHED', publishedAt: new Date(), attempts: { increment: 1 }, lastError: null,
+      } });
+    } catch (error) {
+      await prisma.queueOutbox.update({ where: { id: outbox.id }, data: {
+        status: 'PENDING', attempts: { increment: 1 },
+        lastError: error instanceof Error ? error.message.slice(0, 500) : 'queue publication failed',
+        nextAttemptAt: new Date(Date.now() + 30_000),
+      } });
+    }
 
     return NextResponse.json(
       {

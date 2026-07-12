@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import type { Prisma } from '@prisma/client';
 
 import loadEnv from '@iss/config';
-import { authorizeJob, WorkspaceAuthorizationError } from '@iss/auth';
+import { authorizeAndClaimQueuedJob } from '@iss/auth';
 import prisma from '@iss/db';
 import {
   exportToPreset,
@@ -37,36 +37,13 @@ async function event(jobId: string, kind: string, message?: string, meta: Record
   });
 }
 
-function workspaceContextMismatch() {
-  const error = new WorkspaceAuthorizationError();
-  Object.defineProperty(error, 'code', { value: 'WORKSPACE_CONTEXT_MISMATCH' });
-  return error;
-}
-
-async function recheckAuthorization(data: MediaJobData) {
-  try {
-    const authorized = await authorizeJob(data.authorization.actorId, data.jobId, data.authorization.capability);
-    if ((authorized.project.workspaceId ?? null) !== data.authorization.workspaceId) {
-      throw workspaceContextMismatch();
-    }
-  } catch (error) {
-    await event(data.jobId, 'authorization.denied', 'Queued job authorization denied');
-    await prisma.job.update({
-      where: { id: data.jobId },
-      data: { status: 'FAILED', error: 'Authorization denied', finishedAt: new Date() },
-    });
-    throw error;
-  }
-}
-
 makeWorker(QueueName.media, async (job) => {
   const record = await prisma.job.findUnique({ where: { id: job.data.jobId }, include: { project: true } });
   if (!record) throw new Error(`job ${job.data.jobId} not found`);
   if (record.status === 'SUCCEEDED' || record.status === 'CANCELLED') return;
 
-  await recheckAuthorization(job.data);
-
-  await prisma.job.update({ where: { id: record.id }, data: { status: 'RUNNING', startedAt: record.startedAt ?? new Date(), attempts: { increment: 1 }, ...(job.id ? { queuedJobId: job.id } : {}) } });
+  const claimed = await authorizeAndClaimQueuedJob({ jobId: job.data.jobId, authorization: job.data.authorization, ...(job.id ? { queuedJobId: job.id } : {}) });
+  if (!claimed) return;
   await event(record.id, 'media.running', 'Media job started', { bullJobId: job.id });
 
   const input = (typeof record.input === 'object' && record.input !== null ? record.input : {}) as MediaInput;

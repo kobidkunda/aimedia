@@ -1,10 +1,13 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createHmac } from 'node:crypto';
 
 const prismaMock = vi.hoisted(() => ({
   job: { create: vi.fn(), findMany: vi.fn() },
+  queueOutbox: { create: vi.fn(), update: vi.fn() },
+  paymentWebhookEvent: { create: vi.fn() },
   provider: { create: vi.fn(), findMany: vi.fn() },
   providerModel: { create: vi.fn(), findMany: vi.fn() },
-  user: { create: vi.fn(), findMany: vi.fn() },
+  user: { create: vi.fn(), findMany: vi.fn(), findUnique: vi.fn() },
   project: { create: vi.fn(), findFirst: vi.fn(), findMany: vi.fn() },
   asset: { create: vi.fn(), findMany: vi.fn() },
   invoice: { create: vi.fn(), findMany: vi.fn() },
@@ -83,6 +86,22 @@ describe('api routes', () => {
     authzMock.workspaceAuthorizer.hasCapability.mockResolvedValue(true);
     authzMock.replaceRolePermissions.mockResolvedValue({ roleName: 'viewer', authorizationVersion: 2, permissions: ['asset.read', 'project.read', 'workspace.read'] });
     prismaMock.workspaceMember.findMany.mockResolvedValue([]);
+    prismaMock.user.findUnique.mockImplementation(async ({ where }: { where: { id: string } }) =>
+      where.id === 'admin_1' ? { id: 'admin_1', email: 'admin@example.test', name: 'Admin', role: 'ADMIN', banned: false } :
+        { id: where.id, email: 'user@example.test', name: 'User', role: 'USER', banned: false });
+    prismaMock.queueOutbox.create.mockResolvedValue({ id: 'outbox-1' });
+    prismaMock.queueOutbox.update.mockResolvedValue({ id: 'outbox-1' });
+    queueMock.enqueue.mockResolvedValue({ id: 'queued-1' });
+  });
+
+  it('denies a stale ADMIN session after authoritative database demotion', async () => {
+    const { PUT } = await import('../../applications/web/src/app/api/admin/roles/[roleName]/permissions/route.js');
+    prismaMock.user.findUnique.mockResolvedValueOnce({ id: 'admin_1', role: 'USER', banned: false });
+    const response = await PUT(new Request('http://localhost/api/admin/roles/viewer/permissions', {
+      method: 'PUT', body: JSON.stringify({ permissions: ['workspace.read'] }),
+    }), { params: Promise.resolve({ roleName: 'viewer' }) });
+    expect(response.status).toBe(403);
+    expect(authzMock.replaceRolePermissions).not.toHaveBeenCalled();
   });
 
   it('allows only a system admin to replace role permissions with the authenticated actor', async () => {
@@ -119,12 +138,10 @@ describe('api routes', () => {
       expect(authzMock.authorizeProject).toHaveBeenCalledWith('session-user', 'project-1', 'project.write');
       expect(queueMock.enqueue).toHaveBeenCalledWith('generation', 'generate', {
         jobId: 'job-1',
-        authorization: {
-          actorId: 'session-user',
-          workspaceId: 'workspace-1',
-          capability: 'project.write',
-        },
-      });
+        authorization: expect.objectContaining({ context: expect.objectContaining({
+          actorId: 'session-user', workspaceId: 'workspace-1', resourceId: 'job-1', capability: 'project.write', version: 1,
+        }), signature: expect.any(String) }),
+      }, { jobId: 'outbox:outbox-1' });
     } finally { installApiAuthTestResolver(testIdentityResolver); }
   });
 
@@ -193,7 +210,6 @@ describe('api routes', () => {
     const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
     const { GET: creditsGet } = await import('../../applications/web/src/app/api/billing/credits/route.js');
     const { GET: invoicesGet, POST: invoicesPost } = await import('../../applications/web/src/app/api/billing/invoices/route.js');
-    const { POST: paymentsPost } = await import('../../applications/web/src/app/api/billing/payments/route.js');
     installApiAuthTestResolver(() => ({ id: 'billing-manager', role: 'billing-manager', fromSession: false }));
     prismaMock.creditLedger.findMany.mockResolvedValueOnce([]);
     prismaMock.invoice.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce([]);
@@ -203,8 +219,6 @@ describe('api routes', () => {
       expect((await invoicesGet(new Request('http://localhost/api/billing/invoices?workspaceId=workspace_1&userId=billing-manager'))).status).toBe(200);
       const invoiceResponse = await invoicesPost(new Request('http://localhost/api/billing/invoices', { method: 'POST', body: JSON.stringify({ workspaceId: 'workspace_1', userId: 'billing-manager', amountMinor: 100, currency: 'USD', lines: [{ label: 'x' }] }) }));
       expect(invoiceResponse.status).toBe(201);
-      prismaMock.creditLedger.findFirst.mockResolvedValueOnce({ id: 'ledger_1', userId: 'billing-manager', delta: 1, balanceAfter: 1, reason: 'PURCHASE', reference: 'g:e', metadata: {}, createdAt: new Date() });
-      expect((await paymentsPost(new Request('http://localhost/api/billing/payments', { method: 'POST', body: JSON.stringify({ workspaceId: 'workspace_1', userId: 'billing-manager', gateway: 'g', eventId: 'e', credits: 1, amountMinor: 1, currency: 'USD' }) }))).status).toBe(200);
       expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('billing-manager', 'workspace_1', 'billing.read');
       expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('billing-manager', 'workspace_1', 'billing.manage');
     } finally { installApiAuthTestResolver(testIdentityResolver); }
@@ -242,12 +256,10 @@ describe('api routes', () => {
     expect(prismaMock.asset.findMany).not.toHaveBeenCalled();
   });
 
-  it('denies billing management independently of project editing without mutations', async () => {
+  it('rejects forged payment bodies without mutations', async () => {
     const { POST } = await import('../../applications/web/src/app/api/billing/payments/route.js');
-    authzMock.requireWorkspaceCapability.mockRejectedValueOnce(Object.assign(new Error('denied'), { status: 403 }));
     const response = await POST(new Request('http://localhost/api/billing/payments', { method: 'POST', body: JSON.stringify({ workspaceId: 'workspace_1', userId: 'user_1', gateway: 'gateway', eventId: 'event', credits: 10, amountMinor: 99, currency: 'USD' }) }));
-    expect(response.status).toBe(404);
-    expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('user_1', 'workspace_1', 'billing.manage');
+    expect(response.status).toBe(401);
     expect(prismaMock.$transaction).not.toHaveBeenCalled();
     expect(prismaMock.creditLedger.create).not.toHaveBeenCalled();
     expect(prismaMock.auditLog.create).not.toHaveBeenCalled();
@@ -257,7 +269,6 @@ describe('api routes', () => {
     ['credits GET', async () => (await import('../../applications/web/src/app/api/billing/credits/route.js')).GET(new Request('http://localhost/api/billing/credits?workspaceId=foreign'))],
     ['invoices GET', async () => (await import('../../applications/web/src/app/api/billing/invoices/route.js')).GET(new Request('http://localhost/api/billing/invoices?workspaceId=foreign&userId=user_1'))],
     ['invoices POST', async () => (await import('../../applications/web/src/app/api/billing/invoices/route.js')).POST(new Request('http://localhost/api/billing/invoices', { method: 'POST', body: JSON.stringify({ workspaceId: 'foreign', userId: 'user_1', amountMinor: 100, currency: 'USD', lines: [{ label: 'x' }] }) }))],
-    ['payments POST', async () => (await import('../../applications/web/src/app/api/billing/payments/route.js')).POST(new Request('http://localhost/api/billing/payments', { method: 'POST', body: JSON.stringify({ workspaceId: 'foreign', userId: 'user_1', gateway: 'g', eventId: 'e', credits: 1, amountMinor: 1, currency: 'USD' }) }))],
   ])('returns opaque 404 for cross-workspace %s without side effects', async (_name, invoke) => {
     const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
     installApiAuthTestResolver(() => ({ id: 'user_1', role: 'USER', fromSession: false }));
@@ -319,12 +330,8 @@ describe('api routes', () => {
     );
     expect(queueMock.enqueue).toHaveBeenCalledWith('generation', 'generate', {
       jobId: 'job_1',
-      authorization: {
-        actorId: 'user_1',
-        workspaceId: null,
-        capability: 'project.write',
-      },
-    });
+      authorization: expect.objectContaining({ context: expect.objectContaining({ actorId: 'user_1', workspaceId: null, resourceId: 'job_1', capability: 'project.write' }), signature: expect.any(String) }),
+    }, { jobId: 'outbox:outbox-1' });
   });
 
   it('ignores client-provided generation cost and charges configured model credits', async () => {
@@ -728,7 +735,7 @@ describe('api routes', () => {
   it('returns credit balance', async () => {
     const { GET } = await import('../../applications/web/src/app/api/billing/credits/route.js');
 
-    prismaMock.creditLedger.findMany.mockResolvedValueOnce([]);
+    prismaMock.creditLedger.findMany.mockResolvedValueOnce([{ id: 'l', delta: 42, balanceAfter: 42, reason: 'GRANT', reference: null, createdAt: new Date() }]);
 
     const response = await GET(new Request('http://localhost/api/billing/credits?userId=user_1&workspaceId=workspace_1'));
     const body = await response.json();
@@ -736,58 +743,33 @@ describe('api routes', () => {
     expect(body.balance).toBe(42);
   });
 
-  it('processes a credit purchase once for duplicate payment events', async () => {
+  it('durably accepts a valid signed payment webhook and rejects replay', async () => {
     const { POST } = await import('../../applications/web/src/app/api/billing/payments/route.js');
 
-    prismaMock.creditLedger.findFirst.mockResolvedValueOnce(null);
-    prismaMock.creditLedger.findMany.mockResolvedValueOnce([{ balanceAfter: 25 }]);
-    prismaMock.creditLedger.create.mockResolvedValueOnce({
-      id: 'ledger_1',
-      userId: 'user_1',
-      delta: 100,
-      balanceAfter: 125,
-      reason: 'PURCHASE',
-      reference: 'gateway:event_1',
-      metadata: { amountMinor: 999, currency: 'USD' },
-      createdAt: new Date('2026-07-12T10:00:00.000Z'),
-    });
+    process.env.STRIPE_WEBHOOK_SECRET = 'test-stripe-webhook-secret';
+    const raw = JSON.stringify({ id: 'event_1', type: 'payment.succeeded', data: { userId: 'user_1', workspaceId: 'workspace_1', gatewayPaymentId: 'pay_1', credits: 100, amountMinor: 999, currency: 'USD' } });
+    const signature = createHmac('sha256', process.env.STRIPE_WEBHOOK_SECRET).update(raw).digest('hex');
+    prismaMock.paymentWebhookEvent.create.mockResolvedValueOnce({ id: 'webhook_1' });
 
     const request = () =>
       new Request('http://localhost/api/billing/payments', {
         method: 'POST',
-        body: JSON.stringify({
-          userId: 'user_1',
-          workspaceId: 'workspace_1',
-          gateway: 'gateway',
-          eventId: 'event_1',
-          credits: 100,
-          amountMinor: 999,
-          currency: 'USD',
-        }),
+        headers: { 'x-payment-gateway': 'stripe', 'x-payment-signature': signature }, body: raw,
       }) as never;
 
     const first = await POST(request());
     const firstBody = await first.json();
 
-    prismaMock.creditLedger.findFirst.mockResolvedValueOnce({
-      id: 'ledger_1',
-      userId: 'user_1',
-      delta: 100,
-      balanceAfter: 125,
-      reason: 'PURCHASE',
-      reference: 'gateway:event_1',
-      metadata: { amountMinor: 999, currency: 'USD' },
-      createdAt: new Date('2026-07-12T10:00:00.000Z'),
-    });
+    prismaMock.paymentWebhookEvent.create.mockRejectedValueOnce(Object.assign(new Error('duplicate'), { code: 'P2002' }));
 
     const duplicate = await POST(request());
     const duplicateBody = await duplicate.json();
 
-    expect(first.status).toBe(201);
-    expect(firstBody.ledger).toEqual(expect.objectContaining({ id: 'ledger_1', balanceAfter: 125 }));
-    expect(duplicate.status).toBe(200);
-    expect(duplicateBody.idempotent).toBe(true);
-    expect(prismaMock.creditLedger.create).toHaveBeenCalledTimes(1);
+    expect(first.status).toBe(202);
+    expect(firstBody.accepted).toBe(true);
+    expect(duplicate.status).toBe(409);
+    expect(duplicateBody.error).toMatch(/already/);
+    expect(prismaMock.creditLedger.create).not.toHaveBeenCalled();
   });
 
   it('creates immutable invoice records with sequential numbers', async () => {

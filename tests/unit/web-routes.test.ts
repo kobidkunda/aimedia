@@ -6,6 +6,8 @@ const prismaMock = vi.hoisted(() => ({
   providerModel: { findMany: vi.fn() },
   project: { findFirst: vi.fn() },
   creditLedger: { findMany: vi.fn() },
+  queueOutbox: { create: vi.fn(), update: vi.fn() },
+  $transaction: vi.fn(async (callback) => callback(prismaMock)),
 }));
 
 const queueMock = vi.hoisted(() => ({
@@ -22,6 +24,7 @@ vi.mock('@iss/auth', () => ({
   workspaceAuthorizer: { hasCapability: vi.fn(async () => true) },
   WorkspaceAuthorizationError: class WorkspaceAuthorizationError extends Error {},
   ResourceNotFoundError: class ResourceNotFoundError extends Error { status = 404; },
+  signQueueAuthorizationContext: vi.fn((context) => ({ context, signature: 'signed' })),
 }));
 vi.mock('@iss/providers', () => ({
   validateProviderRequest: vi.fn((input) => ({ ...input, prompt: input.prompt.trim() })),
@@ -37,6 +40,9 @@ describe('web route handlers', () => {
     prismaMock.job.findMany.mockReset();
     prismaMock.providerModel.findMany.mockReset();
     prismaMock.project.findFirst.mockReset();
+    prismaMock.queueOutbox.create.mockResolvedValue({ id: 'outbox-1' });
+    prismaMock.queueOutbox.update.mockResolvedValue({});
+    queueMock.enqueue.mockResolvedValue({});
   });
 
   it('returns provider health for the frontend status panel', async () => {

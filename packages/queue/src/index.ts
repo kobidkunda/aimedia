@@ -7,9 +7,16 @@ export enum QueueName {
 }
 
 export type UserAuthorizationContext = Readonly<{
-  actorId: string;
-  workspaceId: string | null;
-  capability: 'project.write';
+  context: Readonly<{
+    actorId: string;
+    workspaceId: string | null;
+    resourceId: string;
+    capability: 'project.write';
+    issuedAt: number;
+    nonce: string;
+    version: 1;
+  }>;
+  signature: string;
 }>;
 
 export type GenerationJobData = Readonly<{
@@ -32,7 +39,8 @@ export type SystemJobData = {
     | 'recurring-credits'
     | 'subscription-renew'
     | 'notify'
-    | 'storage-reconcile';
+    | 'storage-reconcile'
+    | 'payment-settlement';
   referenceId?: string;
 };
 

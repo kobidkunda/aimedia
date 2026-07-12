@@ -12,7 +12,7 @@ export interface AuthorizationCache {
   invalidate(roleName: string): Promise<void>;
 }
 
-type RedisCommands = Pick<Redis, 'get' | 'set' | 'del'>;
+type RedisCommands = Pick<Redis, 'get' | 'set' | 'del' | 'eval'>;
 
 const cacheKey = (roleName: string, version: number) =>
   `iss:authz:v1:role:${roleName}:${version}`;
@@ -22,8 +22,8 @@ export function createRedisAuthorizationCache(
   redis: RedisCommands,
   ttlSeconds = 30,
 ): AuthorizationCache {
-  if (!Number.isFinite(ttlSeconds) || ttlSeconds <= 0) {
-    throw new RangeError('Authorization cache TTL must be a positive number');
+  if (!Number.isInteger(ttlSeconds) || ttlSeconds <= 0) {
+    throw new RangeError('Authorization cache TTL must be a positive integer');
   }
   const effectiveTtlSeconds = Math.min(ttlSeconds, 30);
 
@@ -48,33 +48,18 @@ export function createRedisAuthorizationCache(
       await redis.set(key, JSON.stringify([...permissions]), 'EX', effectiveTtlSeconds);
 
       const indexKey = versionIndexKey(roleName);
-      const storedVersions = await redis.get(indexKey);
-      let versions: number[] = [];
-      if (storedVersions !== null) {
-        try {
-          const parsed: unknown = JSON.parse(storedVersions);
-          if (Array.isArray(parsed) && parsed.every(Number.isInteger)) versions = parsed;
-        } catch {
-          // Replace a malformed version index with the current version.
-        }
-      }
-      if (!versions.includes(version)) versions.push(version);
-      await redis.set(indexKey, JSON.stringify(versions), 'EX', effectiveTtlSeconds);
+      await redis.eval(
+        "redis.call('SADD', KEYS[1], ARGV[1]); redis.call('EXPIRE', KEYS[1], ARGV[2]); return 1",
+        1, indexKey, String(version), String(effectiveTtlSeconds),
+      );
     },
 
     async invalidate(roleName) {
       const indexKey = versionIndexKey(roleName);
-      const storedVersions = await redis.get(indexKey);
-      if (storedVersions === null) return;
-
-      let versions: number[] = [];
-      try {
-        const parsed: unknown = JSON.parse(storedVersions);
-        if (Array.isArray(parsed) && parsed.every(Number.isInteger)) versions = parsed;
-      } catch {
-        // Deleting the malformed index is still safe and process-independent.
-      }
-      await redis.del(...versions.map((version) => cacheKey(roleName, version)), indexKey);
+      await redis.eval(
+        "local v=redis.call('SMEMBERS',KEYS[1]); for _,x in ipairs(v) do redis.call('DEL',ARGV[1]..x) end; redis.call('DEL',KEYS[1]); return #v",
+        1, indexKey, `iss:authz:v1:role:${roleName}:`,
+      );
     },
   };
 }

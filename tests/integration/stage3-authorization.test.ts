@@ -214,9 +214,12 @@ describe('Stage 3 database-backed workspace authorization', () => {
 
   it('propagates unexpected Prisma failures instead of reporting a missing resource', async () => {
     const failure = new Error('database connection failed');
-    vi.spyOn(prisma.project, 'findUnique').mockRejectedValueOnce(failure);
-
-    await expect(authorizeProject(userA.id, projectA.id, 'project.read')).rejects.toBe(failure);
+    const query = vi.spyOn(prisma.project, 'findUnique').mockRejectedValueOnce(failure);
+    try {
+      await expect(authorizeProject(userA.id, projectA.id, 'project.read')).rejects.toBe(failure);
+    } finally {
+      query.mockRestore();
+    }
   });
 
   it('replaces role permissions transactionally, audits the change, bumps the version, and authorizes immediately', async () => {
@@ -247,7 +250,7 @@ describe('Stage 3 database-backed workspace authorization', () => {
   });
 
   it('returns committed success when post-commit Redis invalidation fails', async () => {
-    const failure = vi.spyOn(Redis.prototype, 'get').mockRejectedValueOnce(new Error('redis unavailable'));
+    const failure = vi.spyOn(Redis.prototype, 'eval').mockRejectedValueOnce(new Error('redis unavailable'));
     const alert = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     try {
       const result = await replaceRolePermissions({ actorId: userA.id, roleName: 'viewer', permissions: ['asset.read', 'project.read', 'workspace.read'] });

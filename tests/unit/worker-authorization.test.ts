@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const state = vi.hoisted(() => ({
-  processors: {} as Record<string, (job: { id?: string; data: { jobId: string; authorization: { actorId: string; workspaceId: string | null; capability: 'project.write' } } }) => Promise<void>>,
+  processors: {} as Record<string, (job: { id?: string; data: { jobId: string; authorization: { context: { actorId: string; workspaceId: string | null; resourceId: string; capability: 'project.write'; issuedAt: number; nonce: string; version: 1 }; signature: string } } }) => Promise<void>>,
 }));
 
 const prismaMock = vi.hoisted(() => ({
@@ -9,6 +9,7 @@ const prismaMock = vi.hoisted(() => ({
   queueEvent: { create: vi.fn() },
 }));
 const authorizeJob = vi.hoisted(() => vi.fn());
+const authorizeAndClaimQueuedJob = vi.hoisted(() => vi.fn());
 const billing = vi.hoisted(() => ({ reserveSpend: vi.fn(), releaseReservation: vi.fn(), settleReservation: vi.fn() }));
 const generate = vi.hoisted(() => vi.fn(async () => ({ provider: 'provider', outputUrls: ['output'] })));
 const ai = vi.hoisted(() => ({
@@ -28,6 +29,7 @@ vi.mock('@iss/config', () => ({ default: () => ({ JOB_CONCURRENCY_GENERATION: 1,
 vi.mock('@iss/db', () => ({ default: prismaMock }));
 vi.mock('@iss/auth', () => ({
   authorizeJob,
+  authorizeAndClaimQueuedJob,
   WorkspaceAuthorizationError: class WorkspaceAuthorizationError extends Error {
     readonly code: string;
     readonly status: number;
@@ -46,7 +48,7 @@ vi.mock('@iss/queue', () => ({
 await import('../../applications/worker-generation/src/index.js');
 await import('../../applications/worker-media/src/index.js');
 
-const authorization = { actorId: 'actor-1', workspaceId: 'workspace-1', capability: 'project.write' as const };
+const authorization = { context: { actorId: 'actor-1', workspaceId: 'workspace-1', resourceId: 'job-1', capability: 'project.write' as const, issuedAt: Date.now(), nonce: 'nonce-1', version: 1 as const }, signature: 'signature' };
 const record = (type: 'GENERATION' | 'MEDIA') => ({
   id: 'job-1', projectId: 'project-1', type, status: 'QUEUED', startedAt: null, costCredits: 1,
   input: type === 'GENERATION' ? { prompt: 'hello' } : { operation: 'transcode', inputPath: '/input.mp4' },
@@ -60,39 +62,35 @@ describe.each([['generation', 'GENERATION'], ['media', 'MEDIA']] as const)('%s w
     prismaMock.job.update.mockResolvedValue({});
     prismaMock.job.findUnique.mockResolvedValue(record(type));
     authorizeJob.mockResolvedValue(record(type));
+    authorizeAndClaimQueuedJob.mockResolvedValue(true);
   });
 
   it('rechecks authorization before RUNNING and processing side effects', async () => {
     await state.processors[queue]!({ id: 'bull-1', data: { jobId: 'job-1', authorization } });
 
-    expect(authorizeJob).toHaveBeenCalledWith('actor-1', 'job-1', 'project.write');
-    expect(authorizeJob.mock.invocationCallOrder[0]).toBeLessThan(prismaMock.job.update.mock.invocationCallOrder[0]!);
+    expect(authorizeAndClaimQueuedJob).toHaveBeenCalledWith(expect.objectContaining({ jobId: 'job-1', authorization }));
     if (queue === 'generation') expect(generate).toHaveBeenCalledOnce();
     else expect(media.withTempDir).toHaveBeenCalledOnce();
   });
 
   it('stops revoked work without RUNNING, credit, provider, media, or output side effects', async () => {
-    authorizeJob.mockRejectedValueOnce(new Error('revoked'));
+    authorizeAndClaimQueuedJob.mockRejectedValueOnce(new Error('revoked'));
 
     await expect(state.processors[queue]!({ data: { jobId: 'job-1', authorization } })).rejects.toThrow('revoked');
 
-    expect(prismaMock.job.update).toHaveBeenCalledTimes(1);
-    expect(prismaMock.job.update).toHaveBeenCalledWith({ where: { id: 'job-1' }, data: expect.objectContaining({ status: 'FAILED', error: 'Authorization denied' }) });
+    expect(prismaMock.job.update).not.toHaveBeenCalled();
     expect(billing.reserveSpend).not.toHaveBeenCalled();
     expect(billing.settleReservation).not.toHaveBeenCalled();
     expect(billing.releaseReservation).not.toHaveBeenCalled();
     expect(generate).not.toHaveBeenCalled();
     expect(media.withTempDir).not.toHaveBeenCalled();
-    expect(prismaMock.queueEvent.create).toHaveBeenCalledWith({ data: expect.objectContaining({ jobId: 'job-1', kind: 'authorization.denied' }) });
+    expect(prismaMock.queueEvent.create).not.toHaveBeenCalled();
   });
 
-  it('denies when the authoritative workspace changed after submission', async () => {
-    authorizeJob.mockResolvedValueOnce({ ...record(type), project: { ...record(type).project, workspaceId: 'workspace-2' } });
-
-    await expect(state.processors[queue]!({ data: { jobId: 'job-1', authorization } })).rejects.toMatchObject({ code: 'WORKSPACE_CONTEXT_MISMATCH', status: 403 });
-
-    expect(prismaMock.job.update).toHaveBeenCalledTimes(1);
-    expect(prismaMock.job.update).toHaveBeenCalledWith({ where: { id: 'job-1' }, data: expect.objectContaining({ status: 'FAILED', error: 'Authorization denied' }) });
+  it('exits duplicate delivery when the atomic claim loses', async () => {
+    authorizeAndClaimQueuedJob.mockResolvedValueOnce(false);
+    await state.processors[queue]!({ data: { jobId: 'job-1', authorization } });
+    expect(prismaMock.job.update).not.toHaveBeenCalled();
     expect(billing.reserveSpend).not.toHaveBeenCalled();
     expect(generate).not.toHaveBeenCalled();
     expect(media.withTempDir).not.toHaveBeenCalled();

@@ -78,11 +78,14 @@ export async function resolveAdminUser(
 ): Promise<ApiUser | NextResponse> {
   const user = await resolveIdentity(request, body);
   if (!user) return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
-  if (user.role !== 'ADMIN' && user.role !== 'super-admin') {
+  const authoritative = await prisma.user.findUnique({
+    where: { id: user.id },
+    select: { id: true, email: true, name: true, role: true, banned: true },
+  }).catch(() => null);
+  if (!authoritative || authoritative.banned || authoritative.role !== 'ADMIN') {
     return NextResponse.json({ error: 'Admin access required.' }, { status: 403 });
   }
-
-  return user;
+  return { id: authoritative.id, email: authoritative.email, name: authoritative.name, role: authoritative.role, fromSession: user.fromSession };
 }
 
 export function actorIdFrom(user: ApiUser, explicitActorId?: string | null): string {

@@ -27,6 +27,7 @@ function createRedis() {
     get: vi.fn().mockResolvedValue(null),
     set: vi.fn().mockResolvedValue('OK'),
     del: vi.fn().mockResolvedValue(1),
+    eval: vi.fn().mockResolvedValue(1),
   };
 }
 
@@ -177,6 +178,7 @@ describe('workspace authorization', () => {
 
   it('invalidates role versions written by another cache adapter instance', async () => {
     const values = new Map<string, string>();
+    const versions = new Set<string>();
     const redis = {
       get: vi.fn(async (key: string) => values.get(key) ?? null),
       set: vi.fn(async (key: string, value: string) => {
@@ -187,13 +189,16 @@ describe('workspace authorization', () => {
         keys.forEach((key) => values.delete(key));
         return keys.length;
       }),
+      eval: vi.fn(async (script: string, _keys: number, key: string, arg: string) => {
+        if (script.includes('SADD')) { versions.add(arg); return 1; }
+        for (const version of versions) values.delete(`${arg}${version}`);
+        values.delete(key);
+        return versions.size;
+      }),
     };
     await createRedisAuthorizationCache(redis).set('editor', 2, new Set(['workspace.read']));
     await createRedisAuthorizationCache(redis).invalidate('editor');
 
-    expect(redis.del).toHaveBeenCalledWith(
-      'iss:authz:v1:role:editor:2',
-      'iss:authz:v1:role:editor:versions',
-    );
+    expect(values.has('iss:authz:v1:role:editor:2')).toBe(false);
   });
 });

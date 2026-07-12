@@ -70,7 +70,7 @@ export async function GET(request: Request) {
     await requireScopedCapability(user.id, workspaceId, 'billing.read');
 
     const invoices = await prisma.invoice.findMany({
-      ...(userId ? { where: { userId } } : {}),
+      where: { userId, workspaceId },
       orderBy: { createdAt: 'desc' },
       take: 100,
     });
@@ -110,6 +110,7 @@ export async function POST(request: Request) {
       return tx.invoice.create({
         data: {
           userId,
+          workspaceId,
           number: next.number,
           financialYear: fy,
           sequence: next.sequence,

@@ -1,91 +1,63 @@
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import type { Prisma } from '@prisma/client';
 
 import prisma from '@iss/db';
-import { apiScopedError, requireScopedCapability, resolveApiUser } from '../../../../lib/api-auth';
+import { enqueue, QueueName } from '@iss/queue';
 
-function requiredString(value: unknown): string | undefined {
-  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
-}
-
-function requiredPositiveInt(value: unknown): number | undefined {
-  return Number.isInteger(value) && Number(value) > 0 ? Number(value) : undefined;
-}
-
-function serializeLedger(entry: {
+type PaymentSucceeded = {
   id: string;
-  userId: string;
-  delta: number;
-  balanceAfter: number;
-  reason: string;
-  reference: string | null;
-  metadata: unknown;
-  createdAt: Date;
-}) {
-  return {
-    id: entry.id,
-    userId: entry.userId,
-    delta: entry.delta,
-    balanceAfter: entry.balanceAfter,
-    reason: entry.reason,
-    reference: entry.reference,
-    metadata: entry.metadata,
-    createdAt: entry.createdAt.toISOString(),
-  };
+  type: 'payment.succeeded';
+  data: { userId: string; workspaceId: string | null; gatewayPaymentId: string; credits: number; amountMinor: number; currency: string };
+};
+
+function parseEvent(raw: string): PaymentSucceeded | null {
+  try {
+    const value = JSON.parse(raw) as PaymentSucceeded;
+    const data = value?.data;
+    if (!value.id || value.type !== 'payment.succeeded' || !data?.userId || !data.gatewayPaymentId ||
+        (data.workspaceId !== null && typeof data.workspaceId !== 'string') ||
+        !Number.isInteger(data.credits) || data.credits <= 0 ||
+        !Number.isInteger(data.amountMinor) || data.amountMinor <= 0 ||
+        typeof data.currency !== 'string' || !/^[A-Z]{3}$/.test(data.currency)) return null;
+    return value;
+  } catch { return null; }
+}
+
+function verify(raw: string, supplied: string | null, secret: string): boolean {
+  if (!supplied || Buffer.byteLength(secret) < 16 || !/^[a-f\d]{64}$/i.test(supplied)) return false;
+  const expected = createHmac('sha256', secret).update(raw).digest();
+  const actual = Buffer.from(supplied, 'hex');
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
 
 export async function POST(request: Request) {
+  const gateway = request.headers.get('x-payment-gateway');
+  const secret = gateway === 'stripe' ? process.env.STRIPE_WEBHOOK_SECRET : gateway === 'razorpay' ? process.env.RAZORPAY_WEBHOOK_SECRET : undefined;
+  const raw = await request.text();
+  if (!gateway || !secret || !verify(raw, request.headers.get('x-payment-signature'), secret)) {
+    return NextResponse.json({ error: 'Invalid webhook signature.' }, { status: 401 });
+  }
+  const event = parseEvent(raw);
+  if (!event) return NextResponse.json({ error: 'Unsupported payment event.' }, { status: 400 });
+
   try {
-    const body = (await request.json()) as Record<string, unknown>;
-    const user = await resolveApiUser(request, body);
-    if (user instanceof NextResponse) return user;
-    const userId = requiredString(body.userId);
-    const workspaceId = requiredString(body.workspaceId);
-    const gateway = requiredString(body.gateway);
-    const eventId = requiredString(body.eventId);
-    const credits = requiredPositiveInt(body.credits);
-    const amountMinor = requiredPositiveInt(body.amountMinor);
-    const currency = requiredString(body.currency)?.toUpperCase();
-
-    if (!workspaceId || !userId || !gateway || !eventId || !credits || !amountMinor || !currency) {
-      return NextResponse.json(
-        { error: 'workspaceId, userId, gateway, eventId, credits, amountMinor, and currency are required.' },
-        { status: 400 },
-      );
+    const stored = await prisma.paymentWebhookEvent.create({ data: {
+      gateway, gatewayEventId: event.id, eventType: event.type,
+      payload: event as unknown as Prisma.InputJsonValue,
+      signatureHash: createHash('sha256').update(request.headers.get('x-payment-signature')!).digest('hex'),
+    } });
+    try {
+      await enqueue(QueueName.system, 'payment-settlement', { task: 'payment-settlement', referenceId: stored.id }, { jobId: `payment:${stored.id}` });
+    } catch {
+      // PostgreSQL PENDING state is the durable recovery signal; the system scanner republishes it.
     }
-    await requireScopedCapability(user.id, workspaceId, 'billing.manage');
-
-    const reference = `${gateway}:${eventId}`;
-    const existing = await prisma.creditLedger.findFirst({
-      where: { userId, reason: 'PURCHASE', reference },
-    });
-
-    if (existing) {
-      return NextResponse.json({ idempotent: true, ledger: serializeLedger(existing) });
-    }
-
-    const ledger = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
-      const latest = await tx.creditLedger.findMany({
-        where: { userId },
-        orderBy: { createdAt: 'desc' },
-        take: 1,
-      });
-      const balanceAfter = (latest[0]?.balanceAfter ?? 0) + credits;
-
-      return tx.creditLedger.create({
-        data: {
-          userId,
-          delta: credits,
-          balanceAfter,
-          reason: 'PURCHASE',
-          reference,
-          metadata: { gateway, eventId, amountMinor, currency },
-        },
-      });
-    });
-
-    return NextResponse.json({ idempotent: false, ledger: serializeLedger(ledger) }, { status: 201 });
+    return NextResponse.json({ accepted: true, eventId: stored.id }, { status: 202 });
   } catch (error) {
-    return apiScopedError(error, 'Unable to process payment event.');
+    if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2002') {
+      return NextResponse.json({ error: 'Webhook event already received.' }, { status: 409 });
+    }
+    console.error('payment_webhook_ingestion_failed', { gateway, eventType: event.type });
+    return NextResponse.json({ error: 'Unable to durably accept webhook.' }, { status: 503 });
   }
 }
