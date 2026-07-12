@@ -15,6 +15,7 @@
     "boundaries": "dependency-cruiser --config .dependency-cruiser.cjs applications packages tests",
     "db:generate": "./infrastructure/scripts/run-with-app-env.sh prisma generate --schema packages/db/prisma/schema.prisma",
     "db:migrate": "./infrastructure/scripts/run-with-app-env.sh --migration prisma migrate deploy --schema packages/db/prisma/schema.prisma",
+    "db:seed": "./infrastructure/scripts/run-with-app-env.sh tsx packages/db/prisma/seed.ts",
     "db:studio": "./infrastructure/scripts/run-with-app-env.sh prisma studio --schema packages/db/prisma/schema.prisma",
     "dev:web": "pnpm --filter @iss/web dev",
     "worker:generation": "pnpm --filter @iss/worker-generation start",

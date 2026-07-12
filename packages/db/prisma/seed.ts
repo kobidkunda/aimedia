@@ -1,0 +1,68 @@
+import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+
+import prisma from '../src/index.js';
+
+const plans = [
+  { code: 'free', name: 'Free', monthlyCredits: 20, priceMinor: 0, annualCredits: 240, annualPriceMinor: 0, position: 0 },
+  { code: 'creator', name: 'Creator', monthlyCredits: 1_000, priceMinor: 1_99900, annualCredits: 12_000, annualPriceMinor: 19_99000, position: 10 },
+  { code: 'pro', name: 'Pro', monthlyCredits: 3_000, priceMinor: 4_99900, annualCredits: 36_000, annualPriceMinor: 49_99000, position: 20 },
+  { code: 'agency', name: 'Agency', monthlyCredits: 10_000, priceMinor: 14_99900, annualCredits: 120_000, annualPriceMinor: 149_99000, position: 30 },
+] as const;
+
+const rolePermissions: Record<string, string[]> = {
+  owner: ['workspace.manage', 'project.write', 'asset.write', 'billing.manage'],
+  admin: ['workspace.manage', 'project.write', 'asset.write'],
+  editor: ['project.write', 'asset.write'],
+  reviewer: ['project.read', 'asset.read', 'review.comment'],
+  viewer: ['project.read', 'asset.read'],
+  'billing-manager': ['project.read', 'billing.manage'],
+};
+
+export async function seedDatabase(client = prisma) {
+  await client.$transaction(async (tx) => {
+    for (const plan of plans) {
+      await tx.subscriptionPlan.upsert({ where: { code: plan.code }, create: { ...plan, currency: 'INR' }, update: { ...plan } });
+    }
+
+    for (const [roleName, permissions] of Object.entries(rolePermissions)) {
+      const role = await tx.securityRole.upsert({ where: { name: roleName }, create: { name: roleName }, update: {} });
+      await tx.rolePermission.deleteMany({ where: { roleId: role.id } });
+      for (const permissionName of permissions) {
+        const permission = await tx.securityPermission.upsert({
+          where: { name: permissionName },
+          create: { name: permissionName },
+          update: {},
+        });
+        await tx.rolePermission.upsert({
+          where: { roleId_permissionId: { roleId: role.id, permissionId: permission.id } },
+          create: { roleId: role.id, permissionId: permission.id },
+          update: {},
+        });
+      }
+    }
+
+    const policyBody = 'ISS development privacy policy fixture; replace through a versioned production migration.';
+    await tx.policyVersion.upsert({
+      where: { policyKey_version: { policyKey: 'privacy', version: 'dev-1' } },
+      create: {
+        policyKey: 'privacy',
+        version: 'dev-1',
+        contentHash: createHash('sha256').update(policyBody).digest('hex'),
+        effectiveAt: new Date('2026-07-12T00:00:00.000Z'),
+      },
+      update: {},
+    });
+  });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  seedDatabase()
+    .catch((error) => {
+      console.error('Database seed failed', error);
+      process.exitCode = 1;
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}
