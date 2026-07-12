@@ -1,5 +1,10 @@
 # Stage 3 Review Evidence
 
+> Gate reopened on 2026-07-12 after an independent evidence audit found that
+> required domain entities, authentication lifecycle coverage, privacy workflows,
+> rollback tests, and query-plan evidence were not present. The historical notes
+> below describe the earlier implementation attempt; they are not current sign-off.
+
 ## Owner and Reviewers
 
 - Stage owner: Database and auth owner.
@@ -44,7 +49,7 @@ PATH=/home/biolastic/project/.bin:$PATH corepack pnpm build
 # Result: all linting, static checks, database migrations, package builds, next builds and unit tests pass.
 ```
 
-## Stage Gate
+## Historical Stage Gate (superseded)
 
 - Stage owner sign-off: complete.
 - Independent reviewer sign-off: complete, based on verified schema changes and authorization guards tests.

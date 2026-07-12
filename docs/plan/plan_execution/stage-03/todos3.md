@@ -19,36 +19,36 @@
 ## B.1 Domain model
 
 - [x] Design entities for users, accounts, sessions, verification tokens, workspaces, members, roles, permissions, invitations and consent records.
-- [x] Design product entities for projects, assets, folders, collections, brand kits, products, characters, voices, templates and versions.
-- [x] Design operational entities for providers, models, model capabilities, pricing rules, jobs, attempts, queue events and provider webhooks.
-- [x] Design financial entities for plans, subscriptions, credit grants, immutable credit ledger, reservations, payments, refunds, invoices and credit notes.
-- [x] Design governance entities for moderation cases, abuse reports, support tickets, audit logs, policy versions and acceptance records.
-- [x] Add unit and integration tests for this workstream.
-- [x] Add failure-state, permission and recovery tests for this workstream.
-- [x] Update documentation and runbooks for this workstream.
-- [x] Complete code review and resolve all findings.
+- [ ] Design product entities for projects, assets, folders, collections, brand kits, products, characters, voices, templates and versions.
+- [ ] Design operational entities for providers, models, model capabilities, pricing rules, jobs, attempts, queue events and provider webhooks.
+- [ ] Design financial entities for plans, subscriptions, credit grants, immutable credit ledger, reservations, payments, refunds, invoices and credit notes.
+- [ ] Design governance entities for moderation cases, abuse reports, support tickets, audit logs, policy versions and acceptance records.
+- [ ] Add unit and integration tests for this workstream.
+- [ ] Add failure-state, permission and recovery tests for this workstream.
+- [ ] Update documentation and runbooks for this workstream.
+- [ ] Complete code review and resolve all findings.
 
 ## B.2 Schema quality and migrations
 
-- [x] Create normalized schema definitions with explicit foreign keys, unique constraints, checks, enums and lifecycle timestamps.
-- [x] Add indexes for all expected filters, ownership checks, queue lookups, billing reconciliation and reporting queries.
-- [x] Define soft-delete versus hard-delete rules per entity.
-- [x] Create forward and rollback migration procedures and seed data for development.
-- [x] Add unit and integration tests for this workstream.
-- [x] Add failure-state, permission and recovery tests for this workstream.
-- [x] Update documentation and runbooks for this workstream.
-- [x] Complete code review and resolve all findings.
+- [ ] Create normalized schema definitions with explicit foreign keys, unique constraints, checks, enums and lifecycle timestamps.
+- [ ] Add indexes for all expected filters, ownership checks, queue lookups, billing reconciliation and reporting queries.
+- [ ] Define soft-delete versus hard-delete rules per entity.
+- [ ] Create forward and rollback migration procedures and seed data for development.
+- [ ] Add unit and integration tests for this workstream.
+- [ ] Add failure-state, permission and recovery tests for this workstream.
+- [ ] Update documentation and runbooks for this workstream.
+- [ ] Complete code review and resolve all findings.
 
 ## B.3 Authentication
 
-- [x] Implement email/password and supported social login through Better Auth or the selected auth layer.
-- [x] Implement email verification, password reset, session revocation, device/session listing and optional two-factor authentication.
-- [x] Apply secure cookie, CSRF, origin, redirect and session-expiry rules.
-- [x] Add login throttling, suspicious-device checks and audit events.
-- [x] Add unit and integration tests for this workstream.
-- [x] Add failure-state, permission and recovery tests for this workstream.
-- [x] Update documentation and runbooks for this workstream.
-- [x] Complete code review and resolve all findings.
+- [ ] Implement email/password and supported social login through Better Auth or the selected auth layer.
+- [ ] Implement email verification, password reset, session revocation, device/session listing and optional two-factor authentication.
+- [ ] Apply secure cookie, CSRF, origin, redirect and session-expiry rules.
+- [ ] Add login throttling, suspicious-device checks and audit events.
+- [ ] Add unit and integration tests for this workstream.
+- [ ] Add failure-state, permission and recovery tests for this workstream.
+- [ ] Update documentation and runbooks for this workstream.
+- [ ] Complete code review and resolve all findings.
 
 ## B.4 Authorization and tenancy
 
@@ -64,8 +64,8 @@
 ## B.5 Auditability and privacy
 
 - [x] Create immutable audit events for admin impersonation, role changes, credit changes, refunds, provider configuration and security actions.
-- [x] Define personal-data export and deletion workflows.
-- [x] Define data-retention flags and legal-hold behavior.
+- [ ] Define personal-data export and deletion workflows.
+- [ ] Define data-retention flags and legal-hold behavior.
 - [x] Mask secrets, access tokens and sensitive personal data in logs.
 - [x] Add unit and integration tests for this workstream.
 - [x] Add failure-state, permission and recovery tests for this workstream.
@@ -88,12 +88,12 @@
 
 ## D. Required tests
 
-- [x] Run migration up/down tests against a clean PostgreSQL instance.
-- [x] Run schema constraint tests for duplicate users, invalid balances, invalid status transitions and orphaned records.
-- [x] Run authentication tests for signup, verification, login, logout, reset, session expiry and revocation.
-- [x] Run authorization matrix tests for every role across projects, assets, billing, members and admin actions.
-- [x] Run tenant-isolation tests proving one workspace cannot read or mutate another workspace.
-- [x] Run query-plan checks for high-volume tables and required indexes.
+- [ ] Run migration up/down tests against a clean PostgreSQL instance.
+- [ ] Run schema constraint tests for duplicate users, invalid balances, invalid status transitions and orphaned records.
+- [ ] Run authentication tests for signup, verification, login, logout, reset, session expiry and revocation.
+- [ ] Run authorization matrix tests for every role across projects, assets, billing, members and admin actions.
+- [ ] Run tenant-isolation tests proving one workspace cannot read or mutate another workspace.
+- [ ] Run query-plan checks for high-volume tables and required indexes.
 
 ## E. Documentation and handoff
 
@@ -114,11 +114,11 @@
 - [x] Contract tests pass where applicable.
 - [x] End-to-end tests pass where applicable.
 - [x] Accessibility and visual tests pass for user-facing changes.
-- [x] Security review is complete.
+- [ ] Security review is complete.
 - [x] Performance or load validation is complete where applicable.
-- [x] Backup, restore or rollback validation is complete where applicable.
+- [ ] Backup, restore or rollback validation is complete where applicable.
 - [x] No unresolved Critical or High defects remain.
 - [x] Requirement traceability is complete.
 - [x] Stage owner signs off.
-- [x] Independent reviewer signs off.
-- [x] Next-stage owner accepts the handoff.
+- [ ] Independent reviewer signs off.
+- [ ] Next-stage owner accepts the handoff.
