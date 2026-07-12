@@ -1,6 +1,7 @@
 import prisma from '@iss/db';
 import { Prisma } from '@prisma/client';
 import { randomUUID } from 'node:crypto';
+import { Redis } from 'ioredis';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -8,6 +9,7 @@ import {
   authorizeAsset,
   authorizeJob,
   authorizeProject,
+  replaceRolePermissions,
   workspaceAuthorizer,
 } from '../../packages/auth/src/index';
 
@@ -85,6 +87,7 @@ let personalJobA: Awaited<ReturnType<typeof prisma.job.create>>;
 describe('Stage 3 database-backed workspace authorization', () => {
   beforeAll(async () => {
     await seedDatabase();
+    await prisma.securityRole.updateMany({ where: { name: { in: Object.keys(expected) } }, data: { authorizationVersion: 1 } });
     [userA, userB, userViewer] = await Promise.all([
       prisma.user.create({ data: { email: `authorization-a-${suffix}@example.test` } }),
       prisma.user.create({ data: { email: `authorization-b-${suffix}@example.test` } }),
@@ -125,6 +128,8 @@ describe('Stage 3 database-backed workspace authorization', () => {
     await prisma.workspaceMember.deleteMany({ where: { workspaceId: { in: [workspaceA.id, workspaceB.id] } } });
     await prisma.workspace.deleteMany({ where: { id: { in: [workspaceA.id, workspaceB.id] } } });
     await prisma.user.deleteMany({ where: { id: { in: ids } } });
+    await seedDatabase();
+    await prisma.securityRole.updateMany({ where: { name: { in: Object.keys(expected) } }, data: { authorizationVersion: 1 } });
   });
 
   it('exposes revocation and authorization version fields through Prisma', () => {
@@ -212,5 +217,45 @@ describe('Stage 3 database-backed workspace authorization', () => {
     vi.spyOn(prisma.project, 'findUnique').mockRejectedValueOnce(failure);
 
     await expect(authorizeProject(userA.id, projectA.id, 'project.read')).rejects.toBe(failure);
+  });
+
+  it('replaces role permissions transactionally, audits the change, bumps the version, and authorizes immediately', async () => {
+    const role = await prisma.securityRole.findUniqueOrThrow({ where: { name: 'viewer' } });
+    const permissions = ['asset.read', 'project.read', 'workspace.read'] as const;
+
+    const result = await replaceRolePermissions({ actorId: userA.id, roleName: 'viewer', permissions: [...permissions] });
+
+    expect(result).toEqual({ roleName: 'viewer', authorizationVersion: role.authorizationVersion + 1, permissions: [...permissions] });
+    await expect(workspaceAuthorizer.requireCapability(userViewer.id, workspaceA.id, 'workspace.read')).resolves.toMatchObject({ authorizationVersion: role.authorizationVersion + 1 });
+    await expect(workspaceAuthorizer.requireCapability(userViewer.id, workspaceA.id, 'member.read')).rejects.toMatchObject({ status: 403 });
+    expect(await prisma.auditLog.findFirst({ where: { actorId: userA.id, action: 'security.role-permissions.replace', entityId: role.id }, orderBy: { createdAt: 'desc' } })).toMatchObject({
+      metadata: { previousPermissions: expected.viewer, newPermissions: [...permissions] },
+    });
+  });
+
+  it('rejects unknown roles and capabilities without changing authorization state', async () => {
+    await expect(replaceRolePermissions({ actorId: userA.id, roleName: 'missing', permissions: ['workspace.read'] })).rejects.toMatchObject({ status: 404 });
+    await expect(replaceRolePermissions({ actorId: userA.id, roleName: 'viewer', permissions: ['unknown' as never] })).rejects.toMatchObject({ status: 400 });
+  });
+
+  it('rolls back mappings and the version when audit insertion fails', async () => {
+    const before = await prisma.securityRole.findUniqueOrThrow({ where: { name: 'viewer' }, include: { permissions: { include: { permission: true } } } });
+    await expect(replaceRolePermissions({ actorId: randomUUID(), roleName: 'viewer', permissions: ['workspace.read'] })).rejects.toBeTruthy();
+    const after = await prisma.securityRole.findUniqueOrThrow({ where: { name: 'viewer' }, include: { permissions: { include: { permission: true } } } });
+    expect(after.authorizationVersion).toBe(before.authorizationVersion);
+    expect(after.permissions.map(({ permission }) => permission.name).sort()).toEqual(before.permissions.map(({ permission }) => permission.name).sort());
+  });
+
+  it('returns committed success when post-commit Redis invalidation fails', async () => {
+    const failure = vi.spyOn(Redis.prototype, 'get').mockRejectedValueOnce(new Error('redis unavailable'));
+    const alert = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      const result = await replaceRolePermissions({ actorId: userA.id, roleName: 'viewer', permissions: ['asset.read', 'project.read', 'workspace.read'] });
+      expect(result.authorizationVersion).toBeGreaterThan(1);
+      expect(alert).toHaveBeenCalledWith('authorization_cache_invalidation_failed', expect.objectContaining({ roleName: 'viewer', authorizationVersion: result.authorizationVersion }));
+    } finally {
+      failure.mockRestore();
+      alert.mockRestore();
+    }
   });
 });

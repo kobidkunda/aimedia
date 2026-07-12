@@ -37,6 +37,7 @@ const authzMock = vi.hoisted(() => ({
   authorizeJob: vi.fn(),
   requireWorkspaceCapability: vi.fn(),
   workspaceAuthorizer: { hasCapability: vi.fn() },
+  replaceRolePermissions: vi.fn(),
   ResourceNotFoundError: class ResourceNotFoundError extends Error { status = 404; code = 'RESOURCE_NOT_FOUND'; },
   WorkspaceAuthorizationError: class WorkspaceAuthorizationError extends Error { status = 403; code = 'WORKSPACE_PERMISSION_DENIED'; },
 }));
@@ -80,7 +81,29 @@ describe('api routes', () => {
     authzMock.authorizeProject.mockResolvedValue({ id: 'project_1' });
     authzMock.requireWorkspaceCapability.mockResolvedValue({ roleName: 'owner' });
     authzMock.workspaceAuthorizer.hasCapability.mockResolvedValue(true);
+    authzMock.replaceRolePermissions.mockResolvedValue({ roleName: 'viewer', authorizationVersion: 2, permissions: ['asset.read', 'project.read', 'workspace.read'] });
     prismaMock.workspaceMember.findMany.mockResolvedValue([]);
+  });
+
+  it('allows only a system admin to replace role permissions with the authenticated actor', async () => {
+    const { PUT } = await import('../../applications/web/src/app/api/admin/roles/[roleName]/permissions/route.js');
+    const response = await PUT(new Request('http://localhost/api/admin/roles/viewer/permissions', { method: 'PUT', body: JSON.stringify({ permissions: ['workspace.read', 'project.read', 'asset.read'] }) }), { params: Promise.resolve({ roleName: 'viewer' }) });
+    expect(response.status).toBe(200);
+    expect(authzMock.replaceRolePermissions).toHaveBeenCalledWith({ actorId: 'admin_1', roleName: 'viewer', permissions: ['workspace.read', 'project.read', 'asset.read'] });
+  });
+
+  it.each([
+    [null, 401],
+    [{ id: 'owner_1', role: 'USER', fromSession: false }, 403],
+  ])('rejects non-system-admin permission administration', async (identity, status) => {
+    const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
+    const { PUT } = await import('../../applications/web/src/app/api/admin/roles/[roleName]/permissions/route.js');
+    installApiAuthTestResolver(() => identity);
+    try {
+      const response = await PUT(new Request('http://localhost/api/admin/roles/viewer/permissions', { method: 'PUT', body: JSON.stringify({ permissions: ['workspace.read'] }) }), { params: Promise.resolve({ roleName: 'viewer' }) });
+      expect(response.status).toBe(status);
+      expect(authzMock.replaceRolePermissions).not.toHaveBeenCalled();
+    } finally { installApiAuthTestResolver(testIdentityResolver); }
   });
 
   it('uses the authenticated actor and project capability before creating a job', async () => {

@@ -13,6 +13,7 @@ import {
 
 export * from './authorization-cache.js';
 export * from './permissions.js';
+export * from './permission-administration.js';
 export * from './resource-authorization.js';
 export * from './workspace-authorization.js';
 
