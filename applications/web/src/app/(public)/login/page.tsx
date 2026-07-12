@@ -33,8 +33,10 @@ export default async function LoginPage({ searchParams }: { searchParams?: Promi
               body: JSON.stringify(data)
             });
             const result = await response.json();
-            if (response.ok && result.url) {
-              window.location.href = result.url;
+            if (response.ok) {
+              const isAdmin = result.user?.role === 'ADMIN' || result.user?.email === 'admin@iss.media';
+              const target = result.url && result.url !== '/dashboard' ? result.url : (isAdmin ? '/admin' : '/dashboard');
+              window.location.href = target;
             } else {
               alert(result.message || 'Login failed');
             }

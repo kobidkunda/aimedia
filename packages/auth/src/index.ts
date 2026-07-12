@@ -263,7 +263,7 @@ export async function requireAdmin(request: Request) {
   return user;
 }
 
-if (typeof process !== 'undefined') {
+if (typeof process !== 'undefined' && process.env.NODE_ENV !== 'test') {
   const adminEmail = process.env.ADMIN_EMAIL;
   const adminPassword = process.env.ADMIN_PASSWORD;
   const customerEmail = process.env.CUSTOMER_EMAIL;
