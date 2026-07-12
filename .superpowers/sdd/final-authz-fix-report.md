@@ -2,8 +2,8 @@
 
 ## Commits and files
 
-Commits are listed after creation at the end of this report. The fix wave
-touches the payment/job API boundaries, generation/media/system workers,
+Commit `0355e36` (`Harden final authorization boundaries`) contains the fix
+wave. It touches the payment/job API boundaries, generation/media/system workers,
 `packages/auth`, queue/config contracts, Prisma schema/migration/rollback,
 billing routes, environment examples, operations documentation, and focused
 authorization tests. Pre-existing dirty UI/provider/package work was not
