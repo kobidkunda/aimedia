@@ -5,6 +5,16 @@ import { z } from 'zod';
 
 import prisma from '@iss/db';
 
+import type { WorkspaceCapability } from './permissions.js';
+import {
+  WorkspaceAuthorizationError,
+  requireWorkspaceCapability,
+} from './workspace-authorization.js';
+
+export * from './authorization-cache.js';
+export * from './permissions.js';
+export * from './workspace-authorization.js';
+
 const redisURL = process.env.REDIS_URL || 'redis://127.0.0.1:6379';
 const redis = new Redis(redisURL, {
   maxRetriesPerRequest: null,
@@ -12,6 +22,8 @@ const redis = new Redis(redisURL, {
 });
 
 export const auth = betterAuth({
+  baseURL: process.env.BETTER_AUTH_URL || process.env.APP_BASE_URL || 'http://localhost:3000',
+  secret: process.env.BETTER_AUTH_SECRET,
   database: prismaAdapter(prisma, {
     provider: 'postgresql',
   }),
@@ -117,32 +129,19 @@ export async function getWorkspaceMember(userId: string, workspaceId: string) {
   });
 }
 
-export function hasWorkspaceRole(memberRole: string, requiredRole: string): boolean {
-  const roleHierarchy: Record<string, number> = {
-    owner: 100,
-    admin: 80,
-    editor: 60,
-    reviewer: 40,
-    viewer: 20,
-    'billing-manager': 10,
-  };
-  const memberVal = roleHierarchy[memberRole] ?? 0;
-  const reqVal = roleHierarchy[requiredRole] ?? 999;
-  return memberVal >= reqVal;
+export async function requireWorkspaceMember(
+  userId: string,
+  workspaceId: string,
+  capability: WorkspaceCapability = 'workspace.read',
+) {
+  return requireWorkspaceCapability(userId, workspaceId, capability);
 }
 
-export async function requireWorkspaceMember(userId: string, workspaceId: string, minRole: string = 'viewer') {
-  const member = await getWorkspaceMember(userId, workspaceId);
-  if (!member) {
-    throw Object.assign(new Error('Workspace member not found or access denied'), { status: 403 });
-  }
-  if (!hasWorkspaceRole(member.roleName, minRole)) {
-    throw Object.assign(new Error('Forbidden'), { status: 403 });
-  }
-  return member;
-}
-
-export async function verifyProjectAccess(userId: string, projectId: string, minRole: string = 'viewer') {
+export async function verifyProjectAccess(
+  userId: string,
+  projectId: string,
+  capability: WorkspaceCapability = 'project.read',
+) {
   const project = await prisma.project.findUnique({ where: { id: projectId } });
   if (!project) {
     throw Object.assign(new Error('Project not found'), { status: 404 });
@@ -154,12 +153,15 @@ export async function verifyProjectAccess(userId: string, projectId: string, min
   let workspaceRoleError: any = null;
   if (project.workspaceId) {
     try {
-      await requireWorkspaceMember(userId, project.workspaceId, minRole);
+      await requireWorkspaceMember(userId, project.workspaceId, capability);
       return project;
-    } catch (err: any) {
-      if (err.message === 'Forbidden') {
-        isWorkspaceMember = true;
-        workspaceRoleError = err;
+    } catch (err: unknown) {
+      if (err instanceof WorkspaceAuthorizationError) {
+        const member = await getWorkspaceMember(userId, project.workspaceId);
+        if (member && member.revokedAt === null) {
+          isWorkspaceMember = true;
+          workspaceRoleError = err;
+        }
       }
     }
   }
@@ -180,11 +182,61 @@ export async function verifyProjectAccess(userId: string, projectId: string, min
   return project;
 }
 
-export async function verifyAssetAccess(userId: string, assetId: string, minRole: string = 'viewer') {
+export async function verifyAssetAccess(
+  userId: string,
+  assetId: string,
+  capability: WorkspaceCapability = 'asset.read',
+) {
   const asset = await prisma.asset.findUnique({ where: { id: assetId } });
   if (!asset) {
     throw Object.assign(new Error('Asset not found'), { status: 404 });
   }
-  await verifyProjectAccess(userId, asset.projectId, minRole);
+  await verifyProjectAccess(userId, asset.projectId, capability);
   return asset;
+}
+
+/**
+ * Resolves the authenticated user for a Next.js Route Handler / Server
+ * Component. Returns null when unauthenticated so callers can decide whether
+ * to 401 or redirect.
+ */
+export async function getSessionUser(request: Request): Promise<{
+  id: string;
+  email: string;
+  name: string | null;
+  role: string;
+} | null> {
+  const session = await getSession(request);
+  if (!session?.user) return null;
+  const user = session.user as { id: string; email: string; name?: string | null; role?: string };
+  return {
+    id: user.id,
+    email: user.email,
+    name: user.name ?? null,
+    role: user.role ?? 'USER',
+  };
+}
+
+export class AuthError extends Error {
+  status: number;
+  constructor(message: string, status = 401) {
+    super(message);
+    this.status = status;
+  }
+}
+
+export async function requireUser(request: Request) {
+  const user = await getSessionUser(request);
+  if (!user) {
+    throw new AuthError('Authentication required', 401);
+  }
+  return user;
+}
+
+export async function requireAdmin(request: Request) {
+  const user = await requireUser(request);
+  if (user.role !== 'ADMIN' && !hasRole({ id: user.id, roles: [user.role as ActorRole] }, 'super-admin')) {
+    throw new AuthError('Admin access required', 403);
+  }
+  return user;
 }

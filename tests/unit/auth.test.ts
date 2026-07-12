@@ -3,7 +3,6 @@ import prisma from '@iss/db';
 import {
   hasRole,
   requireRole,
-  hasWorkspaceRole,
   requireWorkspaceMember,
   verifyProjectAccess,
   verifyAssetAccess,
@@ -39,8 +38,8 @@ describe('Auth & Tenancy Guards', () => {
         members: {
           createMany: {
             data: [
-              { userId: testUserOwner.id, roleName: 'owner' },
-              { userId: testUserMember.id, roleName: 'editor' },
+              { userId: testUserOwner.id, roleName: 'OWNER' },
+              { userId: testUserMember.id, roleName: 'EDITOR' },
             ],
           },
         },
@@ -96,52 +95,40 @@ describe('Auth & Tenancy Guards', () => {
     });
   });
 
-  describe('hasWorkspaceRole hierarchy', () => {
-    it('validates workspace role rankings correctly', () => {
-      // roles hierarchy: owner(100) >= admin(80) >= editor(60) >= reviewer(40) >= viewer(20) >= billing-manager(10)
-      expect(hasWorkspaceRole('owner', 'admin')).toBe(true);
-      expect(hasWorkspaceRole('admin', 'editor')).toBe(true);
-      expect(hasWorkspaceRole('editor', 'viewer')).toBe(true);
-      expect(hasWorkspaceRole('editor', 'admin')).toBe(false);
-      expect(hasWorkspaceRole('viewer', 'billing-manager')).toBe(true);
-      expect(hasWorkspaceRole('billing-manager', 'viewer')).toBe(false);
-    });
-  });
-
   describe('requireWorkspaceMember tenancy checks', () => {
-    it('allows workspace access for valid members meeting role threshold', async () => {
-      const member = await requireWorkspaceMember(testUserMember.id, testWorkspace.id, 'viewer');
+    it('allows workspace access for valid members with the capability', async () => {
+      const member = await requireWorkspaceMember(testUserMember.id, testWorkspace.id, 'workspace.read');
       expect(member.roleName).toBe('editor');
     });
 
-    it('denies workspace access for valid members below role threshold', async () => {
+    it('denies workspace access for valid members without the capability', async () => {
       await expect(
-        requireWorkspaceMember(testUserMember.id, testWorkspace.id, 'owner')
-      ).rejects.toThrow(/Forbidden/);
+        requireWorkspaceMember(testUserMember.id, testWorkspace.id, 'billing.manage')
+      ).rejects.toThrow(/Workspace permission denied/);
     });
 
     it('denies workspace access for non-members', async () => {
       await expect(
         requireWorkspaceMember('nonexistent-user', testWorkspace.id)
-      ).rejects.toThrow(/Workspace member not found or access denied/);
+      ).rejects.toThrow(/Workspace permission denied/);
     });
   });
 
   describe('verifyProjectAccess (IDOR prevention)', () => {
     it('allows project access to the straight owner', async () => {
-      const proj = await verifyProjectAccess(testUserOwner.id, testProject.id, 'viewer');
+      const proj = await verifyProjectAccess(testUserOwner.id, testProject.id, 'project.read');
       expect(proj.id).toBe(testProject.id);
     });
 
     it('allows project access to workspace members meeting minimum roles', async () => {
-      const proj = await verifyProjectAccess(testUserMember.id, testProject.id, 'editor');
+      const proj = await verifyProjectAccess(testUserMember.id, testProject.id, 'project.write');
       expect(proj.id).toBe(testProject.id);
     });
 
     it('denies project access to workspace members below minimum role', async () => {
       await expect(
-        verifyProjectAccess(testUserMember.id, testProject.id, 'owner')
-      ).rejects.toThrow(/Forbidden/);
+        verifyProjectAccess(testUserMember.id, testProject.id, 'project.delete')
+      ).rejects.toThrow(/Workspace permission denied/);
     });
 
     it('denies project access to non-workspace users', async () => {
@@ -150,7 +137,7 @@ describe('Auth & Tenancy Guards', () => {
       });
       try {
         await expect(
-          verifyProjectAccess(stranger.id, testProject.id, 'viewer')
+          verifyProjectAccess(stranger.id, testProject.id, 'project.read')
         ).rejects.toThrow(/Access denied to project/);
       } finally {
         await prisma.user.delete({ where: { id: stranger.id } });
@@ -160,7 +147,7 @@ describe('Auth & Tenancy Guards', () => {
 
   describe('verifyAssetAccess (nested IDOR prevention)', () => {
     it('allows asset access if project access is allowed', async () => {
-      const asset = await verifyAssetAccess(testUserMember.id, testAsset.id, 'viewer');
+      const asset = await verifyAssetAccess(testUserMember.id, testAsset.id, 'asset.read');
       expect(asset.id).toBe(testAsset.id);
     });
 

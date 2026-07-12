@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "better-auth": "^1.6.23",
-    "ioredis": "^5.4.1"
+    "ioredis": "^5.4.1",
+    "@iss/db": "workspace:*"
   }
 }
