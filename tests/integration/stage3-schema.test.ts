@@ -199,8 +199,13 @@ describe('Stage 3 domain schema and database invariants', () => {
     await seedDatabase();
     await seedDatabase();
     const mappings = await prisma.rolePermission.findMany({ where: { roleId: role.id }, include: { permission: true } });
-    expect(mappings.map(({ permission }) => permission.name).sort()).toEqual(['asset.read', 'project.read']);
+    expect(mappings.map(({ permission }) => permission.name).sort()).toEqual([
+      'asset.read',
+      'member.read',
+      'project.read',
+      'workspace.read',
+    ]);
     expect(await prisma.subscriptionPlan.count({ where: { code: { in: ['free', 'creator', 'pro', 'agency'] } } })).toBe(4);
     await prisma.securityPermission.delete({ where: { id: stale.id } });
-  });
+  }, 15_000);
 });

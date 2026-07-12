@@ -740,11 +740,13 @@ model WorkspaceMember {
   roleName    WorkspaceRole
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
+  revokedAt   DateTime?
   workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([workspaceId, userId])
   @@index([userId])
+  @@index([workspaceId, userId, revokedAt])
 }
 
 model WorkspaceInvitation {
@@ -766,16 +768,19 @@ model WorkspaceInvitation {
 }
 
 model SecurityRole {
-  id          String           @id @default(cuid())
-  name        String           @unique
-  description String?
-  permissions RolePermission[]
+  id                   String           @id @default(cuid())
+  name                 String           @unique
+  description          String?
+  authorizationVersion Int              @default(1)
+  updatedAt            DateTime         @updatedAt
+  permissions          RolePermission[]
 }
 
 model SecurityPermission {
   id          String           @id @default(cuid())
   name        String           @unique
   description String?
+  updatedAt   DateTime         @updatedAt
   roles       RolePermission[]
 }
 

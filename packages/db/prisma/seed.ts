@@ -10,14 +10,14 @@ const plans = [
   { code: 'agency', name: 'Agency', monthlyCredits: 10_000, priceMinor: 14_99900, annualCredits: 120_000, annualPriceMinor: 149_99000, position: 30 },
 ] as const;
 
-const rolePermissions: Record<string, string[]> = {
-  owner: ['workspace.manage', 'project.write', 'asset.write', 'billing.manage'],
-  admin: ['workspace.manage', 'project.write', 'asset.write'],
-  editor: ['project.write', 'asset.write'],
-  reviewer: ['project.read', 'asset.read', 'review.comment'],
-  viewer: ['project.read', 'asset.read'],
-  'billing-manager': ['project.read', 'billing.manage'],
-};
+export const workspaceRolePermissions = {
+  owner: ['workspace.read', 'workspace.manage', 'member.read', 'member.invite', 'member.manage', 'project.read', 'project.write', 'project.delete', 'asset.read', 'asset.write', 'asset.delete', 'review.comment', 'billing.read', 'billing.manage'],
+  admin: ['workspace.read', 'workspace.manage', 'member.read', 'member.invite', 'member.manage', 'project.read', 'project.write', 'project.delete', 'asset.read', 'asset.write', 'asset.delete', 'review.comment', 'billing.read'],
+  editor: ['workspace.read', 'member.read', 'project.read', 'project.write', 'asset.read', 'asset.write', 'review.comment'],
+  reviewer: ['workspace.read', 'member.read', 'project.read', 'asset.read', 'review.comment'],
+  viewer: ['workspace.read', 'member.read', 'project.read', 'asset.read'],
+  'billing-manager': ['workspace.read', 'member.read', 'project.read', 'billing.read', 'billing.manage'],
+} as const;
 
 export async function seedDatabase(client = prisma) {
   await client.$transaction(async (tx) => {
@@ -25,7 +25,7 @@ export async function seedDatabase(client = prisma) {
       await tx.subscriptionPlan.upsert({ where: { code: plan.code }, create: { ...plan, currency: 'INR' }, update: { ...plan } });
     }
 
-    for (const [roleName, permissions] of Object.entries(rolePermissions)) {
+    for (const [roleName, permissions] of Object.entries(workspaceRolePermissions)) {
       const role = await tx.securityRole.upsert({ where: { name: roleName }, create: { name: roleName }, update: {} });
       await tx.rolePermission.deleteMany({ where: { roleId: role.id } });
       for (const permissionName of permissions) {
