@@ -2,15 +2,16 @@ import { NextResponse } from 'next/server';
 
 import prisma from '@iss/db';
 import { encryptSecret } from '@iss/security';
+import { actorIdFrom, resolveAdminUser } from '../../../../lib/api-auth';
 
-const PROVIDER_KINDS = new Set(['IMAGE', 'VIDEO', 'LLM', 'MEDIA', 'UTILITY']);
+const PROVIDER_KINDS = new Set(['IMAGE', 'VIDEO', 'LLM', 'MEDIA', 'UTILITY', 'WATERMARK', 'AUDIO']);
 
 function requiredString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
 }
 
 function providerKey(): string {
-  return process.env.SECRETS_ENCRYPTION_KEY ?? Buffer.alloc(32, 1).toString('base64');
+  return process.env.ENCRYPTION_KEY_BASE64 ?? Buffer.alloc(32, 1).toString('base64');
 }
 
 function serializeProvider(provider: {
@@ -35,8 +36,10 @@ function serializeProvider(provider: {
   };
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const admin = await resolveAdminUser(request);
+    if (admin instanceof NextResponse) return admin;
     const providers = await prisma.provider.findMany({
       orderBy: { createdAt: 'desc' },
     });
@@ -52,12 +55,14 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
     const actorId = requiredString(body.actorId);
+    const admin = await resolveAdminUser(request, body);
+    if (admin instanceof NextResponse) return admin;
     const name = requiredString(body.name);
     const kind = requiredString(body.kind)?.toUpperCase();
     const baseUrl = requiredString(body.baseUrl);
     const apiKey = requiredString(body.apiKey);
 
-    if (!actorId || !name || !kind || !PROVIDER_KINDS.has(kind)) {
+    if (!name || !kind || !PROVIDER_KINDS.has(kind)) {
       return NextResponse.json({ error: 'actorId, name, and valid kind are required.' }, { status: 400 });
     }
 
@@ -68,15 +73,14 @@ export async function POST(request: Request) {
         enabled: false,
         baseUrl: baseUrl ?? null,
         encryptedApiKey: apiKey ? encryptSecret(apiKey, providerKey()) : null,
-        config: {
-          timeoutMs: Number.isInteger(body.timeoutMs) ? Number(body.timeoutMs) : 30_000,
-        },
+        timeoutMs: Number.isInteger(body.timeoutMs) ? Number(body.timeoutMs) : 30_000,
+        maxRetries: Number.isInteger(body.maxRetries) ? Number(body.maxRetries) : 3,
       },
     });
 
     await prisma.auditLog.create({
       data: {
-        actorId,
+        actorId: actorIdFrom(admin, actorId),
         action: 'provider.create',
         entityType: 'Provider',
         entityId: provider.id,

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import prisma from '@iss/db';
+import { actorIdFrom, resolveAdminUser } from '../../../../lib/api-auth';
 
 function requiredString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
@@ -46,8 +47,10 @@ function serializeModel(model: {
   };
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const admin = await resolveAdminUser(request);
+    if (admin instanceof NextResponse) return admin;
     const models = await prisma.providerModel.findMany({
       orderBy: { name: 'asc' },
       take: 200,
@@ -64,6 +67,8 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
     const actorId = requiredString(body.actorId);
+    const admin = await resolveAdminUser(request, body);
+    if (admin instanceof NextResponse) return admin;
     const providerId = requiredString(body.providerId);
     const name = requiredString(body.name);
     const capability = requiredString(body.capability);
@@ -80,7 +85,6 @@ export async function POST(request: Request) {
     const marginOverride = body.marginOverride === true;
 
     if (
-      !actorId ||
       !providerId ||
       !name ||
       !capability ||
@@ -124,7 +128,7 @@ export async function POST(request: Request) {
 
     await prisma.auditLog.create({
       data: {
-        actorId,
+        actorId: actorIdFrom(admin, actorId),
         action: 'model.create',
         entityType: 'ProviderModel',
         entityId: model.id,

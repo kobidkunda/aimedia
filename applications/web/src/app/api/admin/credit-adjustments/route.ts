@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { CreditLedger } from '@prisma/client';
 
 import prisma from '@iss/db';
+import { actorIdFrom, resolveAdminUser } from '../../../../lib/api-auth';
 
 const ALLOWED_REASONS = new Set(['GRANT', 'ADJUSTMENT', 'REFUND', 'EXPIRY']);
 
@@ -15,6 +16,8 @@ function requiredInt(value: unknown): number | undefined {
 
 export async function GET(request: Request) {
   try {
+    const admin = await resolveAdminUser(request);
+    if (admin instanceof NextResponse) return admin;
     const url = new URL(request.url);
     const userId = requiredString(url.searchParams.get('userId'));
 
@@ -45,47 +48,66 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
     const actorId = requiredString(body.actorId);
+    const admin = await resolveAdminUser(request, body);
+    if (admin instanceof NextResponse) return admin;
     const userId = requiredString(body.userId);
     const delta = requiredInt(body.delta);
     const reason = requiredString(body.reason)?.toUpperCase();
     const note = requiredString(body.note);
 
-    if (!actorId || !userId || !delta || !reason || !ALLOWED_REASONS.has(reason)) {
+    if (!userId || !delta || !reason || !ALLOWED_REASONS.has(reason)) {
       return NextResponse.json({ error: 'actorId, userId, delta, and valid reason are required.' }, { status: 400 });
     }
 
-    const latest = await prisma.creditLedger.findMany({
-      where: { userId },
-      orderBy: { createdAt: 'desc' },
-      take: 1,
-    });
-    const balanceAfter = (latest[0]?.balanceAfter ?? 0) + delta;
+    const resolvedActorId = actorIdFrom(admin, actorId);
 
-    if (balanceAfter < 0) {
-      return NextResponse.json({ error: 'Credit adjustment would make the balance negative.' }, { status: 409 });
-    }
+    const adjustment = await prisma.$transaction(async (tx) => {
+      const latest = await tx.creditLedger.findMany({
+        where: { userId },
+        orderBy: { createdAt: 'desc' },
+        take: 1,
+      });
+      const balanceAfter = (latest[0]?.balanceAfter ?? 0) + delta;
 
-    const adjustment = {
-      userId,
-      delta,
-      balanceAfter,
-      reason,
-      reference: `admin:${actorId}`,
-      metadata: { note: note ?? null },
-    };
+      if (balanceAfter < 0) {
+        throw Object.assign(new Error('Credit adjustment would make the balance negative.'), { status: 409 });
+      }
 
-    await prisma.auditLog.create({
-      data: {
-        actorId,
-        action: 'credit.adjust',
-        entityType: 'User',
-        entityId: userId,
-        metadata: adjustment,
-      },
+      const ledger = await tx.creditLedger.create({
+        data: {
+          userId,
+          delta,
+          balanceAfter,
+          reason: reason as never,
+          reference: `admin:${resolvedActorId}`,
+          metadata: { note: note ?? null },
+        },
+      });
+
+      await tx.auditLog.create({
+        data: {
+          actorId: resolvedActorId,
+          action: 'credit.adjust',
+          entityType: 'User',
+          entityId: userId,
+          metadata: {
+            ledgerId: ledger?.id ?? null,
+            delta,
+            balanceAfter,
+            reason,
+            note: note ?? null,
+          },
+        },
+      });
+
+      return ledger;
     });
 
     return NextResponse.json({ adjustment }, { status: 201 });
   } catch (error) {
+    if (typeof error === 'object' && error !== null && 'status' in error) {
+      return NextResponse.json({ error: error instanceof Error ? error.message : 'Credit adjustment failed.' }, { status: Number((error as { status: number }).status) });
+    }
     console.error('credit_adjustment_failed', { error });
     return NextResponse.json({ error: 'Unable to adjust credits.' }, { status: 500 });
   }

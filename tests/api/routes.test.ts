@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const prismaMock = vi.hoisted(() => ({
   job: { create: vi.fn(), findMany: vi.fn() },
@@ -30,16 +30,36 @@ const billingMock = vi.hoisted(() => ({
   getCreditBalance: vi.fn(async () => 42),
 }));
 
+const testIdentityResolver = (request: Request, body?: Record<string, unknown> | null) => {
+  const requestUrl = (request as Request & { nextUrl?: URL }).nextUrl ?? new URL(request.url);
+  if (requestUrl.pathname.startsWith('/api/admin/')) {
+    return { id: 'admin_1', role: 'ADMIN', fromSession: false } as const;
+  }
+  const bodyId = typeof body?.userId === 'string' ? body.userId : undefined;
+  const queryId = requestUrl.searchParams.get('userId') ?? undefined;
+  const id = bodyId ?? queryId;
+  return id ? { id, role: 'USER', fromSession: false } as const : null;
+};
+
 vi.mock('@iss/db', () => ({ default: prismaMock }));
 vi.mock('@iss/queue', () => queueMock);
 vi.mock('@iss/providers', () => providersMock);
 vi.mock('@iss/billing', () => billingMock);
 
 describe('api routes', () => {
+  beforeAll(async () => {
+    const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
+    installApiAuthTestResolver(testIdentityResolver);
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     prismaMock.project.findFirst.mockReset();
     prismaMock.job.findMany.mockReset();
+    prismaMock.creditLedger.findMany.mockReset();
+    prismaMock.creditLedger.findFirst.mockReset();
+    prismaMock.creditLedger.create.mockReset();
+    prismaMock.auditLog.create.mockReset();
   });
 
   it('creates generation jobs and enqueues work', async () => {
@@ -238,7 +258,7 @@ describe('api routes', () => {
       },
     ]);
 
-    const response = await GET();
+    const response = await GET(new Request('http://localhost/api/jobs?userId=user_1') as never);
     const body = await response.json();
 
     expect(response.status).toBe(200);
@@ -453,7 +473,7 @@ describe('api routes', () => {
     });
   });
 
-  it('allows bootstrap user creation before an admin actor exists', async () => {
+  it('derives the audit actor from authentication when the body omits actorId', async () => {
     const { POST } = await import('../../applications/web/src/app/api/admin/users/route.js');
 
     prismaMock.user.create.mockResolvedValueOnce({
@@ -480,7 +500,7 @@ describe('api routes', () => {
     expect(response.status).toBe(201);
     expect(prismaMock.auditLog.create).toHaveBeenCalledWith({
       data: expect.objectContaining({
-        actorId: null,
+        actorId: 'admin_1',
         action: 'user.create',
         entityType: 'User',
         entityId: 'admin_1',
@@ -752,6 +772,16 @@ describe('api routes', () => {
     const { POST } = await import('../../applications/web/src/app/api/admin/credit-adjustments/route.js');
 
     prismaMock.creditLedger.findMany.mockResolvedValueOnce([]);
+    prismaMock.creditLedger.create.mockResolvedValueOnce({
+      id: 'ledger_adjustment',
+      userId: 'user_1',
+      delta: 100,
+      balanceAfter: 100,
+      reason: 'GRANT',
+      reference: 'admin:admin_1',
+      metadata: { note: 'Starter credits' },
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
     prismaMock.auditLog.create.mockResolvedValueOnce({ id: 'audit_1' });
 
     const response = await POST(
@@ -778,5 +808,22 @@ describe('api routes', () => {
         entityId: 'user_1',
       }),
     });
+  });
+
+  it('fails closed on unauthenticated and non-admin administrative reads', async () => {
+    const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
+    const { GET } = await import('../../applications/web/src/app/api/admin/users/route.js');
+    try {
+      installApiAuthTestResolver(undefined);
+      const unauthenticated = await GET(new Request('http://localhost/api/admin/users'));
+      expect(unauthenticated.status).toBe(401);
+
+      installApiAuthTestResolver(() => ({ id: 'user_1', role: 'USER', fromSession: false }));
+      const unauthorized = await GET(new Request('http://localhost/api/admin/users'));
+      expect(unauthorized.status).toBe(403);
+      expect(prismaMock.user.findMany).not.toHaveBeenCalled();
+    } finally {
+      installApiAuthTestResolver(testIdentityResolver);
+    }
   });
 });

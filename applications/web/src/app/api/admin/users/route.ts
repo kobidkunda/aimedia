@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import prisma from '@iss/db';
+import { actorIdFrom, resolveAdminUser } from '../../../../lib/api-auth';
 
 const ROLES = new Set(['USER', 'ADMIN', 'SUPPORT']);
 
@@ -28,6 +29,8 @@ function serializeUser(user: {
 
 export async function GET(request: Request) {
   try {
+    const admin = await resolveAdminUser(request);
+    if (admin instanceof NextResponse) return admin;
     const url = new URL(request.url);
     const query = requiredString(url.searchParams.get('q'));
 
@@ -56,7 +59,8 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
-    const actorId = requiredString(body.actorId);
+    const admin = await resolveAdminUser(request, body);
+    if (admin instanceof NextResponse) return admin;
     const email = requiredString(body.email)?.toLowerCase();
     const name = requiredString(body.name);
     const role = requiredString(body.role)?.toUpperCase() ?? 'USER';
@@ -65,22 +69,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'email and valid role are required.' }, { status: 400 });
     }
 
-    const user = await prisma.user.create({
-      data: {
-        email,
-        name: name ?? null,
-        role: role as never,
-      },
-    });
-
-    await prisma.auditLog.create({
-      data: {
-        actorId: actorId ?? null,
-        action: 'user.create',
-        entityType: 'User',
-        entityId: user.id,
-        metadata: { email, role },
-      },
+    const user = await prisma.$transaction(async (tx) => {
+      const created = await tx.user.create({
+        data: { email, name: name ?? null, role: role as never },
+      });
+      await tx.auditLog.create({
+        data: {
+          actorId: actorIdFrom(admin),
+          action: 'user.create',
+          entityType: 'User',
+          entityId: created.id,
+          metadata: { email, role },
+        },
+      });
+      return created;
     });
 
     return NextResponse.json({ user: serializeUser(user) }, { status: 201 });
