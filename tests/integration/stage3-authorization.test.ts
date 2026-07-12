@@ -2,9 +2,14 @@ import prisma from '@iss/db';
 import { Prisma } from '@prisma/client';
 import { randomUUID } from 'node:crypto';
 
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { authorizeAsset, authorizeJob, authorizeProject } from '../../packages/auth/src/index';
+import {
+  authorizeAsset,
+  authorizeJob,
+  authorizeProject,
+  workspaceAuthorizer,
+} from '../../packages/auth/src/index';
 
 import { seedDatabase } from '../../packages/db/prisma/seed';
 
@@ -64,22 +69,28 @@ const suffix = randomUUID();
 const ids: string[] = [];
 let userA: Awaited<ReturnType<typeof prisma.user.create>>;
 let userB: Awaited<ReturnType<typeof prisma.user.create>>;
+let userViewer: Awaited<ReturnType<typeof prisma.user.create>>;
 let workspaceA: Awaited<ReturnType<typeof prisma.workspace.create>>;
 let workspaceB: Awaited<ReturnType<typeof prisma.workspace.create>>;
 let projectA: Awaited<ReturnType<typeof prisma.project.create>>;
 let projectB: Awaited<ReturnType<typeof prisma.project.create>>;
 let personalProjectA: Awaited<ReturnType<typeof prisma.project.create>>;
+let assetA: Awaited<ReturnType<typeof prisma.asset.create>>;
 let assetB: Awaited<ReturnType<typeof prisma.asset.create>>;
+let personalAssetA: Awaited<ReturnType<typeof prisma.asset.create>>;
+let jobA: Awaited<ReturnType<typeof prisma.job.create>>;
 let jobB: Awaited<ReturnType<typeof prisma.job.create>>;
+let personalJobA: Awaited<ReturnType<typeof prisma.job.create>>;
 
 describe('Stage 3 database-backed workspace authorization', () => {
   beforeAll(async () => {
     await seedDatabase();
-    [userA, userB] = await Promise.all([
+    [userA, userB, userViewer] = await Promise.all([
       prisma.user.create({ data: { email: `authorization-a-${suffix}@example.test` } }),
       prisma.user.create({ data: { email: `authorization-b-${suffix}@example.test` } }),
+      prisma.user.create({ data: { email: `authorization-viewer-${suffix}@example.test` } }),
     ]);
-    ids.push(userA.id, userB.id);
+    ids.push(userA.id, userB.id, userViewer.id);
     [workspaceA, workspaceB] = await Promise.all([
       prisma.workspace.create({ data: { name: `Authorization A ${suffix}` } }),
       prisma.workspace.create({ data: { name: `Authorization B ${suffix}` } }),
@@ -87,6 +98,7 @@ describe('Stage 3 database-backed workspace authorization', () => {
     await prisma.workspaceMember.createMany({
       data: [
         { workspaceId: workspaceA.id, userId: userA.id, roleName: 'EDITOR' },
+        { workspaceId: workspaceA.id, userId: userViewer.id, roleName: 'VIEWER' },
         { workspaceId: workspaceB.id, userId: userB.id, roleName: 'OWNER' },
       ],
     });
@@ -95,9 +107,13 @@ describe('Stage 3 database-backed workspace authorization', () => {
       prisma.project.create({ data: { name: 'Workspace B project', ownerId: userB.id, workspaceId: workspaceB.id } }),
       prisma.project.create({ data: { name: 'Personal A project', ownerId: userA.id } }),
     ]);
-    [assetB, jobB] = await Promise.all([
+    [assetA, assetB, personalAssetA, jobA, jobB, personalJobA] = await Promise.all([
+      prisma.asset.create({ data: { projectId: projectA.id, kind: 'IMAGE', storageKey: `authorization/a/${suffix}`, mimeType: 'image/png', bytes: 1 } }),
       prisma.asset.create({ data: { projectId: projectB.id, kind: 'IMAGE', storageKey: `authorization/${suffix}`, mimeType: 'image/png', bytes: 1 } }),
+      prisma.asset.create({ data: { projectId: personalProjectA.id, kind: 'IMAGE', storageKey: `authorization/personal/${suffix}`, mimeType: 'image/png', bytes: 1 } }),
+      prisma.job.create({ data: { projectId: projectA.id, type: 'GENERATION', input: {} } }),
       prisma.job.create({ data: { projectId: projectB.id, type: 'GENERATION', input: {} } }),
+      prisma.job.create({ data: { projectId: personalProjectA.id, type: 'GENERATION', input: {} } }),
     ]);
   });
 
@@ -151,11 +167,50 @@ describe('Stage 3 database-backed workspace authorization', () => {
 
   it('allows only the owner to access a personal project', async () => {
     await expect(authorizeProject(userA.id, personalProjectA.id, 'project.delete')).resolves.toMatchObject({ id: personalProjectA.id });
+    await expect(authorizeAsset(userA.id, personalAssetA.id, 'asset.delete')).resolves.toMatchObject({ id: personalAssetA.id });
+    await expect(authorizeJob(userA.id, personalJobA.id, 'project.write')).resolves.toMatchObject({ id: personalJobA.id });
     await expect(authorizeProject(userB.id, personalProjectA.id, 'project.read')).rejects.toMatchObject({ status: 404, code: 'RESOURCE_NOT_FOUND' });
+    await expect(authorizeAsset(userB.id, personalAssetA.id, 'asset.read')).rejects.toMatchObject({ status: 404, code: 'RESOURCE_NOT_FOUND' });
+    await expect(authorizeJob(userB.id, personalJobA.id, 'project.read')).rejects.toMatchObject({ status: 404, code: 'RESOURCE_NOT_FOUND' });
   });
 
   it('authorizes workspace resources through capability assignments', async () => {
     await expect(authorizeProject(userA.id, projectA.id, 'project.write')).resolves.toMatchObject({ id: projectA.id });
+    await expect(authorizeAsset(userA.id, assetA.id, 'asset.write')).resolves.toMatchObject({ id: assetA.id, project: { id: projectA.id } });
+    await expect(authorizeJob(userA.id, jobA.id, 'project.write')).resolves.toMatchObject({ id: jobA.id, project: { id: projectA.id } });
     await expect(authorizeProject(userA.id, projectA.id, 'project.delete')).rejects.toMatchObject({ status: 404, code: 'RESOURCE_NOT_FOUND' });
+    await expect(authorizeAsset(userViewer.id, assetA.id, 'asset.write')).rejects.toMatchObject({ status: 404, code: 'RESOURCE_NOT_FOUND' });
+    await expect(authorizeJob(userViewer.id, jobA.id, 'project.write')).rejects.toMatchObject({ status: 404, code: 'RESOURCE_NOT_FOUND' });
+  });
+
+  it('uses the same public error for random missing, foreign, and capability-denied IDs', async () => {
+    const notFound = { status: 404, code: 'RESOURCE_NOT_FOUND', message: 'Resource not found' };
+
+    await expect(authorizeProject(userA.id, randomUUID(), 'project.read')).rejects.toMatchObject(notFound);
+    await expect(authorizeAsset(userA.id, randomUUID(), 'asset.read')).rejects.toMatchObject(notFound);
+    await expect(authorizeJob(userA.id, randomUUID(), 'project.read')).rejects.toMatchObject(notFound);
+    await expect(authorizeProject(userA.id, projectB.id, 'project.read')).rejects.toMatchObject(notFound);
+    await expect(authorizeAsset(userViewer.id, assetA.id, 'asset.write')).rejects.toMatchObject(notFound);
+    await expect(authorizeJob(userViewer.id, jobA.id, 'project.write')).rejects.toMatchObject(notFound);
+  });
+
+  it('propagates unexpected authorizer failures instead of reporting a missing resource', async () => {
+    const failure = new Error('authorization store unavailable');
+    const authorization = vi
+      .spyOn(workspaceAuthorizer, 'requireCapability')
+      .mockRejectedValueOnce(failure);
+
+    try {
+      await expect(authorizeProject(userA.id, projectA.id, 'project.read')).rejects.toBe(failure);
+    } finally {
+      authorization.mockRestore();
+    }
+  });
+
+  it('propagates unexpected Prisma failures instead of reporting a missing resource', async () => {
+    const failure = new Error('database connection failed');
+    vi.spyOn(prisma.project, 'findUnique').mockRejectedValueOnce(failure);
+
+    await expect(authorizeProject(userA.id, projectA.id, 'project.read')).rejects.toBe(failure);
   });
 });
