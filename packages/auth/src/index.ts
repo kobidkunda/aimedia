@@ -244,3 +244,54 @@ export async function requireAdmin(request: Request) {
   }
   return user;
 }
+
+if (typeof process !== 'undefined') {
+  const adminEmail = process.env.ADMIN_EMAIL;
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  const customerEmail = process.env.CUSTOMER_EMAIL;
+  const customerPassword = process.env.CUSTOMER_PASSWORD;
+
+  if (adminEmail && adminPassword) {
+    (async () => {
+      try {
+        const existing = await prisma.user.findUnique({ where: { email: adminEmail } });
+        if (!existing) {
+          await auth.api.signUpEmail({
+            body: {
+              email: adminEmail,
+              password: adminPassword,
+              name: 'Admin User',
+            },
+          });
+          await prisma.user.update({
+            where: { email: adminEmail },
+            data: { role: 'ADMIN' },
+          });
+          console.log(`[Auth Seed] Seeded admin user: ${adminEmail}`);
+        }
+      } catch (err) {
+        console.error('[Auth Seed] Failed to seed admin user:', err);
+      }
+    })();
+  }
+
+  if (customerEmail && customerPassword) {
+    (async () => {
+      try {
+        const existing = await prisma.user.findUnique({ where: { email: customerEmail } });
+        if (!existing) {
+          await auth.api.signUpEmail({
+            body: {
+              email: customerEmail,
+              password: customerPassword,
+              name: 'Customer User',
+            },
+          });
+          console.log(`[Auth Seed] Seeded customer user: ${customerEmail}`);
+        }
+      } catch (err) {
+        console.error('[Auth Seed] Failed to seed customer user:', err);
+      }
+    })();
+  }
+}

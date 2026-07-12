@@ -56,6 +56,10 @@ export const EnvSchema = z.object({
     .transform((value) => value.split(',').map((item) => item.trim()).filter(Boolean)),
   BETTER_AUTH_SECRET: z.string().optional(),
   BETTER_AUTH_URL: z.string().url().optional(),
+  ADMIN_EMAIL: z.string().email().optional(),
+  ADMIN_PASSWORD: z.string().min(8).optional(),
+  CUSTOMER_EMAIL: z.string().email().optional(),
+  CUSTOMER_PASSWORD: z.string().min(8).optional(),
   SESSION_SECURE_COOKIES: z
     .enum(['true', 'false'])
     .transform((value) => value === 'true')
