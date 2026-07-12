@@ -265,7 +265,7 @@ git commit -m "Replace workspace role ranks with capabilities"
 - Consumes: `WorkspaceAuthorizer.requireCapability` from Task 2.
 - Produces: `authorizeProject`, `authorizeAsset`, `authorizeJob` with safe not-found behavior.
 
-- [ ] **Step 1: Write cross-tenant resource tests**
+- [x] **Step 1: Write cross-tenant resource tests**
 
 Create two users, two workspaces, projects/assets/jobs in each, and assert:
 
@@ -280,7 +280,7 @@ await expect(authorizeJob(userA.id, jobB.id, 'project.write'))
 
 Also prove personal projects allow only `ownerId` and workspace projects use capability assignments.
 
-- [ ] **Step 2: Run the focused test and verify failure**
+- [x] **Step 2: Run the focused test and verify failure**
 
 ```bash
 corepack pnpm vitest run tests/integration/stage3-authorization.test.ts
@@ -288,7 +288,7 @@ corepack pnpm vitest run tests/integration/stage3-authorization.test.ts
 
 Expected: FAIL because resource guards are absent.
 
-- [ ] **Step 3: Implement scoped guards**
+- [x] **Step 3: Implement scoped guards**
 
 Expose:
 
@@ -300,7 +300,7 @@ export async function authorizeJob(userId: string, jobId: string, capability: 'p
 
 Fetch each resource with its authoritative project/workspace relation. Personal resources require `ownerId === userId`. Workspace resources call the Task 2 authorizer. Convert missing, foreign, and permission-denied results to the same `RESOURCE_NOT_FOUND` error at external resource boundaries.
 
-- [ ] **Step 4: Run focused tests and auth package gates**
+- [x] **Step 4: Run focused tests and auth package gates**
 
 ```bash
 corepack pnpm vitest run tests/integration/stage3-authorization.test.ts
@@ -309,7 +309,7 @@ corepack pnpm --filter @iss/auth typecheck
 
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add packages/auth/src/resource-authorization.ts packages/auth/src/index.ts tests/integration/stage3-authorization.test.ts
