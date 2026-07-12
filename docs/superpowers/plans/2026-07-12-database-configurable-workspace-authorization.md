@@ -54,7 +54,7 @@
 - Produces: `SecurityRole.authorizationVersion: number`, `SecurityRole.updatedAt: Date`, `WorkspaceMember.revokedAt: Date | null`.
 - Produces: canonical permission names consumed by `WorkspaceCapability` in Task 2.
 
-- [ ] **Step 1: Write failing schema and seed tests**
+- [x] **Step 1: Write failing schema and seed tests**
 
 Add assertions to `tests/integration/stage3-authorization.test.ts` that seed twice, load all six roles with included permissions, and compare them to this exact matrix:
 
@@ -71,7 +71,7 @@ const expected = {
 
 Also assert `WorkspaceMember.revokedAt` exists in Prisma DMMF and that every role begins with `authorizationVersion === 1`.
 
-- [ ] **Step 2: Run tests and verify the expected failure**
+- [x] **Step 2: Run tests and verify the expected failure**
 
 Run:
 
@@ -81,7 +81,7 @@ corepack pnpm vitest run tests/integration/stage3-authorization.test.ts
 
 Expected: FAIL because the new fields and complete capability mappings do not exist.
 
-- [ ] **Step 3: Add schema fields and forward migration**
+- [x] **Step 3: Add schema fields and forward migration**
 
 Add the following fields and index to the named existing models without changing
 their other fields or relations:
@@ -105,7 +105,7 @@ model SecurityPermission {
 
 Create migration SQL that adds the columns with safe defaults, removes only the temporary timestamp defaults Prisma does not own, and creates `WorkspaceMember_workspaceId_userId_revokedAt_idx`. Do not drop existing role assignments.
 
-- [ ] **Step 4: Reconcile the complete default matrix transactionally**
+- [x] **Step 4: Reconcile the complete default matrix transactionally**
 
 Export these constants from `packages/db/prisma/seed.ts`:
 
@@ -122,7 +122,7 @@ export const workspaceRolePermissions = {
 
 Keep the existing delete-and-recreate reconciliation inside one Prisma transaction. Preserve `authorizationVersion` during idempotent seed runs.
 
-- [ ] **Step 5: Generate, migrate both databases, and rerun tests**
+- [x] **Step 5: Generate, migrate both databases, and rerun tests**
 
 Run:
 
@@ -136,7 +136,7 @@ corepack pnpm vitest run tests/integration/stage3-schema.test.ts tests/integrati
 
 Expected: migrations apply and both test files PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add packages/db/prisma/schema.prisma packages/db/prisma/migrations/20260712223000_database_authorization packages/db/prisma/seed.ts tests/integration/stage3-schema.test.ts tests/integration/stage3-authorization.test.ts
