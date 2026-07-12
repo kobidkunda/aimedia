@@ -2,6 +2,7 @@ import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { Redis } from 'ioredis';
 import { z } from 'zod';
+import os from 'node:os';
 
 import prisma from '@iss/db';
 
@@ -25,12 +26,29 @@ const redis = new Redis(redisURL, {
   enableReadyCheck: false,
 });
 
+const getLocalIPs = () => {
+  const interfaces = os.networkInterfaces();
+  const ips = ['http://localhost:3000', 'http://127.0.0.1:3000'];
+  for (const name of Object.keys(interfaces)) {
+    for (const net of interfaces[name] || []) {
+      if (net.family === 'IPv4') {
+        ips.push(`http://${net.address}:3000`);
+      }
+    }
+  }
+  return ips;
+};
+
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL || process.env.APP_BASE_URL || 'http://localhost:3000',
   secret: process.env.BETTER_AUTH_SECRET,
   database: prismaAdapter(prisma, {
     provider: 'postgresql',
   }),
+  trustedOrigins: [
+    ...getLocalIPs(),
+    ...(process.env.TRUSTED_ORIGINS ? process.env.TRUSTED_ORIGINS.split(',') : []),
+  ],
   emailAndPassword: {
     enabled: true,
   },
