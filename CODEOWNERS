@@ -1,0 +1,11 @@
+# Sensitive platform domains require focused review.
+/packages/db/ @iss/platform
+/packages/security/ @iss/security
+/packages/billing/ @iss/finance
+/packages/credits/ @iss/finance
+/packages/invoices/ @iss/finance
+/packages/auth/ @iss/security
+/packages/providers/ @iss/ai-platform
+/packages/ai-gateway/ @iss/ai-platform
+/applications/web/src/app/api/admin/ @iss/operations
+/docs/plan/plan_execution/ @iss/architecture

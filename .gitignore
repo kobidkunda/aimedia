@@ -1,0 +1,49 @@
+# Secrets
+.env
+.env.*
+!.env.example
+!infrastructure/.env.example
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+
+# Dependencies and builds
+node_modules/
+.pnpm-store/
+.turbo/
+.cache/
+.next/
+out/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Runtime data
+infrastructure/backups/*
+!infrastructure/backups/.gitkeep
+*.log
+.tmp/
+tmp/
+temp/
+uploads/
+generated/
+
+# IDE / OS
+.DS_Store
+.Thumbs.db
+.idea/
+.vscode/
+
+# Local agent/tooling state
+.agents/
+.claude/
+.codex/
+.cursor/
+
+# Local Corepack shims
+.bin/

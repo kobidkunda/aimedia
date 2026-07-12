@@ -1,0 +1,217 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+  SUPPORT
+}
+
+enum AssetKind {
+  IMAGE
+  VIDEO
+  AUDIO
+  DOCUMENT
+  OTHER
+}
+
+enum JobType {
+  GENERATION
+  MEDIA_PROCESS
+  EXPORT
+  INVOICE
+  CLEANUP
+  WEBHOOK
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum LedgerReason {
+  PURCHASE
+  SPEND
+  REFUND
+  ADJUSTMENT
+  EXPIRY
+  GRANT
+}
+
+enum ProviderKind {
+  IMAGE
+  VIDEO
+  LLM
+  MEDIA
+  UTILITY
+}
+
+model User {
+  id        String         @id @default(cuid())
+  email     String         @unique
+  name      String?
+  role      Role           @default(USER)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  projects  Project[]
+  memberships Membership[]
+  ledger    CreditLedger[]
+  auditLogs AuditLog[]
+}
+
+model Project {
+  id          String       @id @default(cuid())
+  ownerId     String
+  name        String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  owner       User         @relation(fields: [ownerId], references: [id])
+  memberships Membership[]
+  assets      Asset[]
+  jobs        Job[]
+  passes      ProjectPass[]
+}
+
+model Membership {
+  id        String  @id @default(cuid())
+  userId    String
+  projectId String
+  role      Role    @default(USER)
+  user      User    @relation(fields: [userId], references: [id])
+  project   Project @relation(fields: [projectId], references: [id])
+
+  @@unique([userId, projectId])
+}
+
+model Asset {
+  id         String    @id @default(cuid())
+  projectId  String
+  kind       AssetKind
+  storageKey String
+  mimeType   String
+  bytes      Int
+  width      Int?
+  height     Int?
+  durationMs Int?
+  checksum   String?
+  metadata   Json      @default("{}")
+  createdAt  DateTime  @default(now())
+  project    Project   @relation(fields: [projectId], references: [id])
+}
+
+model Provider {
+  id              String          @id @default(cuid())
+  name            String
+  kind            ProviderKind
+  enabled         Boolean         @default(false)
+  baseUrl         String?
+  encryptedApiKey String?
+  config          Json            @default("{}")
+  models          ProviderModel[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model ProviderModel {
+  id         String   @id @default(cuid())
+  providerId String
+  name       String
+  capability String
+  creditCost Int
+  enabled    Boolean  @default(true)
+  config     Json     @default("{}")
+  provider   Provider @relation(fields: [providerId], references: [id])
+
+  @@unique([providerId, name])
+}
+
+model Job {
+  id          String    @id @default(cuid())
+  projectId   String
+  type        JobType
+  status      JobStatus @default(QUEUED)
+  modelId     String?
+  input       Json
+  output      Json?
+  error       String?
+  costCredits Int       @default(0)
+  attempts    Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  startedAt   DateTime?
+  finishedAt  DateTime?
+  project     Project   @relation(fields: [projectId], references: [id])
+}
+
+model CreditLedger {
+  id           String       @id @default(cuid())
+  userId       String
+  delta        Int
+  balanceAfter Int
+  reason       LedgerReason
+  reference    String?
+  metadata     Json         @default("{}")
+  createdAt    DateTime     @default(now())
+  user         User         @relation(fields: [userId], references: [id])
+}
+
+model SubscriptionPlan {
+  id             String  @id @default(cuid())
+  code           String  @unique
+  name           String
+  monthlyCredits Int
+  priceMinor     Int
+  currency       String
+  active         Boolean @default(true)
+}
+
+model ProjectPass {
+  id             String   @id @default(cuid())
+  projectId      String
+  creditsGranted Int
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+  project        Project  @relation(fields: [projectId], references: [id])
+}
+
+model Invoice {
+  id            String   @id @default(cuid())
+  userId        String
+  number        String   @unique
+  amountMinor   Int
+  currency      String
+  pdfStorageKey String?
+  metadata      Json     @default("{}")
+  createdAt     DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json     @default("{}")
+  createdAt  DateTime @default(now())
+  actor      User?    @relation(fields: [actorId], references: [id])
+}
+
+model AbuseEvent {
+  id        String   @id @default(cuid())
+  userId    String?
+  ipHash    String?
+  kind      String
+  severity  Int
+  metadata  Json     @default("{}")
+  createdAt DateTime @default(now())
+}

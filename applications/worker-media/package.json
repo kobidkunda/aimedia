@@ -1,0 +1,19 @@
+{
+  "name": "@iss/worker-media",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@iss/config": "file:../../packages/config",
+    "@iss/db": "file:../../packages/db",
+    "@iss/queue": "file:../../packages/queue",
+    "@iss/billing": "file:../../packages/billing",
+    "@iss/observability": "file:../../packages/observability"
+  }
+}

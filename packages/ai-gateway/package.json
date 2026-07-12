@@ -1,0 +1,14 @@
+{
+  "name": "@iss/ai-gateway",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@iss/providers": "file:../providers"
+  }
+}

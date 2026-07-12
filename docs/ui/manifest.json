@@ -1,0 +1,212 @@
+[
+  {
+    "category": "admin",
+    "slug": "admin-overview",
+    "title": "Admin Overview",
+    "route": "/admin/admin-overview",
+    "reference": "/references/admin-overview.png"
+  },
+  {
+    "category": "admin",
+    "slug": "users-management",
+    "title": "Users Management",
+    "route": "/admin/users-management",
+    "reference": "/references/users-management.png"
+  },
+  {
+    "category": "admin",
+    "slug": "providers-models",
+    "title": "Providers & Models",
+    "route": "/admin/providers-models",
+    "reference": "/references/providers-models.png"
+  },
+  {
+    "category": "admin",
+    "slug": "jobs-queues-workers",
+    "title": "Jobs, Queues & Workers",
+    "route": "/admin/jobs-queues-workers",
+    "reference": "/references/jobs-queues-workers.png"
+  },
+  {
+    "category": "admin",
+    "slug": "billing-credits",
+    "title": "Billing & Credits",
+    "route": "/admin/billing-credits",
+    "reference": "/references/billing-credits.png"
+  },
+  {
+    "category": "admin",
+    "slug": "projects-media-storage",
+    "title": "Projects, Media & Storage",
+    "route": "/admin/projects-media-storage",
+    "reference": "/references/projects-media-storage.png"
+  },
+  {
+    "category": "admin",
+    "slug": "moderation-safety",
+    "title": "Moderation & Safety",
+    "route": "/admin/moderation-safety",
+    "reference": "/references/moderation-safety.png"
+  },
+  {
+    "category": "admin",
+    "slug": "templates-cms-seo",
+    "title": "Templates, CMS & SEO",
+    "route": "/admin/templates-cms-seo",
+    "reference": "/references/templates-cms-seo.png"
+  },
+  {
+    "category": "admin",
+    "slug": "support-audit",
+    "title": "Support & Audit",
+    "route": "/admin/support-audit",
+    "reference": "/references/support-audit.png"
+  },
+  {
+    "category": "admin",
+    "slug": "settings-infrastructure",
+    "title": "Settings & Infrastructure",
+    "route": "/admin/settings-infrastructure",
+    "reference": "/references/settings-infrastructure.png"
+  },
+  {
+    "category": "admin",
+    "slug": "analytics-growth",
+    "title": "Analytics & Growth",
+    "route": "/admin/analytics-growth",
+    "reference": "/references/analytics-growth.png"
+  },
+  {
+    "category": "admin",
+    "slug": "invoices-payments",
+    "title": "Invoices & Payments",
+    "route": "/admin/invoices-payments",
+    "reference": "/references/invoices-payments.png"
+  },
+  {
+    "category": "admin",
+    "slug": "subscriptions-plans",
+    "title": "Subscriptions & Plans",
+    "route": "/admin/subscriptions-plans",
+    "reference": "/references/subscriptions-plans.png"
+  },
+  {
+    "category": "admin",
+    "slug": "api-usage-webhooks",
+    "title": "API Usage & Webhooks",
+    "route": "/admin/api-usage-webhooks",
+    "reference": "/references/api-usage-webhooks.png"
+  },
+  {
+    "category": "admin",
+    "slug": "workspaces-teams",
+    "title": "Workspaces & Teams",
+    "route": "/admin/workspaces-teams",
+    "reference": "/references/workspaces-teams.png"
+  },
+  {
+    "category": "admin",
+    "slug": "promotions-coupons-offers",
+    "title": "Promotions, Coupons & Offers",
+    "route": "/admin/promotions-coupons-offers",
+    "reference": "/references/promotions-coupons-offers.png"
+  },
+  {
+    "category": "admin",
+    "slug": "referrals-affiliates",
+    "title": "Referrals & Affiliates",
+    "route": "/admin/referrals-affiliates",
+    "reference": "/references/referrals-affiliates.png"
+  },
+  {
+    "category": "admin",
+    "slug": "notifications-campaigns",
+    "title": "Notifications & Campaigns",
+    "route": "/admin/notifications-campaigns",
+    "reference": "/references/notifications-campaigns.png"
+  },
+  {
+    "category": "admin",
+    "slug": "security-compliance-access",
+    "title": "Security, Compliance & Access Logs",
+    "route": "/admin/security-compliance-access",
+    "reference": "/references/security-compliance-access.png"
+  },
+  {
+    "category": "admin",
+    "slug": "system-status-incidents",
+    "title": "System Status, Incidents & Maintenance",
+    "route": "/admin/system-status-incidents",
+    "reference": "/references/system-status-incidents.png"
+  },
+  {
+    "category": "user",
+    "slug": "user-dashboard",
+    "title": "Workspace Overview",
+    "route": "/user/user-dashboard",
+    "reference": "/references/user-dashboard.png"
+  },
+  {
+    "category": "user",
+    "slug": "ai-creation-studio",
+    "title": "AI Creation Studio",
+    "route": "/user/ai-creation-studio",
+    "reference": "/references/ai-creation-studio.png"
+  },
+  {
+    "category": "user",
+    "slug": "projects-assets",
+    "title": "Projects & Assets",
+    "route": "/user/projects-assets",
+    "reference": "/references/projects-assets.png"
+  },
+  {
+    "category": "user",
+    "slug": "explore-templates",
+    "title": "Explore Templates",
+    "route": "/user/explore-templates",
+    "reference": "/references/explore-templates.png"
+  },
+  {
+    "category": "user",
+    "slug": "billing-plans-credits",
+    "title": "Billing, Plans & Credits",
+    "route": "/user/billing-plans-credits",
+    "reference": "/references/billing-plans-credits.png"
+  },
+  {
+    "category": "user",
+    "slug": "job-queue",
+    "title": "Job Queue / Processing Status",
+    "route": "/user/job-queue",
+    "reference": "/references/job-queue.png"
+  },
+  {
+    "category": "user",
+    "slug": "team-workspace",
+    "title": "Team Workspace",
+    "route": "/user/team-workspace",
+    "reference": "/references/team-workspace.png"
+  },
+  {
+    "category": "user",
+    "slug": "account-settings-security",
+    "title": "Account Settings & Security",
+    "route": "/user/account-settings-security",
+    "reference": "/references/account-settings-security.png"
+  },
+  {
+    "category": "user",
+    "slug": "help-center-support",
+    "title": "Help Center / Support",
+    "route": "/user/help-center-support",
+    "reference": "/references/help-center-support.png"
+  },
+  {
+    "category": "user",
+    "slug": "user-analytics-performance",
+    "title": "Analytics / Performance Insights",
+    "route": "/user/user-analytics-performance",
+    "reference": "/references/user-analytics-performance.png"
+  }
+]

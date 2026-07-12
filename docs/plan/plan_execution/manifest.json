@@ -1,0 +1,62 @@
+[
+  {
+    "stage": 1,
+    "name": "Foundation, Scope, Architecture and Delivery Governance",
+    "plan": "stage-01/plan1.md",
+    "todos": "stage-01/todos1.md"
+  },
+  {
+    "stage": 2,
+    "name": "Infrastructure, Docker Compose and Development Environment",
+    "plan": "stage-02/plan2.md",
+    "todos": "stage-02/todos2.md"
+  },
+  {
+    "stage": 3,
+    "name": "Database, Domain Model, Authentication and Authorization",
+    "plan": "stage-03/plan3.md",
+    "todos": "stage-03/todos3.md"
+  },
+  {
+    "stage": 4,
+    "name": "Web Application Foundation, Design System and Core User Experience",
+    "plan": "stage-04/plan4.md",
+    "todos": "stage-04/todos4.md"
+  },
+  {
+    "stage": 5,
+    "name": "AI Provider Gateway, Model Registry, Routing and Generation Worker",
+    "plan": "stage-05/plan5.md",
+    "todos": "stage-05/todos5.md"
+  },
+  {
+    "stage": 6,
+    "name": "Credits, Plans, Payments, Subscriptions and Invoices",
+    "plan": "stage-06/plan6.md",
+    "todos": "stage-06/todos6.md"
+  },
+  {
+    "stage": 7,
+    "name": "Media Storage, Uploads, Processing, Watermark Tools and Export Pipeline",
+    "plan": "stage-07/plan7.md",
+    "todos": "stage-07/todos7.md"
+  },
+  {
+    "stage": 8,
+    "name": "Complete User Product Workflows and Creator Experience",
+    "plan": "stage-08/plan8.md",
+    "todos": "stage-08/todos8.md"
+  },
+  {
+    "stage": 9,
+    "name": "Admin Platform, Moderation, Support, CMS and Operational Control",
+    "plan": "stage-09/plan9.md",
+    "todos": "stage-09/todos9.md"
+  },
+  {
+    "stage": 10,
+    "name": "Quality, Security, Observability, Deployment and Production Launch",
+    "plan": "stage-10/plan10.md",
+    "todos": "stage-10/todos10.md"
+  }
+]

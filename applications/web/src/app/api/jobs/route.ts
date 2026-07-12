@@ -1,0 +1,161 @@
+import { NextResponse } from 'next/server';
+import type { Job, Prisma } from '@prisma/client';
+
+import prisma from '@iss/db';
+import { QueueName, enqueue } from '@iss/queue';
+import { validateProviderRequest } from '@iss/providers';
+
+function getString(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+}
+
+function getIdempotencyKey(request: Request, body: Record<string, unknown>): string | undefined {
+  return getString(request.headers.get('idempotency-key')) ?? getString(body.idempotencyKey);
+}
+
+function serializeJob(job: {
+  id: string;
+  projectId: string;
+  status: string;
+  type: string;
+  modelId: string | null;
+  costCredits: number;
+  createdAt: Date;
+}) {
+  return {
+    id: job.id,
+    projectId: job.projectId,
+    status: job.status,
+    type: job.type,
+    modelId: job.modelId,
+    costCredits: job.costCredits,
+    createdAt: job.createdAt.toISOString(),
+  };
+}
+
+async function resolveModelCreditCost(modelId: string) {
+  const models = await prisma.providerModel.findMany({
+    where: {
+      name: modelId,
+      enabled: true,
+      provider: { enabled: true },
+    },
+    orderBy: { name: 'asc' },
+    take: 1,
+  });
+
+  return models[0]?.creditCost;
+}
+
+export async function GET() {
+  try {
+    const rows = await prisma.job.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 50,
+    });
+
+    const jobs = rows.map((job: Job) => {
+      const input = job.input as { prompt?: unknown } | null;
+
+      return {
+        id: job.id,
+        projectId: job.projectId,
+        type: job.type,
+        status: job.status,
+        modelId: job.modelId,
+        prompt: getString(input?.prompt) ?? '',
+        output: job.output,
+        error: job.error,
+        costCredits: job.costCredits,
+        attempts: job.attempts,
+        createdAt: job.createdAt.toISOString(),
+        updatedAt: job.updatedAt.toISOString(),
+      };
+    });
+
+    return NextResponse.json({ jobs });
+  } catch (error) {
+    console.error('jobs_load_failed', { error });
+    return NextResponse.json({ error: 'Unable to load jobs.' }, { status: 500 });
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const body = (await request.json()) as Record<string, unknown>;
+    const userId = getString(body.userId);
+    const projectId = getString(body.projectId);
+    const prompt = getString(body.prompt);
+    const modelId = getString(body.modelId) ?? 'mock';
+    const idempotencyKey = getIdempotencyKey(request, body);
+
+    if (!userId || !projectId || !prompt) {
+      return NextResponse.json({ error: 'userId, projectId, and prompt are required.' }, { status: 400 });
+    }
+
+    const project = await prisma.project.findFirst({
+      where: { id: projectId, ownerId: userId },
+      select: { id: true },
+    });
+
+    if (!project) {
+      return NextResponse.json({ error: 'Project not found.' }, { status: 403 });
+    }
+
+    const costCredits = await resolveModelCreditCost(modelId);
+    if (!costCredits) {
+      return NextResponse.json({ error: 'Model is unavailable.' }, { status: 409 });
+    }
+
+    if (idempotencyKey) {
+      const existing = await prisma.job.findMany({
+        where: {
+          projectId,
+          input: { path: ['idempotencyKey'], equals: idempotencyKey },
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 1,
+      });
+
+      if (existing[0]) {
+        return NextResponse.json({ idempotent: true, job: serializeJob(existing[0]) });
+      }
+    }
+
+    const providerRequest = validateProviderRequest({
+      prompt,
+      inputAssetUrls: Array.isArray(body.inputAssetUrls) ? body.inputAssetUrls.filter((value) => typeof value === 'string') : [],
+      parameters: typeof body.parameters === 'object' && body.parameters !== null ? body.parameters as Record<string, unknown> : {},
+      userId,
+      projectId,
+    });
+    const jobInput = {
+      ...providerRequest,
+      idempotencyKey,
+    };
+
+    const job = await prisma.job.create({
+      data: {
+        projectId,
+        type: 'GENERATION',
+        status: 'QUEUED',
+        modelId,
+        input: jobInput as Prisma.JsonObject,
+        costCredits,
+      },
+    });
+
+    await enqueue(QueueName.generation, 'generate', { jobId: job.id });
+
+    return NextResponse.json(
+      {
+        idempotent: false,
+        job: serializeJob(job),
+      },
+      { status: 201 },
+    );
+  } catch (error) {
+    console.error('job_create_failed', { error });
+    return NextResponse.json({ error: 'Unable to create job.' }, { status: 500 });
+  }
+}

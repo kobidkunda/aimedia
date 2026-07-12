@@ -1,0 +1,180 @@
+name: iss-infrastructure
+
+services:
+  postgres:
+    image: postgres:17.2-alpine
+    container_name: iss-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD}
+      POSTGRES_MIGRATION_USER: ${POSTGRES_MIGRATION_USER}
+      POSTGRES_MIGRATION_PASSWORD: ${POSTGRES_MIGRATION_PASSWORD}
+      POSTGRES_BACKUP_USER: ${POSTGRES_BACKUP_USER}
+      POSTGRES_BACKUP_PASSWORD: ${POSTGRES_BACKUP_PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "${POSTGRES_BIND_IP:-127.0.0.1}:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/config/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      - iss
+
+  redis:
+    image: redis:7.4.2-alpine
+    container_name: iss-redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_MAXMEMORY: ${REDIS_MAXMEMORY:-1gb}
+    command:
+      - sh
+      - -c
+      - >-
+        exec redis-server
+        --appendonly yes
+        --appendfsync everysec
+        --requirepass "$${REDIS_PASSWORD}"
+        --maxmemory "$${REDIS_MAXMEMORY}"
+        --maxmemory-policy noeviction
+    ports:
+      - "${REDIS_BIND_IP:-127.0.0.1}:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"${REDIS_PASSWORD}\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    networks:
+      - iss
+
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    container_name: iss-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "${MINIO_BIND_IP:-127.0.0.1}:${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_BIND_IP:-127.0.0.1}:${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9000/minio/health/live >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    networks:
+      - iss
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    container_name: iss-minio-init
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET_UPLOADS: ${MINIO_BUCKET_UPLOADS:-iss-uploads}
+      MINIO_BUCKET_GENERATED: ${MINIO_BUCKET_GENERATED:-iss-generated}
+      MINIO_BUCKET_THUMBNAILS: ${MINIO_BUCKET_THUMBNAILS:-iss-thumbnails}
+      MINIO_BUCKET_INVOICES: ${MINIO_BUCKET_INVOICES:-iss-invoices}
+      MINIO_BUCKET_TEMP: ${MINIO_BUCKET_TEMP:-iss-temp}
+      MINIO_BUCKET_EXPORTS: ${MINIO_BUCKET_EXPORTS:-iss-exports}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        mc alias set iss http://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}"
+        for bucket in "$${MINIO_BUCKET_UPLOADS}" "$${MINIO_BUCKET_GENERATED}" "$${MINIO_BUCKET_THUMBNAILS}" "$${MINIO_BUCKET_INVOICES}" "$${MINIO_BUCKET_TEMP}" "$${MINIO_BUCKET_EXPORTS}"; do
+          mc mb --ignore-existing "iss/$${bucket}"
+          mc anonymous set none "iss/$${bucket}"
+        done
+        cat >/tmp/cors.json <<'JSON'
+        [
+          {
+            "AllowedOrigins": ["http://localhost:3000", "http://127.0.0.1:3000"],
+            "AllowedMethods": ["GET", "PUT", "POST", "HEAD"],
+            "AllowedHeaders": ["*"],
+            "ExposeHeaders": ["ETag", "Content-Length"],
+            "MaxAgeSeconds": 300
+          }
+        ]
+        JSON
+        for bucket in "$${MINIO_BUCKET_UPLOADS}" "$${MINIO_BUCKET_GENERATED}" "$${MINIO_BUCKET_THUMBNAILS}" "$${MINIO_BUCKET_INVOICES}" "$${MINIO_BUCKET_TEMP}" "$${MINIO_BUCKET_EXPORTS}"; do
+          mc cors set "iss/$${bucket}" /tmp/cors.json || true
+        done
+        mc ilm rule add --expire-days 7 "iss/$${MINIO_BUCKET_TEMP}" || true
+        mc ilm rule add --expire-days 30 "iss/$${MINIO_BUCKET_UPLOADS}" --prefix quarantine/ || true
+    networks:
+      - iss
+
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    container_name: iss-mailpit
+    restart: unless-stopped
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: 5000
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    ports:
+      - "${MAILPIT_BIND_IP:-127.0.0.1}:${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_BIND_IP:-127.0.0.1}:${MAILPIT_UI_PORT:-8025}:8025"
+    volumes:
+      - mailpit_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8025/api/v1/info >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    networks:
+      - iss
+
+  adminer:
+    image: adminer:5.4.1
+    container_name: iss-adminer
+    restart: unless-stopped
+    profiles: ["tools"]
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    ports:
+      - "${ADMINER_BIND_IP:-127.0.0.1}:${ADMINER_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - iss
+
+networks:
+  iss:
+    name: iss-network
+    driver: bridge
+
+volumes:
+  postgres_data:
+    name: iss-postgres-data
+  redis_data:
+    name: iss-redis-data
+  minio_data:
+    name: iss-minio-data
+  mailpit_data:
+    name: iss-mailpit-data

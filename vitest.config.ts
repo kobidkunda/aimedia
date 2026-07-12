@@ -1,0 +1,31 @@
+import { fileURLToPath } from 'node:url';
+
+import { defineConfig } from 'vitest/config';
+
+const path = (value: string) => fileURLToPath(new URL(value, import.meta.url));
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      '@iss/ai-gateway': path('./packages/ai-gateway/src/index.ts'),
+      '@iss/auth': path('./packages/auth/src/index.ts'),
+      '@iss/billing': path('./packages/billing/src/index.ts'),
+      '@iss/config': path('./packages/config/src/index.ts'),
+      '@iss/contracts': path('./packages/contracts/src/index.ts'),
+      '@iss/credits': path('./packages/credits/src/index.ts'),
+      '@iss/db': path('./packages/db/src/index.ts'),
+      '@iss/invoices': path('./packages/invoices/src/index.ts'),
+      '@iss/media': path('./packages/media/src/index.ts'),
+      '@iss/observability': path('./packages/observability/src/index.ts'),
+      '@iss/providers': path('./packages/providers/src/index.ts'),
+      '@iss/queue': path('./packages/queue/src/index.ts'),
+      '@iss/security': path('./packages/security/src/index.ts'),
+      '@iss/shared': path('./packages/shared/src/index.ts'),
+      '@iss/storage': path('./packages/storage/src/index.ts'),
+    },
+  },
+  test: {
+    include: ['tests/**/*.test.ts', 'packages/**/*.test.ts'],
+    environment: 'node',
+  },
+});

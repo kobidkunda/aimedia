@@ -1,0 +1,1 @@
+{"name":"@iss/observability","private":true,"type":"module","main":"dist/index.js","scripts":{"build":"tsc","typecheck":"tsc --noEmit","lint":"tsc --noEmit"}}

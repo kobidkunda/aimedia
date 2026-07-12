@@ -1,0 +1,7 @@
+import crypto from 'node:crypto';
+export function encryptSecret(plain: string, keyBase64: string): string { const key=Buffer.from(keyBase64,'base64'); const iv=crypto.randomBytes(12); const cipher=crypto.createCipheriv('aes-256-gcm', key, iv); const enc=Buffer.concat([cipher.update(plain,'utf8'), cipher.final()]); const tag=cipher.getAuthTag(); return Buffer.concat([iv,tag,enc]).toString('base64'); }
+export function decryptSecret(payload: string, keyBase64: string): string { const raw=Buffer.from(payload,'base64'); const key=Buffer.from(keyBase64,'base64'); const iv=raw.subarray(0,12); const tag=raw.subarray(12,28); const enc=raw.subarray(28); const decipher=crypto.createDecipheriv('aes-256-gcm', key, iv); decipher.setAuthTag(tag); return Buffer.concat([decipher.update(enc), decipher.final()]).toString('utf8'); }
+export function requireInternalAuth(header: string | null | undefined, token: string) { if (!header || header !== `Bearer ${token}`) throw Object.assign(new Error('Unauthorized'), { status: 401 }); }
+export function safeFilename(name: string): string { return name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(0,160); }
+export const prohibitedPromptPatterns = [/sexual\s+minor/i,/non[-\s]?consensual/i,/credit\s*card\s*dump/i,/password\s*steal/i];
+export function moderatePrompt(prompt: string) { const hit=prohibitedPromptPatterns.find(r=>r.test(prompt)); return { allowed: !hit, reason: hit?.source }; }

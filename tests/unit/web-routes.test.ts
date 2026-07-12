@@ -1,0 +1,93 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const prismaMock = vi.hoisted(() => ({
+  job: { create: vi.fn(), findMany: vi.fn() },
+  provider: { findMany: vi.fn() },
+  providerModel: { findMany: vi.fn() },
+  project: { findFirst: vi.fn() },
+  creditLedger: { findMany: vi.fn() },
+}));
+
+const queueMock = vi.hoisted(() => ({
+  enqueue: vi.fn(),
+  QueueName: { generation: 'generation' },
+}));
+
+vi.mock('@iss/db', () => ({ default: prismaMock }));
+vi.mock('@iss/queue', () => queueMock);
+vi.mock('@iss/providers', () => ({
+  validateProviderRequest: vi.fn((input) => ({ ...input, prompt: input.prompt.trim() })),
+}));
+
+describe('web route handlers', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    prismaMock.job.findMany.mockReset();
+    prismaMock.providerModel.findMany.mockReset();
+    prismaMock.project.findFirst.mockReset();
+  });
+
+  it('returns provider health for the frontend status panel', async () => {
+    const { GET: getProviders } = await import('../../applications/web/src/app/api/providers/route');
+
+    prismaMock.provider.findMany.mockResolvedValueOnce([
+      { id: 'mock', name: 'Mock Provider', kind: 'IMAGE', enabled: true, baseUrl: 'https://provider.test' },
+    ]);
+
+    const response = await getProviders();
+    const payload = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(payload.providers).toEqual([
+      expect.objectContaining({
+        id: 'mock',
+        name: 'Mock Provider',
+        kind: 'IMAGE',
+        enabled: true,
+      }),
+    ]);
+  });
+
+  it('validates and queues a frontend generation request', async () => {
+    const { POST: postJob } = await import('../../applications/web/src/app/api/jobs/route');
+
+    prismaMock.project.findFirst.mockResolvedValueOnce({ id: 'project_1' });
+    prismaMock.providerModel.findMany.mockResolvedValueOnce([
+      { id: 'model_1', name: 'mock', creditCost: 8, enabled: true },
+    ]);
+    prismaMock.job.findMany.mockResolvedValueOnce([]);
+    prismaMock.job.create.mockResolvedValueOnce({
+      id: 'job_1',
+      projectId: 'project_1',
+      status: 'QUEUED',
+      type: 'GENERATION',
+      modelId: 'mock',
+      costCredits: 8,
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
+
+    const request = new Request('http://localhost/api/jobs', {
+      method: 'POST',
+      body: JSON.stringify({
+        userId: 'demo-user',
+        projectId: 'project_1',
+        prompt: 'Generate detailed product media for launch.',
+        modelId: 'mock',
+        costCredits: 8,
+      }),
+    });
+
+    const response = await postJob(request);
+    const payload = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(payload.job).toMatchObject({
+      status: 'QUEUED',
+      modelId: 'mock',
+      projectId: 'project_1',
+      costCredits: 8,
+    });
+    expect(payload.job.id).toEqual(expect.any(String));
+    expect(payload.job.createdAt).toEqual(expect.any(String));
+  });
+});

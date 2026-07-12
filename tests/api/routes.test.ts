@@ -1,0 +1,782 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const prismaMock = vi.hoisted(() => ({
+  job: { create: vi.fn(), findMany: vi.fn() },
+  provider: { create: vi.fn(), findMany: vi.fn() },
+  providerModel: { create: vi.fn(), findMany: vi.fn() },
+  user: { create: vi.fn(), findMany: vi.fn() },
+  project: { create: vi.fn(), findFirst: vi.fn(), findMany: vi.fn() },
+  asset: { create: vi.fn(), findMany: vi.fn() },
+  invoice: { create: vi.fn(), findMany: vi.fn() },
+  auditLog: { create: vi.fn(), findMany: vi.fn() },
+  creditLedger: { create: vi.fn(), findFirst: vi.fn(), findMany: vi.fn() },
+  $transaction: vi.fn(async (callback) => callback(prismaMock)),
+  $queryRaw: vi.fn(),
+}));
+
+const queueMock = vi.hoisted(() => ({
+  enqueue: vi.fn(),
+  QueueName: { generation: 'generation' },
+}));
+
+const providersMock = vi.hoisted(() => ({
+  validateProviderRequest: vi.fn((input) => input),
+  getProvider: vi.fn(() => ({
+    health: vi.fn(async () => ({ provider: 'mock', ok: true, latencyMs: 1 })),
+  })),
+}));
+
+const billingMock = vi.hoisted(() => ({
+  getCreditBalance: vi.fn(async () => 42),
+}));
+
+vi.mock('@iss/db', () => ({ default: prismaMock }));
+vi.mock('@iss/queue', () => queueMock);
+vi.mock('@iss/providers', () => providersMock);
+vi.mock('@iss/billing', () => billingMock);
+
+describe('api routes', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    prismaMock.project.findFirst.mockReset();
+    prismaMock.job.findMany.mockReset();
+  });
+
+  it('creates generation jobs and enqueues work', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/jobs/route.js');
+
+    prismaMock.project.findFirst.mockResolvedValueOnce({ id: 'project_1', ownerId: 'user_1' });
+    prismaMock.providerModel.findMany.mockResolvedValueOnce([
+      { id: 'model_1', name: 'mock', creditCost: 8, enabled: true },
+    ]);
+    prismaMock.job.findMany.mockResolvedValueOnce([]);
+    prismaMock.job.create.mockResolvedValueOnce({
+      id: 'job_1',
+      projectId: 'project_1',
+      status: 'QUEUED',
+      type: 'GENERATION',
+      modelId: 'mock',
+      costCredits: 8,
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
+
+    const response = await POST(
+      new Request('http://localhost/api/jobs', {
+        method: 'POST',
+        body: JSON.stringify({
+          projectId: 'project_1',
+          userId: 'user_1',
+          prompt: 'make mountains',
+          modelId: 'mock',
+        }),
+      }) as never,
+    );
+
+    expect(response.status).toBe(201);
+    expect(providersMock.validateProviderRequest).toHaveBeenCalledWith(
+      expect.objectContaining({ prompt: 'make mountains', userId: 'user_1', projectId: 'project_1' }),
+    );
+    expect(prismaMock.job.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          projectId: 'project_1',
+          status: 'QUEUED',
+          type: 'GENERATION',
+          modelId: 'mock',
+          costCredits: 8,
+        }),
+      }),
+    );
+    expect(queueMock.enqueue).toHaveBeenCalledWith('generation', 'generate', { jobId: 'job_1' });
+  });
+
+  it('ignores client-provided generation cost and charges configured model credits', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/jobs/route.js');
+
+    prismaMock.project.findFirst.mockResolvedValueOnce({ id: 'project_1', ownerId: 'user_1' });
+    prismaMock.providerModel.findMany.mockResolvedValueOnce([
+      { id: 'model_1', name: 'premium-video', creditCost: 30, enabled: true },
+    ]);
+    prismaMock.job.findMany.mockResolvedValueOnce([]);
+    prismaMock.job.create.mockResolvedValueOnce({
+      id: 'job_1',
+      projectId: 'project_1',
+      status: 'QUEUED',
+      type: 'GENERATION',
+      modelId: 'premium-video',
+      costCredits: 30,
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
+
+    const response = await POST(
+      new Request('http://localhost/api/jobs', {
+        method: 'POST',
+        body: JSON.stringify({
+          projectId: 'project_1',
+          userId: 'user_1',
+          prompt: 'make a premium launch video',
+          modelId: 'premium-video',
+          costCredits: 1,
+        }),
+      }) as never,
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(body.job.costCredits).toBe(30);
+    expect(prismaMock.job.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        modelId: 'premium-video',
+        costCredits: 30,
+      }),
+    });
+  });
+
+  it('rejects generation jobs for disabled or unknown models', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/jobs/route.js');
+
+    prismaMock.project.findFirst.mockResolvedValueOnce({ id: 'project_1', ownerId: 'user_1' });
+    prismaMock.providerModel.findMany.mockResolvedValueOnce([]);
+
+    const response = await POST(
+      new Request('http://localhost/api/jobs', {
+        method: 'POST',
+        body: JSON.stringify({
+          projectId: 'project_1',
+          userId: 'user_1',
+          prompt: 'make mountains',
+          modelId: 'disabled-model',
+        }),
+      }) as never,
+    );
+
+    expect(response.status).toBe(409);
+    expect(prismaMock.job.create).not.toHaveBeenCalled();
+    expect(queueMock.enqueue).not.toHaveBeenCalled();
+  });
+
+  it('rejects generation jobs for projects the user does not own', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/jobs/route.js');
+
+    prismaMock.project.findFirst.mockResolvedValueOnce(null);
+
+    const response = await POST(
+      new Request('http://localhost/api/jobs', {
+        method: 'POST',
+        body: JSON.stringify({
+          projectId: 'project_1',
+          userId: 'user_2',
+          prompt: 'make mountains',
+          modelId: 'mock',
+        }),
+      }) as never,
+    );
+
+    expect(response.status).toBe(403);
+    expect(prismaMock.job.create).not.toHaveBeenCalled();
+    expect(queueMock.enqueue).not.toHaveBeenCalled();
+  });
+
+  it('returns an existing job for duplicate idempotency keys', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/jobs/route.js');
+
+    prismaMock.project.findFirst.mockResolvedValueOnce({ id: 'project_1', ownerId: 'user_1' });
+    prismaMock.providerModel.findMany.mockResolvedValueOnce([
+      { id: 'model_1', name: 'mock', creditCost: 8, enabled: true },
+    ]);
+    prismaMock.job.findMany.mockResolvedValueOnce([
+      {
+        id: 'job_existing',
+        projectId: 'project_1',
+        status: 'QUEUED',
+        type: 'GENERATION',
+        modelId: 'mock',
+        costCredits: 8,
+        createdAt: new Date('2026-07-12T10:00:00.000Z'),
+      },
+    ]);
+
+    const response = await POST(
+      new Request('http://localhost/api/jobs', {
+        method: 'POST',
+        headers: { 'idempotency-key': 'idem_1' },
+        body: JSON.stringify({
+          projectId: 'project_1',
+          userId: 'user_1',
+          prompt: 'make mountains',
+          modelId: 'mock',
+          costCredits: 8,
+        }),
+      }) as never,
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(body.idempotent).toBe(true);
+    expect(body.job).toEqual(expect.objectContaining({ id: 'job_existing' }));
+    expect(prismaMock.job.create).not.toHaveBeenCalled();
+    expect(queueMock.enqueue).not.toHaveBeenCalled();
+  });
+
+  it('lists jobs from the database', async () => {
+    const { GET } = await import('../../applications/web/src/app/api/jobs/route.js');
+
+    prismaMock.job.findMany.mockResolvedValueOnce([
+      {
+        id: 'job_1',
+        projectId: 'project_1',
+        type: 'GENERATION',
+        status: 'SUCCEEDED',
+        modelId: 'mock',
+        input: { prompt: 'make mountains' },
+        output: { urls: ['s3://asset'] },
+        error: null,
+        costCredits: 8,
+        attempts: 1,
+        createdAt: new Date('2026-07-12T10:00:00.000Z'),
+        updatedAt: new Date('2026-07-12T10:01:00.000Z'),
+      },
+    ]);
+
+    const response = await GET();
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(body.jobs).toEqual([
+      expect.objectContaining({
+        id: 'job_1',
+        status: 'SUCCEEDED',
+        prompt: 'make mountains',
+        costCredits: 8,
+      }),
+    ]);
+  });
+
+  it('returns provider health', async () => {
+    const { GET } = await import('../../applications/web/src/app/api/providers/route.js');
+
+    prismaMock.provider.findMany.mockResolvedValueOnce([
+      { id: 'provider_1', name: 'Mock Provider', kind: 'IMAGE', enabled: true, baseUrl: null },
+    ]);
+
+    const response = await GET();
+    const body = await response.json();
+
+    expect(body.providers).toEqual([
+      expect.objectContaining({
+        id: 'provider_1',
+        name: 'Mock Provider',
+        kind: 'IMAGE',
+        enabled: true,
+      }),
+    ]);
+  });
+
+  it('creates admin provider configuration without exposing secrets', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/admin/providers/route.js');
+
+    prismaMock.provider.create.mockResolvedValueOnce({
+      id: 'provider_1',
+      name: 'Production Image Provider',
+      kind: 'IMAGE',
+      enabled: false,
+      baseUrl: 'https://api.provider.test',
+      encryptedApiKey: 'encrypted-secret',
+      config: { timeoutMs: 30_000 },
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+      updatedAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
+
+    const response = await POST(
+      new Request('http://localhost/api/admin/providers', {
+        method: 'POST',
+        body: JSON.stringify({
+          actorId: 'admin_1',
+          name: 'Production Image Provider',
+          kind: 'IMAGE',
+          baseUrl: 'https://api.provider.test',
+          apiKey: 'provider-secret',
+          timeoutMs: 30_000,
+        }),
+      }) as never,
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(body.provider.encryptedApiKey).toBeUndefined();
+    expect(body.provider.hasCredential).toBe(true);
+    expect(prismaMock.provider.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        name: 'Production Image Provider',
+        kind: 'IMAGE',
+        enabled: false,
+        encryptedApiKey: expect.any(String),
+      }),
+    });
+    expect(prismaMock.auditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        actorId: 'admin_1',
+        action: 'provider.create',
+        entityType: 'Provider',
+        entityId: 'provider_1',
+      }),
+    });
+  });
+
+  it('creates provider model configuration when gross margin is positive', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/admin/models/route.js');
+
+    prismaMock.providerModel.create.mockResolvedValueOnce({
+      id: 'model_1',
+      providerId: 'provider_1',
+      name: 'image-pro',
+      capability: 'text_to_image',
+      creditCost: 12,
+      enabled: true,
+      config: {
+        providerCostMinor: 50,
+        infraCostMinor: 10,
+        creditValueMinor: 10,
+        minimumMarginMinor: 1,
+        grossMarginMinor: 60,
+      },
+    });
+
+    const response = await POST(
+      new Request('http://localhost/api/admin/models', {
+        method: 'POST',
+        body: JSON.stringify({
+          actorId: 'admin_1',
+          providerId: 'provider_1',
+          name: 'image-pro',
+          capability: 'text_to_image',
+          creditCost: 12,
+          providerCostMinor: 50,
+          infraCostMinor: 10,
+          creditValueMinor: 10,
+          minimumMarginMinor: 1,
+        }),
+      }) as never,
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(body.model).toEqual(
+      expect.objectContaining({
+        id: 'model_1',
+        providerId: 'provider_1',
+        creditCost: 12,
+        grossMarginMinor: 60,
+      }),
+    );
+    expect(prismaMock.providerModel.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        providerId: 'provider_1',
+        name: 'image-pro',
+        capability: 'text_to_image',
+        creditCost: 12,
+        enabled: true,
+      }),
+    });
+    expect(prismaMock.auditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        actorId: 'admin_1',
+        action: 'model.create',
+        entityType: 'ProviderModel',
+        entityId: 'model_1',
+      }),
+    });
+  });
+
+  it('blocks provider model activation when gross margin is below floor', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/admin/models/route.js');
+
+    const response = await POST(
+      new Request('http://localhost/api/admin/models', {
+        method: 'POST',
+        body: JSON.stringify({
+          actorId: 'admin_1',
+          providerId: 'provider_1',
+          name: 'below-cost-video',
+          capability: 'text_to_video',
+          creditCost: 3,
+          providerCostMinor: 80,
+          infraCostMinor: 10,
+          creditValueMinor: 10,
+          minimumMarginMinor: 1,
+          enabled: true,
+        }),
+      }) as never,
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(409);
+    expect(body.error).toMatch(/margin/i);
+    expect(prismaMock.providerModel.create).not.toHaveBeenCalled();
+  });
+
+  it('creates users through the admin API', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/admin/users/route.js');
+
+    prismaMock.user.create.mockResolvedValueOnce({
+      id: 'user_1',
+      email: 'creator@example.com',
+      name: 'Creator',
+      role: 'USER',
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+      updatedAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
+    prismaMock.auditLog.create.mockResolvedValueOnce({ id: 'audit_1' });
+
+    const response = await POST(
+      new Request('http://localhost/api/admin/users', {
+        method: 'POST',
+        body: JSON.stringify({
+          actorId: 'admin_1',
+          email: 'creator@example.com',
+          name: 'Creator',
+          role: 'USER',
+        }),
+      }) as never,
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(body.user).toEqual(expect.objectContaining({ id: 'user_1', email: 'creator@example.com' }));
+    expect(prismaMock.auditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        actorId: 'admin_1',
+        action: 'user.create',
+        entityType: 'User',
+        entityId: 'user_1',
+      }),
+    });
+  });
+
+  it('allows bootstrap user creation before an admin actor exists', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/admin/users/route.js');
+
+    prismaMock.user.create.mockResolvedValueOnce({
+      id: 'admin_1',
+      email: 'admin@example.com',
+      name: 'Admin',
+      role: 'ADMIN',
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+      updatedAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
+    prismaMock.auditLog.create.mockResolvedValueOnce({ id: 'audit_1' });
+
+    const response = await POST(
+      new Request('http://localhost/api/admin/users', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: 'admin@example.com',
+          name: 'Admin',
+          role: 'ADMIN',
+        }),
+      }) as never,
+    );
+
+    expect(response.status).toBe(201);
+    expect(prismaMock.auditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        actorId: null,
+        action: 'user.create',
+        entityType: 'User',
+        entityId: 'admin_1',
+      }),
+    });
+  });
+
+  it('returns credit balance', async () => {
+    const { GET } = await import('../../applications/web/src/app/api/billing/credits/route.js');
+
+    prismaMock.creditLedger.findMany.mockResolvedValueOnce([]);
+
+    const response = await GET({ nextUrl: new URL('http://localhost/api/billing/credits?userId=user_1') } as never);
+    const body = await response.json();
+
+    expect(body.balance).toBe(42);
+  });
+
+  it('processes a credit purchase once for duplicate payment events', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/billing/payments/route.js');
+
+    prismaMock.creditLedger.findFirst.mockResolvedValueOnce(null);
+    prismaMock.creditLedger.findMany.mockResolvedValueOnce([{ balanceAfter: 25 }]);
+    prismaMock.creditLedger.create.mockResolvedValueOnce({
+      id: 'ledger_1',
+      userId: 'user_1',
+      delta: 100,
+      balanceAfter: 125,
+      reason: 'PURCHASE',
+      reference: 'gateway:event_1',
+      metadata: { amountMinor: 999, currency: 'USD' },
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
+
+    const request = () =>
+      new Request('http://localhost/api/billing/payments', {
+        method: 'POST',
+        body: JSON.stringify({
+          userId: 'user_1',
+          gateway: 'gateway',
+          eventId: 'event_1',
+          credits: 100,
+          amountMinor: 999,
+          currency: 'USD',
+        }),
+      }) as never;
+
+    const first = await POST(request());
+    const firstBody = await first.json();
+
+    prismaMock.creditLedger.findFirst.mockResolvedValueOnce({
+      id: 'ledger_1',
+      userId: 'user_1',
+      delta: 100,
+      balanceAfter: 125,
+      reason: 'PURCHASE',
+      reference: 'gateway:event_1',
+      metadata: { amountMinor: 999, currency: 'USD' },
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
+
+    const duplicate = await POST(request());
+    const duplicateBody = await duplicate.json();
+
+    expect(first.status).toBe(201);
+    expect(firstBody.ledger).toEqual(expect.objectContaining({ id: 'ledger_1', balanceAfter: 125 }));
+    expect(duplicate.status).toBe(200);
+    expect(duplicateBody.idempotent).toBe(true);
+    expect(prismaMock.creditLedger.create).toHaveBeenCalledTimes(1);
+  });
+
+  it('creates immutable invoice records with sequential numbers', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/billing/invoices/route.js');
+
+    prismaMock.invoice.findMany.mockResolvedValueOnce([{ number: 'ISS-2026-0007' }]);
+    prismaMock.invoice.create.mockResolvedValueOnce({
+      id: 'invoice_8',
+      userId: 'user_1',
+      number: 'ISS-2026-0008',
+      amountMinor: 1299,
+      currency: 'USD',
+      pdfStorageKey: null,
+      metadata: { lines: [{ label: 'Creator plan', amountMinor: 1299 }] },
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
+
+    const response = await POST(
+      new Request('http://localhost/api/billing/invoices', {
+        method: 'POST',
+        body: JSON.stringify({
+          userId: 'user_1',
+          amountMinor: 1299,
+          currency: 'USD',
+          lines: [{ label: 'Creator plan', amountMinor: 1299 }],
+        }),
+      }) as never,
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(body.invoice).toEqual(expect.objectContaining({ number: 'ISS-2026-0008', amountMinor: 1299 }));
+    expect(prismaMock.invoice.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        userId: 'user_1',
+        number: 'ISS-2026-0008',
+        amountMinor: 1299,
+        currency: 'USD',
+      }),
+    });
+  });
+
+  it('checks database health', async () => {
+    const { GET } = await import('../../applications/web/src/app/api/health/route.js');
+
+    prismaMock.$queryRaw.mockResolvedValueOnce([{ ok: 1 }]);
+
+    const response = await GET();
+    const body = await response.json();
+
+    expect(body.ok).toBe(true);
+    expect(prismaMock.$queryRaw).toHaveBeenCalled();
+  });
+
+  it('creates projects for real users', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/projects/route.js');
+
+    prismaMock.project.create.mockResolvedValueOnce({
+      id: 'project_1',
+      ownerId: 'user_1',
+      name: 'Launch Campaign',
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+      updatedAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
+
+    const response = await POST(
+      new Request('http://localhost/api/projects', {
+        method: 'POST',
+        body: JSON.stringify({ userId: 'user_1', name: 'Launch Campaign' }),
+      }) as never,
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(prismaMock.project.create).toHaveBeenCalledWith({
+      data: { ownerId: 'user_1', name: 'Launch Campaign' },
+    });
+    expect(body.project).toEqual(expect.objectContaining({ id: 'project_1', ownerId: 'user_1' }));
+  });
+
+  it('initiates owned asset records after signed-upload validation', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/assets/route.js');
+
+    prismaMock.project.findFirst.mockResolvedValueOnce({ id: 'project_1', ownerId: 'user_1' });
+    prismaMock.asset.create.mockResolvedValueOnce({
+      id: 'asset_1',
+      projectId: 'project_1',
+      kind: 'IMAGE',
+      storageKey: 'projects/project_1/assets/asset_1/product.png',
+      mimeType: 'image/png',
+      bytes: 1024,
+      width: null,
+      height: null,
+      durationMs: null,
+      checksum: 'abc123',
+      metadata: {},
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
+
+    const response = await POST(
+      new Request('http://localhost/api/assets', {
+        method: 'POST',
+        body: JSON.stringify({
+          projectId: 'project_1',
+          userId: 'user_1',
+          kind: 'IMAGE',
+          fileName: 'product.png',
+          mimeType: 'image/png',
+          bytes: 1024,
+          checksum: 'abc123',
+        }),
+      }) as never,
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(body.asset).toEqual(expect.objectContaining({ id: 'asset_1', projectId: 'project_1' }));
+    expect(prismaMock.asset.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        projectId: 'project_1',
+        kind: 'IMAGE',
+        mimeType: 'image/png',
+        bytes: 1024,
+        checksum: 'abc123',
+      }),
+    });
+  });
+
+  it('rejects asset creation for projects the user does not own', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/assets/route.js');
+
+    prismaMock.project.findFirst.mockResolvedValueOnce(null);
+
+    const response = await POST(
+      new Request('http://localhost/api/assets', {
+        method: 'POST',
+        body: JSON.stringify({
+          projectId: 'project_1',
+          userId: 'user_2',
+          kind: 'IMAGE',
+          fileName: 'product.png',
+          mimeType: 'image/png',
+          bytes: 1024,
+        }),
+      }) as never,
+    );
+
+    expect(response.status).toBe(403);
+    expect(prismaMock.asset.create).not.toHaveBeenCalled();
+  });
+
+  it('lists assets only when the user owns the project', async () => {
+    const { GET } = await import('../../applications/web/src/app/api/assets/route.js');
+
+    prismaMock.project.findFirst.mockResolvedValueOnce({ id: 'project_1', ownerId: 'user_1' });
+    prismaMock.asset.findMany.mockResolvedValueOnce([
+      {
+        id: 'asset_1',
+        projectId: 'project_1',
+        kind: 'IMAGE',
+        storageKey: 'projects/project_1/assets/asset_1/product.png',
+        mimeType: 'image/png',
+        bytes: 1024,
+        checksum: 'abc123',
+        createdAt: new Date('2026-07-12T10:00:00.000Z'),
+      },
+    ]);
+
+    const response = await GET(
+      new Request('http://localhost/api/assets?projectId=project_1&userId=user_1') as never,
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(body.assets).toEqual([expect.objectContaining({ id: 'asset_1', projectId: 'project_1' })]);
+  });
+
+  it('rejects oversized asset uploads before storage permissions', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/assets/route.js');
+
+    const response = await POST(
+      new Request('http://localhost/api/assets', {
+        method: 'POST',
+        body: JSON.stringify({
+          projectId: 'project_1',
+          userId: 'user_1',
+          kind: 'VIDEO',
+          fileName: 'huge.mov',
+          mimeType: 'video/quicktime',
+          bytes: 6_000_000_000,
+        }),
+      }) as never,
+    );
+
+    expect(response.status).toBe(413);
+    expect(prismaMock.asset.create).not.toHaveBeenCalled();
+  });
+
+  it('writes admin audit events for credit adjustments', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/admin/credit-adjustments/route.js');
+
+    prismaMock.creditLedger.findMany.mockResolvedValueOnce([]);
+    prismaMock.auditLog.create.mockResolvedValueOnce({ id: 'audit_1' });
+
+    const response = await POST(
+      new Request('http://localhost/api/admin/credit-adjustments', {
+        method: 'POST',
+        body: JSON.stringify({
+          actorId: 'admin_1',
+          userId: 'user_1',
+          delta: 100,
+          reason: 'GRANT',
+          note: 'Starter credits',
+        }),
+      }) as never,
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(body.adjustment).toEqual(expect.objectContaining({ delta: 100, balanceAfter: 100 }));
+    expect(prismaMock.auditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        actorId: 'admin_1',
+        action: 'credit.adjust',
+        entityType: 'User',
+        entityId: 'user_1',
+      }),
+    });
+  });
+});

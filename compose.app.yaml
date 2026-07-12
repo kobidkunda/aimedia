@@ -1,0 +1,41 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: applications/web/Dockerfile
+    env_file: .env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - redis
+      - minio
+
+  worker-generation:
+    build:
+      context: .
+      dockerfile: applications/worker-generation/Dockerfile
+    env_file: .env
+    depends_on:
+      - postgres
+      - redis
+      - minio
+
+  worker-media:
+    build:
+      context: .
+      dockerfile: applications/worker-media/Dockerfile
+    env_file: .env
+    depends_on:
+      - postgres
+      - redis
+      - minio
+
+  worker-system:
+    build:
+      context: .
+      dockerfile: applications/worker-system/Dockerfile
+    env_file: .env
+    depends_on:
+      - postgres
+      - redis
