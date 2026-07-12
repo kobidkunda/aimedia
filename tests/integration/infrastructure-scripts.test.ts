@@ -35,13 +35,30 @@ describe('Stage 2 infrastructure scripts and docs', () => {
     const backup = readFileSync('infrastructure/scripts/backup-postgres.sh', 'utf8');
     const stop = readFileSync('infrastructure/scripts/stop.sh', 'utf8');
     const health = readFileSync('infrastructure/scripts/health.sh', 'utf8');
+    const syncRoles = readFileSync('infrastructure/scripts/sync-postgres-roles.sh', 'utf8');
 
     expect(reset.indexOf('backup-postgres.sh')).toBeLessThan(reset.indexOf('compose down --volumes'));
     expect(reset).toContain('DELETE-ISS-DATA');
     expect(backup).toContain('POSTGRES_BACKUP_USER');
     expect(backup).toContain('PGPASSWORD');
+    expect(backup).toContain('sync-postgres-roles.sh');
+    expect(syncRoles).toContain('ALTER ROLE ${POSTGRES_BACKUP_USER}');
+    expect(syncRoles).toContain('GRANT SELECT ON ALL TABLES IN SCHEMA public TO ${POSTGRES_BACKUP_USER}');
     expect(stop).not.toContain('compose down');
     expect(health).toContain('ExitCode');
+  });
+
+  it('uses short-lived MinIO client containers for backup and restore operations', () => {
+    const backupMinio = readFileSync('infrastructure/scripts/backup-minio.sh', 'utf8');
+    const restoreMinio = readFileSync('infrastructure/scripts/restore-minio.sh', 'utf8');
+    const drill = readFileSync('infrastructure/scripts/disaster-drill.sh', 'utf8');
+
+    expect(backupMinio).toContain('docker run --rm --network iss-network');
+    expect(restoreMinio).toContain('docker run --rm -i --network iss-network');
+    expect(drill).toContain('docker run --rm --network iss-network');
+    expect(backupMinio).not.toContain('compose exec -T minio-init');
+    expect(restoreMinio).not.toContain('compose exec -T minio-init');
+    expect(drill).not.toContain('compose exec -T minio-init');
   });
 
   it('documents LAN/firewall rules and recovery operations', () => {
