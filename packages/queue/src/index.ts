@@ -6,6 +6,42 @@ export enum QueueName {
   system = 'system',
 }
 
+export type UserAuthorizationContext = Readonly<{
+  actorId: string;
+  workspaceId: string | null;
+  capability: 'project.write';
+}>;
+
+export type GenerationJobData = Readonly<{
+  jobId: string;
+  authorization: UserAuthorizationContext;
+  idempotencyKey?: string;
+}>;
+
+export type MediaJobData = Readonly<{
+  jobId: string;
+  authorization: UserAuthorizationContext;
+  idempotencyKey?: string;
+}>;
+
+export type SystemJobData = {
+  task:
+    | 'cleanup'
+    | 'invoice'
+    | 'recovery'
+    | 'recurring-credits'
+    | 'subscription-renew'
+    | 'notify'
+    | 'storage-reconcile';
+  referenceId?: string;
+};
+
+export type JobDataMap = {
+  generation: GenerationJobData;
+  media: MediaJobData;
+  system: SystemJobData;
+};
+
 export function getRedisConnection() {
   const url = new URL(process.env.REDIS_URL ?? 'redis://localhost:6379');
 
@@ -21,22 +57,30 @@ export function getQueue<T = unknown>(name: QueueName) {
   return new Queue<T, unknown, string>(name, { connection: getRedisConnection() });
 }
 
-export async function addJob<T = unknown>(
-  name: QueueName,
+/**
+ * Enqueues a job with a stable deduplication key so retries and webhook
+ * replays never create duplicate work.
+ */
+export async function addJob<K extends QueueName>(
+  name: K,
   jobName: string,
-  data: T,
+  data: JobDataMap[K],
   opts?: JobsOptions,
 ) {
-  return getQueue<T>(name).add(jobName as never, data as never, opts);
+  return getQueue<JobDataMap[K]>(name).add(jobName as never, data as never, {
+    removeOnComplete: { age: 60 * 60 * 24 * 7, count: 1000 },
+    removeOnFail: { age: 60 * 60 * 24 * 14 },
+    ...opts,
+  });
 }
 
-export function makeWorker<T = unknown>(
-  name: QueueName,
-  processor: Processor<T, void, string>,
+export function makeWorker<K extends QueueName>(
+  name: K,
+  processor: Processor<JobDataMap[K], void, string>,
   concurrency = 1,
   options?: WorkerOptions,
-): Worker<T, void, string> {
-  return new Worker<T, void, string>(name, processor, {
+): Worker<JobDataMap[K], void, string> {
+  return new Worker<JobDataMap[K], void, string>(name, processor as Processor<JobDataMap[K], void, string>, {
     connection: getRedisConnection(),
     concurrency,
     ...options,

@@ -99,7 +99,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'projectId and prompt are required.' }, { status: 400 });
     }
 
-    await authorizeProjectAccess(user.id, projectId, 'project.write');
+    const authorizedProject = await authorizeProjectAccess(user.id, projectId, 'project.write');
 
     const costCredits = await resolveModelCreditCost(modelId);
     if (!costCredits) {
@@ -144,7 +144,14 @@ export async function POST(request: Request) {
       },
     });
 
-    await enqueue(QueueName.generation, 'generate', { jobId: job.id });
+    await enqueue(QueueName.generation, 'generate', {
+      jobId: job.id,
+      authorization: {
+        actorId: user.id,
+        workspaceId: authorizedProject.workspaceId ?? null,
+        capability: 'project.write',
+      },
+    });
 
     return NextResponse.json(
       {

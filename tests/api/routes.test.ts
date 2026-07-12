@@ -87,13 +87,21 @@ describe('api routes', () => {
     const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
     const { POST } = await import('../../applications/web/src/app/api/jobs/route.js');
     installApiAuthTestResolver(() => ({ id: 'session-user', role: 'USER', fromSession: false }));
-    authzMock.authorizeProject.mockResolvedValueOnce({ id: 'project-1' });
+    authzMock.authorizeProject.mockResolvedValueOnce({ id: 'project-1', workspaceId: 'workspace-1' });
     prismaMock.providerModel.findMany.mockResolvedValueOnce([{ creditCost: 8 }]);
     prismaMock.job.create.mockResolvedValueOnce({ id: 'job-1', projectId: 'project-1', status: 'QUEUED', type: 'GENERATION', modelId: 'mock', costCredits: 8, createdAt: new Date() });
     try {
       const response = await POST(new Request('http://localhost/api/jobs', { method: 'POST', body: JSON.stringify({ projectId: 'project-1', prompt: 'hello' }) }) as never);
       expect(response.status).toBe(201);
       expect(authzMock.authorizeProject).toHaveBeenCalledWith('session-user', 'project-1', 'project.write');
+      expect(queueMock.enqueue).toHaveBeenCalledWith('generation', 'generate', {
+        jobId: 'job-1',
+        authorization: {
+          actorId: 'session-user',
+          workspaceId: 'workspace-1',
+          capability: 'project.write',
+        },
+      });
     } finally { installApiAuthTestResolver(testIdentityResolver); }
   });
 
@@ -286,7 +294,14 @@ describe('api routes', () => {
         }),
       }),
     );
-    expect(queueMock.enqueue).toHaveBeenCalledWith('generation', 'generate', { jobId: 'job_1' });
+    expect(queueMock.enqueue).toHaveBeenCalledWith('generation', 'generate', {
+      jobId: 'job_1',
+      authorization: {
+        actorId: 'user_1',
+        workspaceId: null,
+        capability: 'project.write',
+      },
+    });
   });
 
   it('ignores client-provided generation cost and charges configured model credits', async () => {
