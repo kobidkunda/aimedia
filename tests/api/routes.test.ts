@@ -161,18 +161,54 @@ describe('api routes', () => {
   it('allows a billing manager to read billing and manage invoices', async () => {
     const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
     const { GET: creditsGet } = await import('../../applications/web/src/app/api/billing/credits/route.js');
-    const { POST: invoicesPost } = await import('../../applications/web/src/app/api/billing/invoices/route.js');
+    const { GET: invoicesGet, POST: invoicesPost } = await import('../../applications/web/src/app/api/billing/invoices/route.js');
+    const { POST: paymentsPost } = await import('../../applications/web/src/app/api/billing/payments/route.js');
     installApiAuthTestResolver(() => ({ id: 'billing-manager', role: 'billing-manager', fromSession: false }));
     prismaMock.creditLedger.findMany.mockResolvedValueOnce([]);
-    prismaMock.invoice.findMany.mockResolvedValueOnce([]);
+    prismaMock.invoice.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce([]);
     prismaMock.invoice.create.mockResolvedValueOnce({ id: 'invoice_1', userId: 'billing-manager', number: 'ISS-2026-0001', amountMinor: 100, currency: 'USD', financialYear: '2026-27', sequence: 1, pdfStorageKey: null, metadata: {}, createdAt: new Date() });
     try {
       expect((await creditsGet(new Request('http://localhost/api/billing/credits?workspaceId=workspace_1'))).status).toBe(200);
+      expect((await invoicesGet(new Request('http://localhost/api/billing/invoices?workspaceId=workspace_1&userId=billing-manager'))).status).toBe(200);
       const invoiceResponse = await invoicesPost(new Request('http://localhost/api/billing/invoices', { method: 'POST', body: JSON.stringify({ workspaceId: 'workspace_1', userId: 'billing-manager', amountMinor: 100, currency: 'USD', lines: [{ label: 'x' }] }) }));
       expect(invoiceResponse.status).toBe(201);
+      prismaMock.creditLedger.findFirst.mockResolvedValueOnce({ id: 'ledger_1', userId: 'billing-manager', delta: 1, balanceAfter: 1, reason: 'PURCHASE', reference: 'g:e', metadata: {}, createdAt: new Date() });
+      expect((await paymentsPost(new Request('http://localhost/api/billing/payments', { method: 'POST', body: JSON.stringify({ workspaceId: 'workspace_1', userId: 'billing-manager', gateway: 'g', eventId: 'e', credits: 1, amountMinor: 1, currency: 'USD' }) }))).status).toBe(200);
       expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('billing-manager', 'workspace_1', 'billing.read');
       expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('billing-manager', 'workspace_1', 'billing.manage');
     } finally { installApiAuthTestResolver(testIdentityResolver); }
+  });
+
+  it('filters project and job GET lists to capability-bearing workspaces', async () => {
+    const { GET: projectsGet } = await import('../../applications/web/src/app/api/projects/route.js');
+    const { GET: jobsGet } = await import('../../applications/web/src/app/api/jobs/route.js');
+    prismaMock.workspaceMember.findMany.mockResolvedValue([{ workspaceId: 'foreign-workspace' }]);
+    authzMock.workspaceAuthorizer.hasCapability.mockResolvedValue(false);
+    prismaMock.project.findMany.mockResolvedValueOnce([]);
+    prismaMock.job.findMany.mockResolvedValueOnce([]);
+    expect((await projectsGet(new Request('http://localhost/api/projects?userId=user_1'))).status).toBe(200);
+    expect((await jobsGet(new Request('http://localhost/api/jobs?userId=user_1'))).status).toBe(200);
+    expect(prismaMock.project.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { OR: [{ ownerId: 'user_1' }, { workspaceId: { in: [] } }] } }));
+    expect(prismaMock.job.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { project: { OR: [{ ownerId: 'user_1' }, { workspaceId: { in: [] } }] } } }));
+  });
+
+  it('denies foreign workspace project POST before mutation with direct 403 semantics', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/projects/route.js');
+    authzMock.requireWorkspaceCapability.mockRejectedValueOnce(Object.assign(new Error('denied'), { status: 403 }));
+    const response = await POST(new Request('http://localhost/api/projects', { method: 'POST', body: JSON.stringify({ userId: 'user_1', workspaceId: 'foreign', name: 'Nope' }) }));
+    expect(response.status).toBe(403);
+    expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('user_1', 'foreign', 'project.write');
+    expect(prismaMock.project.create).not.toHaveBeenCalled();
+    expect(prismaMock.auditLog.create).not.toHaveBeenCalled();
+  });
+
+  it('returns opaque 404 for denied asset GET before database listing', async () => {
+    const { GET } = await import('../../applications/web/src/app/api/assets/route.js');
+    authzMock.authorizeProject.mockRejectedValueOnce(Object.assign(new Error('hidden'), { status: 404, code: 'RESOURCE_NOT_FOUND' }));
+    const response = await GET(new Request('http://localhost/api/assets?projectId=foreign-project&userId=user_1'));
+    expect(response.status).toBe(404);
+    expect(authzMock.authorizeProject).toHaveBeenCalledWith('user_1', 'foreign-project', 'project.read');
+    expect(prismaMock.asset.findMany).not.toHaveBeenCalled();
   });
 
   it('denies billing management independently of project editing without mutations', async () => {
