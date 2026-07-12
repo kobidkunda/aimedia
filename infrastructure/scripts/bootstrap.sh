@@ -44,6 +44,8 @@ if [[ -f "${ENV_FILE}" ]]; then
   append_if_missing JOB_CONCURRENCY_SYSTEM 1
   append_if_missing CREDIT_GRACE_LIMIT 0
   append_if_missing FREE_TOOL_DAILY_LIMIT 20
+  append_if_missing BETTER_AUTH_SECRET "$(openssl rand -hex 32)"
+  append_if_missing BETTER_AUTH_URL "http://localhost:3000"
   chmod 600 "${ENV_FILE}"
   echo "${ENV_FILE} already exists; missing Stage 2 keys were added without changing existing secrets."
   exit 0
@@ -57,6 +59,7 @@ REDIS_PASSWORD="$(openssl rand -hex 24)"
 MINIO_ROOT_PASSWORD="$(openssl rand -hex 24)"
 INTERNAL_API_TOKEN="$(openssl rand -hex 32)"
 ENCRYPTION_KEY_BASE64="$(openssl rand -base64 32)"
+BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
 
 cat > "${ENV_FILE}" <<ENV
 POSTGRES_BIND_IP=127.0.0.1
@@ -101,6 +104,8 @@ JOB_CONCURRENCY_MEDIA=2
 JOB_CONCURRENCY_SYSTEM=1
 CREDIT_GRACE_LIMIT=0
 FREE_TOOL_DAILY_LIMIT=20
+BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
+BETTER_AUTH_URL=http://localhost:3000
 ENV
 chmod 600 "${ENV_FILE}"
 

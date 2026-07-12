@@ -57,29 +57,81 @@ enum ProviderKind {
 }
 
 model User {
-  id        String         @id @default(cuid())
-  email     String         @unique
-  name      String?
-  role      Role           @default(USER)
-  createdAt DateTime       @default(now())
-  updatedAt DateTime       @updatedAt
-  projects  Project[]
-  memberships Membership[]
-  ledger    CreditLedger[]
-  auditLogs AuditLog[]
+  id                   String            @id @default(cuid())
+  email                String            @unique
+  name                 String?
+  emailVerified        Boolean           @default(false)
+  image                String?
+  role                 Role              @default(USER)
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  projects             Project[]
+  memberships          Membership[]
+  ledger               CreditLedger[]
+  auditLogs            AuditLog[]
+  sessions             Session[]
+  accounts             Account[]
+  workspaceMemberships WorkspaceMember[]
+  consentRecords       ConsentRecord[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
 }
 
 model Project {
-  id          String       @id @default(cuid())
+  id          String        @id @default(cuid())
   ownerId     String
   name        String
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
-  owner       User         @relation(fields: [ownerId], references: [id])
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  owner       User          @relation(fields: [ownerId], references: [id])
   memberships Membership[]
   assets      Asset[]
   jobs        Job[]
   passes      ProjectPass[]
+  workspaceId String?
+  workspace   Workspace?    @relation(fields: [workspaceId], references: [id])
 }
 
 model Membership {
@@ -214,4 +266,71 @@ model AbuseEvent {
   severity  Int
   metadata  Json     @default("{}")
   createdAt DateTime @default(now())
+}
+
+model Workspace {
+  id          String                @id @default(cuid())
+  name        String
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  members     WorkspaceMember[]
+  projects    Project[]
+  invitations WorkspaceInvitation[]
+}
+
+model WorkspaceMember {
+  id          String    @id @default(cuid())
+  workspaceId String
+  userId      String
+  roleName    String // e.g. "owner", "admin", "editor", "reviewer", "viewer", "billing-manager"
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+}
+
+model WorkspaceInvitation {
+  id          String    @id @default(cuid())
+  workspaceId String
+  email       String
+  role        String
+  token       String    @unique
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model ConsentRecord {
+  id            String   @id @default(cuid())
+  userId        String
+  policyVersion String
+  consentedAt   DateTime @default(now())
+  ipAddress     String?
+  userAgent     String?
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SecurityRole {
+  id          String           @id @default(cuid())
+  name        String           @unique // e.g. "owner", "admin", "editor", etc.
+  description String?
+  permissions RolePermission[]
+}
+
+model SecurityPermission {
+  id          String           @id @default(cuid())
+  name        String           @unique // e.g. "project:create", "asset:delete"
+  description String?
+  roles       RolePermission[]
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         SecurityRole       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   SecurityPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
 }
