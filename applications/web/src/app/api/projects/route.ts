@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import prisma from '@iss/db';
-import { accessibleWorkspaceIds, apiError, requireCapability, resolveApiUser } from '../../../lib/api-auth';
+import { accessibleWorkspaceIds, apiError, requireScopedCapability, resolveApiUser } from '../../../lib/api-auth';
 
 function requiredString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'name is required.' }, { status: 400 });
     }
 
-    if (workspaceId) await requireCapability(user.id, workspaceId, 'project.write');
+    if (workspaceId) await requireScopedCapability(user.id, workspaceId, 'project.write');
     const project = await prisma.project.create({
       data: { ownerId: user.id, name, ...(workspaceId ? { workspaceId } : {}) },
     });

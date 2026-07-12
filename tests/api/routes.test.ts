@@ -192,12 +192,12 @@ describe('api routes', () => {
     expect(prismaMock.job.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { project: { OR: [{ ownerId: 'user_1' }, { workspaceId: { in: [] } }] } } }));
   });
 
-  it('denies foreign workspace project POST before mutation with direct 403 semantics', async () => {
+  it.each(['foreign', 'missing'])('returns opaque 404 for %s workspace project POST before mutation', async (workspaceId) => {
     const { POST } = await import('../../applications/web/src/app/api/projects/route.js');
-    authzMock.requireWorkspaceCapability.mockRejectedValueOnce(Object.assign(new Error('denied'), { status: 403 }));
-    const response = await POST(new Request('http://localhost/api/projects', { method: 'POST', body: JSON.stringify({ userId: 'user_1', workspaceId: 'foreign', name: 'Nope' }) }));
-    expect(response.status).toBe(403);
-    expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('user_1', 'foreign', 'project.write');
+    authzMock.requireWorkspaceCapability.mockRejectedValueOnce(Object.assign(new Error('denied'), { status: 403, code: 'WORKSPACE_PERMISSION_DENIED' }));
+    const response = await POST(new Request('http://localhost/api/projects', { method: 'POST', body: JSON.stringify({ userId: 'user_1', workspaceId, name: 'Nope' }) }));
+    expect(response.status).toBe(404);
+    expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('user_1', workspaceId, 'project.write');
     expect(prismaMock.project.create).not.toHaveBeenCalled();
     expect(prismaMock.auditLog.create).not.toHaveBeenCalled();
   });
