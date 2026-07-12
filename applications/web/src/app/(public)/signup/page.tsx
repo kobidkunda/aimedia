@@ -14,6 +14,32 @@ export default function SignupPage() {
         <button type="submit" className="button primary">Create account</button>
       </form>
       <p>Already have an account? <Link href="/login">Sign in</Link></p>
+      <script dangerouslySetInnerHTML={{ __html: `
+        document.querySelector('.generation-form')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const form = e.target;
+          const formData = new FormData(form);
+          const data = Object.fromEntries(formData.entries());
+          try {
+            const response = await fetch(form.action, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            if (response.ok) {
+              window.location.href = result.url || '/dashboard';
+            } else {
+              alert(result.message || 'Signup failed');
+            }
+          } catch (err) {
+            alert('An error occurred during sign up');
+          }
+        });
+      ` }} />
     </div>
   );
 }

@@ -16,6 +16,33 @@ export default async function LoginPage({ searchParams }: { searchParams?: Promi
         <button type="submit" className="button primary">Sign in</button>
       </form>
       <p>New to ISS? <Link href="/signup">Create an account</Link></p>
+      <script dangerouslySetInnerHTML={{ __html: `
+        document.querySelector('.generation-form')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const form = e.target;
+          const formData = new FormData(form);
+          const data = Object.fromEntries(formData.entries());
+          data.rememberMe = form.remember?.checked !== false;
+          try {
+            const response = await fetch(form.action, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            if (response.ok && result.url) {
+              window.location.href = result.url;
+            } else {
+              alert(result.message || 'Login failed');
+            }
+          } catch (err) {
+            alert('An error occurred during sign in');
+          }
+        });
+      ` }} />
     </div>
   );
 }
