@@ -4,7 +4,36 @@ PostgreSQL is authoritative for workspace role permissions. Redis is an optional
 
 ## Default matrix
 
-The seeded roles are `owner`, `admin`, `editor`, `reviewer`, `viewer`, and `billing-manager`. The exact default grants are maintained by `packages/db/prisma/seed.ts`; use that file as the source of truth when reviewing or restoring defaults.
+The seeded matrix is:
+
+| Role | Capabilities |
+| --- | --- |
+| `owner` | `workspace.read`, `workspace.manage`, `member.read`, `member.invite`, `member.manage`, `project.read`, `project.write`, `project.delete`, `asset.read`, `asset.write`, `asset.delete`, `review.comment`, `billing.read`, `billing.manage` |
+| `admin` | `workspace.read`, `workspace.manage`, `member.read`, `member.invite`, `member.manage`, `project.read`, `project.write`, `project.delete`, `asset.read`, `asset.write`, `asset.delete`, `review.comment`, `billing.read` |
+| `editor` | `workspace.read`, `member.read`, `project.read`, `project.write`, `asset.read`, `asset.write`, `review.comment` |
+| `reviewer` | `workspace.read`, `member.read`, `project.read`, `asset.read`, `review.comment` |
+| `viewer` | `workspace.read`, `member.read`, `project.read`, `asset.read` |
+| `billing-manager` | `workspace.read`, `member.read`, `project.read`, `billing.read`, `billing.manage` |
+
+To restore all six roles to this matrix in an environment configured with the application secrets, run:
+
+```bash
+corepack pnpm db:seed
+```
+
+The seed replaces every mapping for each default role with the matrix above. It does not reset `authorizationVersion`; restoration through the administration API is preferred when an incremented version and audit event are required. After a seed restoration, increment affected role versions through the administration API before relying on authorization caches.
+
+Check the complete stored matrix with:
+
+```sql
+SELECT r.name, r."authorizationVersion", array_agg(p.name ORDER BY p.name) AS permissions
+FROM "SecurityRole" r
+LEFT JOIN "RolePermission" rp ON rp."roleId" = r.id
+LEFT JOIN "SecurityPermission" p ON p.id = rp."permissionId"
+WHERE r.name IN ('owner', 'admin', 'editor', 'reviewer', 'viewer', 'billing-manager')
+GROUP BY r.name, r."authorizationVersion"
+ORDER BY r.name;
+```
 
 ## Replace permissions
 

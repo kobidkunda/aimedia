@@ -28,7 +28,13 @@ Final exact gate command:
 
 Result: exit 0; 53 tests passed, `@iss/auth` typecheck passed, and `@iss/web` typecheck passed.
 
-An earlier first web typecheck failed because the ignored `packages/auth/dist` declarations predated the new export. `corepack pnpm --filter @iss/auth build` refreshed local declarations; the subsequent exact gate above passed. This generated output is ignored and was not staged.
+Review follow-up clean-checkout reproduction used a detached worktree at `43ae305`, applied only the manifest/runbook changes, installed with `corepack pnpm install --frozen-lockfile`, generated Prisma Client, and deleted `packages/auth/dist`. In that state, the exact prescribed sequence passed without an auth prebuild:
+
+`corepack pnpm --filter @iss/auth typecheck`
+
+`corepack pnpm --filter @iss/web typecheck`
+
+Both exited 0. In the shared working tree, `corepack pnpm --filter @iss/auth build` and `corepack pnpm --filter @iss/web build` both exited 0; the web production build compiled and generated all 42 static pages. The first offline frozen install attempt failed because an AWS SDK tarball was absent from the local pnpm store; the online frozen install completed without lockfile changes. A direct `corepack pnpm db:generate` attempt was blocked by the clean worktree's expected missing `.env.application.local`, so the environment-independent equivalent `corepack pnpm exec prisma generate --schema packages/db/prisma/schema.prisma` was used.
 
 Self-review: `git diff --check` passed for all Task 6 paths. The transaction locks the role, validates authoritative permission rows, replaces mappings, increments the version, and inserts the audit event atomically. Cache invalidation occurs only after commit; failure is sanitized and does not undo success. The route derives the actor from `resolveAdminUser`; workspace roles are never consulted for system authority.
 
@@ -49,4 +55,4 @@ Implementation and report: `b148e7d` (`Add audited workspace permission administ
 ## Concerns
 
 - The Vitest run prints the repository's existing Vite CJS deprecation warning; it does not affect the passing result.
-- A clean consumer typecheck requires package build orchestration to produce `@iss/auth` declarations before `@iss/web`, consistent with the workspace package's `dist`-based `types` entry.
+- Clean typechecking no longer requires ignored auth declarations. A nested package `exports` condition gives TypeScript `src/index.ts` while runtime imports retain `dist/index.js`; both auth and web production builds pass.
