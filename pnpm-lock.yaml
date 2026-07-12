@@ -126,6 +126,12 @@ importers:
 
   applications/worker-generation:
     dependencies:
+      '@iss/ai-gateway':
+        specifier: workspace:*
+        version: link:../../packages/ai-gateway
+      '@iss/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
       '@iss/billing':
         specifier: file:../../packages/billing
         version: link:../../packages/billing
@@ -141,9 +147,15 @@ importers:
       '@iss/queue':
         specifier: file:../../packages/queue
         version: link:../../packages/queue
+      '@prisma/client':
+        specifier: ^6.1.0
+        version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
 
   applications/worker-media:
     dependencies:
+      '@iss/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
       '@iss/billing':
         specifier: file:../../packages/billing
         version: link:../../packages/billing
@@ -153,12 +165,18 @@ importers:
       '@iss/db':
         specifier: file:../../packages/db
         version: link:../../packages/db
+      '@iss/media':
+        specifier: workspace:*
+        version: link:../../packages/media
       '@iss/observability':
         specifier: file:../../packages/observability
         version: link:../../packages/observability
       '@iss/queue':
         specifier: file:../../packages/queue
         version: link:../../packages/queue
+      '@prisma/client':
+        specifier: ^6.1.0
+        version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
 
   applications/worker-system:
     dependencies:
@@ -186,6 +204,9 @@ importers:
 
   packages/auth:
     dependencies:
+      '@iss/db':
+        specifier: workspace:*
+        version: link:../db
       better-auth:
         specifier: ^1.6.23
         version: 1.6.23(@prisma/client@6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3))(better-sqlite3@12.11.1)(drizzle-orm@0.41.0(@prisma/client@5.22.0(prisma@6.19.3(typescript@5.9.3)))(@types/pg@8.20.0)(better-sqlite3@12.11.1)(kysely@0.28.17)(pg@8.22.0)(prisma@6.19.3(typescript@5.9.3)))(next@15.5.20(@babel/core@7.29.7)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(pg@8.22.0)(prisma@6.19.3(typescript@5.9.3))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(vitest@2.1.9(@types/node@22.20.1))

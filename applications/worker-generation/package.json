@@ -10,10 +10,13 @@
     "start": "tsx src/index.ts"
   },
   "dependencies": {
+    "@iss/ai-gateway": "workspace:*",
+    "@iss/auth": "workspace:*",
     "@iss/config": "file:../../packages/config",
     "@iss/db": "file:../../packages/db",
     "@iss/queue": "file:../../packages/queue",
     "@iss/billing": "file:../../packages/billing",
-    "@iss/observability": "file:../../packages/observability"
+    "@iss/observability": "file:../../packages/observability",
+    "@prisma/client": "^6.1.0"
   }
 }
