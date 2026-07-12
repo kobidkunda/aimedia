@@ -46,6 +46,24 @@ describe('workspace authorization', () => {
     );
   });
 
+  it('caps custom cache TTLs at exactly 30 seconds', async () => {
+    const redis = createRedis();
+    const cache = createRedisAuthorizationCache(redis, 300);
+
+    await cache.set('editor', 2, new Set(['workspace.read']));
+
+    expect(redis.set).toHaveBeenCalledWith(
+      'iss:authz:v1:role:editor:2',
+      JSON.stringify(['workspace.read']),
+      'EX',
+      30,
+    );
+  });
+
+  it.each([0, -1, Number.NaN])('rejects invalid cache TTL %s', (ttl) => {
+    expect(() => createRedisAuthorizationCache(createRedis(), ttl)).toThrow(/positive/);
+  });
+
   it('denies a missing grant with a sanitized 403 error', async () => {
     const authorizer = createWorkspaceAuthorizer({ store: createStore() });
 
@@ -100,6 +118,31 @@ describe('workspace authorization', () => {
     expect(store.listRolePermissions).toHaveBeenCalledTimes(1);
   });
 
+  it('falls back to PostgreSQL when a cache read never resolves', async () => {
+    const store = createStore();
+    const cache = {
+      get: vi.fn().mockReturnValue(new Promise(() => undefined)),
+      set: vi.fn().mockResolvedValue(undefined),
+      invalidate: vi.fn().mockResolvedValue(undefined),
+    };
+    const authorizer = createWorkspaceAuthorizer({ store, cache, cacheTimeoutMs: 10 });
+
+    await expect(authorizer.hasCapability('user-1', 'workspace-1', 'asset.write')).resolves.toBe(true);
+    expect(store.listRolePermissions).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not delay authorization when a cache write never resolves', async () => {
+    const store = createStore();
+    const cache = {
+      get: vi.fn().mockResolvedValue(null),
+      set: vi.fn().mockReturnValue(new Promise(() => undefined)),
+      invalidate: vi.fn().mockResolvedValue(undefined),
+    };
+    const authorizer = createWorkspaceAuthorizer({ store, cache, cacheTimeoutMs: 10 });
+
+    await expect(authorizer.hasCapability('user-1', 'workspace-1', 'asset.write')).resolves.toBe(true);
+  });
+
   it('does not return cached permissions from a different authorization version', async () => {
     const store = createStore();
     store.listRolePermissions = vi.fn().mockRejectedValue(new Error('postgres unavailable'));
@@ -132,12 +175,25 @@ describe('workspace authorization', () => {
     }
   });
 
-  it('invalidates all known versions of a role through the cache index', async () => {
-    const redis = createRedis();
-    const cache = createRedisAuthorizationCache(redis);
-    await cache.set('editor', 2, new Set(['workspace.read']));
-    await cache.invalidate('editor');
+  it('invalidates role versions written by another cache adapter instance', async () => {
+    const values = new Map<string, string>();
+    const redis = {
+      get: vi.fn(async (key: string) => values.get(key) ?? null),
+      set: vi.fn(async (key: string, value: string) => {
+        values.set(key, value);
+        return 'OK';
+      }),
+      del: vi.fn(async (...keys: string[]) => {
+        keys.forEach((key) => values.delete(key));
+        return keys.length;
+      }),
+    };
+    await createRedisAuthorizationCache(redis).set('editor', 2, new Set(['workspace.read']));
+    await createRedisAuthorizationCache(redis).invalidate('editor');
 
-    expect(redis.del).toHaveBeenCalledWith('iss:authz:v1:role:editor:2');
+    expect(redis.del).toHaveBeenCalledWith(
+      'iss:authz:v1:role:editor:2',
+      'iss:authz:v1:role:editor:versions',
+    );
   });
 });

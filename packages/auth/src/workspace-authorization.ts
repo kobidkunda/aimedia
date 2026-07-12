@@ -42,11 +42,35 @@ export class WorkspaceAuthorizationError extends Error {
 interface AuthorizerDependencies {
   store: AuthorizationStore;
   cache?: AuthorizationCache;
+  cacheTimeoutMs?: number;
 }
 
 const denied = () => new WorkspaceAuthorizationError();
 
-export function createWorkspaceAuthorizer({ store, cache }: AuthorizerDependencies): WorkspaceAuthorizer {
+function withTimeout<T>(operation: Promise<T>, timeoutMs: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error('Authorization cache timed out')), timeoutMs);
+    operation.then(
+      (value) => {
+        clearTimeout(timeout);
+        resolve(value);
+      },
+      (error: unknown) => {
+        clearTimeout(timeout);
+        reject(error);
+      },
+    );
+  });
+}
+
+export function createWorkspaceAuthorizer({
+  store,
+  cache,
+  cacheTimeoutMs = 100,
+}: AuthorizerDependencies): WorkspaceAuthorizer {
+  if (!Number.isFinite(cacheTimeoutMs) || cacheTimeoutMs <= 0) {
+    throw new RangeError('Authorization cache timeout must be a positive number');
+  }
   async function resolve(
     userId: string,
     workspaceId: string,
@@ -61,7 +85,10 @@ export function createWorkspaceAuthorizer({ store, cache }: AuthorizerDependenci
 
     if (cache) {
       try {
-        const cached = await cache.get(grant.roleName, grant.authorizationVersion);
+        const cached = await withTimeout(
+          cache.get(grant.roleName, grant.authorizationVersion),
+          cacheTimeoutMs,
+        );
         if (cached) return { grant, permissions: cached };
       } catch {
         // Redis is an optimization only. PostgreSQL remains authoritative.
@@ -79,7 +106,10 @@ export function createWorkspaceAuthorizer({ store, cache }: AuthorizerDependenci
     const permissions = new Set(names as WorkspaceCapability[]);
     if (cache) {
       try {
-        await cache.set(grant.roleName, grant.authorizationVersion, permissions);
+        await withTimeout(
+          cache.set(grant.roleName, grant.authorizationVersion, permissions),
+          cacheTimeoutMs,
+        );
       } catch {
         // Authorization succeeds from the authoritative store even if caching fails.
       }
@@ -133,8 +163,11 @@ export const prismaAuthorizationStore: AuthorizationStore = {
 };
 
 const authorizationRedis = new Redis(process.env.REDIS_URL ?? 'redis://127.0.0.1:6379', {
-  maxRetriesPerRequest: null,
+  maxRetriesPerRequest: 1,
   enableReadyCheck: false,
+  enableOfflineQueue: false,
+  connectTimeout: 1_000,
+  commandTimeout: 1_000,
 });
 
 export const workspaceAuthorizer = createWorkspaceAuthorizer({
