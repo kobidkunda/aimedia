@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import type { Prisma } from '@prisma/client';
 
 import prisma from '@iss/db';
-import { apiError, requireCapability, resolveApiUser } from '../../../../lib/api-auth';
+import { apiScopedError, requireScopedCapability, resolveApiUser } from '../../../../lib/api-auth';
 
 function requiredString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-    await requireCapability(user.id, workspaceId, 'billing.manage');
+    await requireScopedCapability(user.id, workspaceId, 'billing.manage');
 
     const reference = `${gateway}:${eventId}`;
     const existing = await prisma.creditLedger.findFirst({
@@ -86,6 +86,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ idempotent: false, ledger: serializeLedger(ledger) }, { status: 201 });
   } catch (error) {
-    return apiError(error, 'Unable to process payment event.');
+    return apiScopedError(error, 'Unable to process payment event.');
   }
 }

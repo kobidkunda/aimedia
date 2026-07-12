@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import type { Prisma } from '@prisma/client';
 
 import prisma from '@iss/db';
-import { apiError, requireCapability, resolveApiUser } from '../../../../lib/api-auth';
+import { apiScopedError, requireScopedCapability, resolveApiUser } from '../../../../lib/api-auth';
 
 const INVOICE_PREFIX = 'ISS';
 
@@ -67,7 +67,7 @@ export async function GET(request: Request) {
     const workspaceId = requiredString(url.searchParams.get('workspaceId'));
     const userId = requiredString(url.searchParams.get('userId')) ?? user.id;
     if (!workspaceId) return NextResponse.json({ error: 'workspaceId is required.' }, { status: 400 });
-    await requireCapability(user.id, workspaceId, 'billing.read');
+    await requireScopedCapability(user.id, workspaceId, 'billing.read');
 
     const invoices = await prisma.invoice.findMany({
       ...(userId ? { where: { userId } } : {}),
@@ -77,7 +77,7 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ invoices: invoices.map(serializeInvoice) });
   } catch (error) {
-    return apiError(error, 'Unable to load invoices.');
+    return apiScopedError(error, 'Unable to load invoices.');
   }
 }
 
@@ -95,7 +95,7 @@ export async function POST(request: Request) {
     if (!workspaceId || !userId || !amountMinor || !currency || lines.length === 0) {
       return NextResponse.json({ error: 'workspaceId, userId, amountMinor, currency, and lines are required.' }, { status: 400 });
     }
-    await requireCapability(user.id, workspaceId, 'billing.manage');
+    await requireScopedCapability(user.id, workspaceId, 'billing.manage');
 
     const invoice = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       const year = invoiceYear();
@@ -123,6 +123,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ invoice: serializeInvoice(invoice) }, { status: 201 });
   } catch (error) {
-    return apiError(error, 'Unable to create invoice.');
+    return apiScopedError(error, 'Unable to create invoice.');
   }
 }

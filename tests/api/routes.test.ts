@@ -112,7 +112,7 @@ describe('api routes', () => {
 
   it('returns 401 from every protected application API without invoking side effects', async () => {
     const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
-    const [{ GET: projectsGet }, { POST: assetsPost }, { GET: jobsGet }, { GET: creditsGet }, { GET: invoicesGet }, { POST: paymentsPost }] = await Promise.all([
+    const [{ GET: projectsGet, POST: projectsPost }, { GET: assetsGet, POST: assetsPost }, { GET: jobsGet, POST: jobsPost }, { GET: creditsGet }, { GET: invoicesGet, POST: invoicesPost }, { POST: paymentsPost }] = await Promise.all([
       import('../../applications/web/src/app/api/projects/route.js'),
       import('../../applications/web/src/app/api/assets/route.js'),
       import('../../applications/web/src/app/api/jobs/route.js'),
@@ -124,13 +124,17 @@ describe('api routes', () => {
     try {
       const responses = await Promise.all([
         projectsGet(new Request('http://localhost/api/projects')),
+        projectsPost(new Request('http://localhost/api/projects', { method: 'POST', body: '{}' })),
+        assetsGet(new Request('http://localhost/api/assets?projectId=project-1')),
         assetsPost(new Request('http://localhost/api/assets', { method: 'POST', body: '{}' }) as never),
         jobsGet(new Request('http://localhost/api/jobs')),
+        jobsPost(new Request('http://localhost/api/jobs', { method: 'POST', body: '{}' })),
         creditsGet(new Request('http://localhost/api/billing/credits?workspaceId=workspace-1')),
         invoicesGet(new Request('http://localhost/api/billing/invoices?workspaceId=workspace-1')),
+        invoicesPost(new Request('http://localhost/api/billing/invoices', { method: 'POST', body: '{}' })),
         paymentsPost(new Request('http://localhost/api/billing/payments', { method: 'POST', body: '{}' })),
       ]);
-      expect(responses.map(({ status }) => status)).toEqual([401, 401, 401, 401, 401, 401]);
+      expect(responses.map(({ status }) => status)).toEqual([401, 401, 401, 401, 401, 401, 401, 401, 401, 401]);
       expect(prismaMock.project.create).not.toHaveBeenCalled();
       expect(prismaMock.asset.create).not.toHaveBeenCalled();
       expect(prismaMock.job.create).not.toHaveBeenCalled();
@@ -139,15 +143,66 @@ describe('api routes', () => {
     } finally { installApiAuthTestResolver(testIdentityResolver); }
   });
 
+  it.each(['viewer', 'editor'])('denies %s billing management independently with no side effects', async (role) => {
+    const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
+    const { POST } = await import('../../applications/web/src/app/api/billing/invoices/route.js');
+    installApiAuthTestResolver(() => ({ id: 'user_1', role, fromSession: false }));
+    authzMock.requireWorkspaceCapability.mockRejectedValueOnce(Object.assign(new Error('denied'), { status: 403, code: 'WORKSPACE_PERMISSION_DENIED' }));
+    try {
+      const response = await POST(new Request('http://localhost/api/billing/invoices', { method: 'POST', body: JSON.stringify({ workspaceId: 'workspace_1', userId: 'user_1', amountMinor: 100, currency: 'USD', lines: [{ label: 'x' }] }) }));
+      expect(response.status).toBe(404);
+      expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('user_1', 'workspace_1', 'billing.manage');
+      expect(prismaMock.$transaction).not.toHaveBeenCalled();
+      expect(prismaMock.invoice.create).not.toHaveBeenCalled();
+      expect(prismaMock.auditLog.create).not.toHaveBeenCalled();
+    } finally { installApiAuthTestResolver(testIdentityResolver); }
+  });
+
+  it('allows a billing manager to read billing and manage invoices', async () => {
+    const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
+    const { GET: creditsGet } = await import('../../applications/web/src/app/api/billing/credits/route.js');
+    const { POST: invoicesPost } = await import('../../applications/web/src/app/api/billing/invoices/route.js');
+    installApiAuthTestResolver(() => ({ id: 'billing-manager', role: 'billing-manager', fromSession: false }));
+    prismaMock.creditLedger.findMany.mockResolvedValueOnce([]);
+    prismaMock.invoice.findMany.mockResolvedValueOnce([]);
+    prismaMock.invoice.create.mockResolvedValueOnce({ id: 'invoice_1', userId: 'billing-manager', number: 'ISS-2026-0001', amountMinor: 100, currency: 'USD', financialYear: '2026-27', sequence: 1, pdfStorageKey: null, metadata: {}, createdAt: new Date() });
+    try {
+      expect((await creditsGet(new Request('http://localhost/api/billing/credits?workspaceId=workspace_1'))).status).toBe(200);
+      const invoiceResponse = await invoicesPost(new Request('http://localhost/api/billing/invoices', { method: 'POST', body: JSON.stringify({ workspaceId: 'workspace_1', userId: 'billing-manager', amountMinor: 100, currency: 'USD', lines: [{ label: 'x' }] }) }));
+      expect(invoiceResponse.status).toBe(201);
+      expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('billing-manager', 'workspace_1', 'billing.read');
+      expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('billing-manager', 'workspace_1', 'billing.manage');
+    } finally { installApiAuthTestResolver(testIdentityResolver); }
+  });
+
   it('denies billing management independently of project editing without mutations', async () => {
     const { POST } = await import('../../applications/web/src/app/api/billing/payments/route.js');
     authzMock.requireWorkspaceCapability.mockRejectedValueOnce(Object.assign(new Error('denied'), { status: 403 }));
     const response = await POST(new Request('http://localhost/api/billing/payments', { method: 'POST', body: JSON.stringify({ workspaceId: 'workspace_1', userId: 'user_1', gateway: 'gateway', eventId: 'event', credits: 10, amountMinor: 99, currency: 'USD' }) }));
-    expect(response.status).toBe(403);
+    expect(response.status).toBe(404);
     expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('user_1', 'workspace_1', 'billing.manage');
     expect(prismaMock.$transaction).not.toHaveBeenCalled();
     expect(prismaMock.creditLedger.create).not.toHaveBeenCalled();
     expect(prismaMock.auditLog.create).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['credits GET', async () => (await import('../../applications/web/src/app/api/billing/credits/route.js')).GET(new Request('http://localhost/api/billing/credits?workspaceId=foreign'))],
+    ['invoices GET', async () => (await import('../../applications/web/src/app/api/billing/invoices/route.js')).GET(new Request('http://localhost/api/billing/invoices?workspaceId=foreign&userId=user_1'))],
+    ['invoices POST', async () => (await import('../../applications/web/src/app/api/billing/invoices/route.js')).POST(new Request('http://localhost/api/billing/invoices', { method: 'POST', body: JSON.stringify({ workspaceId: 'foreign', userId: 'user_1', amountMinor: 100, currency: 'USD', lines: [{ label: 'x' }] }) }))],
+    ['payments POST', async () => (await import('../../applications/web/src/app/api/billing/payments/route.js')).POST(new Request('http://localhost/api/billing/payments', { method: 'POST', body: JSON.stringify({ workspaceId: 'foreign', userId: 'user_1', gateway: 'g', eventId: 'e', credits: 1, amountMinor: 1, currency: 'USD' }) }))],
+  ])('returns opaque 404 for cross-workspace %s without side effects', async (_name, invoke) => {
+    const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
+    installApiAuthTestResolver(() => ({ id: 'user_1', role: 'USER', fromSession: false }));
+    authzMock.requireWorkspaceCapability.mockRejectedValueOnce(Object.assign(new Error('denied'), { status: 403, code: 'WORKSPACE_PERMISSION_DENIED' }));
+    try {
+      const response = await invoke();
+      expect(response.status).toBe(404);
+      expect(prismaMock.invoice.create).not.toHaveBeenCalled();
+      expect(prismaMock.creditLedger.create).not.toHaveBeenCalled();
+      expect(prismaMock.$transaction).not.toHaveBeenCalled();
+      expect(prismaMock.auditLog.create).not.toHaveBeenCalled();
+    } finally { installApiAuthTestResolver(testIdentityResolver); }
   });
 
   it('creates generation jobs and enqueues work', async () => {

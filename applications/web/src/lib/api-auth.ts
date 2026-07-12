@@ -1,15 +1,16 @@
 import { NextResponse } from 'next/server';
 
-import * as authPackage from '@iss/auth';
-import { getSessionUser, type ActorRole } from '@iss/auth';
+import {
+  authorizeProject,
+  getSessionUser,
+  requireWorkspaceCapability,
+  ResourceNotFoundError,
+  workspaceAuthorizer,
+  WorkspaceAuthorizationError,
+  type ActorRole,
+  type WorkspaceCapability,
+} from '@iss/auth';
 import prisma from '@iss/db';
-
-type WorkspaceCapability = 'project.read' | 'project.write' | 'asset.read' | 'asset.write' | 'billing.read' | 'billing.manage';
-const capabilityApi = authPackage as unknown as {
-  authorizeProject(userId: string, projectId: string, capability: 'project.read' | 'project.write'): Promise<{ workspaceId: string | null }>;
-  requireWorkspaceCapability(userId: string, workspaceId: string, capability: WorkspaceCapability): Promise<unknown>;
-  workspaceAuthorizer: { hasCapability(userId: string, workspaceId: string, capability: WorkspaceCapability): Promise<boolean> };
-};
 
 export type ApiUser = {
   id: string;
@@ -95,12 +96,25 @@ export async function accessibleWorkspaceIds(userId: string, capability: Workspa
     select: { workspaceId: true },
   });
   const allowed = await Promise.all(memberships.map(async ({ workspaceId }) =>
-    (await capabilityApi.workspaceAuthorizer.hasCapability(userId, workspaceId, capability)) ? workspaceId : null));
+    (await workspaceAuthorizer.hasCapability(userId, workspaceId, capability)) ? workspaceId : null));
   return allowed.filter((id): id is string => id !== null);
 }
 
-export const authorizeProjectAccess = capabilityApi.authorizeProject;
-export const requireCapability = capabilityApi.requireWorkspaceCapability;
+export const authorizeProjectAccess = authorizeProject;
+export const requireCapability = requireWorkspaceCapability;
+
+/** Hides whether a caller-selected workspace is missing, foreign, or lacks the capability. */
+export async function requireScopedCapability(userId: string, workspaceId: string, capability: WorkspaceCapability) {
+  try {
+    return await requireWorkspaceCapability(userId, workspaceId, capability);
+  } catch (error) {
+    if (error instanceof WorkspaceAuthorizationError ||
+      (typeof error === 'object' && error !== null && 'code' in error && error.code === 'WORKSPACE_PERMISSION_DENIED')) {
+      throw new ResourceNotFoundError();
+    }
+    throw error;
+  }
+}
 
 export function apiError(error: unknown, message: string): NextResponse {
   const status = typeof error === 'object' && error !== null && 'status' in error &&
@@ -109,4 +123,11 @@ export function apiError(error: unknown, message: string): NextResponse {
   if (status === 404) return NextResponse.json({ error: 'Resource not found.' }, { status });
   console.error(message);
   return NextResponse.json({ error: message }, { status: 500 });
+}
+
+export function apiScopedError(error: unknown, message: string): NextResponse {
+  if (typeof error === 'object' && error !== null && 'status' in error && error.status === 403) {
+    return NextResponse.json({ error: 'Resource not found.' }, { status: 404 });
+  }
+  return apiError(error, message);
 }

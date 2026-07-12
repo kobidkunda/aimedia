@@ -3,7 +3,7 @@ import type { CreditLedger } from '@prisma/client';
 
 import { getCreditBalance } from '@iss/billing';
 import prisma from '@iss/db';
-import { apiError, requireCapability, resolveApiUser } from '../../../../lib/api-auth';
+import { apiScopedError, requireScopedCapability, resolveApiUser } from '../../../../lib/api-auth';
 
 export async function GET(request: Request) {
   try {
@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     if (user instanceof NextResponse) return user;
     const workspaceId = new URL(request.url).searchParams.get('workspaceId')?.trim();
     if (!workspaceId) return NextResponse.json({ error: 'workspaceId is required.' }, { status: 400 });
-    await requireCapability(user.id, workspaceId, 'billing.read');
+    await requireScopedCapability(user.id, workspaceId, 'billing.read');
 
     const [balance, ledger] = await Promise.all([
       getCreditBalance(user.id),
@@ -34,6 +34,6 @@ export async function GET(request: Request) {
       })),
     });
   } catch (error) {
-    return apiError(error, 'Unable to load credits.');
+    return apiScopedError(error, 'Unable to load credits.');
   }
 }

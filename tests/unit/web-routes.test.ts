@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const prismaMock = vi.hoisted(() => ({
   job: { create: vi.fn(), findMany: vi.fn() },
@@ -15,11 +15,23 @@ const queueMock = vi.hoisted(() => ({
 
 vi.mock('@iss/db', () => ({ default: prismaMock }));
 vi.mock('@iss/queue', () => queueMock);
+vi.mock('@iss/auth', () => ({
+  getSessionUser: vi.fn(async () => null),
+  authorizeProject: vi.fn(async () => ({ id: 'project_1', workspaceId: null })),
+  requireWorkspaceCapability: vi.fn(),
+  workspaceAuthorizer: { hasCapability: vi.fn(async () => true) },
+  WorkspaceAuthorizationError: class WorkspaceAuthorizationError extends Error {},
+  ResourceNotFoundError: class ResourceNotFoundError extends Error { status = 404; },
+}));
 vi.mock('@iss/providers', () => ({
   validateProviderRequest: vi.fn((input) => ({ ...input, prompt: input.prompt.trim() })),
 }));
 
 describe('web route handlers', () => {
+  beforeAll(async () => {
+    const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
+    installApiAuthTestResolver(() => ({ id: 'demo-user', role: 'USER', fromSession: false }));
+  });
   beforeEach(() => {
     vi.clearAllMocks();
     prismaMock.job.findMany.mockReset();
