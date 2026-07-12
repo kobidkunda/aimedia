@@ -6,6 +6,8 @@ import prisma from '@iss/db';
 import type { Prisma } from '@prisma/client';
 import logger from '@iss/observability';
 import { enqueue, makeWorker, QueueName } from '@iss/queue';
+import { settlePaymentEvent } from './payment-settlement.js';
+export { settlePaymentEvent } from './payment-settlement.js';
 
 const env = loadEnv();
 
@@ -39,49 +41,21 @@ async function grantRecurringCredits(subscriptionId?: string) {
   return { granted: subscriptions.length };
 }
 
-export async function settlePaymentEvent(eventId: string) {
-  const event = await prisma.paymentWebhookEvent.findUnique({ where: { id: eventId } });
-  if (!event || event.status === 'SUCCEEDED') return { settled: false };
-  const claimed = await prisma.paymentWebhookEvent.updateMany({
-    where: { id: eventId, status: { in: ['PENDING', 'FAILED'] } },
-    data: { status: 'PROCESSING', attempts: { increment: 1 }, lastError: null },
-  });
-  if (claimed.count !== 1) return { settled: false };
-  try {
-    const payload = event.payload as unknown as { data: { userId: string; workspaceId: string | null; gatewayPaymentId: string; credits: number; amountMinor: number; currency: string } };
-    const data = payload.data;
-    await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
-      if (data.workspaceId) {
-        const membership = await tx.workspaceMember.findFirst({ where: { workspaceId: data.workspaceId, userId: data.userId, revokedAt: null } });
-        if (!membership) throw new Error('Payment workspace membership is no longer valid');
-      }
-      await tx.payment.create({ data: {
-        userId: data.userId, workspaceId: data.workspaceId, gateway: event.gateway,
-        gatewayPaymentId: data.gatewayPaymentId, amountMinor: data.amountMinor,
-        currency: data.currency, status: 'SUCCEEDED', idempotencyKey: `${event.gateway}:${event.gatewayEventId}`,
-      } });
-      const latest = await tx.creditLedger.findFirst({
-        where: { userId: data.userId, workspaceId: data.workspaceId }, orderBy: { createdAt: 'desc' },
-      });
-      await tx.creditLedger.create({ data: {
-        userId: data.userId, workspaceId: data.workspaceId, delta: data.credits,
-        balanceAfter: (latest?.balanceAfter ?? 0) + data.credits, reason: 'PURCHASE',
-        reference: `${event.gateway}:${event.gatewayEventId}`, metadata: { paymentWebhookEventId: event.id },
-      } });
-      await tx.paymentWebhookEvent.update({ where: { id: event.id }, data: { status: 'SUCCEEDED', processedAt: new Date() } });
-    });
-    return { settled: true };
-  } catch (error) {
-    await prisma.paymentWebhookEvent.update({ where: { id: event.id }, data: {
-      status: 'FAILED', lastError: error instanceof Error ? error.message.slice(0, 500) : 'settlement failed',
-    } });
-    throw error;
-  }
-}
-
 export async function recoverPendingWork() {
-  const outbox = await prisma.queueOutbox.findMany({ where: { status: 'PENDING', nextAttemptAt: { lte: new Date() } }, take: 100 });
+  const now = new Date();
+  const expiredBefore = new Date(now.getTime() - 6 * 60_000);
+  const outbox = await prisma.queueOutbox.findMany({
+    where: { OR: [
+      { status: 'PENDING', nextAttemptAt: { lte: now } },
+      { status: 'PUBLISHED', publishedAt: { lte: expiredBefore }, job: { status: 'QUEUED' } },
+    ] }, include: { job: { select: { status: true } } }, take: 100,
+  });
   for (const item of outbox) {
+    const nextPublishAttempt = item.publishAttempt + 1;
+    const leased = await prisma.queueOutbox.updateMany({ where: {
+      id: item.id, status: item.status, publishAttempt: item.publishAttempt,
+    }, data: { status: 'PUBLISHING', publishAttempt: nextPublishAttempt, attempts: { increment: 1 } } });
+    if (leased.count !== 1) continue;
     try {
       const authorized = await authorizeJob(item.actorId, item.jobId, 'project.write');
       if ((authorized.project.workspaceId ?? null) !== item.workspaceId) throw new Error('Recovery workspace authorization mismatch');
@@ -89,15 +63,36 @@ export async function recoverPendingWork() {
         actorId: item.actorId, workspaceId: item.workspaceId, resourceId: item.jobId,
         capability: 'project.write', issuedAt: Date.now(), nonce: randomUUID(), version: 1,
       }, env.AUTHORIZATION_CONTEXT_SECRET);
-      await enqueue(item.queueName as QueueName, item.jobName, { jobId: item.jobId, authorization } as never, { jobId: `outbox:${item.id}` });
-      await prisma.queueOutbox.update({ where: { id: item.id }, data: { status: 'PUBLISHED', publishedAt: new Date(), attempts: { increment: 1 }, lastError: null } });
+      await enqueue(item.queueName as QueueName, item.jobName, { jobId: item.jobId, authorization } as never, { jobId: `outbox:${item.id}:attempt:${nextPublishAttempt}` });
+      await prisma.queueOutbox.update({ where: { id: item.id }, data: { status: 'PUBLISHED', publishedAt: new Date(), lastError: null } });
     } catch (error) {
-      await prisma.queueOutbox.update({ where: { id: item.id }, data: { attempts: { increment: 1 }, lastError: error instanceof Error ? error.message.slice(0, 500) : 'recovery failed', nextAttemptAt: new Date(Date.now() + 60_000) } });
+      const permanent = typeof error === 'object' && error !== null &&
+        (('status' in error && error.status === 404) || ('code' in error && error.code === 'RESOURCE_NOT_FOUND'));
+      if (permanent) {
+        await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+          await tx.queueOutbox.updateMany({ where: { id: item.id, status: 'PUBLISHING', publishAttempt: nextPublishAttempt }, data: { status: 'DENIED', lastError: 'Current permission denied' } });
+          await tx.queueEvent.create({ data: { jobId: item.jobId, kind: 'authorization.recovery_denied', message: 'Outbox recovery permission denied', meta: {} } });
+        });
+      } else {
+        await prisma.queueOutbox.updateMany({ where: { id: item.id, status: 'PUBLISHING', publishAttempt: nextPublishAttempt }, data: { status: 'PENDING', lastError: error instanceof Error ? error.message.slice(0, 500) : 'recovery failed', nextAttemptAt: new Date(Date.now() + 60_000) } });
+      }
     }
   }
   const payments = await prisma.paymentWebhookEvent.findMany({ where: { status: { in: ['PENDING', 'FAILED'] } }, take: 100 });
   for (const payment of payments) {
-    await enqueue(QueueName.system, 'payment-settlement', { task: 'payment-settlement', referenceId: payment.id }, { jobId: `payment:${payment.id}` });
+    const nextDeliveryAttempt = payment.deliveryAttempt + 1;
+    const claimed = await prisma.paymentWebhookEvent.updateMany({
+      where: { id: payment.id, status: payment.status, deliveryAttempt: payment.deliveryAttempt },
+      data: { status: 'PENDING', deliveryAttempt: nextDeliveryAttempt },
+    });
+    if (claimed.count !== 1) continue;
+    try {
+      await enqueue(QueueName.system, 'payment-settlement', { task: 'payment-settlement', referenceId: payment.id }, {
+        jobId: `payment:${payment.id}:attempt:${nextDeliveryAttempt}`, attempts: 3, backoff: { type: 'exponential', delay: 1_000 },
+      });
+    } catch (error) {
+      await prisma.paymentWebhookEvent.updateMany({ where: { id: payment.id, deliveryAttempt: nextDeliveryAttempt }, data: { status: 'FAILED', lastError: error instanceof Error ? error.message.slice(0, 500) : 'payment recovery publication failed' } });
+    }
   }
   return { outbox: outbox.length, payments: payments.length };
 }

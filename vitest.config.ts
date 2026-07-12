@@ -22,9 +22,13 @@ export default defineConfig({
       '@iss/security': path('./packages/security/src/index.ts'),
       '@iss/shared': path('./packages/shared/src/index.ts'),
       '@iss/storage': path('./packages/storage/src/index.ts'),
+      '@iss/ui/styles': path('./tests/stubs/style.ts'),
+      '@iss/ui': path('./packages/ui/src/index.ts'),
+      'server-only': path('./tests/stubs/server-only.ts'),
     },
   },
   test: {
+    setupFiles: ['tests/setup-env.ts'],
     include: ['tests/**/*.test.ts', 'packages/**/*.test.ts'],
     environment: 'node',
   },

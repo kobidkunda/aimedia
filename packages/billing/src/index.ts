@@ -1,13 +1,40 @@
 import prisma from '@iss/db';
-import type { Prisma } from '@prisma/client';
+import type { Prisma, PrismaClient } from '@prisma/client';
 
-type LedgerReason = 'PURCHASE' | 'SPEND' | 'REFUND' | 'ADJUSTMENT' | 'EXPIRY' | 'GRANT';
-type BillingClient = typeof prisma | Prisma.TransactionClient;
+export * from './payment-webhooks.js';
 
-async function currentBalance(userId: string, client: BillingClient = prisma): Promise<number> {
+export type LedgerReason =
+  | 'PURCHASE'
+  | 'SPEND'
+  | 'REFUND'
+  | 'ADJUSTMENT'
+  | 'EXPIRY'
+  | 'GRANT'
+  | 'RESERVATION'
+  | 'RELEASE'
+  | 'PAYOUT'
+  | 'BONUS'
+  | 'TRIAL';
+
+const DEBIT_REASONS: ReadonlySet<LedgerReason> = new Set([
+  'SPEND',
+  'RESERVATION',
+  'PAYOUT',
+  'ADJUSTMENT',
+]);
+
+/**
+ * Returns the authoritative current balance by reading the latest ledger row.
+ * The ledger is the system of record; callers must always go through it.
+ */
+export async function currentBalance(
+  userId: string,
+  client: PrismaClient | Prisma.TransactionClient = prisma,
+): Promise<number> {
   const latest = await client.creditLedger.findFirst({
     where: { userId },
     orderBy: { createdAt: 'desc' },
+    select: { balanceAfter: true },
   });
 
   return latest?.balanceAfter ?? 0;
@@ -16,33 +43,47 @@ async function currentBalance(userId: string, client: BillingClient = prisma): P
 async function existingLedgerEntry(
   userId: string,
   reason: LedgerReason,
-  reference?: string,
-  client: BillingClient = prisma,
+  reference: string,
+  client: PrismaClient | Prisma.TransactionClient,
 ) {
-  if (!reference) {
-    return null;
-  }
-
   return client.creditLedger.findFirst({
     where: { userId, reason, reference },
     orderBy: { createdAt: 'desc' },
   });
 }
 
-export async function reserveSpend(userId: string, amount: number, reference?: string) {
-  if (amount <= 0) {
-    throw new Error('amount must be positive');
+function assertNonNegativeAmount(amount: number, label: string) {
+  if (!Number.isFinite(amount) || amount <= 0) {
+    throw new Error(`${label} must be a positive number`);
+  }
+}
+
+/**
+ * Records a debit (spend, reservation, payout, negative adjustment) atomically,
+ * failing when the balance would go negative. Never updates balances without a
+ * ledger row inside the same transaction.
+ */
+export async function debit(
+  userId: string,
+  amount: number,
+  reason: LedgerReason,
+  reference?: string,
+  metadata: Record<string, unknown> = {},
+) {
+  assertNonNegativeAmount(amount, reason);
+  if (!DEBIT_REASONS.has(reason)) {
+    throw new Error(`reason ${reason} is not a debit reason`);
   }
 
   return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
-    const existing = await existingLedgerEntry(userId, 'SPEND', reference, tx);
-    if (existing) {
-      return existing;
+    if (reference) {
+      const existing = await existingLedgerEntry(userId, reason, reference, tx);
+      if (existing) return existing;
     }
 
     const balance = await currentBalance(userId, tx);
     if (balance < amount) {
-      throw new Error('insufficient credits');
+      throw Object.assign(new Error('insufficient credits'), { code: 'INSUFFICIENT_CREDITS' });
     }
 
     return tx.creditLedger.create({
@@ -50,22 +91,34 @@ export async function reserveSpend(userId: string, amount: number, reference?: s
         userId,
         delta: -amount,
         balanceAfter: balance - amount,
-        reason: 'SPEND',
+        reason,
         reference: reference ?? null,
+        metadata: metadata as Prisma.InputJsonValue,
       },
     });
   });
 }
 
-export async function refundSpend(userId: string, amount: number, reference?: string) {
-  if (amount <= 0) {
-    throw new Error('amount must be positive');
+/**
+ * Records a credit (purchase, refund, grant, bonus, trial, positive adjustment)
+ * atomically, idempotent on the reference when provided.
+ */
+export async function credit(
+  userId: string,
+  amount: number,
+  reason: LedgerReason,
+  reference?: string,
+  metadata: Record<string, unknown> = {},
+) {
+  assertNonNegativeAmount(amount, reason);
+  if (DEBIT_REASONS.has(reason)) {
+    throw new Error(`reason ${reason} must be recorded via debit()`);
   }
 
   return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
-    const existing = await existingLedgerEntry(userId, 'REFUND', reference, tx);
-    if (existing) {
-      return existing;
+    if (reference) {
+      const existing = await existingLedgerEntry(userId, reason, reference, tx);
+      if (existing) return existing;
     }
 
     const balance = await currentBalance(userId, tx);
@@ -75,13 +128,39 @@ export async function refundSpend(userId: string, amount: number, reference?: st
         userId,
         delta: amount,
         balanceAfter: balance + amount,
-        reason: 'REFUND',
+        reason,
         reference: reference ?? null,
+        metadata: metadata as Prisma.InputJsonValue,
       },
     });
   });
 }
 
+export async function reserveSpend(userId: string, amount: number, reference: string) {
+  return debit(userId, amount, 'RESERVATION', reference, { kind: 'generation_reserve' });
+}
+
+export async function releaseReservation(userId: string, amount: number, reference: string) {
+  return credit(userId, amount, 'RELEASE', reference, { kind: 'generation_release' });
+}
+
+export async function settleReservation(userId: string, amount: number, reference: string) {
+  return debit(userId, amount, 'SPEND', reference, { kind: 'generation_settle' });
+}
+
+export async function refundSpend(userId: string, amount: number, reference?: string) {
+  return credit(userId, amount, 'REFUND', reference);
+}
+
 export async function getCreditBalance(userId: string): Promise<number> {
   return currentBalance(userId);
+}
+
+/**
+ * Returns true when the user has at least `amount` credits available,
+ * accounting for the optional grace limit from configuration.
+ */
+export async function hasBalance(userId: string, amount: number, graceLimit = 0): Promise<boolean> {
+  const balance = await currentBalance(userId);
+  return balance + graceLimit >= amount;
 }

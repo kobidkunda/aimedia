@@ -9,6 +9,10 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@iss/providers": "file:../providers"
+    "@iss/providers": "workspace:*",
+    "@iss/db": "workspace:*",
+    "@iss/billing": "workspace:*",
+    "@iss/shared": "workspace:*",
+    "@iss/observability": "workspace:*"
   }
 }

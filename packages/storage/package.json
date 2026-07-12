@@ -1,1 +1,14 @@
-{"name":"@iss/storage","private":true,"type":"module","main":"dist/index.js","scripts":{"build":"tsc","typecheck":"tsc --noEmit","lint":"tsc --noEmit"}}
+{
+  "name": "@iss/storage",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@iss/config": "workspace:*"
+  }
+}

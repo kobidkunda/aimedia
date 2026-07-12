@@ -9,6 +9,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@iss/billing": "file:../billing"
+    "@iss/billing": "workspace:*",
+    "@iss/db": "workspace:*"
   }
 }

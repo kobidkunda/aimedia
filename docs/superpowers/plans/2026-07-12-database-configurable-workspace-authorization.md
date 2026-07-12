@@ -577,11 +577,11 @@ git commit -m "Add audited workspace permission administration"
 - Consumes: all Tasks 1–6.
 - Produces: reviewable Stage 3 authorization evidence; does not close authentication/privacy gates.
 
-- [ ] **Step 1: Run the clean authorization database drill**
+- [x] **Step 1: Run the clean authorization database drill**
 
 Create a disposable PostgreSQL database owned by the migration role, deploy all migrations, seed twice, run `stage3-authorization.test.ts` against it, verify the six role mappings and authorization versions, then drop it. Capture only database name, migration count, role count, and pass/fail; never credentials.
 
-- [ ] **Step 2: Run complete repository gates**
+- [x] **Step 2: Run complete repository gates**
 
 ```bash
 corepack pnpm lint
@@ -596,11 +596,11 @@ Expected: every command exits 0. Record exact test-file/test counts.
 
 The reviewer must inspect capability semantics, all route/worker call sites, cross-tenant behavior, identity provenance, cache staleness/versioning, transaction/audit behavior, and tests. Resolve every Critical/High finding and repeat the relevant gates until approved.
 
-- [ ] **Step 4: Update evidence conservatively**
+- [x] **Step 4: Update evidence conservatively**
 
 Map each authorization requirement to exact tests/files/commits. Check only B.4, authorization entries in C/D, and reviewer/gate items actually proven by the final evidence. Leave B.3 authentication and B.5 privacy unchecked.
 
-- [ ] **Step 5: Commit evidence**
+- [x] **Step 5: Commit evidence**
 
 ```bash
 git add docs/operations/stage-3-requirement-test-matrix.md docs/operations/stage-3-review.md docs/plan/plan_execution/stage-03/todos3.md

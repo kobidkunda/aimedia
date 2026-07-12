@@ -19,7 +19,17 @@
     "@iss/providers": "file:../../packages/providers",
     "@iss/billing": "file:../../packages/billing",
     "@iss/security": "file:../../packages/security",
-    "@iss/config": "file:../../packages/config",
-    "@iss/auth": "workspace:*"
+    "@iss/config": "file:../../packages/config"
+    ,
+    "@iss/auth": "workspace:*",
+    "@iss/credits": "file:../../packages/credits",
+    "@iss/invoices": "file:../../packages/invoices",
+    "@iss/storage": "file:../../packages/storage",
+    "@iss/observability": "file:../../packages/observability",
+    "@iss/ai-gateway": "file:../../packages/ai-gateway",
+    "@iss/media": "file:../../packages/media",
+    "@iss/shared": "file:../../packages/shared",
+    "@iss/contracts": "file:../../packages/contracts",
+    "@iss/ui": "file:../../packages/ui"
   }
 }

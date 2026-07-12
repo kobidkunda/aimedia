@@ -12,23 +12,6 @@
     "resolveJsonModule": true,
     "declaration": true,
     "sourceMap": true,
-    "baseUrl": ".",
-    "paths": {
-      "@iss/ai-gateway": ["packages/ai-gateway/src/index.ts"],
-      "@iss/auth": ["packages/auth/src/index.ts"],
-      "@iss/billing": ["packages/billing/src/index.ts"],
-      "@iss/config": ["packages/config/src/index.ts"],
-      "@iss/contracts": ["packages/contracts/src/index.ts"],
-      "@iss/credits": ["packages/credits/src/index.ts"],
-      "@iss/db": ["packages/db/src/index.ts"],
-      "@iss/invoices": ["packages/invoices/src/index.ts"],
-      "@iss/media": ["packages/media/src/index.ts"],
-      "@iss/observability": ["packages/observability/src/index.ts"],
-      "@iss/providers": ["packages/providers/src/index.ts"],
-      "@iss/queue": ["packages/queue/src/index.ts"],
-      "@iss/security": ["packages/security/src/index.ts"],
-      "@iss/shared": ["packages/shared/src/index.ts"],
-      "@iss/storage": ["packages/storage/src/index.ts"]
-    }
+    "baseUrl": "."
   }
 }

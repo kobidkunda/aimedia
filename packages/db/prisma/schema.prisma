@@ -492,23 +492,36 @@ model Job {
 }
 
 model QueueOutbox {
-  id            String    @id @default(cuid())
-  jobId         String    @unique
-  queueName     String
-  jobName       String
-  actorId       String
-  workspaceId   String?
-  capability    String
-  status        String    @default("PENDING")
-  attempts      Int       @default(0)
-  lastError     String?
-  publishedAt   DateTime?
-  nextAttemptAt DateTime  @default(now())
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  job           Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  id              String                @id @default(cuid())
+  jobId           String                @unique
+  queueName       String
+  jobName         String
+  actorId         String
+  workspaceId     String?
+  capability      String
+  status          String                @default("PENDING")
+  attempts        Int                   @default(0)
+  publishAttempt  Int                   @default(0)
+  lastError       String?
+  publishedAt     DateTime?
+  nextAttemptAt   DateTime              @default(now())
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+  job             Job                   @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  transportEvents QueueTransportEvent[]
 
   @@index([status, nextAttemptAt])
+}
+
+model QueueTransportEvent {
+  id        String      @id @default(cuid())
+  outboxId  String
+  kind      String
+  message   String
+  createdAt DateTime    @default(now())
+  outbox    QueueOutbox @relation(fields: [outboxId], references: [id], onDelete: Cascade)
+
+  @@index([outboxId, createdAt])
 }
 
 model QueueAuthorizationNonce {
@@ -522,18 +535,19 @@ model QueueAuthorizationNonce {
 }
 
 model PaymentWebhookEvent {
-  id             String    @id @default(cuid())
-  gateway        String
-  gatewayEventId String
-  eventType      String
-  payload        Json
-  signatureHash  String
-  status         String    @default("PENDING")
-  attempts       Int       @default(0)
-  lastError      String?
-  processedAt    DateTime?
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  id              String    @id @default(cuid())
+  gateway         String
+  gatewayEventId  String
+  eventType       String
+  payload         Json
+  signatureHash   String
+  status          String    @default("PENDING")
+  attempts        Int       @default(0)
+  deliveryAttempt Int       @default(0)
+  lastError       String?
+  processedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
   @@unique([gateway, gatewayEventId])
   @@index([status, createdAt])

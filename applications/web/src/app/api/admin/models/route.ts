@@ -108,8 +108,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Model margin is below the configured floor.' }, { status: 409 });
     }
 
-    const model = await prisma.providerModel.create({
-      data: {
+    const model = await prisma.$transaction(async (tx) => {
+      const created = await tx.providerModel.create({ data: {
         providerId,
         name,
         capability,
@@ -123,17 +123,17 @@ export async function POST(request: Request) {
           grossMarginMinor: grossMargin,
           marginOverride,
         },
-      },
-    });
-
-    await prisma.auditLog.create({
+      } });
+      await tx.auditLog.create({
       data: {
         actorId: actorIdFrom(admin, actorId),
         action: 'model.create',
         entityType: 'ProviderModel',
-        entityId: model.id,
+        entityId: created.id,
         metadata: { providerId, name, capability, creditCost, grossMarginMinor: grossMargin, marginOverride },
       },
+    });
+      return created;
     });
 
     return NextResponse.json({ model: serializeModel(model) }, { status: 201 });

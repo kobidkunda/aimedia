@@ -158,7 +158,7 @@ export async function POST(request: Request) {
       nonce: randomUUID(), version: 1,
     }, process.env.AUTHORIZATION_CONTEXT_SECRET ?? '');
     try {
-      await enqueue(QueueName.generation, 'generate', { jobId: job.id, authorization }, { jobId: `outbox:${outbox.id}` });
+      await enqueue(QueueName.generation, 'generate', { jobId: job.id, authorization }, { jobId: `outbox:${outbox.id}:attempt:0` });
       await prisma.queueOutbox.update({ where: { id: outbox.id }, data: {
         status: 'PUBLISHED', publishedAt: new Date(), attempts: { increment: 1 }, lastError: null,
       } });

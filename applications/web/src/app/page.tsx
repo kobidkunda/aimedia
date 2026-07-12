@@ -29,7 +29,7 @@ const providers = [
 
 const auditEvents = [
   'admin@example.com granted 100 credits to user_1882',
-  'provider mock-video failover check passed',
+  'provider video failover check passed',
   'job_2098 refund approved after provider timeout',
 ];
 
@@ -42,7 +42,7 @@ export default function HomePage() {
           <h1 id="page-title">Media generation workspace with user and admin operations.</h1>
           <p className="hero-copy">
             A functional Next.js surface for the pages documented in docs/pages/userpages.md and
-            docs/pages/adminpages.md, backed by local mock API routes for health, jobs, credits,
+            docs/pages/adminpages.md, backed by local API routes for health, jobs, credits,
             and providers.
           </p>
           <div className="hero-actions" aria-label="Primary workflows">

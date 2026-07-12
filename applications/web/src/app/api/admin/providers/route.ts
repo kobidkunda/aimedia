@@ -66,8 +66,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'actorId, name, and valid kind are required.' }, { status: 400 });
     }
 
-    const provider = await prisma.provider.create({
-      data: {
+    const provider = await prisma.$transaction(async (tx) => {
+      const created = await tx.provider.create({ data: {
         name,
         kind: kind as never,
         enabled: false,
@@ -75,17 +75,17 @@ export async function POST(request: Request) {
         encryptedApiKey: apiKey ? encryptSecret(apiKey, providerKey()) : null,
         timeoutMs: Number.isInteger(body.timeoutMs) ? Number(body.timeoutMs) : 30_000,
         maxRetries: Number.isInteger(body.maxRetries) ? Number(body.maxRetries) : 3,
-      },
-    });
-
-    await prisma.auditLog.create({
+      } });
+      await tx.auditLog.create({
       data: {
         actorId: actorIdFrom(admin, actorId),
         action: 'provider.create',
         entityType: 'Provider',
-        entityId: provider.id,
+        entityId: created.id,
         metadata: { name, kind, baseUrl, hasCredential: Boolean(apiKey) },
       },
+    });
+      return created;
     });
 
     return NextResponse.json({ provider: serializeProvider(provider) }, { status: 201 });

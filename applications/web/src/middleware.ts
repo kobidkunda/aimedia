@@ -1,0 +1,52 @@
+import { NextResponse, type NextRequest } from 'next/server';
+
+const protectedPrefixes = ['/dashboard', '/create', '/projects', '/assets', '/templates', '/brand-kits', '/tools', '/billing', '/settings', '/help', '/admin'];
+const publicAuthPages = ['/login', '/signup', '/forgot-password', '/reset-password', '/verification'];
+
+function hasSessionCookie(request: NextRequest | Request): boolean {
+  const cookieHeader = request.headers.get('cookie') ?? '';
+  return /\b(iss\.session_token|iss\.session-token|better-auth\.session_token|better-auth\.session-token)=/.test(cookieHeader);
+}
+
+function isProtected(pathname: string): boolean {
+  return protectedPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
+
+export function middleware(request: NextRequest) {
+  const url = new URL(request.url);
+  const signedIn = hasSessionCookie(request);
+
+  if (isProtected(url.pathname) && !signedIn) {
+    const login = new URL('/login', url.origin);
+    login.searchParams.set('returnTo', `${url.pathname}${url.search}`);
+    return NextResponse.redirect(login);
+  }
+
+  if (signedIn && publicAuthPages.includes(url.pathname)) {
+    const returnTo = url.searchParams.get('returnTo');
+    return NextResponse.redirect(new URL(returnTo && returnTo.startsWith('/') ? returnTo : '/dashboard', url.origin));
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: [
+    '/dashboard/:path*',
+    '/create/:path*',
+    '/projects/:path*',
+    '/assets/:path*',
+    '/templates/:path*',
+    '/brand-kits/:path*',
+    '/tools/:path*',
+    '/billing/:path*',
+    '/settings/:path*',
+    '/help/:path*',
+    '/admin/:path*',
+    '/login',
+    '/signup',
+    '/forgot-password',
+    '/reset-password',
+    '/verification',
+  ],
+};

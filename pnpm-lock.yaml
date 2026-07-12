@@ -93,27 +93,54 @@ importers:
 
   applications/web:
     dependencies:
+      '@iss/ai-gateway':
+        specifier: file:../../packages/ai-gateway
+        version: file:packages/ai-gateway
       '@iss/auth':
         specifier: workspace:*
         version: link:../../packages/auth
       '@iss/billing':
         specifier: file:../../packages/billing
-        version: link:../../packages/billing
+        version: file:packages/billing
       '@iss/config':
         specifier: file:../../packages/config
         version: link:../../packages/config
+      '@iss/contracts':
+        specifier: file:../../packages/contracts
+        version: link:../../packages/contracts
+      '@iss/credits':
+        specifier: file:../../packages/credits
+        version: file:packages/credits
       '@iss/db':
         specifier: file:../../packages/db
         version: link:../../packages/db
+      '@iss/invoices':
+        specifier: file:../../packages/invoices
+        version: link:../../packages/invoices
+      '@iss/media':
+        specifier: file:../../packages/media
+        version: link:../../packages/media
+      '@iss/observability':
+        specifier: file:../../packages/observability
+        version: link:../../packages/observability
       '@iss/providers':
         specifier: file:../../packages/providers
-        version: link:../../packages/providers
+        version: file:packages/providers
       '@iss/queue':
         specifier: file:../../packages/queue
         version: link:../../packages/queue
       '@iss/security':
         specifier: file:../../packages/security
         version: link:../../packages/security
+      '@iss/shared':
+        specifier: file:../../packages/shared
+        version: link:../../packages/shared
+      '@iss/storage':
+        specifier: file:../../packages/storage
+        version: file:packages/storage
+      '@iss/ui':
+        specifier: file:../../packages/ui
+        version: link:../../packages/ui
       next:
         specifier: ^15.1.0
         version: 15.5.20(@babel/core@7.29.7)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -134,7 +161,7 @@ importers:
         version: link:../../packages/auth
       '@iss/billing':
         specifier: file:../../packages/billing
-        version: link:../../packages/billing
+        version: file:packages/billing
       '@iss/config':
         specifier: file:../../packages/config
         version: link:../../packages/config
@@ -158,7 +185,7 @@ importers:
         version: link:../../packages/auth
       '@iss/billing':
         specifier: file:../../packages/billing
-        version: link:../../packages/billing
+        version: file:packages/billing
       '@iss/config':
         specifier: file:../../packages/config
         version: link:../../packages/config
@@ -180,9 +207,12 @@ importers:
 
   applications/worker-system:
     dependencies:
+      '@iss/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
       '@iss/billing':
         specifier: file:../../packages/billing
-        version: link:../../packages/billing
+        version: file:packages/billing
       '@iss/config':
         specifier: file:../../packages/config
         version: link:../../packages/config
@@ -195,12 +225,27 @@ importers:
       '@iss/queue':
         specifier: file:../../packages/queue
         version: link:../../packages/queue
+      '@prisma/client':
+        specifier: ^6.1.0
+        version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
 
   packages/ai-gateway:
     dependencies:
+      '@iss/billing':
+        specifier: workspace:*
+        version: link:../billing
+      '@iss/db':
+        specifier: workspace:*
+        version: link:../db
+      '@iss/observability':
+        specifier: workspace:*
+        version: link:../observability
       '@iss/providers':
-        specifier: file:../providers
+        specifier: workspace:*
         version: link:../providers
+      '@iss/shared':
+        specifier: workspace:*
+        version: link:../shared
 
   packages/auth:
     dependencies:
@@ -214,7 +259,11 @@ importers:
         specifier: ^5.4.1
         version: 5.11.1
 
-  packages/billing: {}
+  packages/billing:
+    dependencies:
+      '@iss/db':
+        specifier: workspace:*
+        version: link:../db
 
   packages/config: {}
 
@@ -223,8 +272,11 @@ importers:
   packages/credits:
     dependencies:
       '@iss/billing':
-        specifier: file:../billing
+        specifier: workspace:*
         version: link:../billing
+      '@iss/db':
+        specifier: workspace:*
+        version: link:../db
 
   packages/db: {}
 
@@ -234,7 +286,14 @@ importers:
 
   packages/observability: {}
 
-  packages/providers: {}
+  packages/providers:
+    dependencies:
+      '@iss/security':
+        specifier: workspace:*
+        version: link:../security
+      '@iss/shared':
+        specifier: workspace:*
+        version: link:../shared
 
   packages/queue: {}
 
@@ -242,7 +301,30 @@ importers:
 
   packages/shared: {}
 
-  packages/storage: {}
+  packages/storage:
+    dependencies:
+      '@iss/config':
+        specifier: workspace:*
+        version: link:../config
+
+  packages/ui:
+    dependencies:
+      react:
+        specifier: ^19.0.0
+        version: 19.2.7
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.2.7(react@19.2.7)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.17
+        version: 19.2.17
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.2.3(@types/react@19.2.17)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
 
 packages:
 
@@ -1147,6 +1229,21 @@ packages:
 
   '@ioredis/commands@1.5.1':
     resolution: {integrity: sha512-JH8ZL/ywcJyR9MmJ5BNqZllXNZQqQbnVZOqpPQqE1vHiFgAw4NHbvE0FOduNU8IX9babitBT46571OnPTT0Zcw==}
+
+  '@iss/ai-gateway@file:packages/ai-gateway':
+    resolution: {directory: packages/ai-gateway, type: directory}
+
+  '@iss/billing@file:packages/billing':
+    resolution: {directory: packages/billing, type: directory}
+
+  '@iss/credits@file:packages/credits':
+    resolution: {directory: packages/credits, type: directory}
+
+  '@iss/providers@file:packages/providers':
+    resolution: {directory: packages/providers, type: directory}
+
+  '@iss/storage@file:packages/storage':
+    resolution: {directory: packages/storage, type: directory}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -4077,6 +4174,32 @@ snapshots:
   '@ioredis/commands@1.10.0': {}
 
   '@ioredis/commands@1.5.1': {}
+
+  '@iss/ai-gateway@file:packages/ai-gateway':
+    dependencies:
+      '@iss/billing': link:packages/billing
+      '@iss/db': link:packages/db
+      '@iss/observability': link:packages/observability
+      '@iss/providers': link:packages/providers
+      '@iss/shared': link:packages/shared
+
+  '@iss/billing@file:packages/billing':
+    dependencies:
+      '@iss/db': link:packages/db
+
+  '@iss/credits@file:packages/credits':
+    dependencies:
+      '@iss/billing': link:packages/billing
+      '@iss/db': link:packages/db
+
+  '@iss/providers@file:packages/providers':
+    dependencies:
+      '@iss/security': link:packages/security
+      '@iss/shared': link:packages/shared
+
+  '@iss/storage@file:packages/storage':
+    dependencies:
+      '@iss/config': link:packages/config
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

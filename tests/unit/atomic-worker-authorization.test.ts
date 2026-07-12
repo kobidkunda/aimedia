@@ -14,6 +14,8 @@ const prisma = vi.hoisted(() => ({
   }) },
   queueEvent: { create: vi.fn(async () => { if (state.eventFailure) throw new Error('audit unavailable'); state.events++; return {}; }) },
   queueAuthorizationNonce: { create: vi.fn(async () => ({})) },
+  queueOutbox: { findFirst: vi.fn(async () => ({ id: 'outbox-1' })), update: vi.fn(async () => ({})) },
+  queueTransportEvent: { create: vi.fn(async () => ({})) },
 }));
 
 vi.mock('@iss/db', () => ({ default: prisma }));
@@ -41,5 +43,13 @@ describe('atomic worker authorization', () => {
     state.status = 'QUEUED'; state.claimCount = 0;
     await expect(authorizeAndClaimQueuedJob({ jobId: 'job', authorization: signed() })).resolves.toBe(false);
     expect(state.status).toBe('QUEUED');
+  });
+
+  it('audits forged transport against a trusted outbox without mutating the job', async () => {
+    const forged = { ...signed(), signature: '0'.repeat(64) };
+    await expect(authorizeAndClaimQueuedJob({ jobId: 'job', authorization: forged, queuedJobId: 'outbox:outbox-1:attempt:0' })).rejects.toThrow(/signature/i);
+    expect(prisma.queueTransportEvent.create).toHaveBeenCalledWith({ data: expect.objectContaining({ outboxId: 'outbox-1', kind: 'authorization.transport_denied' }) });
+    expect(prisma.queueOutbox.update).toHaveBeenCalledWith({ where: { id: 'outbox-1' }, data: expect.objectContaining({ status: 'PENDING' }) });
+    expect(prisma.job.updateMany).not.toHaveBeenCalled();
   });
 });
