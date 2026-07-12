@@ -3,8 +3,8 @@ module.exports = {
     {
       name: 'no-app-to-app-imports',
       severity: 'error',
-      from: { path: '^applications/[^/]+/src', pathNot: '^applications/web/src' },
-      to: { path: '^applications/[^/]+/src' },
+      from: { path: '^applications/([^/]+)/src', pathNot: '^applications/web/src' },
+      to: { path: '^applications/([^/]+)/src', pathNot: '^applications/$1/' },
     },
     {
       name: 'no-package-to-app-imports',
@@ -15,8 +15,8 @@ module.exports = {
     {
       name: 'no-cross-package-source-imports',
       severity: 'error',
-      from: { path: '^packages/[^/]+/src' },
-      to: { path: '^packages/[^/]+/src', pathNot: '^packages/([^/]+)/src' },
+      from: { path: '^packages/([^/]+)/src' },
+      to: { path: '^packages/[^/]+/src', pathNot: '^packages/$1/' },
     },
     {
       name: 'no-app-relative-package-source-imports',

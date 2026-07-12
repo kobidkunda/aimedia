@@ -59,7 +59,7 @@ const testIdentityResolver = (request: Request, body?: Record<string, unknown> |
 vi.mock('@iss/db', () => ({ default: prismaMock }));
 vi.mock('@iss/queue', () => queueMock);
 vi.mock('@iss/providers', () => providersMock);
-vi.mock('@iss/billing', () => billingMock);
+vi.mock('@iss/billing', async (importOriginal) => ({ ...(await importOriginal<typeof import('@iss/billing')>()), ...billingMock }));
 vi.mock('@iss/auth', async (importOriginal) => ({ ...(await importOriginal<typeof import('@iss/auth')>()), ...authzMock }));
 vi.mock('@iss/auth/dist/resource-authorization.js', () => authzMock);
 vi.mock('@iss/auth/dist/workspace-authorization.js', () => authzMock);
@@ -141,7 +141,7 @@ describe('api routes', () => {
         authorization: expect.objectContaining({ context: expect.objectContaining({
           actorId: 'session-user', workspaceId: 'workspace-1', resourceId: 'job-1', capability: 'project.write', version: 1,
         }), signature: expect.any(String) }),
-      }, { jobId: 'outbox:outbox-1' });
+      }, { jobId: 'outbox:outbox-1:attempt:0' });
     } finally { installApiAuthTestResolver(testIdentityResolver); }
   });
 
@@ -331,7 +331,7 @@ describe('api routes', () => {
     expect(queueMock.enqueue).toHaveBeenCalledWith('generation', 'generate', {
       jobId: 'job_1',
       authorization: expect.objectContaining({ context: expect.objectContaining({ actorId: 'user_1', workspaceId: null, resourceId: 'job_1', capability: 'project.write' }), signature: expect.any(String) }),
-    }, { jobId: 'outbox:outbox-1' });
+    }, { jobId: 'outbox:outbox-1:attempt:0' });
   });
 
   it('ignores client-provided generation cost and charges configured model credits', async () => {
@@ -632,6 +632,19 @@ describe('api routes', () => {
     });
   });
 
+  it.each([
+    ['provider', async () => (await import('../../applications/web/src/app/api/admin/providers/route.js')).POST(new Request('http://localhost/api/admin/providers', { method: 'POST', body: JSON.stringify({ name: 'Rollback Provider', kind: 'IMAGE' }) }))],
+    ['model', async () => (await import('../../applications/web/src/app/api/admin/models/route.js')).POST(new Request('http://localhost/api/admin/models', { method: 'POST', body: JSON.stringify({ providerId: 'provider_1', name: 'rollback-model', capability: 'image', creditCost: 10, providerCostMinor: 2, infraCostMinor: 1, creditValueMinor: 1, minimumMarginMinor: 1 }) }))],
+  ])('rolls back %s creation when its audit insert fails', async (kind, invoke) => {
+    const created = { id: `${kind}_rollback`, name: 'rollback', kind: 'IMAGE', providerId: 'provider_1', capability: 'image', creditCost: 10, enabled: false, baseUrl: null, encryptedApiKey: null, config: {}, createdAt: new Date(), updatedAt: new Date() };
+    if (kind === 'provider') prismaMock.provider.create.mockResolvedValueOnce(created);
+    else prismaMock.providerModel.create.mockResolvedValueOnce(created);
+    prismaMock.auditLog.create.mockRejectedValueOnce(new Error('audit unavailable'));
+    const response = await invoke();
+    expect(response.status).toBe(500);
+    expect(prismaMock.$transaction).toHaveBeenCalled();
+  });
+
   it('blocks provider model activation when gross margin is below floor', async () => {
     const { POST } = await import('../../applications/web/src/app/api/admin/models/route.js');
 
@@ -746,15 +759,21 @@ describe('api routes', () => {
   it('durably accepts a valid signed payment webhook and rejects replay', async () => {
     const { POST } = await import('../../applications/web/src/app/api/billing/payments/route.js');
 
-    process.env.STRIPE_WEBHOOK_SECRET = 'test-stripe-webhook-secret';
-    const raw = JSON.stringify({ id: 'event_1', type: 'payment.succeeded', data: { userId: 'user_1', workspaceId: 'workspace_1', gatewayPaymentId: 'pay_1', credits: 100, amountMinor: 999, currency: 'USD' } });
-    const signature = createHmac('sha256', process.env.STRIPE_WEBHOOK_SECRET).update(raw).digest('hex');
+    process.env.PAYMENT_GATEWAY = 'stripe';
+    process.env.STRIPE_WEBHOOK_SECRET = 'test-stripe-webhook-secret-at-least-32-bytes';
+    const raw = JSON.stringify({
+      id: 'event_1',
+      type: 'payment_intent.succeeded',
+      data: { object: { id: 'pay_1', amount_received: 999, currency: 'usd', metadata: { userId: 'user_1', workspaceId: 'workspace_1', credits: '100' } } },
+    });
+    const now = Math.floor(Date.now() / 1000);
+    const signature = createHmac('sha256', process.env.STRIPE_WEBHOOK_SECRET).update(`${now}.${raw}`).digest('hex');
     prismaMock.paymentWebhookEvent.create.mockResolvedValueOnce({ id: 'webhook_1' });
 
     const request = () =>
       new Request('http://localhost/api/billing/payments', {
         method: 'POST',
-        headers: { 'x-payment-gateway': 'stripe', 'x-payment-signature': signature }, body: raw,
+        headers: { 'stripe-signature': `t=${now},v1=${signature}` }, body: raw,
       }) as never;
 
     const first = await POST(request());
