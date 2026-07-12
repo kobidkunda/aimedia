@@ -1,29 +1,22 @@
 import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
 import type { CreditLedger } from '@prisma/client';
 
 import { getCreditBalance } from '@iss/billing';
 import prisma from '@iss/db';
+import { apiError, requireCapability, resolveApiUser } from '../../../../lib/api-auth';
 
-function getUserId(request: Request | NextRequest): string | undefined {
-  const url = 'nextUrl' in request && request.nextUrl ? request.nextUrl : new URL(request.url);
-  const userId = url.searchParams.get('userId')?.trim();
-
-  return userId || undefined;
-}
-
-export async function GET(request: Request | NextRequest) {
+export async function GET(request: Request) {
   try {
-    const userId = getUserId(request);
-
-    if (!userId) {
-      return NextResponse.json({ error: 'userId is required.' }, { status: 400 });
-    }
+    const user = await resolveApiUser(request);
+    if (user instanceof NextResponse) return user;
+    const workspaceId = new URL(request.url).searchParams.get('workspaceId')?.trim();
+    if (!workspaceId) return NextResponse.json({ error: 'workspaceId is required.' }, { status: 400 });
+    await requireCapability(user.id, workspaceId, 'billing.read');
 
     const [balance, ledger] = await Promise.all([
-      getCreditBalance(userId),
+      getCreditBalance(user.id),
       prisma.creditLedger.findMany({
-        where: { userId },
+        where: { userId: user.id },
         orderBy: { createdAt: 'desc' },
         take: 50,
       }),
@@ -41,7 +34,6 @@ export async function GET(request: Request | NextRequest) {
       })),
     });
   } catch (error) {
-    console.error('credits_load_failed', { error });
-    return NextResponse.json({ error: 'Unable to load credits.' }, { status: 500 });
+    return apiError(error, 'Unable to load credits.');
   }
 }

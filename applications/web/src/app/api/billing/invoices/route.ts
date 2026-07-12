@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { Prisma } from '@prisma/client';
 
 import prisma from '@iss/db';
+import { apiError, requireCapability, resolveApiUser } from '../../../../lib/api-auth';
 
 const INVOICE_PREFIX = 'ISS';
 
@@ -17,11 +18,19 @@ function invoiceYear(now = new Date()): number {
   return now.getUTCFullYear();
 }
 
-function nextInvoiceNumber(latestNumber: string | undefined, year = invoiceYear()): string {
-  const latestSequence = latestNumber?.match(/(\d+)$/)?.[1];
-  const next = latestSequence ? Number(latestSequence) + 1 : 1;
+function financialYear(now = new Date()): string {
+  const year = now.getUTCFullYear();
+  const startsInCurrentYear = now.getUTCMonth() >= 3;
+  const start = startsInCurrentYear ? year : year - 1;
+  const end = String((start + 1) % 100).padStart(2, '0');
+  return `${start}-${end}`;
+}
 
-  return `${INVOICE_PREFIX}-${year}-${String(next).padStart(4, '0')}`;
+function nextInvoiceNumber(latestNumber: string | undefined, year = invoiceYear()): { number: string; sequence: number } {
+  const latestSequence = latestNumber?.match(/(\d+)$/)?.[1];
+  const sequence = latestSequence ? Number(latestSequence) + 1 : 1;
+
+  return { number: `${INVOICE_PREFIX}-${year}-${String(sequence).padStart(4, '0')}`, sequence };
 }
 
 function serializeInvoice(invoice: {
@@ -30,6 +39,8 @@ function serializeInvoice(invoice: {
   number: string;
   amountMinor: number;
   currency: string;
+  financialYear: string;
+  sequence: number;
   pdfStorageKey: string | null;
   metadata: unknown;
   createdAt: Date;
@@ -40,6 +51,8 @@ function serializeInvoice(invoice: {
     number: invoice.number,
     amountMinor: invoice.amountMinor,
     currency: invoice.currency,
+    financialYear: invoice.financialYear,
+    sequence: invoice.sequence,
     pdfStorageKey: invoice.pdfStorageKey,
     metadata: invoice.metadata,
     createdAt: invoice.createdAt.toISOString(),
@@ -49,7 +62,12 @@ function serializeInvoice(invoice: {
 export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
-    const userId = requiredString(url.searchParams.get('userId'));
+    const user = await resolveApiUser(request);
+    if (user instanceof NextResponse) return user;
+    const workspaceId = requiredString(url.searchParams.get('workspaceId'));
+    const userId = requiredString(url.searchParams.get('userId')) ?? user.id;
+    if (!workspaceId) return NextResponse.json({ error: 'workspaceId is required.' }, { status: 400 });
+    await requireCapability(user.id, workspaceId, 'billing.read');
 
     const invoices = await prisma.invoice.findMany({
       ...(userId ? { where: { userId } } : {}),
@@ -59,35 +77,44 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ invoices: invoices.map(serializeInvoice) });
   } catch (error) {
-    console.error('invoices_load_failed', { error });
-    return NextResponse.json({ error: 'Unable to load invoices.' }, { status: 500 });
+    return apiError(error, 'Unable to load invoices.');
   }
 }
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
+    const user = await resolveApiUser(request, body);
+    if (user instanceof NextResponse) return user;
     const userId = requiredString(body.userId);
+    const workspaceId = requiredString(body.workspaceId);
     const amountMinor = requiredPositiveInt(body.amountMinor);
     const currency = requiredString(body.currency)?.toUpperCase();
     const lines = Array.isArray(body.lines) ? body.lines : [];
 
-    if (!userId || !amountMinor || !currency || lines.length === 0) {
-      return NextResponse.json({ error: 'userId, amountMinor, currency, and lines are required.' }, { status: 400 });
+    if (!workspaceId || !userId || !amountMinor || !currency || lines.length === 0) {
+      return NextResponse.json({ error: 'workspaceId, userId, amountMinor, currency, and lines are required.' }, { status: 400 });
     }
+    await requireCapability(user.id, workspaceId, 'billing.manage');
 
     const invoice = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      const year = invoiceYear();
+      const fy = financialYear();
       const latest = await tx.invoice.findMany({
-        where: { number: { startsWith: `${INVOICE_PREFIX}-${invoiceYear()}-` } },
+        where: { number: { startsWith: `${INVOICE_PREFIX}-${year}-` } },
         orderBy: { number: 'desc' },
         take: 1,
       });
+      const next = nextInvoiceNumber(latest[0]?.number, year);
 
       return tx.invoice.create({
         data: {
           userId,
-          number: nextInvoiceNumber(latest[0]?.number),
+          number: next.number,
+          financialYear: fy,
+          sequence: next.sequence,
           amountMinor,
+          taxMinor: 0,
           currency,
           metadata: { lines },
         },
@@ -96,7 +123,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ invoice: serializeInvoice(invoice) }, { status: 201 });
   } catch (error) {
-    console.error('invoice_create_failed', { error });
-    return NextResponse.json({ error: 'Unable to create invoice.' }, { status: 500 });
+    return apiError(error, 'Unable to create invoice.');
   }
 }

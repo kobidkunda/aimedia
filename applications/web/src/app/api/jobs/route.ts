@@ -4,6 +4,7 @@ import type { Job, Prisma } from '@prisma/client';
 import prisma from '@iss/db';
 import { QueueName, enqueue } from '@iss/queue';
 import { validateProviderRequest } from '@iss/providers';
+import { accessibleWorkspaceIds, apiError, authorizeProjectAccess, resolveApiUser } from '../../../lib/api-auth';
 
 function getString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
@@ -47,9 +48,14 @@ async function resolveModelCreditCost(modelId: string) {
   return models[0]?.creditCost;
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const user = await resolveApiUser(request);
+    if (user instanceof NextResponse) return user;
+
+    const workspaceIds = await accessibleWorkspaceIds(user.id, 'project.read');
     const rows = await prisma.job.findMany({
+      where: { project: { OR: [{ ownerId: user.id }, { workspaceId: { in: workspaceIds } }] } },
       orderBy: { createdAt: 'desc' },
       take: 50,
     });
@@ -75,32 +81,25 @@ export async function GET() {
 
     return NextResponse.json({ jobs });
   } catch (error) {
-    console.error('jobs_load_failed', { error });
-    return NextResponse.json({ error: 'Unable to load jobs.' }, { status: 500 });
+    return apiError(error, 'Unable to load jobs.');
   }
 }
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
-    const userId = getString(body.userId);
+    const user = await resolveApiUser(request, body);
+    if (user instanceof NextResponse) return user;
     const projectId = getString(body.projectId);
     const prompt = getString(body.prompt);
     const modelId = getString(body.modelId) ?? 'mock';
     const idempotencyKey = getIdempotencyKey(request, body);
 
-    if (!userId || !projectId || !prompt) {
-      return NextResponse.json({ error: 'userId, projectId, and prompt are required.' }, { status: 400 });
+    if (!projectId || !prompt) {
+      return NextResponse.json({ error: 'projectId and prompt are required.' }, { status: 400 });
     }
 
-    const project = await prisma.project.findFirst({
-      where: { id: projectId, ownerId: userId },
-      select: { id: true },
-    });
-
-    if (!project) {
-      return NextResponse.json({ error: 'Project not found.' }, { status: 403 });
-    }
+    await authorizeProjectAccess(user.id, projectId, 'project.write');
 
     const costCredits = await resolveModelCreditCost(modelId);
     if (!costCredits) {
@@ -126,7 +125,7 @@ export async function POST(request: Request) {
       prompt,
       inputAssetUrls: Array.isArray(body.inputAssetUrls) ? body.inputAssetUrls.filter((value) => typeof value === 'string') : [],
       parameters: typeof body.parameters === 'object' && body.parameters !== null ? body.parameters as Record<string, unknown> : {},
-      userId,
+      userId: user.id,
       projectId,
     });
     const jobInput = {
@@ -155,7 +154,6 @@ export async function POST(request: Request) {
       { status: 201 },
     );
   } catch (error) {
-    console.error('job_create_failed', { error });
-    return NextResponse.json({ error: 'Unable to create job.' }, { status: 500 });
+    return apiError(error, 'Unable to create job.');
   }
 }

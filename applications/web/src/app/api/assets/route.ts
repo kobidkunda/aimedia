@@ -2,10 +2,16 @@ import { NextResponse } from 'next/server';
 
 import prisma from '@iss/db';
 import { safeFilename } from '@iss/security';
+import { apiError, authorizeProjectAccess, requireCapability, resolveApiUser } from '../../../lib/api-auth';
 
 const MAX_UPLOAD_BYTES = 5_000_000_000;
 const ALLOWED_KINDS = new Set(['IMAGE', 'VIDEO', 'AUDIO', 'DOCUMENT', 'OTHER']);
 const ALLOWED_MIME_PREFIXES = ['image/', 'video/', 'audio/', 'application/pdf', 'text/plain'];
+
+async function authorizeProjectAssets(userId: string, projectId: string, capability: 'asset.read' | 'asset.write') {
+  const project = await authorizeProjectAccess(userId, projectId, 'project.read');
+  if (project.workspaceId) await requireCapability(userId, project.workspaceId, capability);
+}
 
 function requiredString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
@@ -41,20 +47,14 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
     const projectId = requiredString(url.searchParams.get('projectId'));
-    const userId = requiredString(url.searchParams.get('userId'));
+    const user = await resolveApiUser(request);
+    if (user instanceof NextResponse) return user;
 
-    if (!projectId || !userId) {
-      return NextResponse.json({ error: 'projectId and userId are required.' }, { status: 400 });
+    if (!projectId) {
+      return NextResponse.json({ error: 'projectId is required.' }, { status: 400 });
     }
 
-    const project = await prisma.project.findFirst({
-      where: { id: projectId, ownerId: userId },
-      select: { id: true },
-    });
-
-    if (!project) {
-      return NextResponse.json({ error: 'Project not found.' }, { status: 403 });
-    }
+    await authorizeProjectAssets(user.id, projectId, 'asset.read');
 
     const assets = await prisma.asset.findMany({
       where: { projectId },
@@ -64,8 +64,7 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ assets: assets.map(serializeAsset) });
   } catch (error) {
-    console.error('assets_load_failed', { error });
-    return NextResponse.json({ error: 'Unable to load assets.' }, { status: 500 });
+    return apiError(error, 'Unable to load assets.');
   }
 }
 
@@ -73,7 +72,8 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
     const projectId = requiredString(body.projectId);
-    const userId = requiredString(body.userId);
+    const user = await resolveApiUser(request, body);
+    if (user instanceof NextResponse) return user;
     const fileName = requiredString(body.fileName);
     const mimeType = requiredString(body.mimeType);
     const bytes = parseBytes(body.bytes);
@@ -81,8 +81,8 @@ export async function POST(request: Request) {
     const kind = requestedKind && ALLOWED_KINDS.has(requestedKind) ? requestedKind : undefined;
     const checksum = requiredString(body.checksum);
 
-    if (!projectId || !userId || !fileName || !mimeType || !bytes || !kind) {
-      return NextResponse.json({ error: 'projectId, userId, kind, fileName, mimeType, and bytes are required.' }, { status: 400 });
+    if (!projectId || !fileName || !mimeType || !bytes || !kind) {
+      return NextResponse.json({ error: 'projectId, kind, fileName, mimeType, and bytes are required.' }, { status: 400 });
     }
 
     if (bytes > MAX_UPLOAD_BYTES) {
@@ -93,14 +93,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unsupported media type.' }, { status: 415 });
     }
 
-    const project = await prisma.project.findFirst({
-      where: { id: projectId, ownerId: userId },
-      select: { id: true },
-    });
-
-    if (!project) {
-      return NextResponse.json({ error: 'Project not found.' }, { status: 403 });
-    }
+    await authorizeProjectAssets(user.id, projectId, 'asset.write');
 
     const storageKey = `projects/${projectId}/assets/${crypto.randomUUID()}/${safeFilename(fileName)}`;
     const asset = await prisma.asset.create({
@@ -117,7 +110,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ asset: serializeAsset(asset), upload: { storageKey } }, { status: 201 });
   } catch (error) {
-    console.error('asset_create_failed', { error });
-    return NextResponse.json({ error: 'Unable to create asset.' }, { status: 500 });
+    return apiError(error, 'Unable to create asset.');
   }
 }

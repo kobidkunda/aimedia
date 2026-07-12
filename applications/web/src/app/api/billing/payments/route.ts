@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { Prisma } from '@prisma/client';
 
 import prisma from '@iss/db';
+import { apiError, requireCapability, resolveApiUser } from '../../../../lib/api-auth';
 
 function requiredString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
@@ -36,19 +37,23 @@ function serializeLedger(entry: {
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
+    const user = await resolveApiUser(request, body);
+    if (user instanceof NextResponse) return user;
     const userId = requiredString(body.userId);
+    const workspaceId = requiredString(body.workspaceId);
     const gateway = requiredString(body.gateway);
     const eventId = requiredString(body.eventId);
     const credits = requiredPositiveInt(body.credits);
     const amountMinor = requiredPositiveInt(body.amountMinor);
     const currency = requiredString(body.currency)?.toUpperCase();
 
-    if (!userId || !gateway || !eventId || !credits || !amountMinor || !currency) {
+    if (!workspaceId || !userId || !gateway || !eventId || !credits || !amountMinor || !currency) {
       return NextResponse.json(
-        { error: 'userId, gateway, eventId, credits, amountMinor, and currency are required.' },
+        { error: 'workspaceId, userId, gateway, eventId, credits, amountMinor, and currency are required.' },
         { status: 400 },
       );
     }
+    await requireCapability(user.id, workspaceId, 'billing.manage');
 
     const reference = `${gateway}:${eventId}`;
     const existing = await prisma.creditLedger.findFirst({
@@ -81,7 +86,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ idempotent: false, ledger: serializeLedger(ledger) }, { status: 201 });
   } catch (error) {
-    console.error('payment_event_failed', { error });
-    return NextResponse.json({ error: 'Unable to process payment event.' }, { status: 500 });
+    return apiError(error, 'Unable to process payment event.');
   }
 }

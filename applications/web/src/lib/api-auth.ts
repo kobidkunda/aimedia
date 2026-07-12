@@ -1,6 +1,15 @@
 import { NextResponse } from 'next/server';
 
+import * as authPackage from '@iss/auth';
 import { getSessionUser, type ActorRole } from '@iss/auth';
+import prisma from '@iss/db';
+
+type WorkspaceCapability = 'project.read' | 'project.write' | 'asset.read' | 'asset.write' | 'billing.read' | 'billing.manage';
+const capabilityApi = authPackage as unknown as {
+  authorizeProject(userId: string, projectId: string, capability: 'project.read' | 'project.write'): Promise<{ workspaceId: string | null }>;
+  requireWorkspaceCapability(userId: string, workspaceId: string, capability: WorkspaceCapability): Promise<unknown>;
+  workspaceAuthorizer: { hasCapability(userId: string, workspaceId: string, capability: WorkspaceCapability): Promise<boolean> };
+};
 
 export type ApiUser = {
   id: string;
@@ -78,4 +87,26 @@ export async function resolveAdminUser(
 export function actorIdFrom(user: ApiUser, explicitActorId?: string | null): string {
   void explicitActorId;
   return user.id;
+}
+
+export async function accessibleWorkspaceIds(userId: string, capability: WorkspaceCapability): Promise<string[]> {
+  const memberships = await prisma.workspaceMember.findMany({
+    where: { userId, revokedAt: null },
+    select: { workspaceId: true },
+  });
+  const allowed = await Promise.all(memberships.map(async ({ workspaceId }) =>
+    (await capabilityApi.workspaceAuthorizer.hasCapability(userId, workspaceId, capability)) ? workspaceId : null));
+  return allowed.filter((id): id is string => id !== null);
+}
+
+export const authorizeProjectAccess = capabilityApi.authorizeProject;
+export const requireCapability = capabilityApi.requireWorkspaceCapability;
+
+export function apiError(error: unknown, message: string): NextResponse {
+  const status = typeof error === 'object' && error !== null && 'status' in error &&
+    (error.status === 403 || error.status === 404) ? error.status : 500;
+  if (status === 403) return NextResponse.json({ error: 'Forbidden.' }, { status });
+  if (status === 404) return NextResponse.json({ error: 'Resource not found.' }, { status });
+  console.error(message);
+  return NextResponse.json({ error: message }, { status: 500 });
 }

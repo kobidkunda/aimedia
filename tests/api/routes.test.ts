@@ -10,6 +10,7 @@ const prismaMock = vi.hoisted(() => ({
   invoice: { create: vi.fn(), findMany: vi.fn() },
   auditLog: { create: vi.fn(), findMany: vi.fn() },
   creditLedger: { create: vi.fn(), findFirst: vi.fn(), findMany: vi.fn() },
+  workspaceMember: { findMany: vi.fn() },
   $transaction: vi.fn(async (callback) => callback(prismaMock)),
   $queryRaw: vi.fn(),
 }));
@@ -30,6 +31,16 @@ const billingMock = vi.hoisted(() => ({
   getCreditBalance: vi.fn(async () => 42),
 }));
 
+const authzMock = vi.hoisted(() => ({
+  authorizeProject: vi.fn(),
+  authorizeAsset: vi.fn(),
+  authorizeJob: vi.fn(),
+  requireWorkspaceCapability: vi.fn(),
+  workspaceAuthorizer: { hasCapability: vi.fn() },
+  ResourceNotFoundError: class ResourceNotFoundError extends Error { status = 404; code = 'RESOURCE_NOT_FOUND'; },
+  WorkspaceAuthorizationError: class WorkspaceAuthorizationError extends Error { status = 403; code = 'WORKSPACE_PERMISSION_DENIED'; },
+}));
+
 const testIdentityResolver = (request: Request, body?: Record<string, unknown> | null) => {
   const requestUrl = (request as Request & { nextUrl?: URL }).nextUrl ?? new URL(request.url);
   if (requestUrl.pathname.startsWith('/api/admin/')) {
@@ -45,6 +56,9 @@ vi.mock('@iss/db', () => ({ default: prismaMock }));
 vi.mock('@iss/queue', () => queueMock);
 vi.mock('@iss/providers', () => providersMock);
 vi.mock('@iss/billing', () => billingMock);
+vi.mock('@iss/auth', async (importOriginal) => ({ ...(await importOriginal<typeof import('@iss/auth')>()), ...authzMock }));
+vi.mock('@iss/auth/dist/resource-authorization.js', () => authzMock);
+vi.mock('@iss/auth/dist/workspace-authorization.js', () => authzMock);
 
 describe('api routes', () => {
   beforeAll(async () => {
@@ -60,6 +74,80 @@ describe('api routes', () => {
     prismaMock.creditLedger.findFirst.mockReset();
     prismaMock.creditLedger.create.mockReset();
     prismaMock.auditLog.create.mockReset();
+    authzMock.authorizeProject.mockReset();
+    authzMock.requireWorkspaceCapability.mockReset();
+    authzMock.workspaceAuthorizer.hasCapability.mockReset();
+    authzMock.authorizeProject.mockResolvedValue({ id: 'project_1' });
+    authzMock.requireWorkspaceCapability.mockResolvedValue({ roleName: 'owner' });
+    authzMock.workspaceAuthorizer.hasCapability.mockResolvedValue(true);
+    prismaMock.workspaceMember.findMany.mockResolvedValue([]);
+  });
+
+  it('uses the authenticated actor and project capability before creating a job', async () => {
+    const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
+    const { POST } = await import('../../applications/web/src/app/api/jobs/route.js');
+    installApiAuthTestResolver(() => ({ id: 'session-user', role: 'USER', fromSession: false }));
+    authzMock.authorizeProject.mockResolvedValueOnce({ id: 'project-1' });
+    prismaMock.providerModel.findMany.mockResolvedValueOnce([{ creditCost: 8 }]);
+    prismaMock.job.create.mockResolvedValueOnce({ id: 'job-1', projectId: 'project-1', status: 'QUEUED', type: 'GENERATION', modelId: 'mock', costCredits: 8, createdAt: new Date() });
+    try {
+      const response = await POST(new Request('http://localhost/api/jobs', { method: 'POST', body: JSON.stringify({ projectId: 'project-1', prompt: 'hello' }) }) as never);
+      expect(response.status).toBe(201);
+      expect(authzMock.authorizeProject).toHaveBeenCalledWith('session-user', 'project-1', 'project.write');
+    } finally { installApiAuthTestResolver(testIdentityResolver); }
+  });
+
+  it('maps cross-workspace project denial to 404 without job or queue side effects', async () => {
+    const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
+    const { POST } = await import('../../applications/web/src/app/api/jobs/route.js');
+    installApiAuthTestResolver(() => ({ id: 'session-user', role: 'USER', fromSession: false }));
+    authzMock.authorizeProject.mockRejectedValueOnce(Object.assign(new Error('hidden'), { status: 404, code: 'RESOURCE_NOT_FOUND' }));
+    try {
+      const response = await POST(new Request('http://localhost/api/jobs', { method: 'POST', body: JSON.stringify({ projectId: 'foreign-project', prompt: 'hello' }) }) as never);
+      expect(response.status).toBe(404);
+      expect(prismaMock.job.create).not.toHaveBeenCalled();
+      expect(queueMock.enqueue).not.toHaveBeenCalled();
+    } finally { installApiAuthTestResolver(testIdentityResolver); }
+  });
+
+  it('returns 401 from every protected application API without invoking side effects', async () => {
+    const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
+    const [{ GET: projectsGet }, { POST: assetsPost }, { GET: jobsGet }, { GET: creditsGet }, { GET: invoicesGet }, { POST: paymentsPost }] = await Promise.all([
+      import('../../applications/web/src/app/api/projects/route.js'),
+      import('../../applications/web/src/app/api/assets/route.js'),
+      import('../../applications/web/src/app/api/jobs/route.js'),
+      import('../../applications/web/src/app/api/billing/credits/route.js'),
+      import('../../applications/web/src/app/api/billing/invoices/route.js'),
+      import('../../applications/web/src/app/api/billing/payments/route.js'),
+    ]);
+    installApiAuthTestResolver(undefined);
+    try {
+      const responses = await Promise.all([
+        projectsGet(new Request('http://localhost/api/projects')),
+        assetsPost(new Request('http://localhost/api/assets', { method: 'POST', body: '{}' }) as never),
+        jobsGet(new Request('http://localhost/api/jobs')),
+        creditsGet(new Request('http://localhost/api/billing/credits?workspaceId=workspace-1')),
+        invoicesGet(new Request('http://localhost/api/billing/invoices?workspaceId=workspace-1')),
+        paymentsPost(new Request('http://localhost/api/billing/payments', { method: 'POST', body: '{}' })),
+      ]);
+      expect(responses.map(({ status }) => status)).toEqual([401, 401, 401, 401, 401, 401]);
+      expect(prismaMock.project.create).not.toHaveBeenCalled();
+      expect(prismaMock.asset.create).not.toHaveBeenCalled();
+      expect(prismaMock.job.create).not.toHaveBeenCalled();
+      expect(prismaMock.creditLedger.create).not.toHaveBeenCalled();
+      expect(queueMock.enqueue).not.toHaveBeenCalled();
+    } finally { installApiAuthTestResolver(testIdentityResolver); }
+  });
+
+  it('denies billing management independently of project editing without mutations', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/billing/payments/route.js');
+    authzMock.requireWorkspaceCapability.mockRejectedValueOnce(Object.assign(new Error('denied'), { status: 403 }));
+    const response = await POST(new Request('http://localhost/api/billing/payments', { method: 'POST', body: JSON.stringify({ workspaceId: 'workspace_1', userId: 'user_1', gateway: 'gateway', eventId: 'event', credits: 10, amountMinor: 99, currency: 'USD' }) }));
+    expect(response.status).toBe(403);
+    expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('user_1', 'workspace_1', 'billing.manage');
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
+    expect(prismaMock.creditLedger.create).not.toHaveBeenCalled();
+    expect(prismaMock.auditLog.create).not.toHaveBeenCalled();
   });
 
   it('creates generation jobs and enqueues work', async () => {
@@ -178,7 +266,7 @@ describe('api routes', () => {
   it('rejects generation jobs for projects the user does not own', async () => {
     const { POST } = await import('../../applications/web/src/app/api/jobs/route.js');
 
-    prismaMock.project.findFirst.mockResolvedValueOnce(null);
+    authzMock.authorizeProject.mockRejectedValueOnce(Object.assign(new Error('hidden'), { status: 404 }));
 
     const response = await POST(
       new Request('http://localhost/api/jobs', {
@@ -192,7 +280,7 @@ describe('api routes', () => {
       }) as never,
     );
 
-    expect(response.status).toBe(403);
+    expect(response.status).toBe(404);
     expect(prismaMock.job.create).not.toHaveBeenCalled();
     expect(queueMock.enqueue).not.toHaveBeenCalled();
   });
@@ -513,7 +601,7 @@ describe('api routes', () => {
 
     prismaMock.creditLedger.findMany.mockResolvedValueOnce([]);
 
-    const response = await GET({ nextUrl: new URL('http://localhost/api/billing/credits?userId=user_1') } as never);
+    const response = await GET(new Request('http://localhost/api/billing/credits?userId=user_1&workspaceId=workspace_1'));
     const body = await response.json();
 
     expect(body.balance).toBe(42);
@@ -540,6 +628,7 @@ describe('api routes', () => {
         method: 'POST',
         body: JSON.stringify({
           userId: 'user_1',
+          workspaceId: 'workspace_1',
           gateway: 'gateway',
           eventId: 'event_1',
           credits: 100,
@@ -592,6 +681,7 @@ describe('api routes', () => {
         method: 'POST',
         body: JSON.stringify({
           userId: 'user_1',
+          workspaceId: 'workspace_1',
           amountMinor: 1299,
           currency: 'USD',
           lines: [{ label: 'Creator plan', amountMinor: 1299 }],
@@ -601,6 +691,7 @@ describe('api routes', () => {
     const body = await response.json();
 
     expect(response.status).toBe(201);
+    expect(authzMock.requireWorkspaceCapability).toHaveBeenCalledWith('user_1', 'workspace_1', 'billing.manage');
     expect(body.invoice).toEqual(expect.objectContaining({ number: 'ISS-2026-0008', amountMinor: 1299 }));
     expect(prismaMock.invoice.create).toHaveBeenCalledWith({
       data: expect.objectContaining({
@@ -701,7 +792,7 @@ describe('api routes', () => {
   it('rejects asset creation for projects the user does not own', async () => {
     const { POST } = await import('../../applications/web/src/app/api/assets/route.js');
 
-    prismaMock.project.findFirst.mockResolvedValueOnce(null);
+    authzMock.authorizeProject.mockRejectedValueOnce(Object.assign(new Error('hidden'), { status: 404 }));
 
     const response = await POST(
       new Request('http://localhost/api/assets', {
@@ -717,7 +808,7 @@ describe('api routes', () => {
       }) as never,
     );
 
-    expect(response.status).toBe(403);
+    expect(response.status).toBe(404);
     expect(prismaMock.asset.create).not.toHaveBeenCalled();
   });
 
