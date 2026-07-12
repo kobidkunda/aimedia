@@ -44,7 +44,7 @@ Self-review: `git diff --check` passed for all Task 6 paths. The transaction loc
 
 ## Commit
 
-Recorded after commit below.
+Implementation and report: `b148e7d` (`Add audited workspace permission administration`). The report hash annotation is recorded in the follow-up report-only commit.
 
 ## Concerns
 
