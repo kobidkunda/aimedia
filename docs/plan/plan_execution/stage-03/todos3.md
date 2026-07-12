@@ -52,39 +52,39 @@
 
 ## B.4 Authorization and tenancy
 
-- [x] Implement workspace-scoped authorization and role-based access controls.
-- [x] Define owner, admin, editor, reviewer, viewer and billing-manager capabilities.
-- [x] Create reusable authorization guards that can be called from Route Handlers and workers.
-- [x] Prevent insecure direct object references through ownership checks at every data boundary.
-- [x] Add unit and integration tests for this workstream.
-- [x] Add failure-state, permission and recovery tests for this workstream.
-- [x] Update documentation and runbooks for this workstream.
-- [x] Complete code review and resolve all findings.
+- [ ] Implement workspace-scoped authorization and role-based access controls.
+- [ ] Define owner, admin, editor, reviewer, viewer and billing-manager capabilities.
+- [ ] Create reusable authorization guards that can be called from Route Handlers and workers.
+- [ ] Prevent insecure direct object references through ownership checks at every data boundary.
+- [ ] Add unit and integration tests for this workstream.
+- [ ] Add failure-state, permission and recovery tests for this workstream.
+- [ ] Update documentation and runbooks for this workstream.
+- [ ] Complete code review and resolve all findings.
 
 ## B.5 Auditability and privacy
 
-- [x] Create immutable audit events for admin impersonation, role changes, credit changes, refunds, provider configuration and security actions.
+- [ ] Create immutable audit events for admin impersonation, role changes, credit changes, refunds, provider configuration and security actions.
 - [ ] Define personal-data export and deletion workflows.
 - [ ] Define data-retention flags and legal-hold behavior.
-- [x] Mask secrets, access tokens and sensitive personal data in logs.
-- [x] Add unit and integration tests for this workstream.
-- [x] Add failure-state, permission and recovery tests for this workstream.
-- [x] Update documentation and runbooks for this workstream.
-- [x] Complete code review and resolve all findings.
+- [ ] Mask secrets, access tokens and sensitive personal data in logs.
+- [ ] Add unit and integration tests for this workstream.
+- [ ] Add failure-state, permission and recovery tests for this workstream.
+- [ ] Update documentation and runbooks for this workstream.
+- [ ] Complete code review and resolve all findings.
 
 
 ## C. Security, reliability and operations
 
-- [x] Validate authorization for every new route, action, worker and data query.
-- [x] Validate inputs with shared schemas at every trust boundary.
-- [x] Ensure secrets, tokens, personal data and payment details are masked in logs.
-- [x] Add structured logs with correlation IDs for all new background and HTTP flows.
-- [x] Add metrics for success, failure, duration, retries and resource usage.
-- [x] Add idempotency to payment, credit, webhook and retry-sensitive operations.
-- [x] Add timeout, cancellation and retry behavior for external and long-running work.
+- [ ] Validate authorization for every new route, action, worker and data query.
+- [ ] Validate inputs with shared schemas at every trust boundary.
+- [ ] Ensure secrets, tokens, personal data and payment details are masked in logs.
+- [ ] Add structured logs with correlation IDs for all new background and HTTP flows.
+- [ ] Add metrics for success, failure, duration, retries and resource usage.
+- [ ] Add idempotency to payment, credit, webhook and retry-sensitive operations.
+- [ ] Add timeout, cancellation and retry behavior for external and long-running work.
 - [x] Confirm permanent state is stored in PostgreSQL, not Redis.
-- [x] Confirm temporary objects and files have cleanup paths.
-- [x] Document operational alerts and recovery actions.
+- [ ] Confirm temporary objects and files have cleanup paths.
+- [ ] Document operational alerts and recovery actions.
 
 ## D. Required tests
 
@@ -99,11 +99,11 @@
 
 - [x] Update root and application AGENTS.md files if start commands or boundaries changed.
 - [x] Update environment examples and configuration documentation.
-- [x] Update API contracts and generated documentation.
-- [x] Update architecture decision records for significant decisions.
-- [x] Update support and operations runbooks.
-- [x] Record known limitations and deferred work.
-- [x] Attach screenshots, logs and test evidence to the stage review.
+- [ ] Update API contracts and generated documentation.
+- [ ] Update architecture decision records for significant decisions.
+- [ ] Update support and operations runbooks.
+- [ ] Record known limitations and deferred work.
+- [ ] Attach screenshots, logs and test evidence to the stage review.
 
 ## F. Stage completion checklist
 
@@ -112,13 +112,13 @@
 - [x] Unit tests pass.
 - [x] Integration tests pass.
 - [x] Contract tests pass where applicable.
-- [x] End-to-end tests pass where applicable.
-- [x] Accessibility and visual tests pass for user-facing changes.
+- [ ] End-to-end tests pass where applicable.
+- [ ] Accessibility and visual tests pass for user-facing changes.
 - [ ] Security review is complete.
-- [x] Performance or load validation is complete where applicable.
+- [ ] Performance or load validation is complete where applicable.
 - [x] Backup, restore or rollback validation is complete where applicable. — destructive ten-migration restore drill passed, `acaaa8f`
-- [x] No unresolved Critical or High defects remain.
-- [x] Requirement traceability is complete.
-- [x] Stage owner signs off.
+- [ ] No unresolved Critical or High defects remain.
+- [ ] Requirement traceability is complete.
+- [ ] Stage owner signs off.
 - [ ] Independent reviewer signs off.
 - [ ] Next-stage owner accepts the handoff.
