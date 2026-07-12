@@ -13,6 +13,7 @@ import {
 
 export * from './authorization-cache.js';
 export * from './permissions.js';
+export * from './resource-authorization.js';
 export * from './workspace-authorization.js';
 
 const redisURL = process.env.REDIS_URL || 'redis://127.0.0.1:6379';
