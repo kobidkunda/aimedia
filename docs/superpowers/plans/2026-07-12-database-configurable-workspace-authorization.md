@@ -416,7 +416,7 @@ git commit -m "Enforce workspace capabilities in web APIs"
 - Produces: `UserAuthorizationContext` and updated generation/media job payloads.
 - Consumes: `authorizeJob` from Task 3.
 
-- [ ] **Step 1: Write failing contract and worker tests**
+- [x] **Step 1: Write failing contract and worker tests**
 
 Define expected payload evidence:
 
@@ -433,7 +433,7 @@ expect(enqueue).toHaveBeenCalledWith('generation', 'generate', {
 
 Mock `authorizeJob` to deny at worker execution and assert provider generation, media processing, credit reservation/capture, output writes, and `RUNNING` transitions are not called. Add an allow case and a revocation-between-submit-and-execute case.
 
-- [ ] **Step 2: Run tests and verify failure**
+- [x] **Step 2: Run tests and verify failure**
 
 ```bash
 corepack pnpm vitest run tests/unit/worker-authorization.test.ts tests/api/routes.test.ts
@@ -441,7 +441,7 @@ corepack pnpm vitest run tests/unit/worker-authorization.test.ts tests/api/route
 
 Expected: FAIL because queue payloads lack authorization context and workers do not recheck.
 
-- [ ] **Step 3: Add immutable queue authorization context**
+- [x] **Step 3: Add immutable queue authorization context**
 
 In `@iss/queue` define:
 
@@ -457,7 +457,7 @@ export type MediaJobData = Readonly<{ jobId: string; authorization: UserAuthoriz
 
 The route constructs this only after Task 3 authorization. The job's authoritative project relation must match the context workspace before enqueue.
 
-- [ ] **Step 4: Recheck before side effects in both workers**
+- [x] **Step 4: Recheck before side effects in both workers**
 
 At the start of each processor, after loading but before setting `RUNNING`, reserving credits, calling providers, or processing media:
 
@@ -470,7 +470,7 @@ if ((authorized.project.workspaceId ?? null) !== job.data.authorization.workspac
 
 Record a sanitized `authorization.denied` queue event and mark the job failed without external side effects. Never trust `actorId` as proof; it is an input to the authoritative recheck.
 
-- [ ] **Step 5: Run worker, queue, route, and boundary gates**
+- [x] **Step 5: Run worker, queue, route, and boundary gates**
 
 ```bash
 corepack pnpm vitest run tests/unit/worker-authorization.test.ts tests/api/routes.test.ts
@@ -482,7 +482,7 @@ corepack pnpm boundaries
 
 Expected: PASS with no application-to-application imports.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add packages/queue/src/index.ts applications/web/src/app/api/jobs/route.ts applications/worker-generation/src/index.ts applications/worker-media/src/index.ts tests/unit/worker-authorization.test.ts tests/api/routes.test.ts
