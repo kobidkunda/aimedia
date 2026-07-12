@@ -27,6 +27,10 @@ describe('Stage 2 infrastructure scripts and docs', () => {
     expect(bootstrap).toContain('append_if_missing POSTGRES_APP_PASSWORD');
     expect(readFileSync('infrastructure/scripts/_common.sh', 'utf8')).toContain('.env.application.local');
     expect(generateAppEnv).toContain('POSTGRES_APP_USER');
+    expect(generateAppEnv).toContain('MIGRATION_DATABASE_URL');
+    const appEnvRunner = readFileSync('infrastructure/scripts/run-with-app-env.sh', 'utf8');
+    expect(appEnvRunner).toContain('export DATABASE_URL="${MIGRATION_DATABASE_URL}"');
+    expect(appEnvRunner).toContain('exec "$@"');
     expect(readFileSync('.gitignore', 'utf8')).toContain('.env.*');
   });
 

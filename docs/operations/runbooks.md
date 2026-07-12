@@ -22,7 +22,10 @@ pnpm db:generate
 pnpm db:migrate
 ```
 
-Use the migration role URL from the generated secret file for controlled migration runs.
+The root database scripts load `.env.application.local` automatically. `db:migrate`
+temporarily maps its `MIGRATION_DATABASE_URL` to Prisma's `DATABASE_URL`, so schema
+changes use the least-privilege migration role while application commands retain the
+application role. Regenerate the file after rotating either database credential.
 
 ## Workers
 
