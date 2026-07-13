@@ -36,7 +36,7 @@ function serializeJob(job: {
   };
 }
 
-async function resolveModelCreditCost(modelId: string) {
+async function resolveModel(modelId: string) {
   const models = await prisma.providerModel.findMany({
     where: {
       name: modelId,
@@ -47,7 +47,7 @@ async function resolveModelCreditCost(modelId: string) {
     take: 1,
   });
 
-  return models[0]?.creditCost;
+  return models[0] || null;
 }
 
 export async function GET(request: Request) {
@@ -103,10 +103,12 @@ export async function POST(request: Request) {
 
     const authorizedProject = await authorizeProjectAccess(user.id, projectId, 'project.write');
 
-    const costCredits = await resolveModelCreditCost(modelId);
-    if (!costCredits) {
+    const modelRecord = await resolveModel(modelId);
+    if (!modelRecord) {
       return NextResponse.json({ error: 'Model is unavailable.' }, { status: 409 });
     }
+    const costCredits = modelRecord.creditCost;
+    const capability = modelRecord.capability;
 
     if (idempotencyKey) {
       const existing = await prisma.job.findMany({
@@ -129,6 +131,8 @@ export async function POST(request: Request) {
       parameters: typeof body.parameters === 'object' && body.parameters !== null ? body.parameters as Record<string, unknown> : {},
       userId: user.id,
       projectId,
+      capability,
+      modelName: modelId,
     });
     const jobInput = {
       ...providerRequest,

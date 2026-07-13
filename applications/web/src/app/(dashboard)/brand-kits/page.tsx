@@ -1,15 +1,36 @@
-import { Card, EmptyState } from '@iss/ui';
+import prisma from "@iss/db";
+import { requirePageUser } from "../../../lib/page-auth";
+import { PageHeader } from "../../../components/PagePrimitives";
+import BrandKitsClient from "./BrandKitsClient";
 
-import { PageHeader, StateGrid } from '../../../components/PagePrimitives';
+export const dynamic = "force-dynamic";
 
-export default function BrandKitsPage() {
+export default async function BrandKitsPage() {
+  const user = await requirePageUser("/brand-kits");
+
+  const kits = await prisma.brandKit.findMany({
+    where: { ownerId: user.id },
+    orderBy: { createdAt: "desc" },
+  });
+
+  const serializedKits = kits.map((k) => ({
+    id: k.id,
+    name: k.name,
+    primaryColor: k.primaryColor,
+    secondaryColor: k.secondaryColor,
+    fontFamily: k.fontFamily,
+    createdAt: k.createdAt.toISOString(),
+  }));
+
   return (
     <div className="page-stack">
-      <PageHeader eyebrow="Brand" title="Brand kits" description="Maintain logos, color systems, product references and generation defaults." analyticsId="page-brand-kits" />
-      <Card>
-        <EmptyState title="No brand kits" description="Add a kit before applying brand settings to generated media." />
-      </Card>
-      <StateGrid permission={false} />
+      <PageHeader
+        eyebrow="Brand"
+        title="Brand kits"
+        description="Maintain logos, color systems, product references and generation defaults."
+        analyticsId="page-brand-kits"
+      />
+      <BrandKitsClient initialKits={serializedKits} userId={user.id} />
     </div>
   );
 }

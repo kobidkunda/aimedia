@@ -16,6 +16,17 @@ export function middleware(request: NextRequest) {
   const url = new URL(request.url);
   const signedIn = hasSessionCookie(request);
 
+  if (url.pathname === '/login' && url.searchParams.get('logout') === '1') {
+    const response = NextResponse.redirect(new URL('/login', url.origin));
+    response.cookies.delete('iss.session_token');
+    response.cookies.delete('iss.session-token');
+    response.cookies.delete('iss.session_data');
+    response.cookies.delete('iss.session-data');
+    response.cookies.delete('better-auth.session_token');
+    response.cookies.delete('better-auth.session-token');
+    return response;
+  }
+
   if (isProtected(url.pathname) && !signedIn) {
     const login = new URL('/login', url.origin);
     login.searchParams.set('returnTo', `${url.pathname}${url.search}`);

@@ -94,3 +94,54 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Unable to create provider.' }, { status: 500 });
   }
 }
+
+export async function PUT(request: Request) {
+  try {
+    const body = (await request.json());
+    const actorId = requiredString(body.actorId);
+    const admin = await resolveAdminUser(request, body);
+    if (admin instanceof NextResponse) return admin;
+
+    const id = requiredString(body.id);
+    if (!id) {
+      return NextResponse.json({ error: "Provider ID is required." }, { status: 400 });
+    }
+
+    const existing = await prisma.provider.findUnique({ where: { id } });
+    if (!existing) {
+      return NextResponse.json({ error: "Provider not found." }, { status: 404 });
+    }
+
+    const data: Record<string, any> = {};
+    if (typeof body.enabled === "boolean") data.enabled = body.enabled;
+    if (typeof body.name === "string" && body.name.trim()) data.name = body.name.trim();
+    if (typeof body.baseUrl === "string") data.baseUrl = body.baseUrl.trim();
+    if (Number.isInteger(body.timeoutMs)) data.timeoutMs = Number(body.timeoutMs);
+    if (Number.isInteger(body.maxRetries)) data.maxRetries = Number(body.maxRetries);
+    if (typeof body.apiKey === "string" && body.apiKey.trim()) {
+      data.encryptedApiKey = encryptSecret(body.apiKey.trim(), providerKey());
+    }
+
+    const provider = await prisma.$transaction(async (tx) => {
+      const updated = await tx.provider.update({
+        where: { id },
+        data,
+      });
+      await tx.auditLog.create({
+        data: {
+          actorId: actorIdFrom(admin, actorId),
+          action: "provider.update",
+          entityType: "Provider",
+          entityId: updated.id,
+          metadata: { id, enabled: body.enabled, updatedFields: Object.keys(data) },
+        },
+      });
+      return updated;
+    });
+
+    return NextResponse.json({ provider: serializeProvider(provider) });
+  } catch (error) {
+    console.error("admin_provider_update_failed", { error });
+    return NextResponse.json({ error: "Unable to update provider." }, { status: 500 });
+  }
+}

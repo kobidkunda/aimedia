@@ -142,3 +142,48 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Unable to create model.' }, { status: 500 });
   }
 }
+
+export async function PUT(request: Request) {
+  try {
+    const body = (await request.json());
+    const actorId = requiredString(body.actorId);
+    const admin = await resolveAdminUser(request, body);
+    if (admin instanceof NextResponse) return admin;
+
+    const id = requiredString(body.id);
+    if (!id) {
+      return NextResponse.json({ error: "Model ID is required." }, { status: 400 });
+    }
+
+    const existing = await prisma.providerModel.findUnique({ where: { id } });
+    if (!existing) {
+      return NextResponse.json({ error: "Model not found." }, { status: 404 });
+    }
+
+    const data: Record<string, any> = {};
+    if (typeof body.enabled === "boolean") data.enabled = body.enabled;
+    if (typeof body.name === "string" && body.name.trim()) data.name = body.name.trim();
+
+    const model = await prisma.$transaction(async (tx) => {
+      const updated = await tx.providerModel.update({
+        where: { id },
+        data,
+      });
+      await tx.auditLog.create({
+        data: {
+          actorId: actorIdFrom(admin, actorId),
+          action: "model.update",
+          entityType: "ProviderModel",
+          entityId: updated.id,
+          metadata: { id, enabled: body.enabled, updatedFields: Object.keys(data) },
+        },
+      });
+      return updated;
+    });
+
+    return NextResponse.json({ model: serializeModel(model) });
+  } catch (error) {
+    console.error("admin_model_update_failed", { error });
+    return NextResponse.json({ error: "Unable to update model." }, { status: 500 });
+  }
+}

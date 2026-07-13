@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { auth } from '@iss/auth';
@@ -17,9 +17,15 @@ async function currentPathHint(): Promise<string> {
 }
 
 export async function getPageUser(): Promise<PageUser | null> {
-  const cookieHeader = (await cookies()).toString();
+  const allCookies = await cookies();
+  const cookieHeader = allCookies.getAll().map((c) => `${c.name}=${c.value}`).join('; ');
+  const reqHeaders = await headers();
+  const finalHeaders = new Headers(reqHeaders);
+  if (cookieHeader) {
+    finalHeaders.set('cookie', cookieHeader);
+  }
   const session = await auth.api.getSession({
-    headers: new Headers(cookieHeader ? { cookie: cookieHeader } : {}),
+    headers: finalHeaders,
   });
 
   if (!session?.user) return null;

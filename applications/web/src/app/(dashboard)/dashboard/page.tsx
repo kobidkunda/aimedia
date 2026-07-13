@@ -1,17 +1,30 @@
 import Link from 'next/link';
 
-import { BarChart, Card, EmptyState, Progress } from '@iss/ui';
+import { BarChart, Card, EmptyState, PermissionDenied, Progress } from '@iss/ui';
 
 import { PageHeader, StateGrid } from '../../../components/PagePrimitives';
 import { requirePageUser } from '../../../lib/page-auth';
 import { getDashboardData } from '../../../lib/route-data';
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ denied?: string }>;
+}) {
   const user = await requirePageUser('/dashboard');
   const data = await getDashboardData(user.id);
 
+  const resolvedParams = searchParams ? await searchParams : null;
+  const denied = resolvedParams?.denied;
+
   return (
     <div className="page-stack">
+      {denied === 'admin' && (
+        <PermissionDenied
+          title="Admin access required"
+          description="Your account does not have administrative permissions. Please log in as an administrator to access the operations console."
+        />
+      )}
       <PageHeader
         eyebrow="Home"
         title="Workspace dashboard"

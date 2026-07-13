@@ -2,11 +2,7 @@ import { decryptSecret } from '@iss/security';
 
 import { OpenAICompatibleAdapter } from './adapters/openai-compatible.js';
 import { GenericRestAdapter } from './adapters/generic-rest.js';
-import type {
-  AdapterConfig,
-  CapabilityKind,
-  ProviderAdapter,
-} from './types.js';
+import type { AdapterConfig, CapabilityKind, ProviderAdapter } from './types.js';
 
 export interface ResolvedProvider {
   record: {
@@ -36,22 +32,25 @@ export interface ResolvedProvider {
  * Builds an adapter config from a database row, decrypting the stored API
  * key. All other fields come from the persisted provider configuration.
  */
-export function buildAdapterConfig(record: {
-  name: string;
-  kind: string;
-  baseUrl: string | null;
-  encryptedApiKey: string | null;
-  authType: string;
-  customHeaders: unknown;
-  timeoutMs: number;
-  maxRetries: number;
-  region: string | null;
-  encryptionKey: string;
-}, model: {
-  name: string;
-  capability: string;
-  config: unknown;
-} | null): AdapterConfig {
+export function buildAdapterConfig(
+  record: {
+    name: string;
+    kind: string;
+    baseUrl: string | null;
+    encryptedApiKey: string | null;
+    authType: string;
+    customHeaders: unknown;
+    timeoutMs: number;
+    maxRetries: number;
+    region: string | null;
+    encryptionKey: string;
+  },
+  model: {
+    name: string;
+    capability: string;
+    config: unknown;
+  } | null,
+): AdapterConfig {
   const apiKey = record.encryptedApiKey
     ? decryptSecret(record.encryptedApiKey, record.encryptionKey)
     : undefined;
@@ -68,7 +67,7 @@ export function buildAdapterConfig(record: {
 
   return {
     name: record.name,
-    kind: record.kind,
+    kind: (providerConfig.kind as string) || record.kind,
     authType: record.authType as AdapterConfig['authType'],
     timeoutMs: record.timeoutMs,
     maxRetries: record.maxRetries,

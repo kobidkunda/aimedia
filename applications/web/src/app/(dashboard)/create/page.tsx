@@ -1,33 +1,21 @@
-import Link from 'next/link';
+import { requirePageUser } from "../../../lib/page-auth";
+import { PageHeader } from "../../../components/PagePrimitives";
+import CreateStudioClient from "./CreateStudioClient";
 
-import { Card, Progress } from '@iss/ui';
+export const dynamic = "force-dynamic";
 
-import { PageHeader, StateGrid } from '../../../components/PagePrimitives';
+export default async function CreatePage() {
+  const user = await requirePageUser("/create");
 
-export default function CreateHubPage() {
   return (
     <div className="page-stack">
       <PageHeader
         eyebrow="Create"
-        title="Create creative assets"
-        description="Start a generation, upload source media, or launch a guided campaign workflow."
-        analyticsId="page-create"
+        title="AI Creation Studio"
+        description="Select a model, enter your creative prompt, and monitor mock text, image, or video generations."
+        analyticsId="page-create-studio"
       />
-      <div className="grid two">
-        <Card>
-          <h2>Product advertisement generator</h2>
-          <p>Turn a source image or product URL into video ad variants queued through workers.</p>
-          <Progress value={25} label="Wizard readiness" />
-          <Link className="button primary" href="/projects">Start ad wizard</Link>
-        </Card>
-        <Card>
-          <h2>AI video generation</h2>
-          <p>Generate high-fidelity cinematic video scenes with model selection and cost preview.</p>
-          <Progress value={10} label="Generation setup progress" />
-          <Link className="button primary" href="/projects">Open video generator</Link>
-        </Card>
-      </div>
-      <StateGrid permission={false} />
+      <CreateStudioClient userId={user.id} />
     </div>
   );
 }

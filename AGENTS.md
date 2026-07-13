@@ -10,6 +10,7 @@ This repository contains application boundaries, infrastructure, and implementat
 3. Start infrastructure with `./infrastructure/scripts/start.sh`.
 4. Develop applications under `applications/`; infrastructure Compose does not run application code.
 5. Validate changes with `corepack pnpm lint`, `corepack pnpm typecheck`, `corepack pnpm test`, and `corepack pnpm build`.
+6. applications frontend ui ux must be accordingly to DESIGN.md and and frontend ui ux here docs/webui* here always reference these for making any froenend changes 
 
 ## Rules
 - Keep permanent data in PostgreSQL/MinIO, never Redis.
