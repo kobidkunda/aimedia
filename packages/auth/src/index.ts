@@ -42,10 +42,28 @@ const getLocalIPs = () => {
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL || process.env.APP_BASE_URL || 'http://localhost:3000',
   secret: process.env.BETTER_AUTH_SECRET,
-  database: prismaAdapter(prisma, {
-    provider: 'postgresql',
-  }),
-  trustedOrigins: [
+ database: prismaAdapter(prisma, {
+   provider: 'postgresql',
+ }),
+  user: {
+    additionalFields: {
+      role: {
+        type: 'string',
+        required: false,
+        defaultValue: 'USER',
+      },
+      banned: {
+        type: 'boolean',
+        required: false,
+        defaultValue: false,
+      },
+      banReason: {
+        type: 'string',
+        required: false,
+      },
+    },
+  },
+ trustedOrigins: [
     ...getLocalIPs(),
     ...(process.env.TRUSTED_ORIGINS ? process.env.TRUSTED_ORIGINS.split(',') : []),
   ],
