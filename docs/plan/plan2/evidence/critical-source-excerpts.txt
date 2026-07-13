@@ -1,0 +1,1420 @@
+===== applications/worker-generation/src/index.ts =====
+import loadEnv from '@iss/config';
+import { authorizeAndClaimQueuedJob } from '@iss/auth';
+import { planGeneration, applyProviderOutcome, type GenerateRequest } from '@iss/ai-gateway';
+import { reserveSpend, releaseReservation, settleReservation } from '@iss/billing';
+import prisma from '@iss/db';
+import type { Prisma } from '@prisma/client';
+import logger from '@iss/observability';
+import { makeWorker, QueueName, type GenerationJobData } from '@iss/queue';
+
+const env = loadEnv();
+
+function normalizeInput(input: unknown, ownerId: string, projectId: string, jobId: string): GenerateRequest {
+  const value = (typeof input === 'object' && input !== null ? input : {}) as Record<string, unknown>;
+  const prompt = typeof value.prompt === 'string' ? value.prompt : '';
+  if (!prompt.trim()) throw new Error('generation job input.prompt is required');
+  const rawAssetUrls = Array.isArray(value.inputAssetUrls) ? value.inputAssetUrls : [];
+  const parameters = typeof value.parameters === 'object' && value.parameters !== null ? value.parameters as Record<string, unknown> : {};
+  return {
+    prompt,
+    inputAssetUrls: rawAssetUrls.filter((item): item is string => typeof item === 'string'),
+    parameters,
+    userId: ownerId,
+    projectId,
+    capability: typeof value.capability === 'string' ? value.capability : 'text_to_image',
+    ...(typeof value.modelName === 'string' ? { modelName: value.modelName } : typeof value.modelId === 'string' ? { modelName: value.modelId } : {}),
+    referenceId: jobId,
+  };
+}
+
+async function event(jobId: string, kind: string, message?: string, meta: Record<string, unknown> = {}) {
+  await prisma.queueEvent.create({ data: { jobId, kind, message: message ?? null, meta: meta as Prisma.InputJsonValue } }).catch((err) => {
+    logger.warn({ err, jobId, kind }, 'failed to record generation queue event');
+  });
+}
+
+makeWorker(QueueName.generation, async (job) => {
+  const record = await prisma.job.findUnique({ where: { id: job.data.jobId }, include: { project: true } });
+  if (!record) throw new Error(`job ${job.data.jobId} not found`);
+  if (record.status === 'SUCCEEDED' || record.status === 'CANCELLED') return;
+
+  const claimed = await authorizeAndClaimQueuedJob({ jobId: job.data.jobId, authorization: job.data.authorization, ...(job.id ? { queuedJobId: job.id } : {}) });
+  if (!claimed) return;
+  await event(record.id, 'generation.running', 'Generation started', { bullJobId: job.id });
+
+  const request = normalizeInput(record.input, record.project.ownerId, record.projectId, record.id);
+  const plan = await planGeneration(request);
+  const costCredits = Math.max(record.costCredits || 0, plan.estimatedCredits || plan.routed.creditCost || 1);
+
+  try {
+    await reserveSpend(record.project.ownerId, costCredits, `reservation:${record.id}`);
+    await event(record.id, 'credits.reserved', 'Credits reserved', { costCredits });
+
+    const output = await plan.routed.adapter.generate({ ...request, modelName: plan.routed.modelName });
+    await settleReservation(record.project.ownerId, costCredits, `settlement:${record.id}`);
+    await applyProviderOutcome(plan.routed.providerId, Number((request.parameters ?? {}).providerCostMinor ?? 0));
+
+    await prisma.job.update({
+      where: { id: record.id },
+      data: {
+        status: 'SUCCEEDED',
+        providerId: plan.routed.providerId,
+        modelId: plan.routed.modelName,
+        costCredits,
+        output: output as object,
+        finishedAt: new Date(),
+      },
+    });
+    await event(record.id, 'generation.succeeded', 'Generation completed', {
+      provider: output.provider,
+      outputs: output.outputUrls.length,
+    });
+  } catch (error) {
+    await releaseReservation(record.project.ownerId, costCredits, `release:${record.id}`).catch((refundError) => {
+      logger.error({ err: refundError, jobId: record.id }, 'credit release failed');
+    });
+
+    await prisma.job.update({
+      where: { id: record.id },
+      data: { status: 'FAILED', error: error instanceof Error ? error.message : 'generation failed', finishedAt: new Date() },
+    });
+    await event(record.id, 'generation.failed', error instanceof Error ? error.message : 'Generation failed');
+    throw error;
+  }
+}, env.JOB_CONCURRENCY_GENERATION);
+
+logger.info({ concurrency: env.JOB_CONCURRENCY_GENERATION }, 'generation worker started');
+===== packages/billing/src/index.ts =====
+import prisma from '@iss/db';
+import type { Prisma, PrismaClient } from '@prisma/client';
+
+export * from './payment-webhooks.js';
+
+export type LedgerReason =
+  | 'PURCHASE'
+  | 'SPEND'
+  | 'REFUND'
+  | 'ADJUSTMENT'
+  | 'EXPIRY'
+  | 'GRANT'
+  | 'RESERVATION'
+  | 'RELEASE'
+  | 'PAYOUT'
+  | 'BONUS'
+  | 'TRIAL';
+
+const DEBIT_REASONS: ReadonlySet<LedgerReason> = new Set([
+  'SPEND',
+  'RESERVATION',
+  'PAYOUT',
+  'ADJUSTMENT',
+]);
+
+/**
+ * Returns the authoritative current balance by reading the latest ledger row.
+ * The ledger is the system of record; callers must always go through it.
+ */
+export async function currentBalance(
+  userId: string,
+  client: PrismaClient | Prisma.TransactionClient = prisma,
+): Promise<number> {
+  const latest = await client.creditLedger.findFirst({
+    where: { userId },
+    orderBy: { createdAt: 'desc' },
+    select: { balanceAfter: true },
+  });
+
+  return latest?.balanceAfter ?? 0;
+}
+
+async function existingLedgerEntry(
+  userId: string,
+  reason: LedgerReason,
+  reference: string,
+  client: PrismaClient | Prisma.TransactionClient,
+) {
+  return client.creditLedger.findFirst({
+    where: { userId, reason, reference },
+    orderBy: { createdAt: 'desc' },
+  });
+}
+
+function assertNonNegativeAmount(amount: number, label: string) {
+  if (!Number.isFinite(amount) || amount <= 0) {
+    throw new Error(`${label} must be a positive number`);
+  }
+}
+
+/**
+ * Records a debit (spend, reservation, payout, negative adjustment) atomically,
+ * failing when the balance would go negative. Never updates balances without a
+ * ledger row inside the same transaction.
+ */
+export async function debit(
+  userId: string,
+  amount: number,
+  reason: LedgerReason,
+  reference?: string,
+  metadata: Record<string, unknown> = {},
+) {
+  assertNonNegativeAmount(amount, reason);
+  if (!DEBIT_REASONS.has(reason)) {
+    throw new Error(`reason ${reason} is not a debit reason`);
+  }
+
+  return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+    if (reference) {
+      const existing = await existingLedgerEntry(userId, reason, reference, tx);
+      if (existing) return existing;
+    }
+
+    const balance = await currentBalance(userId, tx);
+    if (balance < amount) {
+      throw Object.assign(new Error('insufficient credits'), { code: 'INSUFFICIENT_CREDITS' });
+    }
+
+    return tx.creditLedger.create({
+      data: {
+        userId,
+        delta: -amount,
+        balanceAfter: balance - amount,
+        reason,
+        reference: reference ?? null,
+        metadata: metadata as Prisma.InputJsonValue,
+      },
+    });
+  });
+}
+
+/**
+ * Records a credit (purchase, refund, grant, bonus, trial, positive adjustment)
+ * atomically, idempotent on the reference when provided.
+ */
+export async function credit(
+  userId: string,
+  amount: number,
+  reason: LedgerReason,
+  reference?: string,
+  metadata: Record<string, unknown> = {},
+) {
+  assertNonNegativeAmount(amount, reason);
+  if (DEBIT_REASONS.has(reason)) {
+    throw new Error(`reason ${reason} must be recorded via debit()`);
+  }
+
+  return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+    if (reference) {
+      const existing = await existingLedgerEntry(userId, reason, reference, tx);
+      if (existing) return existing;
+    }
+
+    const balance = await currentBalance(userId, tx);
+
+    return tx.creditLedger.create({
+      data: {
+        userId,
+        delta: amount,
+        balanceAfter: balance + amount,
+        reason,
+        reference: reference ?? null,
+        metadata: metadata as Prisma.InputJsonValue,
+      },
+    });
+  });
+}
+
+export async function reserveSpend(userId: string, amount: number, reference: string) {
+  return debit(userId, amount, 'RESERVATION', reference, { kind: 'generation_reserve' });
+}
+
+export async function releaseReservation(userId: string, amount: number, reference: string) {
+  return credit(userId, amount, 'RELEASE', reference, { kind: 'generation_release' });
+}
+
+export async function settleReservation(userId: string, amount: number, reference: string) {
+  return debit(userId, amount, 'SPEND', reference, { kind: 'generation_settle' });
+}
+
+export async function refundSpend(userId: string, amount: number, reference?: string) {
+  return credit(userId, amount, 'REFUND', reference);
+}
+
+export async function getCreditBalance(userId: string): Promise<number> {
+  return currentBalance(userId);
+}
+
+/**
+ * Returns true when the user has at least `amount` credits available,
+ * accounting for the optional grace limit from configuration.
+ */
+export async function hasBalance(userId: string, amount: number, graceLimit = 0): Promise<boolean> {
+  const balance = await currentBalance(userId);
+  return balance + graceLimit >= amount;
+}
+===== applications/web/src/app/api/assets/route.ts =====
+import { NextResponse } from 'next/server';
+
+import prisma from '@iss/db';
+import { safeFilename } from '@iss/security';
+import { apiError, authorizeProjectAccess, requireCapability, resolveApiUser } from '../../../lib/api-auth';
+
+const MAX_UPLOAD_BYTES = 5_000_000_000;
+const ALLOWED_KINDS = new Set(['IMAGE', 'VIDEO', 'AUDIO', 'DOCUMENT', 'OTHER']);
+const ALLOWED_MIME_PREFIXES = ['image/', 'video/', 'audio/', 'application/pdf', 'text/plain'];
+
+async function authorizeProjectAssets(userId: string, projectId: string, capability: 'asset.read' | 'asset.write') {
+  const project = await authorizeProjectAccess(userId, projectId, 'project.read');
+  if (project.workspaceId) await requireCapability(userId, project.workspaceId, capability);
+}
+
+function requiredString(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+}
+
+function parseBytes(value: unknown): number | undefined {
+  return Number.isInteger(value) && Number(value) > 0 ? Number(value) : undefined;
+}
+
+function serializeAsset(asset: {
+  id: string;
+  projectId: string;
+  kind: string;
+  storageKey: string;
+  mimeType: string;
+  bytes: number;
+  checksum: string | null;
+  createdAt: Date;
+}) {
+  return {
+    id: asset.id,
+    projectId: asset.projectId,
+    kind: asset.kind,
+    storageKey: asset.storageKey,
+    mimeType: asset.mimeType,
+    bytes: asset.bytes,
+    checksum: asset.checksum,
+    createdAt: asset.createdAt.toISOString(),
+  };
+}
+
+export async function GET(request: Request) {
+  try {
+    const url = new URL(request.url);
+    const projectId = requiredString(url.searchParams.get('projectId'));
+    const user = await resolveApiUser(request);
+    if (user instanceof NextResponse) return user;
+
+    if (!projectId) {
+      return NextResponse.json({ error: 'projectId is required.' }, { status: 400 });
+    }
+
+    await authorizeProjectAssets(user.id, projectId, 'asset.read');
+
+    const assets = await prisma.asset.findMany({
+      where: { projectId },
+      orderBy: { createdAt: 'desc' },
+      take: 100,
+    });
+
+    return NextResponse.json({ assets: assets.map(serializeAsset) });
+  } catch (error) {
+    return apiError(error, 'Unable to load assets.');
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const body = (await request.json()) as Record<string, unknown>;
+    const projectId = requiredString(body.projectId);
+    const user = await resolveApiUser(request, body);
+    if (user instanceof NextResponse) return user;
+    const fileName = requiredString(body.fileName);
+    const mimeType = requiredString(body.mimeType);
+    const bytes = parseBytes(body.bytes);
+    const requestedKind = requiredString(body.kind)?.toUpperCase();
+    const kind = requestedKind && ALLOWED_KINDS.has(requestedKind) ? requestedKind : undefined;
+    const checksum = requiredString(body.checksum);
+
+    if (!projectId || !fileName || !mimeType || !bytes || !kind) {
+      return NextResponse.json({ error: 'projectId, kind, fileName, mimeType, and bytes are required.' }, { status: 400 });
+    }
+
+    if (bytes > MAX_UPLOAD_BYTES) {
+      return NextResponse.json({ error: 'File exceeds the maximum supported upload size.' }, { status: 413 });
+    }
+
+    if (!ALLOWED_MIME_PREFIXES.some((prefix) => mimeType.startsWith(prefix))) {
+      return NextResponse.json({ error: 'Unsupported media type.' }, { status: 415 });
+    }
+
+    await authorizeProjectAssets(user.id, projectId, 'asset.write');
+
+    const storageKey = `projects/${projectId}/assets/${crypto.randomUUID()}/${safeFilename(fileName)}`;
+    const asset = await prisma.asset.create({
+      data: {
+        projectId,
+        kind: kind as never,
+        storageKey,
+        mimeType,
+        bytes,
+        checksum: checksum ?? null,
+        metadata: { uploadStatus: 'pending' },
+      },
+    });
+
+    return NextResponse.json({ asset: serializeAsset(asset), upload: { storageKey } }, { status: 201 });
+  } catch (error) {
+    return apiError(error, 'Unable to create asset.');
+  }
+}
+===== applications/web/src/app/api/jobs/route.ts =====
+import { NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
+import type { Job, Prisma } from '@prisma/client';
+
+import prisma from '@iss/db';
+import { signQueueAuthorizationContext } from '@iss/auth';
+import { QueueName, enqueue } from '@iss/queue';
+import { validateProviderRequest } from '@iss/providers';
+import { accessibleWorkspaceIds, apiError, authorizeProjectAccess, resolveApiUser } from '../../../lib/api-auth';
+
+function getString(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+}
+
+function getIdempotencyKey(request: Request, body: Record<string, unknown>): string | undefined {
+  return getString(request.headers.get('idempotency-key')) ?? getString(body.idempotencyKey);
+}
+
+function serializeJob(job: {
+  id: string;
+  projectId: string;
+  status: string;
+  type: string;
+  modelId: string | null;
+  costCredits: number;
+  createdAt: Date;
+}) {
+  return {
+    id: job.id,
+    projectId: job.projectId,
+    status: job.status,
+    type: job.type,
+    modelId: job.modelId,
+    costCredits: job.costCredits,
+    createdAt: job.createdAt.toISOString(),
+  };
+}
+
+async function resolveModel(modelId: string) {
+  const models = await prisma.providerModel.findMany({
+    where: {
+      name: modelId,
+      enabled: true,
+      provider: { enabled: true },
+    },
+    orderBy: { name: 'asc' },
+    take: 1,
+  });
+
+  return models[0] || null;
+}
+
+export async function GET(request: Request) {
+  try {
+    const user = await resolveApiUser(request);
+    if (user instanceof NextResponse) return user;
+
+    const workspaceIds = await accessibleWorkspaceIds(user.id, 'project.read');
+    const rows = await prisma.job.findMany({
+      where: { project: { OR: [{ ownerId: user.id }, { workspaceId: { in: workspaceIds } }] } },
+      orderBy: { createdAt: 'desc' },
+      take: 50,
+    });
+
+    const jobs = rows.map((job: Job) => {
+      const input = job.input as { prompt?: unknown } | null;
+
+      return {
+        id: job.id,
+        projectId: job.projectId,
+        type: job.type,
+        status: job.status,
+        modelId: job.modelId,
+        prompt: getString(input?.prompt) ?? '',
+        output: job.output,
+        error: job.error,
+        costCredits: job.costCredits,
+        attempts: job.attempts,
+        createdAt: job.createdAt.toISOString(),
+        updatedAt: job.updatedAt.toISOString(),
+      };
+    });
+
+    return NextResponse.json({ jobs });
+  } catch (error) {
+    return apiError(error, 'Unable to load jobs.');
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const body = (await request.json()) as Record<string, unknown>;
+    const user = await resolveApiUser(request, body);
+    if (user instanceof NextResponse) return user;
+    const projectId = getString(body.projectId);
+    const prompt = getString(body.prompt);
+    const modelId = getString(body.modelId) ?? 'mock';
+    const idempotencyKey = getIdempotencyKey(request, body);
+
+    if (!projectId || !prompt) {
+      return NextResponse.json({ error: 'projectId and prompt are required.' }, { status: 400 });
+    }
+
+    const authorizedProject = await authorizeProjectAccess(user.id, projectId, 'project.write');
+
+    const modelRecord = await resolveModel(modelId);
+    if (!modelRecord) {
+      return NextResponse.json({ error: 'Model is unavailable.' }, { status: 409 });
+    }
+    const costCredits = modelRecord.creditCost;
+    const capability = modelRecord.capability;
+
+    if (idempotencyKey) {
+      const existing = await prisma.job.findMany({
+        where: {
+          projectId,
+          input: { path: ['idempotencyKey'], equals: idempotencyKey },
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 1,
+      });
+
+      if (existing[0]) {
+        return NextResponse.json({ idempotent: true, job: serializeJob(existing[0]) });
+      }
+    }
+
+    const providerRequest = validateProviderRequest({
+      prompt,
+      inputAssetUrls: Array.isArray(body.inputAssetUrls) ? body.inputAssetUrls.filter((value) => typeof value === 'string') : [],
+      parameters: typeof body.parameters === 'object' && body.parameters !== null ? body.parameters as Record<string, unknown> : {},
+      userId: user.id,
+      projectId,
+      capability,
+      modelName: modelId,
+    });
+    const jobInput = {
+      ...providerRequest,
+      idempotencyKey,
+    };
+
+    const { job, outbox } = await prisma.$transaction(async (tx) => {
+      const created = await tx.job.create({ data: {
+        projectId,
+        type: 'GENERATION',
+        status: 'QUEUED',
+        modelId,
+        input: jobInput as Prisma.JsonObject,
+        costCredits,
+      } });
+      const pending = await tx.queueOutbox.create({ data: {
+        jobId: created.id, queueName: QueueName.generation, jobName: 'generate',
+        actorId: user.id, workspaceId: authorizedProject.workspaceId ?? null,
+        capability: 'project.write',
+      } });
+      return { job: created, outbox: pending };
+    });
+
+    const authorization = signQueueAuthorizationContext({
+      actorId: user.id, workspaceId: authorizedProject.workspaceId ?? null,
+      resourceId: job.id, capability: 'project.write', issuedAt: Date.now(),
+      nonce: randomUUID(), version: 1,
+    }, process.env.AUTHORIZATION_CONTEXT_SECRET ?? '');
+    try {
+      await enqueue(QueueName.generation, 'generate', { jobId: job.id, authorization }, { jobId: `outbox:${outbox.id}:attempt:0` });
+      await prisma.queueOutbox.update({ where: { id: outbox.id }, data: {
+        status: 'PUBLISHED', publishedAt: new Date(), attempts: { increment: 1 }, lastError: null,
+      } });
+    } catch (error) {
+      await prisma.queueOutbox.update({ where: { id: outbox.id }, data: {
+        status: 'PENDING', attempts: { increment: 1 },
+        lastError: error instanceof Error ? error.message.slice(0, 500) : 'queue publication failed',
+        nextAttemptAt: new Date(Date.now() + 30_000),
+      } });
+    }
+
+    return NextResponse.json(
+      {
+        idempotent: false,
+        job: serializeJob(job),
+      },
+      { status: 201 },
+    );
+  } catch (error) {
+    return apiError(error, 'Unable to create job.');
+  }
+}
+===== applications/web/src/app/api/settings/openai/route.ts =====
+import { NextResponse } from 'next/server';
+import prisma from '@iss/db';
+import { encryptSecret } from '@iss/security';
+import { resolveApiUser } from '../../../../lib/api-auth';
+
+function providerKey(): string {
+  return process.env.ENCRYPTION_KEY_BASE64 ?? Buffer.alloc(32, 1).toString('base64');
+}
+
+export async function GET(request: Request) {
+  try {
+    const user = await resolveApiUser(request);
+    if (user instanceof NextResponse) return user;
+
+    const provider = await prisma.provider.findUnique({
+      where: { id: 'mock-openai-provider-id' },
+      select: {
+        id: true,
+        name: true,
+        enabled: true,
+        baseUrl: true,
+        encryptedApiKey: true,
+      },
+    });
+
+    if (!provider) {
+      return NextResponse.json({ error: 'Mock OpenAI Provider not found.' }, { status: 404 });
+    }
+
+    return NextResponse.json({
+      provider: {
+        id: provider.id,
+        name: provider.name,
+        enabled: provider.enabled,
+        baseUrl: provider.baseUrl,
+        hasCredential: Boolean(provider.encryptedApiKey),
+      },
+    });
+  } catch (error) {
+    console.error('load_openai_settings_failed', error);
+    return NextResponse.json({ error: 'Unable to load OpenAI settings.' }, { status: 500 });
+  }
+}
+
+export async function PUT(request: Request) {
+  try {
+    const body = await request.json();
+    const user = await resolveApiUser(request, body);
+    if (user instanceof NextResponse) return user;
+
+    const baseUrl = typeof body.baseUrl === 'string' ? body.baseUrl.trim() : null;
+    const apiKey = typeof body.apiKey === 'string' ? body.apiKey.trim() : null;
+    const enabled = typeof body.enabled === 'boolean' ? body.enabled : undefined;
+
+    const data: Record<string, any> = {};
+    if (baseUrl !== null) data.baseUrl = baseUrl;
+    if (enabled !== undefined) data.enabled = enabled;
+    if (apiKey) {
+      data.encryptedApiKey = encryptSecret(apiKey, providerKey());
+    }
+
+    const updated = await prisma.$transaction(async (tx) => {
+      const p = await tx.provider.update({
+        where: { id: 'mock-openai-provider-id' },
+        data,
+      });
+
+      await tx.auditLog.create({
+        data: {
+          actorId: user.id,
+          action: 'provider.update',
+          entityType: 'Provider',
+          entityId: p.id,
+          metadata: { id: p.id, enabled: body.enabled, updatedFields: Object.keys(data), source: 'user-settings' },
+        },
+      });
+
+      return p;
+    });
+
+    return NextResponse.json({
+      provider: {
+        id: updated.id,
+        name: updated.name,
+        enabled: updated.enabled,
+        baseUrl: updated.baseUrl,
+        hasCredential: Boolean(updated.encryptedApiKey),
+      },
+    });
+  } catch (error) {
+    console.error('update_openai_settings_failed', error);
+    return NextResponse.json({ error: 'Unable to update OpenAI settings.' }, { status: 500 });
+  }
+}===== applications/web/src/app/api/providers/route.ts =====
+import { NextResponse } from 'next/server';
+
+import prisma from '@iss/db';
+
+export async function GET() {
+  try {
+    const providers = await prisma.provider.findMany({
+      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true,
+        name: true,
+        kind: true,
+        enabled: true,
+        baseUrl: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    return NextResponse.json({ providers });
+  } catch (error) {
+    console.error('provider_health_failed', { error });
+    return NextResponse.json({ error: 'Unable to load provider health.' }, { status: 500 });
+  }
+}
+===== applications/worker-media/src/index.ts =====
+import { join } from 'node:path';
+import type { Prisma } from '@prisma/client';
+
+import loadEnv from '@iss/config';
+import { authorizeAndClaimQueuedJob } from '@iss/auth';
+import prisma from '@iss/db';
+import {
+  exportToPreset,
+  generateThumbnail,
+  imageMetadata,
+  probeMedia,
+  resizeImage,
+  transcodeVideo,
+  trimVideo,
+  withTempDir,
+  type ExportPresetName,
+} from '@iss/media';
+import logger from '@iss/observability';
+import { makeWorker, QueueName, type MediaJobData } from '@iss/queue';
+
+const env = loadEnv();
+
+type MediaInput = {
+  operation?: string;
+  inputPath?: string;
+  outputPath?: string;
+  preset?: ExportPresetName;
+  startSec?: number;
+  endSec?: number;
+  width?: number;
+  height?: number;
+};
+
+async function event(jobId: string, kind: string, message?: string, meta: Record<string, unknown> = {}) {
+  await prisma.queueEvent.create({ data: { jobId, kind, message: message ?? null, meta: meta as Prisma.InputJsonValue } }).catch((err) => {
+    logger.warn({ err, jobId, kind }, 'failed to record media queue event');
+  });
+}
+
+makeWorker(QueueName.media, async (job) => {
+  const record = await prisma.job.findUnique({ where: { id: job.data.jobId }, include: { project: true } });
+  if (!record) throw new Error(`job ${job.data.jobId} not found`);
+  if (record.status === 'SUCCEEDED' || record.status === 'CANCELLED') return;
+
+  const claimed = await authorizeAndClaimQueuedJob({ jobId: job.data.jobId, authorization: job.data.authorization, ...(job.id ? { queuedJobId: job.id } : {}) });
+  if (!claimed) return;
+  await event(record.id, 'media.running', 'Media job started', { bullJobId: job.id });
+
+  const input = (typeof record.input === 'object' && record.input !== null ? record.input : {}) as MediaInput;
+  try {
+    if (!input.inputPath) throw new Error('media job inputPath is required');
+    const output = await withTempDir(async (dir) => {
+      const outputPath = input.outputPath ?? join(dir, `output-${record.id}.mp4`);
+      switch (input.operation) {
+        case 'probe':
+          return { probe: await probeMedia(input.inputPath!) };
+        case 'trim':
+          if (input.startSec == null || input.endSec == null) throw new Error('trim requires startSec and endSec');
+          return { outputPath: await trimVideo(input.inputPath!, outputPath, input.startSec, input.endSec) };
+        case 'export':
+          if (!input.preset) throw new Error('export requires preset');
+          return { outputPath: await exportToPreset(input.inputPath!, outputPath, input.preset) };
+        case 'transcode':
+        default:
+          return { outputPath: await transcodeVideo(input.inputPath!, outputPath) };
+      }
+    });
+
+    await prisma.job.update({ where: { id: record.id }, data: { status: 'SUCCEEDED', output: output as object, finishedAt: new Date() } });
+    await event(record.id, 'media.succeeded', 'Media job completed', output as Record<string, unknown>);
+  } catch (error) {
+    await prisma.job.update({ where: { id: record.id }, data: { status: 'FAILED', error: error instanceof Error ? error.message : 'media job failed', finishedAt: new Date() } });
+    await event(record.id, 'media.failed', error instanceof Error ? error.message : 'Media job failed');
+    throw error;
+  }
+}, env.JOB_CONCURRENCY_MEDIA);
+
+logger.info({ concurrency: env.JOB_CONCURRENCY_MEDIA }, 'media worker started');
+===== packages/media/src/index.ts =====
+import { execa } from 'execa';
+import sharp from 'sharp';
+import { mkdir, mkdtemp, rm, writeFile, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+
+export interface MediaProbe {
+  format: Record<string, unknown>;
+  streams: Array<Record<string, unknown>>;
+  durationMs: number | null;
+  width: number | null;
+  height: number | null;
+  codec: string | null;
+  hasAudio: boolean;
+}
+
+export async function probeMedia(path: string): Promise<MediaProbe> {
+  const { stdout } = await execa('ffprobe', [
+    '-v', 'error',
+    '-print_format', 'json',
+    '-show_format',
+    '-show_streams',
+    path,
+  ]);
+  const parsed = JSON.parse(stdout) as { format?: Record<string, unknown>; streams?: Array<Record<string, unknown>> };
+  const streams = parsed.streams ?? [];
+  const video = streams.find((s) => s.codec_type === 'video');
+  const audio = streams.find((s) => s.code_type === 'audio' || s.codec_type === 'audio');
+  const duration = parsed.format?.duration ? Number(parsed.format.duration) * 1000 : null;
+  return {
+    format: parsed.format ?? {},
+    streams,
+    durationMs: Number.isFinite(duration) ? Math.round(duration as number) : null,
+    width: video?.width ? Number(video.width) : null,
+    height: video?.height ? Number(video.height) : null,
+    codec: (video?.codec_name as string) ?? null,
+    hasAudio: Boolean(audio),
+  };
+}
+
+async function tempDir(): Promise<string> {
+  return mkdtemp(join(tmpdir(), 'iss-media-'));
+}
+
+export async function transcodeVideo(
+  input: string,
+  output: string,
+  args: string[] = ['-c:v', 'libx264', '-preset', 'veryfast', '-c:a', 'aac'],
+): Promise<string> {
+  await execa('ffmpeg', ['-y', '-i', input, ...args, output]);
+  return output;
+}
+
+export async function trimVideo(input: string, output: string, startSec: number, endSec: number): Promise<string> {
+  await execa('ffmpeg', [
+    '-y', '-i', input,
+    '-ss', String(startSec),
+    '-to', String(endSec),
+    '-c', 'copy', output,
+  ]);
+  return output;
+}
+
+export async function resizeVideo(input: string, output: string, width: number, height: number): Promise<string> {
+  await execa('ffmpeg', [
+    '-y', '-i', input,
+    '-vf', `scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2`,
+    '-c:a', 'copy', output,
+  ]);
+  return output;
+}
+
+export async function joinVideos(inputs: string[], output: string): Promise<string> {
+  if (inputs.length < 2) throw new Error('At least two inputs required');
+  const dir = await tempDir();
+  const listPath = join(dir, 'list.txt');
+  const list = inputs.map((p) => `file '${p.replaceAll("'", "'\\''")}'`).join('\n');
+  await writeFile(listPath, list);
+  try {
+    await execa('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', listPath, '-c', 'copy', output]);
+    return output;
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+export async function crossfadeJoin(inputs: string[], output: string, durationSec: number): Promise<string> {
+  if (inputs.length < 2) throw new Error('At least two inputs required');
+  const filter = inputs
+    .map((_, i) => `[${i}:v]format=yuv420p,setpts=PTS-STARTPTS,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2[v${i}]`)
+    .join(';');
+  const xfade = inputs
+    .slice(1)
+    .map((_, i) => `xfade=transition=fade:duration=${durationSec}:offset=${i * 2}[x${i}]`)
+    .join(',');
+  await execa('ffmpeg', [
+    '-y', ...inputs.flatMap((i) => ['-i', i]),
+    '-filter_complex', `${filter};${xfade}`,
+    '-map', `[x${inputs.length - 2}]`,
+    '-c:v', 'libx264', '-preset', 'veryfast', '-c:a', 'aac', output,
+  ]);
+  return output;
+}
+
+export async function extractFrame(input: string, output: string, timeSec: number): Promise<string> {
+  await execa('ffmpeg', ['-y', '-ss', String(timeSec), '-i', input, '-frames:v', '1', output]);
+  return output;
+}
+
+export async function burnSubtitles(input: string, output: string, subtitlePath: string): Promise<string> {
+  await execa('ffmpeg', [
+    '-y', '-i', input,
+    '-vf', `subtitles='${subtitlePath.replaceAll("'", "'\\''")}'`,
+    '-c:a', 'copy', output,
+  ]);
+  return output;
+}
+
+export async function overlayImage(
+  input: string,
+  overlay: string,
+  output: string,
+  x = 0,
+  y = 0,
+): Promise<string> {
+  await execa('ffmpeg', [
+    '-y', '-i', input, '-i', overlay,
+    '-filter_complex', `overlay=${x}:${y}`,
+    '-c:a', 'copy', output,
+  ]);
+  return output;
+}
+
+export async function imageMetadata(buffer: Buffer) {
+  return sharp(buffer).metadata();
+}
+
+export async function resizeImage(buffer: Buffer, width?: number, height?: number): Promise<Buffer> {
+  return sharp(buffer).resize(width, height, { fit: 'inside', withoutEnlargement: true }).toBuffer();
+}
+
+export async function cropImage(buffer: Buffer, left: number, top: number, width: number, height: number): Promise<Buffer> {
+  return sharp(buffer).extract({ left, top, width, height }).toBuffer();
+}
+
+export async function generateThumbnail(buffer: Buffer, width = 480): Promise<Buffer> {
+  return sharp(buffer).resize(width, undefined, { fit: 'inside', withoutEnlargement: true }).toBuffer();
+}
+
+export async function renderWatermark(
+  inputPath: string,
+  outputPath: string,
+  watermarkPath: string,
+  opacity = 1,
+): Promise<string> {
+  await execa('ffmpeg', [
+    '-y', '-i', inputPath, '-i', watermarkPath,
+    '-filter_complex', `[1]format=rgba,colorchannelmixer=aa=${opacity}[wm];[0][wm]overlay=W-w-24:H-h-24`,
+    '-c:a', 'copy', outputPath,
+  ]);
+  return outputPath;
+}
+
+export type ExportPresetName = 'reels' | 'shorts' | 'square' | 'landscape' | 'whatsapp' | 'ecommerce';
+
+const PRESETS: Record<ExportPresetName, { width: number; height: number; maxSec: number }> = {
+  reels: { width: 1080, height: 1920, maxSec: 60 },
+  shorts: { width: 1080, height: 1920, maxSec: 60 },
+  square: { width: 1080, height: 1080, maxSec: 120 },
+  landscape: { width: 1920, height: 1080, maxSec: 120 },
+  whatsapp: { width: 720, height: 1280, maxSec: 30 },
+  ecommerce: { width: 1200, height: 1200, maxSec: 30 },
+};
+
+export function exportPreset(name: ExportPresetName) {
+  return PRESETS[name];
+}
+
+export async function exportToPreset(input: string, output: string, preset: ExportPresetName): Promise<string> {
+  const cfg = PRESETS[preset];
+  await resizeVideo(input, output, cfg.width, cfg.height);
+  return output;
+}
+
+/**
+ * Runs a media processing function inside an isolated temp directory and
+ * guarantees cleanup of temporary files even when the operation throws.
+ */
+export async function withTempDir<T>(fn: (dir: string) => Promise<T>): Promise<T> {
+  const dir = await tempDir();
+  try {
+    return await fn(dir);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+===== applications/worker-media/Dockerfile =====
+FROM node:22-alpine
+WORKDIR /app
+COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
+COPY applications/worker-media/package.json applications/worker-media/package.json
+COPY packages packages
+COPY applications/worker-media applications/worker-media
+RUN corepack enable && pnpm install --frozen-lockfile=false && pnpm --filter @iss/worker-media build
+CMD ["pnpm", "--filter", "@iss/worker-media", "start"]
+===== compose.app.yaml =====
+services:
+  web:
+    build:
+      context: .
+      dockerfile: applications/web/Dockerfile
+    env_file: .env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - redis
+      - minio
+
+  worker-generation:
+    build:
+      context: .
+      dockerfile: applications/worker-generation/Dockerfile
+    env_file: .env
+    depends_on:
+      - postgres
+      - redis
+      - minio
+
+  worker-media:
+    build:
+      context: .
+      dockerfile: applications/worker-media/Dockerfile
+    env_file: .env
+    depends_on:
+      - postgres
+      - redis
+      - minio
+
+  worker-system:
+    build:
+      context: .
+      dockerfile: applications/worker-system/Dockerfile
+    env_file: .env
+    depends_on:
+      - postgres
+      - redis
+===== infrastructure/compose.yaml =====
+name: iss-infrastructure
+
+services:
+  postgres:
+    image: postgres:17.2-alpine
+    container_name: iss-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD}
+      POSTGRES_MIGRATION_USER: ${POSTGRES_MIGRATION_USER}
+      POSTGRES_MIGRATION_PASSWORD: ${POSTGRES_MIGRATION_PASSWORD}
+      POSTGRES_BACKUP_USER: ${POSTGRES_BACKUP_USER}
+      POSTGRES_BACKUP_PASSWORD: ${POSTGRES_BACKUP_PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "${POSTGRES_BIND_IP:-127.0.0.1}:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./config/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      - iss
+
+  redis:
+    image: redis:7.4.2-alpine
+    container_name: iss-redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_MAXMEMORY: ${REDIS_MAXMEMORY:-1gb}
+    command:
+      - sh
+      - -c
+      - >-
+        exec redis-server
+        --appendonly yes
+        --appendfsync everysec
+        --requirepass "$${REDIS_PASSWORD}"
+        --maxmemory "$${REDIS_MAXMEMORY}"
+        --maxmemory-policy noeviction
+    ports:
+      - "${REDIS_BIND_IP:-127.0.0.1}:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    networks:
+      - iss
+
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    container_name: iss-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "${MINIO_BIND_IP:-127.0.0.1}:${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_BIND_IP:-127.0.0.1}:${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9000/minio/health/live >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    networks:
+      - iss
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    container_name: iss-minio-init
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET_UPLOADS: ${MINIO_BUCKET_UPLOADS:-iss-uploads}
+      MINIO_BUCKET_GENERATED: ${MINIO_BUCKET_GENERATED:-iss-generated}
+      MINIO_BUCKET_THUMBNAILS: ${MINIO_BUCKET_THUMBNAILS:-iss-thumbnails}
+      MINIO_BUCKET_INVOICES: ${MINIO_BUCKET_INVOICES:-iss-invoices}
+      MINIO_BUCKET_TEMP: ${MINIO_BUCKET_TEMP:-iss-temp}
+      MINIO_BUCKET_EXPORTS: ${MINIO_BUCKET_EXPORTS:-iss-exports}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        mc alias set iss http://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}"
+        for bucket in "$${MINIO_BUCKET_UPLOADS}" "$${MINIO_BUCKET_GENERATED}" "$${MINIO_BUCKET_THUMBNAILS}" "$${MINIO_BUCKET_INVOICES}" "$${MINIO_BUCKET_TEMP}" "$${MINIO_BUCKET_EXPORTS}"; do
+          mc mb --ignore-existing "iss/$${bucket}"
+          mc anonymous set none "iss/$${bucket}"
+        done
+        cat >/tmp/cors.json <<'JSON'
+        [
+          {
+            "AllowedOrigins": ["http://localhost:3000", "http://127.0.0.1:3000"],
+            "AllowedMethods": ["GET", "PUT", "POST", "HEAD"],
+            "AllowedHeaders": ["*"],
+            "ExposeHeaders": ["ETag", "Content-Length"],
+            "MaxAgeSeconds": 300
+          }
+        ]
+        JSON
+        for bucket in "$${MINIO_BUCKET_UPLOADS}" "$${MINIO_BUCKET_GENERATED}" "$${MINIO_BUCKET_THUMBNAILS}" "$${MINIO_BUCKET_INVOICES}" "$${MINIO_BUCKET_TEMP}" "$${MINIO_BUCKET_EXPORTS}"; do
+          mc cors set "iss/$${bucket}" /tmp/cors.json || true
+        done
+        mc ilm rule add --expire-days 7 "iss/$${MINIO_BUCKET_TEMP}" || true
+        mc ilm rule add --expire-days 30 "iss/$${MINIO_BUCKET_UPLOADS}" --prefix quarantine/ || true
+    networks:
+      - iss
+
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    container_name: iss-mailpit
+    restart: unless-stopped
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: 5000
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    ports:
+      - "${MAILPIT_BIND_IP:-127.0.0.1}:${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_BIND_IP:-127.0.0.1}:${MAILPIT_UI_PORT:-8025}:8025"
+    volumes:
+      - mailpit_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8025/api/v1/info >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    networks:
+      - iss
+
+  adminer:
+    image: adminer:5.4.1
+    container_name: iss-adminer
+    restart: unless-stopped
+    profiles: ["tools"]
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    ports:
+      - "${ADMINER_BIND_IP:-127.0.0.1}:${ADMINER_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - iss
+
+networks:
+  iss:
+    name: iss-network
+    driver: bridge
+
+volumes:
+  postgres_data:
+    name: iss-postgres-data
+  redis_data:
+    name: iss-redis-data
+  minio_data:
+    name: iss-minio-data
+  mailpit_data:
+    name: iss-mailpit-data
+===== applications/web/src/app/(dashboard)/projects/[projectId]/page.tsx =====
+import Link from 'next/link';
+
+import { Card, EmptyState } from '@iss/ui';
+
+import { PageHeader, StateGrid } from '../../../../components/PagePrimitives';
+
+export default async function ProjectOverviewPage({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+
+  return (
+    <div className="page-stack">
+      <PageHeader
+        eyebrow="Project overview"
+        title="Project detail"
+        description="A stable overview route for assets, jobs, review links and project recovery actions."
+        analyticsId="page-project-overview"
+        action={<Link className="button primary" href="/create">Create in project</Link>}
+      />
+      <Card>
+        <dl className="definition-list">
+          <div><dt>Project ID</dt><dd>{projectId}</dd></div>
+          <div><dt>Storage policy</dt><dd>Permanent media belongs in MinIO buckets and metadata belongs in PostgreSQL.</dd></div>
+        </dl>
+      </Card>
+      <EmptyState title="No project activity loaded" description="Jobs, assets and review links appear here once connected to this project." />
+      <StateGrid />
+    </div>
+  );
+}
+===== applications/web/src/app/(dashboard)/settings/SettingsClient.tsx =====
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { Button, Card, Field, Input } from "@iss/ui";
+
+interface SettingsClientProps {
+  userId: string;
+  initialName: string | null;
+  initialEmail: string;
+}
+
+export default function SettingsClient({ userId, initialName, initialEmail }: SettingsClientProps) {
+  const [name, setName] = useState(initialName || "");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  // OpenAI Integration states
+  const [providerEnabled, setProviderEnabled] = useState(false);
+  const [baseUrl, setBaseUrl] = useState("");
+  const [apiKey, setApiKey] = useState("");
+  const [hasCredential, setHasCredential] = useState(false);
+  const [integrationLoading, setIntegrationLoading] = useState(false);
+  const [integrationSuccess, setIntegrationSuccess] = useState("");
+  const [integrationError, setIntegrationError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    setSuccess("");
+
+    if (!name.trim()) {
+      setError("Name cannot be empty.");
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/users/profile", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId,
+          name: name.trim(),
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to update profile settings");
+      }
+      setSuccess("Profile settings successfully saved.");
+    } catch (err: any) {
+      setError(err.message || "An error occurred");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const fetchOpenAISettings = async () => {
+      try {
+        const res = await fetch("/api/settings/openai");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.provider) {
+            setProviderEnabled(data.provider.enabled);
+            setBaseUrl(data.provider.baseUrl || "");
+            setHasCredential(data.provider.hasCredential);
+          }
+        }
+      } catch (err) {
+        console.error("failed to load openai provider settings", err);
+      }
+    };
+    fetchOpenAISettings();
+  }, []);
+
+  const handleSaveIntegration = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIntegrationLoading(true);
+    setIntegrationSuccess("");
+    setIntegrationError("");
+
+    try {
+      const res = await fetch("/api/settings/openai", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          baseUrl: baseUrl.trim() || null,
+          apiKey: apiKey.trim() || undefined,
+          enabled: providerEnabled,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to update integration settings.");
+      }
+
+      setIntegrationSuccess("OpenAI API settings successfully saved.");
+      if (data.provider) {
+        setProviderEnabled(data.provider.enabled);
+        setBaseUrl(data.provider.baseUrl || "");
+        setHasCredential(data.provider.hasCredential);
+        setApiKey("");
+      }
+    } catch (err: any) {
+      setIntegrationError(err.message || "An error occurred");
+    } finally {
+      setIntegrationLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <Card style={{ maxWidth: "600px" }}>
+        <h2>Personal Profile Settings</h2>
+        {error && <div className="error-message" style={{ color: "var(--color-warn-fg)", margin: "1rem 0" }} role="alert">{error}</div>}
+        {success && <div className="success-message" style={{ color: "var(--color-good-fg)", margin: "1rem 0" }} role="status">{success}</div>}
+
+        <form onSubmit={handleSubmit} className="generation-form">
+          <Field id="email" label="Email Address (Login ID)" hint="Your login identity cannot be changed from this console">
+            <Input
+              id="email"
+              name="email"
+              type="text"
+              readOnly
+              disabled
+              value={initialEmail}
+            />
+          </Field>
+
+          <Field id="name" label="Public Display Name" required hint="Used on invoices, campaigns, and workspace comments">
+            <Input
+              id="name"
+              name="name"
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. Jane Doe"
+            />
+          </Field>
+
+          <div style={{ marginTop: "1.5rem" }}>
+            <Button type="submit" disabled={loading}>
+              {loading ? "Saving settings..." : "Save Profile Settings"}
+            </Button>
+          </div>
+        </form>
+      </Card>
+
+      <Card style={{ maxWidth: "600px", marginTop: "2rem" }}>
+        <h2>OpenAI Integration Settings</h2>
+        {integrationError && <div className="error-message" style={{ color: "var(--color-warn-fg)", margin: "1rem 0" }} role="alert">{integrationError}</div>}
+        {integrationSuccess && <div className="success-message" style={{ color: "var(--color-good-fg)", margin: "1rem 0" }} role="status">{integrationSuccess}</div>}
+
+        <form onSubmit={handleSaveIntegration} className="generation-form">
+          <Field id="openai-url" label="OpenAI API Base Endpoint" hint="Mock server runs on http://127.0.0.1:4000/v1">
+            <Input
+              id="openai-url"
+              name="baseUrl"
+              type="text"
+              value={baseUrl}
+              onChange={(e) => setBaseUrl(e.target.value)}
+              placeholder="e.g. http://127.0.0.1:4000/v1"
+            />
+          </Field>
+
+          <Field id="openai-key" label="OpenAI API Key" hint={hasCredential ? "API Key is set. Enter a new key to overwrite it." : "Provide an API key to authenticate requests."}>
+            <Input
+              id="openai-key"
+              name="apiKey"
+              type="password"
+              value={apiKey}
+              onChange={(e) => setApiKey(e.target.value)}
+              placeholder={hasCredential ? "••••••••••••••••" : "Enter API key"}
+            />
+          </Field>
+
+          <div style={{ marginTop: "1rem" }}>
+            <label className="checkbox-row" style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+              <input
+                type="checkbox"
+                checked={providerEnabled}
+                onChange={(e) => setProviderEnabled(e.target.checked)}
+              />
+              <span>Enable OpenAI Provider for generations</span>
+            </label>
+          </div>
+
+          <div style={{ marginTop: "1.5rem" }}>
+            <Button type="submit" disabled={integrationLoading}>
+              {integrationLoading ? "Saving settings..." : "Save OpenAI Settings"}
+            </Button>
+          </div>
+        </form>
+      </Card>
+    </>
+  );
+}

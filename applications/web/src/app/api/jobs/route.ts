@@ -111,17 +111,15 @@ export async function POST(request: Request) {
     const capability = modelRecord.capability;
 
     if (idempotencyKey) {
-      const existing = await prisma.job.findMany({
-        where: {
-          projectId,
-          input: { path: ['idempotencyKey'], equals: idempotencyKey },
-        },
+      // P0-040/041: idempotency is persisted on the Job row and scoped to the
+      // project. Return the original result for retries instead of duplicating.
+      const existing = await prisma.job.findFirst({
+        where: { projectId, idempotencyKey },
         orderBy: { createdAt: 'desc' },
-        take: 1,
       });
 
-      if (existing[0]) {
-        return NextResponse.json({ idempotent: true, job: serializeJob(existing[0]) });
+      if (existing) {
+        return NextResponse.json({ idempotent: true, job: serializeJob(existing) });
       }
     }
 
@@ -140,11 +138,20 @@ export async function POST(request: Request) {
     };
 
     const { job, outbox } = await prisma.$transaction(async (tx) => {
+      // Enforce scoped uniqueness so a repeated idempotency key cannot produce
+      // a second job inside the same transaction window.
+      if (idempotencyKey) {
+        const clash = await tx.job.findFirst({ where: { projectId, idempotencyKey } });
+        if (clash) {
+          return { job: clash, outbox: null as unknown as typeof clash };
+        }
+      }
       const created = await tx.job.create({ data: {
         projectId,
         type: 'GENERATION',
         status: 'QUEUED',
         modelId,
+        idempotencyKey: idempotencyKey ?? null,
         input: jobInput as Prisma.JsonObject,
         costCredits,
       } });

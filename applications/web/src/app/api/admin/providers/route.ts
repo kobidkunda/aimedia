@@ -2,9 +2,25 @@ import { NextResponse } from 'next/server';
 
 import prisma from '@iss/db';
 import { encryptSecret } from '@iss/security';
+import { isUrlSafe } from '@iss/security';
 import { actorIdFrom, resolveAdminUser } from '../../../../lib/api-auth';
 
 const PROVIDER_KINDS = new Set(['IMAGE', 'VIDEO', 'LLM', 'MEDIA', 'UTILITY', 'WATERMARK', 'AUDIO']);
+
+/**
+ * Validates and normalizes a provider base URL against an SSRF allowlist. The
+ * in-cluster mock provider host is always permitted; everything else must be a
+ * public http/https origin without embedded credentials.
+ */
+function validateBaseUrl(raw: string | undefined): string | null {
+  if (!raw || !raw.trim()) return null;
+  const mockHost = process.env.MOCK_OPENAI_HOST ?? 'mock-openai';
+  const result = isUrlSafe(raw, { allowedHosts: [mockHost, 'mock-openai', 'localhost'] });
+  if (!result.safe) {
+    throw Object.assign(new Error(result.reason ?? 'invalid provider url'), { status: 400 });
+  }
+  return result.normalized ?? raw.trim();
+}
 
 function requiredString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
@@ -66,12 +82,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'actorId, name, and valid kind are required.' }, { status: 400 });
     }
 
+    const normalizedBaseUrl = baseUrl ? validateBaseUrl(baseUrl) : null;
+    if (baseUrl && !normalizedBaseUrl) {
+      return NextResponse.json({ error: 'Provider base URL is not allowed.' }, { status: 400 });
+    }
+
     const provider = await prisma.$transaction(async (tx) => {
       const created = await tx.provider.create({ data: {
         name,
         kind: kind as never,
         enabled: false,
-        baseUrl: baseUrl ?? null,
+        baseUrl: normalizedBaseUrl,
         encryptedApiKey: apiKey ? encryptSecret(apiKey, providerKey()) : null,
         timeoutMs: Number.isInteger(body.timeoutMs) ? Number(body.timeoutMs) : 30_000,
         maxRetries: Number.isInteger(body.maxRetries) ? Number(body.maxRetries) : 3,
@@ -115,7 +136,13 @@ export async function PUT(request: Request) {
     const data: Record<string, any> = {};
     if (typeof body.enabled === "boolean") data.enabled = body.enabled;
     if (typeof body.name === "string" && body.name.trim()) data.name = body.name.trim();
-    if (typeof body.baseUrl === "string") data.baseUrl = body.baseUrl.trim();
+    if (typeof body.baseUrl === "string") {
+      const normalized = validateBaseUrl(body.baseUrl);
+      if (!normalized) {
+        return NextResponse.json({ error: "Provider base URL is not allowed." }, { status: 400 });
+      }
+      data.baseUrl = normalized;
+    }
     if (Number.isInteger(body.timeoutMs)) data.timeoutMs = Number(body.timeoutMs);
     if (Number.isInteger(body.maxRetries)) data.maxRetries = Number(body.maxRetries);
     if (typeof body.apiKey === "string" && body.apiKey.trim()) {

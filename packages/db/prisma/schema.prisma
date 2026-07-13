@@ -145,8 +145,8 @@ enum InvitationStatus {
 }
 
 enum ReservationStatus {
-  ACTIVE
-  CAPTURED
+  PENDING
+  SETTLED
   RELEASED
   EXPIRED
 }
@@ -1395,7 +1395,7 @@ model CreditReservation {
   userId         String
   jobId          String?
   amount         Int
-  status         ReservationStatus @default(ACTIVE)
+  status         ReservationStatus @default(PENDING)
   idempotencyKey String            @unique
   expiresAt      DateTime
   capturedAt     DateTime?

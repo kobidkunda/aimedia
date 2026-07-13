@@ -1,0 +1,1760 @@
+[
+  {
+    "id": "P0-001",
+    "priority": "P0",
+    "description": "Create `ReleaseFeature` manifest with route, feature flag, owner, API, permission, test IDs, and state.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-002",
+    "priority": "P0",
+    "description": "Hide all unimplemented routes from sidebar, header, CTAs, command/search, sitemap, and robots-visible links.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-003",
+    "priority": "P0",
+    "description": "Remove all placeholder \u201cStateGrid\u201d, fake counters, fixed progress, static notification count, and unrelated \u201cLunexa\u201d copy from released pages.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-004",
+    "priority": "P0",
+    "description": "Add a CI test that fails when a released navigation item points to a missing/placeholder route.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-005",
+    "priority": "P0",
+    "description": "Define launch operations and exact inputs, limits, costs, timeouts, output formats, retention, and ownership rules.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-010",
+    "priority": "P0",
+    "description": "Delete provider credential/base-URL controls from normal user settings.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-011",
+    "priority": "P0",
+    "description": "Require an admin provider-management capability for `/api/settings/openai` or remove this route.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-012",
+    "priority": "P0",
+    "description": "Require authentication/admin authorization for `/api/providers`, or replace it with a safe model catalog.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-013",
+    "priority": "P0",
+    "description": "Never return provider base URL, encrypted credential, custom headers, or topology to a customer response.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-014",
+    "priority": "P0",
+    "description": "Add provider URL parser and allowlist.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-015",
+    "priority": "P0",
+    "description": "Block loopback, link-local, metadata endpoints, private ranges, unsupported schemes, embedded credentials, and DNS rebinding targets unless explicitly permitted for internal mock service.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-016",
+    "priority": "P0",
+    "description": "Remove the fixed encryption-key fallback and fail production startup when key is absent/invalid/placeholder.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-017",
+    "priority": "P0",
+    "description": "Add credential rotation and audit event.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-020",
+    "priority": "P0",
+    "description": "Add/migrate durable credit account record per chosen personal/workspace billing scope.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-021",
+    "priority": "P0",
+    "description": "Add available/reserved balance and concurrency/version mechanism, or advisory lock all ledger writes.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-022",
+    "priority": "P0",
+    "description": "Make one reservation unique per job.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-023",
+    "priority": "P0",
+    "description": "Implement reservation states `PENDING`, `SETTLED`, `RELEASED`, `EXPIRED`.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-024",
+    "priority": "P0",
+    "description": "Reserve funds once during job transaction.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-025",
+    "priority": "P0",
+    "description": "Settle by converting reserved funds to spent without another debit.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-026",
+    "priority": "P0",
+    "description": "Release only a pending reservation and credit it back once.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-027",
+    "priority": "P0",
+    "description": "Reject settle-after-release and release-after-settle.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-028",
+    "priority": "P0",
+    "description": "Make reserve/settle/release idempotent by unique references/constraints.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-029",
+    "priority": "P0",
+    "description": "Add concurrent reserve tests using real PostgreSQL.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-030",
+    "priority": "P0",
+    "description": "Add exact-balance success test.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-031",
+    "priority": "P0",
+    "description": "Add provider-success/database-failure recovery test.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-032",
+    "priority": "P0",
+    "description": "Add duplicate worker delivery test.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-033",
+    "priority": "P0",
+    "description": "Add stuck-reservation reconciliation job and alert.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-040",
+    "priority": "P0",
+    "description": "Persist `Job.idempotencyKey`, not only JSON input.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-041",
+    "priority": "P0",
+    "description": "Add scoped uniqueness for idempotency.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-042",
+    "priority": "P0",
+    "description": "Create job, outbox, reservation, actor ID, workspace ID, and billing account atomically.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-043",
+    "priority": "P0",
+    "description": "Add typed job operation/capability.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-044",
+    "priority": "P0",
+    "description": "Add allowed state-transition service.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-045",
+    "priority": "P0",
+    "description": "Remove all `status as any` writes.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-046",
+    "priority": "P0",
+    "description": "Add explicit user/admin cancel API.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-047",
+    "priority": "P0",
+    "description": "Coordinate cancellation with BullMQ and worker checkpoints.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-048",
+    "priority": "P0",
+    "description": "Add safe retry action and policy.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-049",
+    "priority": "P0",
+    "description": "Add operation deadline, heartbeat, and timeout handling.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-050",
+    "priority": "P0",
+    "description": "Add JobAttempt creation and update per attempt.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-051",
+    "priority": "P0",
+    "description": "Record provider request ID, latency, safe error code, and redacted raw response metadata.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-060",
+    "priority": "P0",
+    "description": "Stream provider output instead of retaining only external URL.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-061",
+    "priority": "P0",
+    "description": "Enforce maximum download bytes/time and redirect policy.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-062",
+    "priority": "P0",
+    "description": "Sniff MIME and validate output dimensions/duration.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-063",
+    "priority": "P0",
+    "description": "Compute checksum.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-064",
+    "priority": "P0",
+    "description": "Upload original result into generated/assets bucket.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-065",
+    "priority": "P0",
+    "description": "Generate and upload image thumbnail or video poster.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-066",
+    "priority": "P0",
+    "description": "Create Asset and AssetVersion.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-067",
+    "priority": "P0",
+    "description": "Link output to parent input asset(s) and Job.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-068",
+    "priority": "P0",
+    "description": "Commit asset and job success before settling reservation, with an explicit recoverable saga/transaction boundary.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-069",
+    "priority": "P0",
+    "description": "Delete partial objects on terminal failure or mark them for reconciliation.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-070",
+    "priority": "P0",
+    "description": "Add output-ingestion idempotency so worker retry does not duplicate assets.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-080",
+    "priority": "P0",
+    "description": "Create upload-init API using `signedUploadUrl()`.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-081",
+    "priority": "P0",
+    "description": "Create UploadSession before issuing URL.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-082",
+    "priority": "P0",
+    "description": "Enforce project permission, quota, type, and size before URL issuance.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-083",
+    "priority": "P0",
+    "description": "Browser uploads directly with progress and retry.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-084",
+    "priority": "P0",
+    "description": "Create upload-complete API.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-085",
+    "priority": "P0",
+    "description": "HEAD-check object and expected byte size.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-086",
+    "priority": "P0",
+    "description": "Verify checksum where supplied/required.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-087",
+    "priority": "P0",
+    "description": "Sniff true MIME and reject mismatch.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-088",
+    "priority": "P0",
+    "description": "Process metadata and thumbnail.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-089",
+    "priority": "P0",
+    "description": "Promote object and create active asset only after validation.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-090",
+    "priority": "P0",
+    "description": "Clean abandoned sessions and actual objects.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-100",
+    "priority": "P0",
+    "description": "Add Dockerfile for mock provider.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-101",
+    "priority": "P0",
+    "description": "Add mock provider to app compose.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-102",
+    "priority": "P0",
+    "description": "Add assets bucket to MinIO initialization.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-103",
+    "priority": "P0",
+    "description": "Add migration service/job before web/workers.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-104",
+    "priority": "P0",
+    "description": "Add health checks to web and all workers/mock provider.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-105",
+    "priority": "P0",
+    "description": "Add restart policies and resource limits.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-106",
+    "priority": "P0",
+    "description": "Install pinned FFmpeg/ffprobe in media worker image.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-107",
+    "priority": "P0",
+    "description": "Run containers as non-root.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-108",
+    "priority": "P0",
+    "description": "Use committed lockfile and frozen installation in Docker.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-109",
+    "priority": "P0",
+    "description": "Fail startup for missing auth secret, encryption key, internal token, database, Redis, and S3 config.",
+    "status": "todo"
+  },
+  {
+    "id": "P0-110",
+    "priority": "P0",
+    "description": "Enable secure cookies and exact trusted origins in production.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-001",
+    "priority": "P1",
+    "description": "Prove signup and account creation browser flow.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-002",
+    "priority": "P1",
+    "description": "Configure verification email and resend endpoint/UI.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-003",
+    "priority": "P1",
+    "description": "Configure forgot-password email and reset token consumption.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-004",
+    "priority": "P1",
+    "description": "Add reset success/failure/expired-token states.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-005",
+    "priority": "P1",
+    "description": "Persist onboarding selections.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-006",
+    "priority": "P1",
+    "description": "Implement proper sign-out and server session invalidation.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-007",
+    "priority": "P1",
+    "description": "Add active sessions/device list.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-008",
+    "priority": "P1",
+    "description": "Add revoke one/all sessions.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-009",
+    "priority": "P1",
+    "description": "Add change password with reauthentication.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-010",
+    "priority": "P1",
+    "description": "Add change email and reverification.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-011",
+    "priority": "P1",
+    "description": "Add avatar upload through real asset pipeline.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-012",
+    "priority": "P1",
+    "description": "Add account export/delete workflow.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-013",
+    "priority": "P1",
+    "description": "Enforce banned/suspended account on pages, APIs, workers, and existing sessions.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-014",
+    "priority": "P1",
+    "description": "Replace admin direct DB user creation with invitation/account provisioning.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-020",
+    "priority": "P1",
+    "description": "Implement workspace list/create/update.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-021",
+    "priority": "P1",
+    "description": "Implement active workspace selection and persistence.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-022",
+    "priority": "P1",
+    "description": "Scope every dashboard query to active workspace/personal context.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-023",
+    "priority": "P1",
+    "description": "Implement invitation create/resend/revoke/expiry.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-024",
+    "priority": "P1",
+    "description": "Implement invitation acceptance.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-025",
+    "priority": "P1",
+    "description": "Implement member list and role change.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-026",
+    "priority": "P1",
+    "description": "Implement member revoke/remove.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-027",
+    "priority": "P1",
+    "description": "Implement ownership transfer.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-028",
+    "priority": "P1",
+    "description": "Enforce seats and capabilities.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-029",
+    "priority": "P1",
+    "description": "Audit all membership changes and invalidate permission cache.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-040",
+    "priority": "P1",
+    "description": "Add project detail API and authorized page query.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-041",
+    "priority": "P1",
+    "description": "Add rename/description/cover/brand-kit/template.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-042",
+    "priority": "P1",
+    "description": "Add project search/sort/pagination.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-043",
+    "priority": "P1",
+    "description": "Add archive/unarchive.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-044",
+    "priority": "P1",
+    "description": "Add trash/restore.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-045",
+    "priority": "P1",
+    "description": "Add permanent delete with assets/jobs/storage cleanup policy.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-046",
+    "priority": "P1",
+    "description": "Add project activity timeline.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-047",
+    "priority": "P1",
+    "description": "Add project assets tab.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-048",
+    "priority": "P1",
+    "description": "Add project jobs tab with detail/events.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-049",
+    "priority": "P1",
+    "description": "Enforce max-project entitlement.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-050",
+    "priority": "P1",
+    "description": "Add duplicate project where included in scope.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-060",
+    "priority": "P1",
+    "description": "Replace metadata-only table with functional grid/list switch.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-061",
+    "priority": "P1",
+    "description": "Add signed thumbnail and preview.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-062",
+    "priority": "P1",
+    "description": "Add asset detail route.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-063",
+    "priority": "P1",
+    "description": "Add signed original download.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-064",
+    "priority": "P1",
+    "description": "Add rename.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-065",
+    "priority": "P1",
+    "description": "Add folders and move.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-066",
+    "priority": "P1",
+    "description": "Add tags.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-067",
+    "priority": "P1",
+    "description": "Add search, kind/date/project filters, sort, pagination.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-068",
+    "priority": "P1",
+    "description": "Add bulk select/move/tag/delete/download.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-069",
+    "priority": "P1",
+    "description": "Add soft delete/restore/permanent delete.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-070",
+    "priority": "P1",
+    "description": "Add version list and restore.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-071",
+    "priority": "P1",
+    "description": "Show generation/source lineage and exact job parameters.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-072",
+    "priority": "P1",
+    "description": "Add storage usage/quota display and enforcement.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-080",
+    "priority": "P1",
+    "description": "Create `/create/image` page.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-081",
+    "priority": "P1",
+    "description": "Query safe model catalog by `text_to_image` capability.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-082",
+    "priority": "P1",
+    "description": "Add project selector and quick project create.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-083",
+    "priority": "P1",
+    "description": "Add prompt, negative prompt, style, aspect ratio, dimensions, count, seed, format.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-084",
+    "priority": "P1",
+    "description": "Validate server-side and client-side using shared schema.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-085",
+    "priority": "P1",
+    "description": "Display authoritative credit estimate and available balance.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-086",
+    "priority": "P1",
+    "description": "Add idempotent submission and double-click protection.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-087",
+    "priority": "P1",
+    "description": "Show queued/running/progress/cancel/failure/retry states.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-088",
+    "priority": "P1",
+    "description": "Show durable results with actions.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-089",
+    "priority": "P1",
+    "description": "Add generate variation/use as input.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-090",
+    "priority": "P1",
+    "description": "Preserve provenance in job/asset metadata.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-100",
+    "priority": "P1",
+    "description": "Create `/create/background-remove` page.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-101",
+    "priority": "P1",
+    "description": "Add upload/asset picker restricted to supported images.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-102",
+    "priority": "P1",
+    "description": "Add output format and edge/refinement parameters.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-103",
+    "priority": "P1",
+    "description": "Add mock provider capability/fixture.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-104",
+    "priority": "P1",
+    "description": "Queue and charge through common job system.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-105",
+    "priority": "P1",
+    "description": "Persist transparent derived asset.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-106",
+    "priority": "P1",
+    "description": "Add before/after slider/checkerboard.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-107",
+    "priority": "P1",
+    "description": "Add download/retry/use-as-input.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-120",
+    "priority": "P1",
+    "description": "Create `/create/watermark-remove` page.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-121",
+    "priority": "P1",
+    "description": "Add supported source upload/asset picker.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-122",
+    "priority": "P1",
+    "description": "Require ownership/permission attestation.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-123",
+    "priority": "P1",
+    "description": "Persist attestation version/time/user/job.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-124",
+    "priority": "P1",
+    "description": "Add optional rectangle/mask editor.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-125",
+    "priority": "P1",
+    "description": "Store mask as asset/metadata safely.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-126",
+    "priority": "P1",
+    "description": "Add mock provider capability/fixture.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-127",
+    "priority": "P1",
+    "description": "Add per-user/IP abuse limits.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-128",
+    "priority": "P1",
+    "description": "Persist cleaned derived asset and lineage.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-129",
+    "priority": "P1",
+    "description": "Add before/after comparison and adjusted-mask retry.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-130",
+    "priority": "P1",
+    "description": "Surface operation in admin audit/moderation views.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-140",
+    "priority": "P1",
+    "description": "Create capability-specific video page or properly complete current Create page.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-141",
+    "priority": "P1",
+    "description": "Add duration/aspect/seed/input image parameters supported by mock contract.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-142",
+    "priority": "P1",
+    "description": "Persist video result to MinIO.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-143",
+    "priority": "P1",
+    "description": "Probe metadata and create poster.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-144",
+    "priority": "P1",
+    "description": "Add player, download, retry, use in tools.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-150",
+    "priority": "P1",
+    "description": "Define typed media operation schemas.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-151",
+    "priority": "P1",
+    "description": "Create API that accepts authorized asset IDs, not paths.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-152",
+    "priority": "P1",
+    "description": "Download source to isolated temp directory.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-153",
+    "priority": "P1",
+    "description": "Implement resize/crop/compress/convert.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-154",
+    "priority": "P1",
+    "description": "Implement video probe/trim/resize/transcode.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-155",
+    "priority": "P1",
+    "description": "Implement frame extraction/join/crossfade/subtitles/overlay/export as exposed.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-156",
+    "priority": "P1",
+    "description": "Upload output before temp cleanup.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-157",
+    "priority": "P1",
+    "description": "Create derived asset and lineage.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-158",
+    "priority": "P1",
+    "description": "Add progress, cancellation, limits, safe errors.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-159",
+    "priority": "P1",
+    "description": "Remove purely decorative tool controls or connect them.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-170",
+    "priority": "P1",
+    "description": "Query published templates and render real cards.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-171",
+    "priority": "P1",
+    "description": "Add template detail/preview/apply.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-172",
+    "priority": "P1",
+    "description": "Add category/search/favorites if visible.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-173",
+    "priority": "P1",
+    "description": "Implement brand-kit update/delete.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-174",
+    "priority": "P1",
+    "description": "Add logo/media upload.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-175",
+    "priority": "P1",
+    "description": "Add font/colors/guidelines/product references.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-176",
+    "priority": "P1",
+    "description": "Add default kit and apply to job parameters.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-177",
+    "priority": "P1",
+    "description": "Scope template/kit access to workspace and permissions.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-180",
+    "priority": "P1",
+    "description": "Choose personal or workspace billing account and apply consistently.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-181",
+    "priority": "P1",
+    "description": "Build plan catalog from authoritative source.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-182",
+    "priority": "P1",
+    "description": "Enforce allowed models, projects, storage, exports, seats, queue priority.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-183",
+    "priority": "P1",
+    "description": "Implement mock checkout/top-up.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-184",
+    "priority": "P1",
+    "description": "Process mock payment through production settlement service.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-185",
+    "priority": "P1",
+    "description": "Add subscription start/change/cancel/renew.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-186",
+    "priority": "P1",
+    "description": "Add recurring credit scheduler with idempotency.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-187",
+    "priority": "P1",
+    "description": "Add usage by project/model/operation.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-188",
+    "priority": "P1",
+    "description": "Serialize invoice numbering.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-189",
+    "priority": "P1",
+    "description": "Generate invoice PDF, store, download, and email.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-190",
+    "priority": "P1",
+    "description": "Validate invoice target user/workspace membership.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-191",
+    "priority": "P1",
+    "description": "Add low-balance alert.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-200",
+    "priority": "P1",
+    "description": "Load notification count from DB.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-201",
+    "priority": "P1",
+    "description": "Add notification dropdown/page.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-202",
+    "priority": "P1",
+    "description": "Add mark read/all read and preferences.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-203",
+    "priority": "P1",
+    "description": "Emit job, billing, invite, and support notifications.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-204",
+    "priority": "P1",
+    "description": "Add support ticket detail page.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-205",
+    "priority": "P1",
+    "description": "Add SupportMessage create/list.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-206",
+    "priority": "P1",
+    "description": "Add attachment upload.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-207",
+    "priority": "P1",
+    "description": "Add close/reopen and validated statuses.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-208",
+    "priority": "P1",
+    "description": "Add user notification on staff reply.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-220",
+    "priority": "P1",
+    "description": "Connect workspace selector.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-221",
+    "priority": "P1",
+    "description": "Connect global search or remove it.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-222",
+    "priority": "P1",
+    "description": "Connect notification bell.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-223",
+    "priority": "P1",
+    "description": "Connect sidebar collapse and persist preference.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-224",
+    "priority": "P1",
+    "description": "Replace hardcoded plan/progress with entitlement/usage data.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-225",
+    "priority": "P1",
+    "description": "Ensure all dashboard metrics are real and workspace-scoped.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-226",
+    "priority": "P1",
+    "description": "Link each metric/card to an actionable destination.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-227",
+    "priority": "P1",
+    "description": "Add consistent skeleton/loading/error/empty/permission states.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-228",
+    "priority": "P1",
+    "description": "Complete mobile navigation and keyboard use.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-300",
+    "priority": "P1",
+    "description": "Fix literal interpolation in admin dashboard metrics.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-301",
+    "priority": "P1",
+    "description": "Add user detail, invite, ban/unban, role, session revoke, delete/anonymize.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-302",
+    "priority": "P1",
+    "description": "Add workspace/member detail and support actions.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-303",
+    "priority": "P1",
+    "description": "Add provider CRUD with safe URL validation and secret handling.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-304",
+    "priority": "P1",
+    "description": "Add provider health test, circuit reset, maintenance, spend/concurrency controls.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-305",
+    "priority": "P1",
+    "description": "Add model CRUD with capability/config/pricing validation.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-306",
+    "priority": "P1",
+    "description": "Add job detail/events/attempts/input/output.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-307",
+    "priority": "P1",
+    "description": "Add state-machine cancel/retry actions.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-308",
+    "priority": "P1",
+    "description": "Add credit adjustment reason/evidence and approval policy.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-309",
+    "priority": "P1",
+    "description": "Add plan/product/coupon management where in release scope.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-310",
+    "priority": "P1",
+    "description": "Add payment/invoice/refund management.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-311",
+    "priority": "P1",
+    "description": "Add support queue and reply UI.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-312",
+    "priority": "P1",
+    "description": "Add moderation/abuse view for removal operations.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-313",
+    "priority": "P1",
+    "description": "Add storage/queue/worker/provider health dashboard.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-314",
+    "priority": "P1",
+    "description": "Add audit search/filter/export and retention.",
+    "status": "todo"
+  },
+  {
+    "id": "P1-315",
+    "priority": "P1",
+    "description": "Add feature-flag administration.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-001",
+    "priority": "P2",
+    "description": "Adopt shared Zod schema for every request/query/path/response.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-002",
+    "priority": "P2",
+    "description": "Add standard error codes and correlation IDs.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-003",
+    "priority": "P2",
+    "description": "Add pagination caps and query budgets.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-004",
+    "priority": "P2",
+    "description": "Add per-route user/IP rate limits.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-005",
+    "priority": "P2",
+    "description": "Add CSP, HSTS, nosniff, frame policy, referrer policy, permissions policy.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-006",
+    "priority": "P2",
+    "description": "Review CSRF on all state-changing forms.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-007",
+    "priority": "P2",
+    "description": "Add upload content scanning/quarantine process.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-008",
+    "priority": "P2",
+    "description": "Redact secrets/PII/provider raw responses from logs.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-009",
+    "priority": "P2",
+    "description": "Add data retention and deletion policy/tests.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-010",
+    "priority": "P2",
+    "description": "Add backup encryption and secret rotation runbooks.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-020",
+    "priority": "P2",
+    "description": "Add queue metrics and alerts.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-021",
+    "priority": "P2",
+    "description": "Add operation-specific retries/backoff/dead-letter queues.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-022",
+    "priority": "P2",
+    "description": "Add worker heartbeat and stale-job recovery.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-023",
+    "priority": "P2",
+    "description": "Add output-ingestion/storage reconciliation.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-024",
+    "priority": "P2",
+    "description": "Add graceful shutdown and in-flight job handling.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-025",
+    "priority": "P2",
+    "description": "Add provider timeout handling that clears timers and creates fresh signal per retry.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-026",
+    "priority": "P2",
+    "description": "Add provider health/failover strategy.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-027",
+    "priority": "P2",
+    "description": "Correct provider spend-window accounting and test daily/monthly rollover.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-028",
+    "priority": "P2",
+    "description": "Add queue priority from entitlement.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-040",
+    "priority": "P2",
+    "description": "Add liveness and readiness endpoints for every service.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-041",
+    "priority": "P2",
+    "description": "Readiness checks DB, Redis, MinIO, queue, and mock provider.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-042",
+    "priority": "P2",
+    "description": "Add structured request/job correlation across web and workers.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-043",
+    "priority": "P2",
+    "description": "Add metrics dashboards and alerts.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-044",
+    "priority": "P2",
+    "description": "Add PostgreSQL backup and restore drill.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-045",
+    "priority": "P2",
+    "description": "Add MinIO backup/versioning and restore drill.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-046",
+    "priority": "P2",
+    "description": "Add migration rollback/forward-fix runbook.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-047",
+    "priority": "P2",
+    "description": "Add deployment rollback exercise.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-048",
+    "priority": "P2",
+    "description": "Add incident runbooks for provider outage, queue backlog, storage outage, billing anomaly.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-060",
+    "priority": "P2",
+    "description": "Add Playwright browser stack.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-061",
+    "priority": "P2",
+    "description": "Add signup/verify/onboarding E2E.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-062",
+    "priority": "P2",
+    "description": "Add workspace/project E2E.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-063",
+    "priority": "P2",
+    "description": "Add upload/asset lifecycle E2E.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-064",
+    "priority": "P2",
+    "description": "Add image generation E2E.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-065",
+    "priority": "P2",
+    "description": "Add background-removal E2E.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-066",
+    "priority": "P2",
+    "description": "Add watermark-removal E2E with attestation.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-067",
+    "priority": "P2",
+    "description": "Add cancellation/failure/refund E2E.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-068",
+    "priority": "P2",
+    "description": "Add mock checkout/invoice E2E.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-069",
+    "priority": "P2",
+    "description": "Add notification/support E2E.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-070",
+    "priority": "P2",
+    "description": "Add admin privilege E2E.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-071",
+    "priority": "P2",
+    "description": "Add IDOR/privilege/security tests.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-072",
+    "priority": "P2",
+    "description": "Add accessibility automated and manual checklist.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-073",
+    "priority": "P2",
+    "description": "Add mobile viewport and visual regression suite.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-074",
+    "priority": "P2",
+    "description": "Add load tests for uploads, job creation, queue throughput, assets listing.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-075",
+    "priority": "P2",
+    "description": "Add resilience tests for Redis/provider/MinIO interruption and worker restart.",
+    "status": "todo"
+  },
+  {
+    "id": "P2-076",
+    "priority": "P2",
+    "description": "Require all release gates in production-like staging.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-001",
+    "priority": "P3",
+    "description": "Create `packages/editor-contract` and versioned EditorDocument schema.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-002",
+    "priority": "P3",
+    "description": "Pin an exact OpenCut upstream commit and preserve MIT notices/SBOM.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-003",
+    "priority": "P3",
+    "description": "Complete architecture spike without direct core DB/MinIO access.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-004",
+    "priority": "P3",
+    "description": "Implement one-time editor sessions and short-lived asset access.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-005",
+    "priority": "P3",
+    "description": "Implement autosave revisions and optimistic conflict handling.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-006",
+    "priority": "P3",
+    "description": "Implement essential timeline operations with undo/redo.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-007",
+    "priority": "P3",
+    "description": "Convert editor export into core media Job and durable Asset.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-008",
+    "priority": "P3",
+    "description": "Pass editor security, performance, recovery, and disable/rollback gates.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-020",
+    "priority": "P3",
+    "description": "Add mock `text_to_speech` and `music_generate` provider contracts.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-021",
+    "priority": "P3",
+    "description": "Add Voice/model catalog and entitlement rules without exposing provider secrets.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-022",
+    "priority": "P3",
+    "description": "Add text/voice/format/duration validation and cost estimate.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-023",
+    "priority": "P3",
+    "description": "Ingest audio output into MinIO and extract duration/codec/waveform.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-024",
+    "priority": "P3",
+    "description": "Add audio player, download, project/asset actions, cancel/retry.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-025",
+    "priority": "P3",
+    "description": "Add exact credit and browser acceptance tests.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-040",
+    "priority": "P3",
+    "description": "Define campaign/product/concept/storyboard/scene domain contracts.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-041",
+    "priority": "P3",
+    "description": "Implement resumable multi-step draft persistence.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-042",
+    "priority": "P3",
+    "description": "Generate each scene through common Job API and durable assets.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-043",
+    "priority": "P3",
+    "description": "Add per-scene retry and cost accounting.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-044",
+    "priority": "P3",
+    "description": "Assemble approved scenes through media worker/editor export.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-045",
+    "priority": "P3",
+    "description": "Add project lineage and complete E2E.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-060",
+    "priority": "P3",
+    "description": "Define connected-account/token encryption and consent model.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-061",
+    "priority": "P3",
+    "description": "Implement provider-specific publish adapters behind common contract.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-062",
+    "priority": "P3",
+    "description": "Add schedule/timezone, retries, idempotency, reconciliation, revocation.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-063",
+    "priority": "P3",
+    "description": "Add status/history/error recovery and audit.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-064",
+    "priority": "P3",
+    "description": "Pass external API security and failure-mode tests before release.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-080",
+    "priority": "P3",
+    "description": "Define scoped API keys with hash-only storage, rotation, expiry, rate limits.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-081",
+    "priority": "P3",
+    "description": "Reuse the same command/authorization/job services as UI.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-082",
+    "priority": "P3",
+    "description": "Add OpenAPI/SDK contract and webhook delivery/retry/signature.",
+    "status": "todo"
+  },
+  {
+    "id": "P3-083",
+    "priority": "P3",
+    "description": "Add MCP tools only after per-tool authorization and audit review.",
+    "status": "todo"
+  }
+]

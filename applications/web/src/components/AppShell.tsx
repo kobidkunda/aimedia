@@ -62,7 +62,7 @@ const adminNav: NavItem[] = [
 
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="brand" aria-label="Lunexa" style={{ display: 'inline-flex', alignItems: 'center', gap: '11px', minWidth: '132px' }}>
+    <div className="brand" aria-label="ISS" style={{ display: 'inline-flex', alignItems: 'center', gap: '11px', minWidth: '132px' }}>
       <span className="brandMark" aria-hidden="true" style={{ width: '31px', height: '31px', position: 'relative', display: 'inline-grid', placeItems: 'center', transform: 'rotate(30deg)' }}>
         <i style={{ position: 'absolute', width: '17px', height: '17px', border: '4px solid var(--primary)', borderRadius: '3px', transform: 'translate(-6px, -4px)', opacity: 0.96 }} />
         <i style={{ position: 'absolute', width: '17px', height: '17px', border: '4px solid #745dff', borderRadius: '3px', transform: 'translate(5px, -3px)', opacity: 0.82 }} />

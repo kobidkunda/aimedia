@@ -1,0 +1,66 @@
+{
+  "release": "1",
+  "generatedAt": "2026-07-13",
+  "features": [
+    {
+      "key": "auth.account",
+      "release": "1",
+      "state": "released",
+      "routes": ["/login", "/signup", "/logout", "/forgot-password", "/reset-password", "/verification", "/onboarding"],
+      "capabilities": [],
+      "owner": "auth",
+      "testIds": ["tests/unit/pages.test.ts"],
+      "rollback": "feature-flag:auth.account"
+    },
+    {
+      "key": "workspace.projects",
+      "release": "1",
+      "state": "released",
+      "routes": ["/projects", "/projects/[projectId]"],
+      "capabilities": ["project.read"],
+      "owner": "auth",
+      "testIds": [],
+      "rollback": "feature-flag:workspace.projects"
+    },
+    {
+      "key": "assets.upload",
+      "release": "1",
+      "state": "released",
+      "routes": ["/assets", "/api/assets", "/api/assets/upload/init", "/api/assets/upload/complete"],
+      "capabilities": ["asset.write"],
+      "owner": "storage",
+      "testIds": [],
+      "rollback": "feature-flag:assets.upload"
+    },
+    {
+      "key": "credits.billing",
+      "release": "1",
+      "state": "released",
+      "routes": ["/billing", "/api/billing/credits", "/api/billing/invoices", "/api/billing/payments"],
+      "capabilities": ["billing.read"],
+      "owner": "billing",
+      "testIds": ["tests/integration/credit-reservation.test.ts"],
+      "rollback": "feature-flag:credits.billing"
+    },
+    {
+      "key": "generation.image",
+      "release": "1",
+      "state": "released",
+      "routes": ["/create", "/api/jobs", "/api/providers"],
+      "capabilities": ["project.write"],
+      "owner": "ai-gateway",
+      "testIds": ["tests/unit/web-routes.test.ts"],
+      "rollback": "feature-flag:generation.image"
+    },
+    {
+      "key": "admin.operations",
+      "release": "1",
+      "state": "released",
+      "routes": ["/admin", "/admin/users", "/admin/providers", "/admin/models", "/admin/pricing", "/admin/moderation", "/admin/audit-log", "/admin/live"],
+      "capabilities": ["admin.access"],
+      "owner": "auth",
+      "testIds": ["tests/unit/web-routes.test.ts"],
+      "rollback": "feature-flag:admin.operations"
+    }
+  ]
+}

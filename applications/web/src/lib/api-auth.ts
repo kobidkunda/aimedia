@@ -27,7 +27,8 @@ function bodyUserId(body: Record<string, unknown> | null | undefined): string | 
 
 function queryUserId(request: Request): string | undefined {
   const maybeNextUrl = (request as Request & { nextUrl?: URL }).nextUrl;
-  const url = maybeNextUrl ?? new URL(request.url);
+  const url = maybeNextUrl ?? (request.url ? new URL(request.url) : null);
+  if (!url) return undefined;
   const value = url.searchParams.get('userId');
   return value?.trim() || undefined;
 }

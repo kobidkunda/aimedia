@@ -1,7 +1,7 @@
 import loadEnv from '@iss/config';
 import { authorizeAndClaimQueuedJob } from '@iss/auth';
 import { planGeneration, applyProviderOutcome, type GenerateRequest } from '@iss/ai-gateway';
-import { reserveSpend, releaseReservation, settleReservation } from '@iss/billing';
+import { reserveCredits, releaseCreditReservation, settleCreditReservation } from '@iss/billing';
 import prisma from '@iss/db';
 import type { Prisma } from '@prisma/client';
 import logger from '@iss/observability';
@@ -46,12 +46,19 @@ makeWorker(QueueName.generation, async (job) => {
   const plan = await planGeneration(request);
   const costCredits = Math.max(record.costCredits || 0, plan.estimatedCredits || plan.routed.creditCost || 1);
 
+  const reservationRef = `reservation:${record.id}`;
   try {
-    await reserveSpend(record.project.ownerId, costCredits, `reservation:${record.id}`);
+    // Reserve funds exactly once. The reservation lowers the available balance
+    // by costCredits; settle later converts it to a spend with no second debit.
+    await reserveCredits(record.project.ownerId, costCredits, reservationRef, {
+      jobId: record.id,
+      workspaceId: record.project.workspaceId ?? null,
+    });
     await event(record.id, 'credits.reserved', 'Credits reserved', { costCredits });
 
     const output = await plan.routed.adapter.generate({ ...request, modelName: plan.routed.modelName });
-    await settleReservation(record.project.ownerId, costCredits, `settlement:${record.id}`);
+    // Settle converts the reservation into a spend without another balance debit.
+    await settleCreditReservation(record.project.ownerId, costCredits, reservationRef);
     await applyProviderOutcome(plan.routed.providerId, Number((request.parameters ?? {}).providerCostMinor ?? 0));
 
     await prisma.job.update({
@@ -70,7 +77,7 @@ makeWorker(QueueName.generation, async (job) => {
       outputs: output.outputUrls.length,
     });
   } catch (error) {
-    await releaseReservation(record.project.ownerId, costCredits, `release:${record.id}`).catch((refundError) => {
+    await releaseCreditReservation(record.project.ownerId, costCredits, reservationRef).catch((refundError) => {
       logger.error({ err: refundError, jobId: record.id }, 'credit release failed');
     });
 

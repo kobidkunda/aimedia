@@ -19,6 +19,7 @@ export * from './queue-authorization.js';
 export * from './resource-authorization.js';
 export * from './workspace-authorization.js';
 export * from './worker-authorization.js';
+export * from './job-state.js';
 
 const redisURL = process.env.REDIS_URL || 'redis://127.0.0.1:6379';
 const redis = new Redis(redisURL, {

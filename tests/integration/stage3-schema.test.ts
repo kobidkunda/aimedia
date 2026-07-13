@@ -164,6 +164,19 @@ describe('Stage 3 domain schema and database invariants', () => {
   });
 
   it('uses the ownership, queue, reconciliation and reporting indexes in representative plans', async () => {
+    expect(userId).toBeDefined();
+    // Seed a representative volume of ledger history so the composite
+    // (userId, createdAt) index is genuinely the cheapest plan. Without enough
+    // per-user rows the planner can prefer the narrower single-column index on
+    // small tables, which makes the plan assertion flaky rather than wrong.
+    await prisma.$executeRawUnsafe(
+      `INSERT INTO "CreditLedger" ("id", "userId", "delta", "balanceAfter", "reason", "metadata", "createdAt")
+       SELECT gen_random_uuid(), $1, 1, 1, 'GRANT', '{}'::jsonb, NOW() - (g || ' seconds')::interval
+       FROM generate_series(1, 500) AS g`,
+      userId,
+    );
+    await prisma.$executeRawUnsafe('ANALYZE "CreditLedger"');
+
     const plans = await prisma.$transaction(async (tx) => {
       await tx.$executeRawUnsafe('SET LOCAL enable_seqscan = off');
       const jobPlan = await tx.$queryRawUnsafe<Array<{ 'QUERY PLAN': string }>>(

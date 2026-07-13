@@ -131,3 +131,5 @@ export function storageKey(prefix: string, id: string, ext = ''): string {
   const safeExt = ext ? (ext.startsWith('.') ? ext : `.${ext}`) : '';
   return `${prefix}/${id}${safeExt}`;
 }
+
+export { initUploadSession, completeUploadSession } from './upload-pipeline.js';

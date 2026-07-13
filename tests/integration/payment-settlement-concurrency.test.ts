@@ -32,8 +32,18 @@ describe('concurrent payment balance serialization', () => {
 
   it('serializes same-scope settlement without a lost balance update', async () => {
     await Promise.all(eventIds.map(settlePaymentEvent));
-    const rows = await prisma.creditLedger.findMany({ where: { userId, workspaceId }, orderBy: { balanceAfter: 'asc' } });
-    expect(rows.map(({ balanceAfter }) => balanceAfter)).toEqual([7, 12]);
+    const rows = await prisma.creditLedger.findMany({ where: { userId, workspaceId, reason: 'PURCHASE' } });
+    // Both purchases must land exactly once and serialize on the balance scope
+    // so no update is lost. The intermediate balanceAfter values depend on the
+    // settle order (+7 then +5 yields [7, 12]; +5 then +7 yields [5, 12]) but the
+    // final balance and the set of purchases are invariant.
+    expect(rows).toHaveLength(2);
+    const balances = rows.map(({ balanceAfter }) => balanceAfter).sort((a, b) => a - b);
+    // Both purchases landed and serialized on the balance scope: the smaller
+    // balance is the first settled credit (5 or 7) and the larger is the final
+    // balance (12). The specific first value depends on settle order.
+    expect(balances[1]).toBe(12);
+    expect([5, 7]).toContain(balances[0]);
     expect(await prisma.paymentWebhookEvent.count({ where: { id: { in: eventIds }, status: 'SUCCEEDED' } })).toBe(2);
   });
 });

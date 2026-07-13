@@ -2,7 +2,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
 
 const prismaMock = vi.hoisted(() => ({
-  job: { create: vi.fn(), findMany: vi.fn() },
+  job: { create: vi.fn(), findMany: vi.fn(), findFirst: vi.fn(), findUnique: vi.fn(), update: vi.fn() },
   queueOutbox: { create: vi.fn(), update: vi.fn() },
   paymentWebhookEvent: { create: vi.fn() },
   provider: { create: vi.fn(), findMany: vi.fn() },
@@ -428,17 +428,16 @@ describe('api routes', () => {
     prismaMock.providerModel.findMany.mockResolvedValueOnce([
       { id: 'model_1', name: 'mock', creditCost: 8, enabled: true },
     ]);
-    prismaMock.job.findMany.mockResolvedValueOnce([
-      {
-        id: 'job_existing',
-        projectId: 'project_1',
-        status: 'QUEUED',
-        type: 'GENERATION',
-        modelId: 'mock',
-        costCredits: 8,
-        createdAt: new Date('2026-07-12T10:00:00.000Z'),
-      },
-    ]);
+    // P0-040/041: idempotency is persisted on the Job row and scoped to the project.
+    prismaMock.job.findFirst.mockResolvedValueOnce({
+      id: 'job_existing',
+      projectId: 'project_1',
+      status: 'QUEUED',
+      type: 'GENERATION',
+      modelId: 'mock',
+      costCredits: 8,
+      createdAt: new Date('2026-07-12T10:00:00.000Z'),
+    });
 
     const response = await POST(
       new Request('http://localhost/api/jobs', {
@@ -496,22 +495,24 @@ describe('api routes', () => {
     ]);
   });
 
-  it('returns provider health', async () => {
+  it('returns a safe model catalog without provider internals', async () => {
     const { GET } = await import('../../applications/web/src/app/api/providers/route.js');
 
-    prismaMock.provider.findMany.mockResolvedValueOnce([
-      { id: 'provider_1', name: 'Mock Provider', kind: 'IMAGE', enabled: true, baseUrl: null },
+    prismaMock.providerModel.findMany.mockResolvedValueOnce([
+      { id: 'model_1', name: 'mock', capability: 'text_to_image', creditCost: 8, enabled: true, provider: { enabled: true } },
     ]);
 
-    const response = await GET();
+    const response = await GET(new Request('http://localhost/api/providers?userId=user_1') as never);
     const body = await response.json();
 
-    expect(body.providers).toEqual([
+    // Never exposes base URLs, credentials, or provider topology.
+    expect(body).not.toHaveProperty('providers');
+    expect(body.models).toEqual([
       expect.objectContaining({
-        id: 'provider_1',
-        name: 'Mock Provider',
-        kind: 'IMAGE',
-        enabled: true,
+        id: 'model_1',
+        name: 'mock',
+        capability: 'text_to_image',
+        creditCost: 8,
       }),
     ]);
   });

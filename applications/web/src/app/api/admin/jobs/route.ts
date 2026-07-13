@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@iss/db";
 import { actorIdFrom, resolveAdminUser } from "../../../../lib/api-auth";
+import { applyJobTransition, type JobTransition } from "@iss/auth";
 
 function requiredString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
@@ -45,6 +46,13 @@ export async function GET(request: Request) {
   }
 }
 
+const TRANSITION_BY_STATUS: Record<string, JobTransition> = {
+  CANCELLED: 'cancel',
+  REFUNDED: 'refund',
+  FAILED: 'fail',
+  QUEUED: 'retry',
+};
+
 export async function PUT(request: Request) {
   try {
     const body = await request.json();
@@ -54,35 +62,41 @@ export async function PUT(request: Request) {
 
     const id = requiredString(body.id);
     const status = requiredString(body.status);
+    const reason = requiredString(body.reason);
 
     if (!id || !status) {
       return NextResponse.json({ error: "Id and Status are required." }, { status: 400 });
     }
 
+    const transition = TRANSITION_BY_STATUS[status];
+    if (!transition) {
+      return NextResponse.json({ error: `Unsupported job status ${status}.` }, { status: 400 });
+    }
+
     const updated = await prisma.$transaction(async (tx) => {
-      const uJob = await tx.job.update({
-        where: { id },
-        data: {
-          status: status as any,
-          finishedAt: status === "CANCELLED" ? new Date() : null,
-        },
-      });
+      const result = await applyJobTransition(id, transition, {
+        actorId: actorIdFrom(admin, actorId),
+        reason: reason ?? `admin ${transition}`,
+      }, tx);
 
       await tx.auditLog.create({
         data: {
           actorId: actorIdFrom(admin, actorId),
-          action: "job.status_override",
+          action: `job.${transition}`,
           entityType: "Job",
           entityId: id,
-          metadata: { status },
+          metadata: { status, reason },
         },
       });
 
-      return uJob;
+      return result;
     });
 
-    return NextResponse.json({ job: updated });
+    return NextResponse.json({ job: { id: updated.id, status: updated.status } });
   } catch (error) {
+    if (error instanceof Error && 'status' in error) {
+      return NextResponse.json({ error: error.message }, { status: (error as { status: number }).status });
+    }
     console.error("admin_job_update_failed", { error });
     return NextResponse.json({ error: "Unable to update job status." }, { status: 500 });
   }

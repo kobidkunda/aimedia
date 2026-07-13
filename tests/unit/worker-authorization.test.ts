@@ -10,7 +10,7 @@ const prismaMock = vi.hoisted(() => ({
 }));
 const authorizeJob = vi.hoisted(() => vi.fn());
 const authorizeAndClaimQueuedJob = vi.hoisted(() => vi.fn());
-const billing = vi.hoisted(() => ({ reserveSpend: vi.fn(), releaseReservation: vi.fn(), settleReservation: vi.fn() }));
+const billing = vi.hoisted(() => ({ reserveCredits: vi.fn(), releaseCreditReservation: vi.fn(), settleCreditReservation: vi.fn() }));
 const generate = vi.hoisted(() => vi.fn(async () => ({ provider: 'provider', outputUrls: ['output'] })));
 const ai = vi.hoisted(() => ({
   planGeneration: vi.fn(async () => ({
@@ -79,9 +79,9 @@ describe.each([['generation', 'GENERATION'], ['media', 'MEDIA']] as const)('%s w
     await expect(state.processors[queue]!({ data: { jobId: 'job-1', authorization } })).rejects.toThrow('revoked');
 
     expect(prismaMock.job.update).not.toHaveBeenCalled();
-    expect(billing.reserveSpend).not.toHaveBeenCalled();
-    expect(billing.settleReservation).not.toHaveBeenCalled();
-    expect(billing.releaseReservation).not.toHaveBeenCalled();
+    expect(billing.reserveCredits).not.toHaveBeenCalled();
+    expect(billing.settleCreditReservation).not.toHaveBeenCalled();
+    expect(billing.releaseCreditReservation).not.toHaveBeenCalled();
     expect(generate).not.toHaveBeenCalled();
     expect(media.withTempDir).not.toHaveBeenCalled();
     expect(prismaMock.queueEvent.create).not.toHaveBeenCalled();
@@ -91,7 +91,7 @@ describe.each([['generation', 'GENERATION'], ['media', 'MEDIA']] as const)('%s w
     authorizeAndClaimQueuedJob.mockResolvedValueOnce(false);
     await state.processors[queue]!({ data: { jobId: 'job-1', authorization } });
     expect(prismaMock.job.update).not.toHaveBeenCalled();
-    expect(billing.reserveSpend).not.toHaveBeenCalled();
+    expect(billing.reserveCredits).not.toHaveBeenCalled();
     expect(generate).not.toHaveBeenCalled();
     expect(media.withTempDir).not.toHaveBeenCalled();
   });

@@ -164,3 +164,22 @@ export async function hasBalance(userId: string, amount: number, graceLimit = 0)
   const balance = await currentBalance(userId);
   return balance + graceLimit >= amount;
 }
+
+/**
+ * Credit reservation state machine.
+ *
+ * The legacy `reserveSpend`/`settleReservation`/`releaseReservation` helpers in
+ * this file double-debited the ledger (reserve then settle each wrote a SPEND).
+ * The functions in `./reservations.js` are the authoritative implementation: a
+ * reservation lowers the available balance exactly once, settle converts the
+ * reservation into a spend without a second debit, and release refunds a single
+ * time. New call sites must use the reservations module.
+ */
+export {
+  reserveCredits,
+  settleReservation as settleCreditReservation,
+  releaseReservation as releaseCreditReservation,
+  expireReservation,
+  availableBalance,
+} from './reservations.js';
+export type { ReservationState } from './reservations.js';

@@ -45,23 +45,26 @@ describe('web route handlers', () => {
     queueMock.enqueue.mockResolvedValue({});
   });
 
-  it('returns provider health for the frontend status panel', async () => {
+  it('returns a safe, authenticated model catalog without provider internals', async () => {
     const { GET: getProviders } = await import('../../applications/web/src/app/api/providers/route');
 
-    prismaMock.provider.findMany.mockResolvedValueOnce([
-      { id: 'mock', name: 'Mock Provider', kind: 'IMAGE', enabled: true, baseUrl: 'https://provider.test' },
+    prismaMock.providerModel.findMany.mockResolvedValueOnce([
+      { id: 'model_1', name: 'mock', capability: 'text_to_image', creditCost: 8, enabled: true, provider: { enabled: true } },
     ]);
 
-    const response = await getProviders();
+    const request = new Request('http://localhost/api/providers');
+    const response = await getProviders(request);
     const payload = await response.json();
 
     expect(response.status).toBe(200);
-    expect(payload.providers).toEqual([
+    // Never exposes base URLs, credentials, or provider topology.
+    expect(payload).not.toHaveProperty('providers');
+    expect(payload.models).toEqual([
       expect.objectContaining({
-        id: 'mock',
-        name: 'Mock Provider',
-        kind: 'IMAGE',
-        enabled: true,
+        id: 'model_1',
+        name: 'mock',
+        capability: 'text_to_image',
+        creditCost: 8,
       }),
     ]);
   });
