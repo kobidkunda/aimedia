@@ -63,7 +63,7 @@ export async function recoverPendingWork() {
         actorId: item.actorId, workspaceId: item.workspaceId, resourceId: item.jobId,
         capability: 'project.write', issuedAt: Date.now(), nonce: randomUUID(), version: 1,
       }, env.AUTHORIZATION_CONTEXT_SECRET);
-      await enqueue(item.queueName as QueueName, item.jobName, { jobId: item.jobId, authorization } as never, { jobId: `outbox:${item.id}:attempt:${nextPublishAttempt}` });
+      await enqueue(item.queueName as QueueName, item.jobName, { jobId: item.jobId, authorization } as never, { jobId: `outbox-${item.id}-attempt-${nextPublishAttempt}` });
       await prisma.queueOutbox.update({ where: { id: item.id }, data: { status: 'PUBLISHED', publishedAt: new Date(), lastError: null } });
     } catch (error) {
       const permanent = typeof error === 'object' && error !== null &&
@@ -88,7 +88,7 @@ export async function recoverPendingWork() {
     if (claimed.count !== 1) continue;
     try {
       await enqueue(QueueName.system, 'payment-settlement', { task: 'payment-settlement', referenceId: payment.id }, {
-        jobId: `payment:${payment.id}:attempt:${nextDeliveryAttempt}`, attempts: 3, backoff: { type: 'exponential', delay: 1_000 },
+        jobId: `payment-${payment.id}-attempt-${nextDeliveryAttempt}`, attempts: 3, backoff: { type: 'exponential', delay: 1_000 },
       });
     } catch (error) {
       await prisma.paymentWebhookEvent.updateMany({ where: { id: payment.id, deliveryAttempt: nextDeliveryAttempt }, data: { status: 'FAILED', lastError: error instanceof Error ? error.message.slice(0, 500) : 'payment recovery publication failed' } });

@@ -27,7 +27,13 @@ function requiredString(value: unknown): string | undefined {
 }
 
 function providerKey(): string {
-  return process.env.ENCRYPTION_KEY_BASE64 ?? Buffer.alloc(32, 1).toString('base64');
+  const key = process.env.ENCRYPTION_KEY_BASE64;
+  // P0-016: Never fall back to a fixed/dev key. Production startup must fail
+  // when the encryption key is missing, too short, or a placeholder.
+  if (!key || key.length < 32) {
+    throw Object.assign(new Error('ENCRYPTION_KEY_BASE64 is missing or too short; provider secrets cannot be stored.'), { status: 500, code: 'ENCRYPTION_KEY_MISSING' });
+  }
+  return key;
 }
 
 function serializeProvider(provider: {
@@ -136,6 +142,8 @@ export async function PUT(request: Request) {
     const data: Record<string, any> = {};
     if (typeof body.enabled === "boolean") data.enabled = body.enabled;
     if (typeof body.name === "string" && body.name.trim()) data.name = body.name.trim();
+    if (typeof body.maintenanceMode === "boolean") data.maintenanceMode = body.maintenanceMode;
+    if (typeof body.circuitOpen === "boolean") data.circuitOpen = body.circuitOpen;
     if (typeof body.baseUrl === "string") {
       const normalized = validateBaseUrl(body.baseUrl);
       if (!normalized) {

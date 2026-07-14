@@ -13,6 +13,8 @@
     "@iss/db": "workspace:*",
     "@iss/billing": "workspace:*",
     "@iss/shared": "workspace:*",
-    "@iss/observability": "workspace:*"
+    "@iss/observability": "workspace:*",
+    "@iss/storage": "workspace:*",
+    "@iss/media": "workspace:*"
   }
 }

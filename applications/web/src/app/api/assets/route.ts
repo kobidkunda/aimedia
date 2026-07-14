@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-
 import prisma from '@iss/db';
 import { safeFilename } from '@iss/security';
 import { apiError, authorizeProjectAccess, requireCapability, resolveApiUser } from '../../../lib/api-auth';
@@ -21,24 +20,17 @@ function parseBytes(value: unknown): number | undefined {
   return Number.isInteger(value) && Number(value) > 0 ? Number(value) : undefined;
 }
 
-function serializeAsset(asset: {
-  id: string;
-  projectId: string;
-  kind: string;
-  storageKey: string;
-  mimeType: string;
-  bytes: number;
-  checksum: string | null;
-  createdAt: Date;
-}) {
+function serializeAsset(asset: any) {
   return {
     id: asset.id,
     projectId: asset.projectId,
     kind: asset.kind,
+    status: asset.status,
     storageKey: asset.storageKey,
     mimeType: asset.mimeType,
     bytes: asset.bytes,
     checksum: asset.checksum,
+    metadata: asset.metadata,
     createdAt: asset.createdAt.toISOString(),
   };
 }
@@ -47,6 +39,9 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
     const projectId = requiredString(url.searchParams.get('projectId'));
+    const search = requiredString(url.searchParams.get('q'));
+    const kind = requiredString(url.searchParams.get('kind'))?.toUpperCase();
+    const tag = requiredString(url.searchParams.get('tag'));
     const user = await resolveApiUser(request);
     if (user instanceof NextResponse) return user;
 
@@ -57,12 +52,33 @@ export async function GET(request: Request) {
     await authorizeProjectAssets(user.id, projectId, 'asset.read');
 
     const assets = await prisma.asset.findMany({
-      where: { projectId },
+      where: {
+        projectId,
+        deletedAt: null,
+        ...(kind ? { kind: kind as any } : {}),
+        ...(search
+          ? {
+              OR: [
+                { mimeType: { contains: search, mode: 'insensitive' as const } },
+                { storageKey: { contains: search, mode: 'insensitive' as const } },
+              ],
+            }
+          : {}),
+       ...(tag
+         ? {
+             tags: {
+                some: { label: { equals: tag, mode: 'insensitive' as const } },
+              },
+            }
+         : {}),
+     },
       orderBy: { createdAt: 'desc' },
       take: 100,
     });
 
-    return NextResponse.json({ assets: assets.map(serializeAsset) });
+   return NextResponse.json({
+      assets: assets.map((a) => serializeAsset(a)),
+    });
   } catch (error) {
     return apiError(error, 'Unable to load assets.');
   }
@@ -74,7 +90,7 @@ export async function POST(request: Request) {
     const projectId = requiredString(body.projectId);
     const user = await resolveApiUser(request, body);
     if (user instanceof NextResponse) return user;
-    const fileName = requiredString(body.fileName);
+    const fileName = requiredString(body.fileName) ?? requiredString(body.filename);
     const mimeType = requiredString(body.mimeType);
     const bytes = parseBytes(body.bytes);
     const requestedKind = requiredString(body.kind)?.toUpperCase();
@@ -104,7 +120,7 @@ export async function POST(request: Request) {
         mimeType,
         bytes,
         checksum: checksum ?? null,
-        metadata: { uploadStatus: 'pending' },
+        metadata: { uploadStatus: 'pending', fileName },
       },
     });
 

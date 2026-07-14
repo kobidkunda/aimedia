@@ -47,7 +47,7 @@ describe('atomic worker authorization', () => {
 
   it('audits forged transport against a trusted outbox without mutating the job', async () => {
     const forged = { ...signed(), signature: '0'.repeat(64) };
-    await expect(authorizeAndClaimQueuedJob({ jobId: 'job', authorization: forged, queuedJobId: 'outbox:outbox-1:attempt:0' })).rejects.toThrow(/signature/i);
+    await expect(authorizeAndClaimQueuedJob({ jobId: 'job', authorization: forged, queuedJobId: 'outbox-outbox-1-attempt-0' })).rejects.toThrow(/signature/i);
     expect(prisma.queueTransportEvent.create).toHaveBeenCalledWith({ data: expect.objectContaining({ outboxId: 'outbox-1', kind: 'authorization.transport_denied' }) });
     expect(prisma.queueOutbox.update).toHaveBeenCalledWith({ where: { id: 'outbox-1' }, data: expect.objectContaining({ status: 'PENDING' }) });
     expect(prisma.job.updateMany).not.toHaveBeenCalled();

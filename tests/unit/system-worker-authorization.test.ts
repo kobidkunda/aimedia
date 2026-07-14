@@ -65,7 +65,7 @@ describe('system authorization settlement and recovery', () => {
 
     vi.clearAllMocks(); prisma.queueOutbox.findMany.mockResolvedValueOnce([outbox]); prisma.paymentWebhookEvent.findMany.mockResolvedValueOnce([]); authorizeJob.mockResolvedValueOnce({ project: { workspaceId: 'workspace-1' } }); enqueue.mockResolvedValueOnce({});
     await recoverPendingWork();
-    expect(enqueue).toHaveBeenCalledWith('generation', 'generate', expect.objectContaining({ jobId: 'job-1', authorization: expect.anything() }), { jobId: 'outbox:outbox-1:attempt:1' });
+    expect(enqueue).toHaveBeenCalledWith('generation', 'generate', expect.objectContaining({ jobId: 'job-1', authorization: expect.anything() }), { jobId: 'outbox-outbox-1-attempt-1' });
     expect(prisma.queueOutbox.update).toHaveBeenCalledWith({ where: { id: 'outbox-1' }, data: expect.objectContaining({ status: 'PUBLISHED' }) });
   });
 
@@ -73,13 +73,13 @@ describe('system authorization settlement and recovery', () => {
     prisma.queueOutbox.findMany.mockResolvedValueOnce([{ id: 'outbox-1', jobId: 'job-1', actorId: 'actor-1', workspaceId: 'workspace-1', capability: 'project.write', queueName: 'generation', jobName: 'generate', status: 'PUBLISHED', publishAttempt: 2, publishedAt: new Date(0), job: { status: 'QUEUED' } }]);
     await recoverPendingWork();
     expect(prisma.queueOutbox.updateMany).toHaveBeenCalledWith(expect.objectContaining({ where: expect.objectContaining({ publishAttempt: 2 }), data: expect.objectContaining({ status: 'PUBLISHING', publishAttempt: 3 }) }));
-    expect(enqueue).toHaveBeenCalledWith('generation', 'generate', expect.anything(), { jobId: 'outbox:outbox-1:attempt:3' });
+    expect(enqueue).toHaveBeenCalledWith('generation', 'generate', expect.anything(), { jobId: 'outbox-outbox-1-attempt-3' });
   });
 
   it('versions recovered failed payment jobs under a PostgreSQL claim', async () => {
     prisma.paymentWebhookEvent.findMany.mockResolvedValueOnce([{ id: 'event-1', status: 'FAILED', deliveryAttempt: 3 }]);
     await recoverPendingWork();
     expect(prisma.paymentWebhookEvent.updateMany).toHaveBeenCalledWith(expect.objectContaining({ where: { id: 'event-1', status: 'FAILED', deliveryAttempt: 3 } }));
-    expect(enqueue).toHaveBeenCalledWith('system', 'payment-settlement', { task: 'payment-settlement', referenceId: 'event-1' }, expect.objectContaining({ jobId: 'payment:event-1:attempt:4' }));
+    expect(enqueue).toHaveBeenCalledWith('system', 'payment-settlement', { task: 'payment-settlement', referenceId: 'event-1' }, expect.objectContaining({ jobId: 'payment-event-1-attempt-4' }));
   });
 });

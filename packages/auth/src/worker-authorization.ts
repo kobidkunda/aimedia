@@ -18,8 +18,8 @@ export async function denyQueuedJobAtomically(jobId: string): Promise<void> {
 }
 
 function outboxIdFromBullJobId(queuedJobId?: string): string | null {
-  if (!queuedJobId?.startsWith('outbox:')) return null;
-  const id = queuedJobId.slice('outbox:'.length).split(':attempt:', 1)[0];
+  if (!queuedJobId?.startsWith('outbox-')) return null;
+  const id = queuedJobId.slice('outbox-'.length).split('-attempt-', 1)[0];
   return id || null;
 }
 

@@ -18,6 +18,7 @@ const ai = vi.hoisted(() => ({
     routed: { creditCost: 1, providerId: 'provider', modelName: 'model', adapter: { generate } },
   })),
   applyProviderOutcome: vi.fn(),
+  ingestJobOutputs: vi.fn(async () => ({ assetIds: ['asset-1'], settled: true })),
 }));
 const media = vi.hoisted(() => ({
   withTempDir: vi.fn(async (callback: (dir: string) => unknown) => callback('/tmp/test')),

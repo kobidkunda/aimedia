@@ -252,6 +252,9 @@ importers:
       '@iss/db':
         specifier: workspace:*
         version: link:../db
+      '@iss/media':
+        specifier: workspace:*
+        version: link:../media
       '@iss/observability':
         specifier: workspace:*
         version: link:../observability
@@ -261,6 +264,9 @@ importers:
       '@iss/shared':
         specifier: workspace:*
         version: link:../shared
+      '@iss/storage':
+        specifier: workspace:*
+        version: link:../storage
 
   packages/auth:
     dependencies:

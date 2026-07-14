@@ -39,6 +39,7 @@ function serializeInvoice(invoice: {
   number: string;
   amountMinor: number;
   currency: string;
+  status: string;
   financialYear: string;
   sequence: number;
   pdfStorageKey: string | null;
@@ -51,6 +52,7 @@ function serializeInvoice(invoice: {
     number: invoice.number,
     amountMinor: invoice.amountMinor,
     currency: invoice.currency,
+    status: invoice.status,
     financialYear: invoice.financialYear,
     sequence: invoice.sequence,
     pdfStorageKey: invoice.pdfStorageKey,

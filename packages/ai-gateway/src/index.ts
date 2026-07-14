@@ -183,3 +183,4 @@ export async function applyProviderOutcome(
 }
 
 export type { Capability };
+export { ingestJobOutputs, type IngestOptions, type IngestResult } from './ingest.js';

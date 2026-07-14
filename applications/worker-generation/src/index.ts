@@ -1,7 +1,8 @@
 import loadEnv from '@iss/config';
 import { authorizeAndClaimQueuedJob } from '@iss/auth';
 import { planGeneration, applyProviderOutcome, type GenerateRequest } from '@iss/ai-gateway';
-import { reserveCredits, releaseCreditReservation, settleCreditReservation } from '@iss/billing';
+import { ingestJobOutputs } from '@iss/ai-gateway';
+import { reserveCredits, releaseCreditReservation } from '@iss/billing';
 import prisma from '@iss/db';
 import type { Prisma } from '@prisma/client';
 import logger from '@iss/observability';
@@ -57,24 +58,36 @@ makeWorker(QueueName.generation, async (job) => {
     await event(record.id, 'credits.reserved', 'Credits reserved', { costCredits });
 
     const output = await plan.routed.adapter.generate({ ...request, modelName: plan.routed.modelName });
-    // Settle converts the reservation into a spend without another balance debit.
-    await settleCreditReservation(record.project.ownerId, costCredits, reservationRef);
     await applyProviderOutcome(plan.routed.providerId, Number((request.parameters ?? {}).providerCostMinor ?? 0));
 
+    // Record provider metadata on job before ingestion (non-final state).
     await prisma.job.update({
       where: { id: record.id },
       data: {
-        status: 'SUCCEEDED',
         providerId: plan.routed.providerId,
         modelId: plan.routed.modelName,
         costCredits,
         output: output as object,
-        finishedAt: new Date(),
       },
     });
+
+    // Ingest outputs: stream → MinIO → Asset → settle credits → SUCCEEDED.
+    const { assetIds, settled } = await ingestJobOutputs({
+      jobId: record.id,
+      userId: record.project.ownerId,
+      projectId: record.projectId,
+      workspaceId: record.project.workspaceId ?? null,
+      outputUrls: output.outputUrls,
+      capability: request.capability,
+      costCredits,
+      reservationRef,
+    });
+
     await event(record.id, 'generation.succeeded', 'Generation completed', {
       provider: output.provider,
       outputs: output.outputUrls.length,
+      assetIds,
+      settled,
     });
   } catch (error) {
     await releaseCreditReservation(record.project.ownerId, costCredits, reservationRef).catch((refundError) => {

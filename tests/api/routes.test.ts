@@ -141,7 +141,7 @@ describe('api routes', () => {
         authorization: expect.objectContaining({ context: expect.objectContaining({
           actorId: 'session-user', workspaceId: 'workspace-1', resourceId: 'job-1', capability: 'project.write', version: 1,
         }), signature: expect.any(String) }),
-      }, { jobId: 'outbox:outbox-1:attempt:0' });
+      }, { jobId: 'outbox-outbox-1-attempt-0' });
     } finally { installApiAuthTestResolver(testIdentityResolver); }
   });
 
@@ -331,7 +331,7 @@ describe('api routes', () => {
     expect(queueMock.enqueue).toHaveBeenCalledWith('generation', 'generate', {
       jobId: 'job_1',
       authorization: expect.objectContaining({ context: expect.objectContaining({ actorId: 'user_1', workspaceId: null, resourceId: 'job_1', capability: 'project.write' }), signature: expect.any(String) }),
-    }, { jobId: 'outbox:outbox-1:attempt:0' });
+    }, { jobId: 'outbox-outbox-1-attempt-0' });
   });
 
   it('ignores client-provided generation cost and charges configured model credits', async () => {
