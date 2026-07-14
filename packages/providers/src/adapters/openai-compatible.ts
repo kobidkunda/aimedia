@@ -96,14 +96,57 @@ export class OpenAICompatibleAdapter implements ProviderAdapter {
     if (this.config.capability === 'text_generation') {
       return Math.max(1, Math.ceil(Number(params.maxTokens ?? 1024) / 1000));
     }
+    if (this.config.capability === 'text_to_audio') {
+      return 12;
+    }
+    if (this.config.capability === 'remove_visible_watermark') {
+      return 6;
+    }
+    if (this.config.capability === 'background_remove') {
+      return 5;
+    }
     return Math.max(1, Number(params.count ?? 1)) * (this.config.capability === 'text_to_video' ? 20 : 5);
   }
 
   async generate(input: GenerateInput): Promise<GenerateOutput> {
     const base = this.config.baseUrl ?? 'https://api.openai.com/v1';
     const isImage = this.config.capability === 'text_to_image' || this.config.capability === 'image_to_image';
-    const endpoint = isImage ? `${base}/images/generations` : `${base}/chat/completions`;
-    const payload = isImage ? buildImagePayload(input, this.config) : buildChatPayload(input, this.config);
+    const isWatermarkRemove = this.config.capability === 'remove_visible_watermark';
+    const isBackgroundRemove = this.config.capability === 'background_remove';
+
+    let endpoint = '';
+    if (isWatermarkRemove) {
+      endpoint = `${base}/images/watermark-remove`;
+    } else if (isBackgroundRemove) {
+      endpoint = `${base}/images/background-remove`;
+    } else if (isImage) {
+      endpoint = `${base}/images/generations`;
+    } else {
+      endpoint = `${base}/chat/completions`;
+    }
+
+    let payload;
+    if (isWatermarkRemove) {
+      payload = {
+        model: this.config.modelName ?? input.parameters?.model ?? 'mock-watermark-remove',
+        attestation_accepted: input.parameters?.attestation_accepted ?? true,
+        input_image: input.inputAssetUrls?.[0],
+        mask: input.parameters?.mask,
+        regions: input.parameters?.regions,
+        ...(this.config.requestTemplate ?? {}),
+      };
+    } else if (isBackgroundRemove) {
+      payload = {
+        model: this.config.modelName ?? input.parameters?.model ?? 'mock-bg-remove',
+        input_image: input.inputAssetUrls?.[0],
+        options: input.parameters?.options,
+        ...(this.config.requestTemplate ?? {}),
+      };
+    } else if (isImage) {
+      payload = buildImagePayload(input, this.config);
+    } else {
+      payload = buildChatPayload(input, this.config);
+    }
 
     const signal = await withTimeout(this.config.timeoutMs ?? 120000);
     const res = await fetchWithRetry(

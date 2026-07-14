@@ -11,7 +11,8 @@ export type CapabilityKind =
   | 'background_remove'
   | 'transcode'
   | 'smart_join'
-  | 'text_generation';
+  | 'text_generation'
+  | 'text_to_audio';
 
 export interface GenerateInput {
   prompt: string;

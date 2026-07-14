@@ -187,6 +187,12 @@ export async function seedDatabase(client = prisma) {
         cost: 20,
         providerConfig: { kind: 'openai-compatible' },
       },
+      {
+        name: 'mock-watermark-remove',
+        capability: 'remove_visible_watermark',
+        cost: 6,
+        providerConfig: { kind: 'openai-compatible' },
+      },
     ];
 
     for (const spec of modelSpecs) {

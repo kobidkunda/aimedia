@@ -43,21 +43,23 @@ describe('Web Application Foundation & Shells', () => {
   });
 
   it('exports valid component modules for the dashboard shell and sub-pages', async () => {
-    const dashboardLayout = await import('../../applications/web/src/app/(app)/layout');
-    const dashboardPage = await import('../../applications/web/src/app/(app)/page');
-    const createPage = await import('../../applications/web/src/app/(app)/create/page');
-    const projectsPage = await import('../../applications/web/src/app/(app)/projects/page');
-    const assetsPage = await import('../../applications/web/src/app/(app)/assets/page');
-    const templatesPage = await import('../../applications/web/src/app/(app)/templates/page');
-    const brandPage = await import('../../applications/web/src/app/(app)/brand/page');
-    const toolsPage = await import('../../applications/web/src/app/(app)/tools/page');
-    const billingPage = await import('../../applications/web/src/app/(app)/billing/page');
-    const settingsPage = await import('../../applications/web/src/app/(app)/settings/page');
-    const helpPage = await import('../../applications/web/src/app/(app)/help/page');
+   const dashboardLayout = await import('../../applications/web/src/app/(app)/layout');
+    const dashboardPage = await import('../../applications/web/src/app/(app)/app/page');
+    const createPage = await import('../../applications/web/src/app/(app)/app/create/page');
+    const videoCreatePage = await import('../../applications/web/src/app/(app)/app/create/video/page');
+    const projectsPage = await import('../../applications/web/src/app/(app)/app/projects/page');
+    const assetsPage = await import('../../applications/web/src/app/(app)/app/assets/page');
+    const templatesPage = await import('../../applications/web/src/app/(app)/app/templates/page');
+    const brandPage = await import('../../applications/web/src/app/(app)/app/brand/page');
+    const toolsPage = await import('../../applications/web/src/app/(app)/app/tools/page');
+    const billingPage = await import('../../applications/web/src/app/(app)/app/billing/page');
+    const settingsPage = await import('../../applications/web/src/app/(app)/app/settings/page');
+    const helpPage = await import('../../applications/web/src/app/(app)/app/help/page');
 
     expect(dashboardLayout.default).toBeTypeOf('function');
     expect(dashboardPage.default).toBeTypeOf('function');
     expect(createPage.default).toBeTypeOf('function');
+    expect(videoCreatePage.default).toBeTypeOf('function');
     expect(projectsPage.default).toBeTypeOf('function');
     expect(assetsPage.default).toBeTypeOf('function');
     expect(templatesPage.default).toBeTypeOf('function');

@@ -96,8 +96,30 @@ export type JobRow = {
   projectName?: string | null;
 };
 
-export async function getJobsForUser(_userId: string): Promise<JobRow[]> {
-  return [];
+export async function getJobsForUser(userId: string): Promise<JobRow[]> {
+  const jobs = await prisma.job.findMany({
+    where: { project: { ownerId: userId } },
+    orderBy: { createdAt: 'desc' },
+    select: {
+      id: true,
+      status: true,
+      costCredits: true,
+      createdAt: true,
+      project: {
+        select: {
+          name: true,
+        },
+      },
+    },
+    take: 50,
+  });
+  return jobs.map((j) => ({
+    id: j.id,
+    status: j.status,
+    costCredits: j.costCredits,
+    createdAt: j.createdAt,
+    projectName: j.project?.name,
+  }));
 }
 
 export type ExportRow = {

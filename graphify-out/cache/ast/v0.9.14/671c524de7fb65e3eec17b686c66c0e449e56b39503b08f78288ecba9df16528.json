@@ -1,1 +1,0 @@
-{"nodes": [{"id": "home_biolastic_project_packages_db_prisma_migrations_20260712214500_normalize_policy_consent_migration_sql", "label": "migration.sql", "file_type": "code", "source_file": "packages/db/prisma/migrations/20260712214500_normalize_policy_consent/migration.sql", "source_location": null}], "edges": []}

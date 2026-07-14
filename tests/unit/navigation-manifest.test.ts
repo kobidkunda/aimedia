@@ -14,6 +14,8 @@ function pageExists(href: string): boolean {
   const clean = href.replace(/^\//, '');
   const appClean = clean.startsWith('app') ? clean.substring(3).replace(/^\//, '') : clean;
   const candidates = [
+    resolve(APP, `(app)/app/${appClean || 'page'}/page.tsx`),
+    resolve(APP, `(app)/app/${appClean}/page.tsx`),
     resolve(APP, `(app)/${appClean || 'page'}/page.tsx`),
     resolve(APP, `(app)/${appClean}/page.tsx`),
     resolve(APP, `(auth)/${clean}/page.tsx`),

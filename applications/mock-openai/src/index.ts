@@ -7,6 +7,39 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const STATIC_DIR = path.join(__dirname, '..', 'static');
 
+function ensurePlaceholderAudio(): void {
+  const mp3Path = path.join(STATIC_DIR, 'placeholder-audio.mp3');
+  const wavPath = path.join(STATIC_DIR, 'placeholder-audio.wav');
+
+  if (!fs.existsSync(mp3Path)) {
+    const mp3Base64 = 'SUQzBAAAAAAAAFRYWFgAAAASAAADbW9ja19hdWRpb19zZWVkAD//+MYxAAAAANIAAAAAExBTUUzLjk5ciIKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKAAA';
+    fs.writeFileSync(mp3Path, Buffer.from(mp3Base64, 'base64'));
+  }
+
+  if (!fs.existsSync(wavPath)) {
+    const sampleRate = 8000;
+    const numChannels = 1;
+    const bitsPerSample = 16;
+    const numSamples = sampleRate;
+    const dataSize = numSamples * numChannels * (bitsPerSample / 8);
+    const buffer = Buffer.alloc(44 + dataSize);
+    buffer.write('RIFF', 0);
+    buffer.writeUInt32LE(36 + dataSize, 4);
+    buffer.write('WAVE', 8);
+    buffer.write('fmt ', 12);
+    buffer.writeUInt32LE(16, 16);
+    buffer.writeUInt16LE(1, 20);
+    buffer.writeUInt16LE(numChannels, 22);
+    buffer.writeUInt32LE(sampleRate, 24);
+    buffer.writeUInt32LE(sampleRate * numChannels * (bitsPerSample / 8), 28);
+    buffer.writeUInt16LE(numChannels * (bitsPerSample / 8), 32);
+    buffer.writeUInt16LE(bitsPerSample, 34);
+    buffer.write('data', 36);
+    buffer.writeUInt32LE(dataSize, 40);
+    fs.writeFileSync(wavPath, buffer);
+  }
+}
+
 const PORT = parseInt(process.env.MOCK_OPENAI_PORT || '4000', 10);
 const HOST = process.env.MOCK_OPENAI_HOST || '0.0.0.0';
 
@@ -68,6 +101,8 @@ const server = http.createServer((req, res) => {
       if (safeFilename.endsWith('.png')) contentType = 'image/png';
       else if (safeFilename.endsWith('.mp4')) contentType = 'video/mp4';
       else if (safeFilename.endsWith('.webp')) contentType = 'image/webp';
+      else if (safeFilename.endsWith('.mp3')) contentType = 'audio/mpeg';
+      else if (safeFilename.endsWith('.wav')) contentType = 'audio/wav';
 
       res.writeHead(200, { 'Content-Type': contentType, 'Content-Length': stats.size });
       fs.createReadStream(filePath).pipe(res);
@@ -94,6 +129,7 @@ const server = http.createServer((req, res) => {
         { id: 'gpt-4o-mini', object: 'model', created: 1677858242, owned_by: 'mock', capabilities: ['text'] },
         { id: 'dall-e-3', object: 'model', created: 1677858242, owned_by: 'mock', capabilities: ['text_to_image'] },
         { id: 'mock-video-model', object: 'model', created: 1677858242, owned_by: 'mock', capabilities: ['text_to_video'] },
+        { id: 'mock-audio-model', object: 'model', created: 1677858242, owned_by: 'mock', capabilities: ['text_to_audio'] },
         { id: 'mock-bg-remove', object: 'model', created: 1677858242, owned_by: 'mock', capabilities: ['background_remove'] },
         { id: 'mock-watermark-remove', object: 'model', created: 1677858242, owned_by: 'mock', capabilities: ['remove_visible_watermark'] },
       ],
@@ -165,6 +201,18 @@ const server = http.createServer((req, res) => {
 
     // POST /chat/completions — text / video generation
     if ((url === '/chat/completions' || url === '/v1/chat/completions') && req.method === 'POST') {
+      if (model === 'mock-audio-model' || capability === 'text_to_audio') {
+        const params = (body.parameters as Record<string, unknown> | undefined) || {};
+        const format = (params.format as string | undefined) ?? 'mp3';
+        const fileExt = format.toLowerCase() === 'wav' ? 'wav' : 'mp3';
+        return jsonResponse(res, 200, {
+          id: `chatcmpl-${Date.now()}`,
+          object: 'chat.completion',
+          created: Math.floor(Date.now() / 1000),
+          model: model || 'mock-audio-model',
+          data: [{ url: `${self}/static/placeholder-audio.${fileExt}` }],
+        });
+      }
       if (model === 'mock-video-model' || capability === 'text_to_video') {
         return jsonResponse(res, 200, {
           id: `chatcmpl-${Date.now()}`,
@@ -191,6 +239,16 @@ const server = http.createServer((req, res) => {
 
     // Generic capability dispatch (used by ISS platform adapter)
     if (url === '/generate' && req.method === 'POST') {
+      if (capability === 'text_to_audio') {
+        const params = (body.parameters as Record<string, unknown> | undefined) || {};
+        const format = (params.format as string | undefined) ?? 'mp3';
+        const fileExt = format.toLowerCase() === 'wav' ? 'wav' : 'mp3';
+        return jsonResponse(res, 200, {
+          created: Math.floor(Date.now() / 1000),
+          capability,
+          data: [{ url: `${self}/static/placeholder-audio.${fileExt}` }],
+        });
+      }
       if (capability === 'background_remove') {
         return jsonResponse(res, 200, {
           created: Math.floor(Date.now() / 1000),
@@ -228,6 +286,7 @@ const server = http.createServer((req, res) => {
   });
 });
 
+ensurePlaceholderAudio();
 server.listen(PORT, HOST, () => {
   console.log(`Mock OpenAI service running on http://${HOST}:${PORT}`);
 });

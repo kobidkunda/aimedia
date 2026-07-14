@@ -11,6 +11,7 @@ export const Capability = z.enum([
   'background_remove',
   'transcode',
   'smart_join',
+  'text_to_audio',
 ]);
 
 export type Capability = z.infer<typeof Capability>;
