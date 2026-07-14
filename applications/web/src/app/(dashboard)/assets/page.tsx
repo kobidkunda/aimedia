@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { Badge, EmptyState, Table, type Column } from '@iss/ui';
 
-import { formatBytes, PageHeader, StateGrid } from '../../../components/PagePrimitives';
+import { formatBytes, PageHeader } from '../../../components/PagePrimitives';
 import { requirePageUser } from '../../../lib/page-auth';
 import { getAssetsForUser, type AssetListItem } from '../../../lib/route-data';
 
@@ -34,7 +34,6 @@ export default async function AssetsPage() {
         rowKey={(row) => row.id}
         empty={<EmptyState title="No assets" description="Generated media and signed uploads appear here after processing." />}
       />
-      <StateGrid />
     </div>
   );
 }

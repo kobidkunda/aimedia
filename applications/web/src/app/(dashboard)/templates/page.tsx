@@ -1,6 +1,6 @@
 import { Card, EmptyState } from '@iss/ui';
 
-import { PageHeader, StateGrid } from '../../../components/PagePrimitives';
+import { PageHeader } from '../../../components/PagePrimitives';
 
 export default function TemplatesPage() {
   return (
@@ -9,7 +9,6 @@ export default function TemplatesPage() {
       <Card>
         <EmptyState title="No templates published" description="Published templates from admins and workspace owners will appear here." />
       </Card>
-      <StateGrid />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { completeUploadSession } from '@iss/storage';
-import { apiError, resolveApiUser } from '../../../../lib/api-auth';
+import { apiError, resolveApiUser } from '../../../../../lib/api-auth';
 
 function requiredString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;

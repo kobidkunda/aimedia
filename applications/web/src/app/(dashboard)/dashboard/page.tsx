@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { BarChart, Card, EmptyState, PermissionDenied, Progress } from '@iss/ui';
 
-import { PageHeader, StateGrid } from '../../../components/PagePrimitives';
+import { PageHeader } from '../../../components/PagePrimitives';
 import { requirePageUser } from '../../../lib/page-auth';
 import { getDashboardData } from '../../../lib/route-data';
 
@@ -81,7 +81,6 @@ export default async function DashboardPage({
           <EmptyState title="No generation jobs" description="Submitted jobs appear here with status, retries and completion evidence." />
         )}
       </Card>
-      <StateGrid />
     </div>
   );
 }

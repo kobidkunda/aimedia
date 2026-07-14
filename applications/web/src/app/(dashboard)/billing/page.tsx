@@ -1,6 +1,6 @@
 import { Badge, Card, EmptyState, Table, type Column } from '@iss/ui';
 
-import { PageHeader, StateGrid } from '../../../components/PagePrimitives';
+import { PageHeader } from '../../../components/PagePrimitives';
 import { requirePageUser } from '../../../lib/page-auth';
 import { getBillingData, type BillingData } from '../../../lib/route-data';
 
@@ -41,7 +41,6 @@ export default async function BillingPage() {
         <Table caption="Credit ledger" columns={ledgerColumns} rows={data.ledger} rowKey={(row) => row.id} empty={<EmptyState title="No ledger entries" description="Purchases, reservations and refunds will be recorded here." />} />
         <Table caption="Invoices" columns={invoiceColumns} rows={data.invoices} rowKey={(row) => row.id} empty={<EmptyState title="No invoices" description="Paid invoices and downloadable PDFs appear here." />} />
       </div>
-      <StateGrid permission={false} />
     </div>
   );
 }

@@ -98,12 +98,13 @@ services:
       MINIO_BUCKET_INVOICES: ${MINIO_BUCKET_INVOICES:-iss-invoices}
       MINIO_BUCKET_TEMP: ${MINIO_BUCKET_TEMP:-iss-temp}
       MINIO_BUCKET_EXPORTS: ${MINIO_BUCKET_EXPORTS:-iss-exports}
+      MINIO_BUCKET_ASSETS: ${MINIO_BUCKET_ASSETS:-iss-assets}
     entrypoint:
       - /bin/sh
       - -ec
       - |
         mc alias set iss http://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}"
-        for bucket in "$${MINIO_BUCKET_UPLOADS}" "$${MINIO_BUCKET_GENERATED}" "$${MINIO_BUCKET_THUMBNAILS}" "$${MINIO_BUCKET_INVOICES}" "$${MINIO_BUCKET_TEMP}" "$${MINIO_BUCKET_EXPORTS}"; do
+        for bucket in "$${MINIO_BUCKET_ASSETS}" "$${MINIO_BUCKET_UPLOADS}" "$${MINIO_BUCKET_GENERATED}" "$${MINIO_BUCKET_THUMBNAILS}" "$${MINIO_BUCKET_INVOICES}" "$${MINIO_BUCKET_TEMP}" "$${MINIO_BUCKET_EXPORTS}"; do
           mc mb --ignore-existing "iss/$${bucket}"
           mc anonymous set none "iss/$${bucket}"
         done
@@ -118,7 +119,7 @@ services:
           }
         ]
         JSON
-        for bucket in "$${MINIO_BUCKET_UPLOADS}" "$${MINIO_BUCKET_GENERATED}" "$${MINIO_BUCKET_THUMBNAILS}" "$${MINIO_BUCKET_INVOICES}" "$${MINIO_BUCKET_TEMP}" "$${MINIO_BUCKET_EXPORTS}"; do
+        for bucket in "$${MINIO_BUCKET_ASSETS}" "$${MINIO_BUCKET_UPLOADS}" "$${MINIO_BUCKET_GENERATED}" "$${MINIO_BUCKET_THUMBNAILS}" "$${MINIO_BUCKET_INVOICES}" "$${MINIO_BUCKET_TEMP}" "$${MINIO_BUCKET_EXPORTS}"; do
           mc cors set "iss/$${bucket}" /tmp/cors.json || true
         done
         mc ilm rule add --expire-days 7 "iss/$${MINIO_BUCKET_TEMP}" || true

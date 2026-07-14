@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 import prisma from '@iss/db';
 import { initUploadSession } from '@iss/storage';
-import { apiError, authorizeProjectAccess, requireCapability, resolveApiUser } from '../../../../lib/api-auth';
+import { apiError, authorizeProjectAccess, requireCapability, resolveApiUser } from '../../../../../lib/api-auth';
 
 function requiredString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;

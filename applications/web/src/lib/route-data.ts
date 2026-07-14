@@ -187,3 +187,54 @@ export async function getBillingData(userId: string): Promise<BillingData> {
 
   return { balance, ledger, invoices };
 }
+
+export type ProjectDetail = {
+  id: string;
+  name: string;
+  ownerId: string;
+  workspaceId: string | null;
+  archivedAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+  assetCount: number;
+  jobCount: number;
+  recentAssets: Array<{ id: string; kind: string; mimeType: string; bytes: number; createdAt: Date }>;
+  recentJobs: Array<{ id: string; status: string; costCredits: number; createdAt: Date }>;
+};
+
+export async function getProjectDetail(
+  userId: string,
+  projectId: string,
+): Promise<ProjectDetail | null> {
+  const project = await prisma.project.findFirst({
+    where: { id: projectId, ownerId: userId, trashedAt: null },
+    include: {
+      _count: { select: { assets: true, jobs: true } },
+      assets: {
+        where: { deletedAt: null },
+        orderBy: { createdAt: 'desc' },
+        take: 5,
+        select: { id: true, kind: true, mimeType: true, bytes: true, createdAt: true },
+      },
+      jobs: {
+        orderBy: { createdAt: 'desc' },
+        take: 5,
+        select: { id: true, status: true, costCredits: true, createdAt: true },
+      },
+    },
+  });
+  if (!project) return null;
+  return {
+    id: project.id,
+    name: project.name,
+    ownerId: project.ownerId,
+    workspaceId: project.workspaceId,
+    archivedAt: project.archivedAt,
+    createdAt: project.createdAt,
+    updatedAt: project.updatedAt,
+    assetCount: project._count.assets,
+    jobCount: project._count.jobs,
+    recentAssets: project.assets,
+    recentJobs: project.jobs,
+  };
+}

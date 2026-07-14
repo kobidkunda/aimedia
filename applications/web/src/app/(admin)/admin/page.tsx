@@ -1,6 +1,6 @@
 import prisma from "@iss/db";
 import { BarChart, Card, StatusPill } from "@iss/ui";
-import { PageHeader, StateGrid } from "../../../components/PagePrimitives";
+import { PageHeader } from "../../../components/PagePrimitives";
 import { requireAdminPageUser } from "../../../lib/page-auth";
 
 export const dynamic = "force-dynamic";
@@ -69,7 +69,6 @@ export default async function AdminDashboardPage() {
           </div>
         </Card>
       </div>
-      <StateGrid permission={false} />
     </div>
   );
 }
