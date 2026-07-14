@@ -31,6 +31,7 @@ export default defineConfig({
   test: {
     setupFiles: ['tests/setup-env.ts'],
     include: ['tests/**/*.test.ts', 'packages/**/*.test.ts'],
+    exclude: ['tests/e2e/**', 'node_modules/**', '.next/**', 'dist/**'],
     environment: 'node',
   },
 });

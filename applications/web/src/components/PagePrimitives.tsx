@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import { EmptyState, ErrorState, PermissionDenied, Skeleton } from '@iss/ui';
-
 export function PageHeader({
   eyebrow,
   title,
@@ -25,25 +23,6 @@ export function PageHeader({
       </div>
       {action ? <div className="page-header__action">{action}</div> : null}
     </header>
-  );
-}
-
-export function StateGrid({ permission = true }: { permission?: boolean }) {
-  return (
-    <section className="state-grid" aria-label="Page states">
-      <EmptyState title="Nothing here yet" description="Create the first item and this space turns into a working list." />
-      <div className="state-surface" role="status" aria-label="Loading state">
-        <Skeleton width="70%" />
-        <Skeleton width="92%" />
-        <Skeleton variant="rect" height="72px" />
-      </div>
-      <ErrorState title="Unable to load this view" description="Refresh the page or try again after the current request finishes." />
-      {permission ? (
-        <PermissionDenied title="Permission required" description="Ask a workspace owner for access to this area." />
-      ) : (
-        <EmptyState variant="success" title="Saved" description="Changes are available to the workspace." />
-      )}
-    </section>
   );
 }
 

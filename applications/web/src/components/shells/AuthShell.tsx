@@ -26,13 +26,14 @@ export function AuthShell({
   heading = 'A premium creative operating system for AI media teams.',
   trustStatement = 'Trusted by ambitious ecommerce, agency and creator teams.',
 }: AuthShellProps) {
+  const isHidden = !proof;
   return (
     <div className="authShell">
-      <aside className="authShell__proof" aria-hidden={proof ? undefined : true}>
-        <Link href="/" className="authShell__brand">
+      <aside className="authShell__proof" aria-hidden={isHidden || undefined}>
+        <Link href="/" className="authShell__brand" tabIndex={isHidden ? -1 : undefined} aria-hidden={isHidden || undefined}>
           <BrandMark variant="dark" size="lg" />
         </Link>
-        <h1 className="authShell__heading ui-display-md ui-inverse">{heading}</h1>
+        <h1 className="authShell__heading ui-display-md ui-inverse" aria-hidden={isHidden || undefined}>{heading}</h1>
         {proof && <div className="authShell__proofBody">{proof}</div>}
         <div className="authShell__trust">
           <span className="ui-badge ui-badge--good">

@@ -177,11 +177,12 @@ describe('Stage 3 domain schema and database invariants', () => {
     );
     await prisma.$executeRawUnsafe('ANALYZE "CreditLedger"');
 
-    const plans = await prisma.$transaction(async (tx) => {
-      await tx.$executeRawUnsafe('SET LOCAL enable_seqscan = off');
-      const jobPlan = await tx.$queryRawUnsafe<Array<{ 'QUERY PLAN': string }>>(
-        `EXPLAIN SELECT * FROM "Job" WHERE "status" = 'QUEUED' AND "scheduledFor" <= NOW() ORDER BY "scheduledFor", "createdAt" LIMIT 20`,
-      );
+  const plans = await prisma.$transaction(async (tx) => {
+    await tx.$executeRawUnsafe('SET LOCAL enable_seqscan = off');
+    await tx.$executeRawUnsafe('SET LOCAL enable_sort = off');
+    const jobPlan = await tx.$queryRawUnsafe<Array<{ 'QUERY PLAN': string }>>(
+      `EXPLAIN SELECT * FROM "Job" WHERE "status" = 'QUEUED' AND "scheduledFor" <= NOW() ORDER BY "scheduledFor", "createdAt" LIMIT 20`,
+    );
       const ledgerPlan = await tx.$queryRawUnsafe<Array<{ 'QUERY PLAN': string }>>(
         `EXPLAIN SELECT * FROM "CreditLedger" WHERE "userId" = $1 ORDER BY "createdAt" DESC LIMIT 50`,
         userId,

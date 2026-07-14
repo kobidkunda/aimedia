@@ -8,5 +8,12 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const user = await requireAdminPageUser('/admin');
   const shellData = await getShellData(user.id);
 
-  return <AdminShell data={shellData}>{children}</AdminShell>;
+  return (
+    <AdminShell
+      title={shellData.user.name}
+      subtitle={`Role: ${shellData.user.role}`}
+    >
+      {children}
+    </AdminShell>
+  );
 }

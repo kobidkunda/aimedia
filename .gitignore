@@ -21,6 +21,7 @@ build/
 coverage/
 playwright-report/
 test-results/
+tests/visual/screenshots/
 *.tsbuildinfo
 
 # Runtime data

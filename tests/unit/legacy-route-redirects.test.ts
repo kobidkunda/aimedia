@@ -1,20 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Minimal mocks so the middleware module can import without booting Next server.
-vi.mock('next/server', async () => {
-  const actual = await vi.importActual<typeof import('next/server')>('next/server');
-  return {
-    NextResponse: {
-      redirect: vi.fn((url: URL, status = 307) => ({
-        status,
-        headers: new Map([['location', url.toString()]]),
-        url: url.toString(),
-      })),
-      next: vi.fn(() => ({ headers: new Map() })),
-    },
-    NextRequest: actual.NextRequest,
-  };
-});
+vi.mock('next/server', () => ({
+  NextResponse: {
+    redirect: vi.fn((url: URL, status = 307) => ({
+      status,
+      headers: new Map([['location', url.toString()]]),
+      url: url.toString(),
+    })),
+    next: vi.fn(() => ({ headers: new Map() })),
+  },
+}));
 
 type CookieRecord = { name: string; value: string };
 
@@ -61,7 +57,8 @@ describe('legacy customer route redirects (UI/UX upgrade plan)', () => {
       // 308 preserves the request method and is the canonical permanent-redirect status;
       // 307 is accepted in case the underlying NextResponse implementation differs.
       expect([307, 308]).toContain(status);
-      const location = (response as { url: string }).url;
+      const headers = (response as { headers: { get: (key: string) => string | null } }).headers;
+      const location = headers.get('location') ?? (response as { url?: string }).url ?? '';
       expect(location).toBe(`http://localhost${expected}`);
     });
   }
@@ -72,7 +69,8 @@ describe('legacy customer route redirects (UI/UX upgrade plan)', () => {
     const response = middleware(request as unknown as Parameters<typeof middleware>[0]);
     // Auth check runs before the legacy migration, so unauthenticated users
     // are routed to login with the original path as returnTo.
-    const location = (response as { url: string }).url;
+    const headers = (response as { headers: { get: (key: string) => string | null } }).headers;
+    const location = headers.get('location') ?? (response as { url?: string }).url ?? '';
     expect(location).toBe('http://localhost/login?returnTo=%2Fdashboard');
   });
 
@@ -81,6 +79,7 @@ describe('legacy customer route redirects (UI/UX upgrade plan)', () => {
     const request = makeRequest('/features', SIGNED_IN_COOKIES);
     const response = middleware(request as unknown as Parameters<typeof middleware>[0]);
     // No location header means NextResponse.next pass-through.
-    expect((response as { url?: string }).url).toBeUndefined();
+    const headers = (response as { headers: { get: (key: string) => string | null } }).headers;
+    expect(headers.get('location')).toBeNull();
   });
 });
