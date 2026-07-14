@@ -66,6 +66,7 @@ function buildChatPayload(input: GenerateInput, config: AdapterConfig): Record<s
     ],
     temperature: Number(params.temperature ?? 0.7),
     max_tokens: Number(params.maxTokens ?? 1024),
+    parameters: params,
     ...(config.requestTemplate ?? {}),
   };
 }

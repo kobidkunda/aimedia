@@ -64,9 +64,20 @@ function sniffMime(buffer: Buffer, url: string): string {
     if (hex.startsWith('FFD8FF')) return 'image/jpeg';
     if (hex === '47494638') return 'image/gif';
     if (buffer.length >= 12 && buffer.slice(4, 8).toString('ascii') === 'ftyp') return 'video/mp4';
+    if (hex === '52494646') return 'audio/wav';
+    if (hex.substring(0, 6) === '494433') return 'audio/mpeg';
   }
   const ext = (url.split('?')[0]?.split('.').pop() ?? '').toLowerCase();
-  const map: Record<string, string> = { mp4: 'video/mp4', webm: 'video/webm', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
+  const map: Record<string, string> = {
+    mp4: 'video/mp4',
+    webm: 'video/webm',
+    png: 'image/png',
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    webp: 'image/webp',
+    mp3: 'audio/mpeg',
+    wav: 'audio/wav',
+  };
   return map[ext] ?? 'application/octet-stream';
 }
 
@@ -75,6 +86,57 @@ function mimeToKind(mime: string): 'IMAGE' | 'VIDEO' | 'AUDIO' | 'OTHER' {
   if (mime.startsWith('video/')) return 'VIDEO';
   if (mime.startsWith('audio/')) return 'AUDIO';
   return 'OTHER';
+}
+
+function isHttpUrl(value: string): boolean {
+  return /^https?:\/\//i.test(value.trim());
+}
+
+/**
+ * Text-generation capabilities (e.g. gpt-4o-mini) return inline content rather
+ * than a media URL. Persist that text directly as a DOCUMENT asset so the job
+ * still completes and the result is inspectable, instead of failing because the
+ * worker tries to download a non-URL string.
+ */
+async function ingestText(text: string, index: number, opts: IngestOptions): Promise<string> {
+  const buffer = Buffer.from(text, 'utf-8');
+  const checksum = sha256(buffer);
+
+  const existing = await prisma.asset.findFirst({
+    where: { checksum, project: { id: opts.projectId }, deletedAt: null },
+    select: { id: true },
+  });
+  if (existing) return existing.id;
+
+  const filename = `${opts.capability}-${opts.jobId}-${index}.txt`;
+  const assetKey = `projects/${opts.projectId}/generated/${filename}`;
+  await putObject('generated', assetKey, buffer, 'text/plain');
+
+  const asset = await prisma.$transaction(async (tx) => {
+    const created = await tx.asset.create({
+      data: {
+        projectId: opts.projectId,
+        kind: 'DOCUMENT',
+        status: 'ACTIVE',
+        storageKey: assetKey,
+        mimeType: 'text/plain',
+        bytes: buffer.length,
+        checksum,
+        metadata: {
+          generatedBy: 'provider',
+          capability: opts.capability,
+          jobId: opts.jobId,
+          textPreview: text.slice(0, 500),
+        },
+      },
+    });
+    await tx.assetVersion.create({
+      data: { assetId: created.id, storageKey: assetKey, version: 1, bytes: buffer.length, mimeType: 'text/plain' },
+    });
+    return created;
+  });
+
+  return asset.id;
 }
 
 async function ingestOne(url: string, index: number, opts: IngestOptions): Promise<string> {
@@ -171,7 +233,10 @@ export async function ingestJobOutputs(opts: IngestOptions): Promise<IngestResul
   for (let i = 0; i < opts.outputUrls.length; i++) {
     const url = opts.outputUrls[i];
     if (!url) continue;
-    const assetId = await ingestOne(url, i, opts);
+    // Text-generation outputs are inline content, not downloadable URLs.
+    const assetId = isHttpUrl(url)
+      ? await ingestOne(url, i, opts)
+      : await ingestText(url, i, opts);
     assetIds.push(assetId);
   }
 

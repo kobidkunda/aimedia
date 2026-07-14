@@ -1,16 +1,16 @@
 # Graph Report - project  (2026-07-14)
 
 ## Corpus Check
-- 581 files · ~834,739 words
+- 582 files · ~848,109 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4359 nodes · 5539 edges · 508 communities (366 shown, 142 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 12 edges (avg confidence: 0.58)
+- 4365 nodes · 5544 edges · 511 communities (365 shown, 146 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.59)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0c9b0ee3`
+- Built from commit: `ddf6d32c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -506,6 +506,8 @@
 - task-5-brief.md
 - task-6-brief.md
 - task-7-brief.md
+- 4.9 Credits, plans, subscriptions, and invoices
+- layout.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `requireAdminPageUser()` - 94 edges
@@ -534,19 +536,19 @@
 ## Import Cycles
 - 2-file cycle: `packages/storage/src/index.ts -> packages/storage/src/upload-pipeline.ts -> packages/storage/src/index.ts`
 
-## Communities (508 total, 142 thin omitted)
+## Communities (511 total, 146 thin omitted)
 
 ### Community 0 - "Web & Background Jobs"
 Cohesion: 0.28
 Nodes (16): assertNonNegativeAmount(), credit(), currentBalance(), debit(), DEBIT_REASONS, existingLedgerEntry(), getCreditBalance(), hasBalance() (+8 more)
 
 ### Community 1 - "Web API Assets & Billing Routes"
-Cohesion: 0.08
-Nodes (37): GET(), PATCH(), POST(), requiredString(), posInt(), POST(), GET(), POST() (+29 more)
+Cohesion: 0.07
+Nodes (41): GET(), PATCH(), POST(), requiredString(), posInt(), POST(), GET(), POST() (+33 more)
 
 ### Community 2 - "Generic REST Integration Adapter"
-Cohesion: 0.09
-Nodes (27): authHeader(), fetchWithRetry(), GenericRestAdapter, getPath(), resolveTemplate(), withTimeout(), authHeader(), buildChatPayload() (+19 more)
+Cohesion: 0.08
+Nodes (31): metadata, JobProgress, Stage, WatermarkWorkflow(), authHeader(), fetchWithRetry(), GenericRestAdapter, getPath() (+23 more)
 
 ### Community 3 - "OpenCode System & Firecrawl API"
 Cohesion: 0.14
@@ -557,8 +559,8 @@ Cohesion: 0.05
 Nodes (39): metadata, BeforeAfter(), BeforeAfterProps, CaseStudyCard(), CaseStudyCardProps, ContentSafety(), ContentSafetyRow, ROWS (+31 more)
 
 ### Community 5 - "Web Admin APIs & Liveops Jobs"
-Cohesion: 0.08
-Nodes (47): ALLOWED_REASONS, GET(), POST(), requiredInt(), requiredString(), GET(), PUT(), requiredString() (+39 more)
+Cohesion: 0.12
+Nodes (34): ALLOWED_REASONS, GET(), POST(), requiredInt(), requiredString(), GET(), grossMarginMinor(), optionalBoolean() (+26 more)
 
 ### Community 6 - "Public Web App Pages"
 Cohesion: 0.06
@@ -566,19 +568,19 @@ Nodes (24): metadata, metadata, metadata, metadata, metadata, metadata, metadata
 
 ### Community 7 - "Admin Documentation Pages"
 Cohesion: 0.08
-Nodes (15): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+7 more)
+Nodes (12): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+4 more)
 
 ### Community 8 - "Web UI Documentation Pages"
 Cohesion: 0.10
-Nodes (12): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+4 more)
+Nodes (15): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+7 more)
 
 ### Community 9 - "Dashboard Configuration & Analytics Pages"
 Cohesion: 0.08
-Nodes (9): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+1 more)
+Nodes (13): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+5 more)
 
 ### Community 10 - "Web Admin Client Components"
 Cohesion: 0.05
-Nodes (19): ModerationCaseListItem, ModerationClientProps, metadata, metadata, OtpInput(), metadata, TwoFactorForm(), inter (+11 more)
+Nodes (18): JobRow, LiveOpsClientProps, metadata, OtpInput(), metadata, TwoFactorForm(), inter, metadata (+10 more)
 
 ### Community 11 - "Workspace Development Tooling"
 Cohesion: 0.07
@@ -602,7 +604,7 @@ Nodes (26): dependencies, @iss/auth, @iss/billing, @iss/config, @iss/db, @iss/me
 
 ### Community 16 - "Webui Data Types"
 Cohesion: 0.11
-Nodes (15): toneHex, ActivityList(), Badge(), Button(), Checklist(), FilterBar(), MetricCard(), MiniMenu() (+7 more)
+Nodes (13): toneHex, ActivityList(), Badge(), Checklist(), FilterBar(), MetricCard(), MiniMenu(), Panel() (+5 more)
 
 ### Community 17 - "Webui Package"
 Cohesion: 0.07
@@ -630,7 +632,7 @@ Nodes (17): env, MediaInput, assertContext(), canonical(), QueueAuthorizationCon
 
 ### Community 23 - "Web Components Ui"
 Cohesion: 0.06
-Nodes (35): AbusePage(), metadata, AffiliatesPage(), metadata, AnalyticsPage(), metadata, AppealsPage(), metadata (+27 more)
+Nodes (38): AbusePage(), metadata, AppealsPage(), metadata, CompliancePage(), metadata, CreditsPage(), metadata (+30 more)
 
 ### Community 24 - "Auth Package"
 Cohesion: 0.09
@@ -642,7 +644,7 @@ Nodes (8): ExportPresetName, exportToPreset(), joinVideos(), MediaProbe, PRESETS
 
 ### Community 26 - "Ui"
 Cohesion: 0.08
-Nodes (47): Badge(), BadgeProps, BadgeTone, StatusPill(), Button(), ButtonProps, ButtonSize, ButtonVariant (+39 more)
+Nodes (45): Badge(), BadgeProps, BadgeTone, StatusPill(), Button(), ButtonProps, ButtonSize, ButtonVariant (+37 more)
 
 ### Community 27 - "Tests Unit Auth Test"
 Cohesion: 0.17
@@ -658,15 +660,15 @@ Nodes (36): Account/auth, AI Media Platform — Final Master Production To-Do Ch
 
 ### Community 30 - "Web Lib Route Data"
 Cohesion: 0.05
-Nodes (59): metadata, PaymentsPage(), GET(), AnalyticsPage(), AssetsPage(), BillingPage(), BrandPage(), CharactersPage() (+51 more)
+Nodes (62): GET(), AnalyticsPage(), AssetsPage(), BillingPage(), BrandPage(), CharactersPage(), EditorPage(), metadata (+54 more)
 
 ### Community 31 - "Billing Package"
 Cohesion: 0.11
 Nodes (17): default, dependencies, @iss/db, exports, import, default, types, @iss/db (+9 more)
 
 ### Community 32 - "Web Admin Admin Live"
-Cohesion: 0.09
-Nodes (25): AdminAuditLogPage(), AuditLogRow, columns, AdminLivePage(), AdminModelsPage(), AdminModerationPage(), AdminDashboardPage(), AdminPricingPage() (+17 more)
+Cohesion: 0.07
+Nodes (30): AnalyticsPage(), metadata, AdminAuditLogPage(), AuditLogRow, columns, BackupsPage(), metadata, AdminLivePage() (+22 more)
 
 ### Community 33 - "Package Scripts"
 Cohesion: 0.12
@@ -689,8 +691,8 @@ Cohesion: 0.19
 Nodes (9): AppHome(), CustomerDashboard(), CustomerDashboardProps, firstName(), greetingFor(), NEW_USER_TIPS, DashboardData, getDashboardData() (+1 more)
 
 ### Community 38 - "Web Lib Page Auth"
-Cohesion: 0.06
-Nodes (31): 14.10 Projects, 14.11 Asset library, 14.12 Templates, 14.13 Brand kit, 14.14 Product library, 14.15 Character and voice library, 14.16 Jobs, 14.17 Export centre (+23 more)
+Cohesion: 0.10
+Nodes (21): 14.10 Projects, 14.11 Asset library, 14.12 Templates, 14.13 Brand kit, 14.14 Product library, 14.15 Character and voice library, 14.16 Jobs, 14.17 Export centre (+13 more)
 
 ### Community 39 - "Zod"
 Cohesion: 0.07
@@ -705,8 +707,8 @@ Cohesion: 0.06
 Nodes (30): Account/auth, AI Media Platform — Detailed Production To-Do Checklist, API/security, Assets, Background removal, Billing, Billing correctness, Definition of done for every checklist item (+22 more)
 
 ### Community 42 - "Auth Resource Authorization"
-Cohesion: 0.13
-Nodes (16): AssetCapability, authorizeAsset(), authorizeJob(), authorizeProject(), notFound(), ProjectCapability, requireProjectAccess(), ResourceNotFoundError (+8 more)
+Cohesion: 0.24
+Nodes (11): AssetCapability, authorizeAsset(), authorizeJob(), authorizeProject(), notFound(), ProjectCapability, requireProjectAccess(), ResourceNotFoundError (+3 more)
 
 ### Community 43 - "Credits Package"
 Cohesion: 0.14
@@ -721,8 +723,8 @@ Cohesion: 0.14
 Nodes (13): dependencies, @iss/security, @iss/shared, @iss/security, @iss/shared, main, name, private (+5 more)
 
 ### Community 46 - "Webui Components Brand"
-Cohesion: 0.23
-Nodes (8): Brand(), adminNav, DashboardShell(), userNav, iconMap, IconName, MarketingShell(), nav
+Cohesion: 0.22
+Nodes (9): Brand(), adminNav, DashboardShell(), userNav, iconMap, IconName, MarketingShell(), nav (+1 more)
 
 ### Community 47 - "Ref Build"
 Cohesion: 0.17
@@ -837,8 +839,8 @@ Cohesion: 0.22
 Nodes (8): main, name, private, scripts, build, lint, typecheck, type
 
 ### Community 76 - "Db Prisma Migrations 20260712123009"
-Cohesion: 0.20
-Nodes (17): ALLOWED_KINDS, ALLOWED_MIME_PREFIXES, authorizeProjectAssets(), GET(), parseBytes(), POST(), requiredString(), serializeAsset() (+9 more)
+Cohesion: 0.28
+Nodes (13): ALLOWED_KINDS, ALLOWED_MIME_PREFIXES, authorizeProjectAssets(), GET(), parseBytes(), POST(), requiredString(), serializeAsset() (+5 more)
 
 ### Community 77 - "Db"
 Cohesion: 0.10
@@ -905,7 +907,7 @@ Cohesion: 0.22
 Nodes (12): ALLOWED_PROTOCOLS, decryptSecret(), encryptSecret(), IpRange, isPrivateHostname(), isPrivateIpv4(), isUrlSafe(), moderatePrompt() (+4 more)
 
 ### Community 93 - "Mock Openai"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (5): __dirname, __filename, PORT, server, STATIC_DIR
 
 ### Community 94 - "Mock Openai Tsconfig"
@@ -922,7 +924,7 @@ Nodes (7): config, hasSessionCookie(), isProtected(), legacyAppRedirects, middle
 
 ### Community 97 - "Db Prisma Migrations 20260712230000"
 Cohesion: 0.11
-Nodes (18): 10. Testing matrix, 11. Recommended implementation order, 12. Audit limitations, 1. Executive verdict, 4.13 Public site, 4.14 Security and privacy, 4.15 Deployment and operations, 4.6 Image generation—required complete flow (+10 more)
+Nodes (18): 10. Testing matrix, 11. Recommended implementation order, 12. Audit limitations, 1. Executive verdict, 4.10 Notifications, support, and activity, 4.13 Public site, 4.14 Security and privacy, 4.15 Deployment and operations (+10 more)
 
 ### Community 98 - "Ui Components Toast"
 Cohesion: 0.12
@@ -996,17 +998,13 @@ Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Ent
 Cohesion: 0.50
 Nodes (3): printWidth, singleQuote, trailingComma
 
-### Community 117 - "Webui Layout"
-Cohesion: 0.09
-Nodes (10): nextConfig, securityHeaders, metadata, metadata, metadata, metadata, ResetPasswordForm(), metadata (+2 more)
-
 ### Community 126 - "Web Package Json Iss"
-Cohesion: 0.16
-Nodes (11): EditorPage(), metadata, ProjectDetailPage(), TABS, EditorInspector(), EditorMediaRail(), RAIL_TABS, EditorTimeline() (+3 more)
+Cohesion: 0.33
+Nodes (5): EditorInspector(), EditorMediaRail(), RAIL_TABS, EditorTimeline(), ProjectDetail
 
 ### Community 140 - "Web Package Json React"
-Cohesion: 0.11
-Nodes (18): 1. Product Design North Star, 2.1 Brand personality, 2.2 Signature visual language, 2.3 Surface separation, 2. Brand Experience, 5.1 Spacing scale, 5.2 Marketing layout, 5.3 Application layout (+10 more)
+Cohesion: 0.06
+Nodes (32): 10.1 Public website, 10.2 Customer application, 10.3 Mobile customer navigation, 10.4 Admin application, 10. Navigation Architecture, 1. Product Design North Star, 2.1 Brand personality, 2.2 Signature visual language (+24 more)
 
 ### Community 141 - "Web Api Health Route"
 Cohesion: 0.83
@@ -1113,11 +1111,11 @@ Cohesion: 0.15
 Nodes (12): A. Entry and planning, B.1 Scope freeze and requirement inventory, B.2 Architecture baseline, B.3 Repository and coding standards, B.4 Environment strategy, B.5 Delivery workflow, C. Security, reliability and operations, D. Required tests (+4 more)
 
 ### Community 200 - "Stage 2 Todos: Infrastructure, Docker Compose and Development Environment"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (12): A. Entry and planning, B.1 Docker Compose infrastructure, B.2 Persistent storage and backup layout, B.3 Service configuration, B.4 Developer access and VM networking, B.5 Infrastructure operations, C. Security, reliability and operations, D. Required tests (+4 more)
 
 ### Community 201 - "Stage 5 Todos: AI Provider Gateway, Model Registry, Routing and Generation Worker"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (12): A. Entry and planning, B.1 Provider registry, B.2 Model registry, B.3 Adapter architecture, B.4 Generation worker, B.5 Routing and resilience, C. Security, reliability and operations, D. Required tests (+4 more)
 
 ### Community 202 - "Stage 6 Todos: Credits, Plans, Payments, Subscriptions and Invoices"
@@ -1129,8 +1127,8 @@ Cohesion: 0.15
 Nodes (12): A. Entry and planning, B.1 Test completion and quality gates, B.2 Security hardening, B.3 Observability and operations, B.4 Deployment, B.5 Launch and post-launch, C. Security, reliability and operations, D. Required tests (+4 more)
 
 ### Community 204 - "page.tsx"
-Cohesion: 0.18
-Nodes (9): IncidentsPage(), metadata, AdminJobDetailPage(), metadata, metadata, RefundsPage(), getAdminIncidents(), getAdminJobDetail() (+1 more)
+Cohesion: 0.67
+Nodes (3): AdminJobDetailPage(), metadata, getAdminJobDetail()
 
 ### Community 205 - "DESIGN.md"
 Cohesion: 0.17
@@ -1145,7 +1143,7 @@ Cohesion: 0.17
 Nodes (11): Acceptance criteria, Acceptance criteria, Controls, Definition of done for every feature, Final outcome, Objectives, Phase 12 — Security, privacy, and abuse resistance, Phase 8 — Upload and asset pipeline (+3 more)
 
 ### Community 208 - "Stage 3 Todos: Database, Domain Model, Authentication and Authorization"
-Cohesion: 0.17
+Cohesion: 0.15
 Nodes (12): A. Entry and planning, B.1 Domain model, B.2 Schema quality and migrations, B.3 Authentication, B.4 Authorization and tenancy, B.5 Auditability and privacy, C. Security, reliability and operations, D. Required tests (+4 more)
 
 ### Community 209 - "Stage 4 Todos: Web Application Foundation, Design System and Core User Experience"
@@ -1153,7 +1151,7 @@ Cohesion: 0.17
 Nodes (12): A. Entry and planning, B.1 Next.js foundation, B.2 Design system, B.3 Core user shell, B.4 Core pages, B.5 Accessibility and performance, C. Security, reliability and operations, D. Required tests (+4 more)
 
 ### Community 210 - "Stage 7 Todos: Media Storage, Uploads, Processing, Watermark Tools and Export Pipeline"
-Cohesion: 0.17
+Cohesion: 0.15
 Nodes (12): A. Entry and planning, B.1 Upload pipeline, B.2 Asset metadata and lifecycle, B.3 Media worker, B.4 Watermark tools, B.5 Export and delivery, C. Security, reliability and operations, D. Required tests (+4 more)
 
 ### Community 211 - "Stage 8 Todos: Complete User Product Workflows and Creator Experience"
@@ -1161,7 +1159,7 @@ Cohesion: 0.17
 Nodes (12): A. Entry and planning, B.1 Create hub and generators, B.2 Projects and assets, B.3 Product advertisement builder, B.4 Smart joiner and editor, B.5 Collaboration and account experience, C. Security, reliability and operations, D. Required tests (+4 more)
 
 ### Community 212 - "Stage 9 Todos: Admin Platform, Moderation, Support, CMS and Operational Control"
-Cohesion: 0.17
+Cohesion: 0.15
 Nodes (12): A. Entry and planning, B.1 Admin shell and permissions, B.2 Operations pages, B.3 Financial administration, B.4 Moderation and support, B.5 CMS, SEO and marketing operations, C. Security, reliability and operations, D. Required tests (+4 more)
 
 ### Community 213 - "Final Authorization Review Fix Wave"
@@ -1253,8 +1251,8 @@ Cohesion: 0.22
 Nodes (8): Clean disposable PostgreSQL drill, Complete repository gates, Concerns and open gates, Evidence files, Evidence review correction, Integrated authorization commits, Status, Task 7: Authorization Gate Verification and Evidence
 
 ### Community 235 - "ProductAdBuilder.tsx"
-Cohesion: 0.32
-Nodes (5): metadata, ProductAdBuilder(), SCENES, Step, STEPS
+Cohesion: 0.22
+Nodes (7): metadata, Concept, JobProgress, ProductAdBuilder(), Step, STEPS, StoryboardScene
 
 ### Community 236 - "OnboardingWizard.tsx"
 Cohesion: 0.36
@@ -1321,8 +1319,8 @@ Cohesion: 0.29
 Nodes (5): Boundaries, graphify, Rules, Scope, Start here
 
 ### Community 252 - "ImageStudio.tsx"
-Cohesion: 0.33
-Nodes (4): metadata, ASPECTS, ImageStudio(), MODELS
+Cohesion: 0.25
+Nodes (6): metadata, ASPECTS, ImageStudio(), JobItem, ModelItem, SUGGESTIONS
 
 ### Community 253 - "ClipJoiner.tsx"
 Cohesion: 0.33
@@ -1407,10 +1405,6 @@ Nodes (6): Commits and files, Exact gates, Final Authorization Fix Report, Migra
 ### Community 274 - "page.tsx"
 Cohesion: 0.47
 Nodes (3): metadata, LongVideoDirector(), STORY_BEATS
-
-### Community 275 - "page.tsx"
-Cohesion: 0.40
-Nodes (3): metadata, VoiceoverStudio(), VOICES
 
 ### Community 277 - "index.ts"
 Cohesion: 0.33
@@ -1549,8 +1543,8 @@ Cohesion: 0.33
 Nodes (5): ISS Platform Scaffold, Quick start, Repository layout, Validation, What Compose starts
 
 ### Community 314 - "GlobalCommandMenu.tsx"
-Cohesion: 0.40
-Nodes (3): CommandEntry, COMMANDS, GlobalCommandMenuProps
+Cohesion: 0.17
+Nodes (13): GET(), PUT(), requiredString(), TRANSITION_BY_STATUS, ALLOWED, applyJobTransition(), canTransition(), isTerminal() (+5 more)
 
 ### Community 315 - "NotificationCenter.tsx"
 Cohesion: 0.40
@@ -1561,12 +1555,12 @@ Cohesion: 0.40
 Nodes (3): DEFAULT_WORKSPACES, Workspace, WorkspaceSwitcherProps
 
 ### Community 317 - "10. Navigation Architecture"
-Cohesion: 0.40
-Nodes (5): 10.1 Public website, 10.2 Customer application, 10.3 Mobile customer navigation, 10.4 Admin application, 10. Navigation Architecture
+Cohesion: 0.28
+Nodes (5): plans, seedDatabase(), workspaceRolePermissions, prisma, suffix
 
 ### Community 318 - "3. Color System"
-Cohesion: 0.40
-Nodes (5): 3.1 Brand and accent tokens, 3.2 Surface tokens, 3.3 Text tokens, 3.4 Semantic colors, 3. Color System
+Cohesion: 0.33
+Nodes (6): 14.5 Product advertisement builder, Campaign step, Concept step, Export step, Product step, Storyboard step
 
 ### Community 319 - "ADR 0001: Platform Baseline"
 Cohesion: 0.40
@@ -1629,24 +1623,24 @@ Cohesion: 0.50
 Nodes (3): Commands, Features, web
 
 ### Community 334 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): ApiPage(), metadata, getAdminApi()
+Cohesion: 0.29
+Nodes (6): ApiPage(), metadata, metadata, WorkspacesPage(), getAdminApi(), getAdminWorkspaces()
 
 ### Community 335 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): BackupsPage(), metadata, getAdminBackups()
+Cohesion: 0.40
+Nodes (3): ASPECTS, JobItem, MODES
 
 ### Community 336 - "page.tsx"
 Cohesion: 0.67
 Nodes (3): CmsPage(), metadata, getAdminCms()
 
 ### Community 337 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): CompliancePage(), metadata, getAdminCompliance()
+Cohesion: 0.40
+Nodes (3): DEFAULT_JOBS, GlobalJobTrayProps, JobTrayItem
 
 ### Community 338 - "page.tsx"
 Cohesion: 0.67
-Nodes (3): CreditsPage(), metadata, getAdminCredits()
+Nodes (3): AffiliatesPage(), metadata, getAdminAffiliates()
 
 ### Community 339 - "page.tsx"
 Cohesion: 0.67
@@ -1660,13 +1654,17 @@ Nodes (3): InvitationsPage(), metadata, getAdminInvitations()
 Cohesion: 0.67
 Nodes (3): JobsPage(), metadata, getAdminJobs()
 
+### Community 342 - "LiveOpsClient.tsx"
+Cohesion: 0.67
+Nodes (3): InvoicesPage(), metadata, getAdminInvoices()
+
 ### Community 343 - "page.tsx"
 Cohesion: 0.67
 Nodes (3): metadata, NotificationsPage(), getAdminNotifications()
 
 ### Community 344 - "page.tsx"
 Cohesion: 0.67
-Nodes (3): metadata, QueuesPage(), getAdminQueues()
+Nodes (3): MediaPage(), metadata, getAdminMedia()
 
 ### Community 345 - "page.tsx"
 Cohesion: 0.67
@@ -1684,33 +1682,29 @@ Nodes (3): metadata, RolesPage(), getAdminRoles()
 Cohesion: 0.67
 Nodes (3): metadata, SecurityPage(), getAdminSecurity()
 
-### Community 349 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): metadata, SeoPage(), getAdminSeo()
-
 ### Community 350 - "page.tsx"
 Cohesion: 0.67
-Nodes (3): metadata, SettingsPage(), getAdminSettings()
+Nodes (3): metadata, PlansPage(), getAdminPlans()
 
 ### Community 351 - "page.tsx"
 Cohesion: 0.67
-Nodes (3): metadata, StoragePage(), getAdminStorage()
+Nodes (3): metadata, RoutingPage(), getAdminRouting()
 
 ### Community 352 - "page.tsx"
 Cohesion: 0.67
-Nodes (3): metadata, SupportPage(), getAdminSupport()
+Nodes (3): metadata, TemplatesPage(), getAdminTemplates()
+
+### Community 353 - "UsersClient.tsx"
+Cohesion: 0.67
+Nodes (3): metadata, WebhooksPage(), getAdminWebhooks()
 
 ### Community 354 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): metadata, WorkersPage(), getAdminWorkers()
+Cohesion: 0.18
+Nodes (9): metadata, PaymentsPage(), metadata, PromotionsPage(), metadata, WorkersPage(), getAdminPayments(), getAdminPromotions() (+1 more)
 
-### Community 355 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): metadata, WorkspacesPage(), getAdminWorkspaces()
-
-### Community 358 - "4. Typography"
+### Community 356 - "page.tsx"
 Cohesion: 0.50
-Nodes (4): 4.1 Font family, 4.2 Type hierarchy, 4.3 Typography rules, 4. Typography
+Nodes (4): 14.1 Customer dashboard `/app`, High-usage customer, New customer, Returning customer
 
 ### Community 359 - "Plan 1 implemented scope"
 Cohesion: 0.50
@@ -1783,10 +1777,6 @@ Nodes (3): 8. Product Advertisement Builder, Essential advertisement controls, P
 ### Community 381 - "2. Exact meaning of “production with mock AI only”"
 Cohesion: 0.67
 Nodes (3): 2. Exact meaning of “production with mock AI only”, Mocked, Real and production-grade
-
-### Community 382 - "4.10 Notifications, support, and activity"
-Cohesion: 0.67
-Nodes (3): 4.10 Notifications, support, and activity, Missing or incomplete, Present
 
 ### Community 383 - "4.11 Templates and brand kits"
 Cohesion: 0.67
@@ -1932,25 +1922,29 @@ Nodes (3): Exit criteria, Stage 10 — Complete billing and entitlements with mo
 Cohesion: 0.67
 Nodes (3): Exit criteria, Stage 12 — Production hardening and release, Tasks
 
+### Community 508 - "4.9 Credits, plans, subscriptions, and invoices"
+Cohesion: 0.67
+Nodes (3): 4.9 Credits, plans, subscriptions, and invoices, Missing or incomplete, Present
+
 ## Knowledge Gaps
-- **2433 isolated node(s):** `singleQuote`, `trailingComma`, `printWidth`, `name`, `private` (+2428 more)
+- **2439 isolated node(s):** `singleQuote`, `trailingComma`, `printWidth`, `name`, `private` (+2434 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **142 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **146 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `Web Admin Client Components` to `Database Migrations & Prisma Schema`, `Public Web App Pages`, `Webui Data Types`, `page.tsx`, `page.tsx`, `page.tsx`, `Web Components Ui`, `Ui`, `Web Lib Route Data`, `Web Admin Admin Live`, `Db Prisma Migrations 20260712104100`, `Webui Components Brand`, `page.tsx`, `page.tsx`, `page.tsx`, `GlobalCommandMenu.tsx`, `NotificationCenter.tsx`, `WorkspaceSwitcher.tsx`, `LiveOpsClient.tsx`, `UsersClient.tsx`, `Ui Components Toast`, `Web Admin Admin Models`, `ProductAdBuilder.tsx`, `OnboardingWizard.tsx`, `Webui Layout`, `ImageStudio.tsx`, `ClipJoiner.tsx`, `page.tsx`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
-- **Why does `.next/**` connect `Webui Layout` to `page.tsx`, `Public Web App Pages`, `Admin Documentation Pages`, `Web UI Documentation Pages`, `Dashboard Configuration & Analytics Pages`, `Web Admin Client Components`, `OnboardingWizard.tsx`, `Ref Build`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
-- **Why does `requireAdminPageUser()` connect `Web Admin Admin Live` to `Web Components Ui`, `Web Lib Route Data`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+- **Why does `react` connect `Web Admin Client Components` to `Generic REST Integration Adapter`, `Database Migrations & Prisma Schema`, `Public Web App Pages`, `Webui Data Types`, `page.tsx`, `page.tsx`, `Web Components Ui`, `Ui`, `Web Lib Route Data`, `Web Admin Admin Live`, `Db Prisma Migrations 20260712104100`, `Webui Components Brand`, `page.tsx`, `page.tsx`, `page.tsx`, `NotificationCenter.tsx`, `WorkspaceSwitcher.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `Ui Components Toast`, `Web Admin Admin Models`, `ProductAdBuilder.tsx`, `OnboardingWizard.tsx`, `Webui Layout`, `ImageStudio.tsx`, `ClipJoiner.tsx`, `page.tsx`?**
+  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+- **Why does `.next/**` connect `Web UI Documentation Pages` to `page.tsx`, `page.tsx`, `4. Typography`, `Public Web App Pages`, `Admin Documentation Pages`, `Dashboard Configuration & Analytics Pages`, `Web Admin Client Components`, `OnboardingWizard.tsx`, `Ref Build`, `page.tsx`, `page.tsx`, `Webui Layout`, `page.tsx`, `page.tsx`, `page.tsx`, `layout.tsx`, `4.10 Notifications, support, and activity`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **What connects `singleQuote`, `trailingComma`, `printWidth` to the rest of the system?**
-  _2435 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2441 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Web API Assets & Billing Routes` be split into smaller, more focused modules?**
-  _Cohesion score 0.07864488808227466 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07390873015873016 - nodes in this community are weakly interconnected._
 - **Should `Generic REST Integration Adapter` be split into smaller, more focused modules?**
-  _Cohesion score 0.09350649350649351 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07834101382488479 - nodes in this community are weakly interconnected._
 - **Should `OpenCode System & Firecrawl API` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+- **Should `Database Migrations & Prisma Schema` be split into smaller, more focused modules?**
+  _Cohesion score 0.045372050816696916 - nodes in this community are weakly interconnected._

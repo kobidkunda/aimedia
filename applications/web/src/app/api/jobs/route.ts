@@ -78,6 +78,7 @@ export async function GET(request: Request) {
         attempts: job.attempts,
         createdAt: job.createdAt.toISOString(),
         updatedAt: job.updatedAt.toISOString(),
+        assetId: job.assetId,
       };
     });
 

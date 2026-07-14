@@ -457,8 +457,61 @@ export async function getProjectDetail(
 // Admin data fetchers (Phase 8)
 // ============================================================
 // These fetchers return small, safe-to-render summaries for each admin
-// surface. They degrade gracefully when the underlying tables do not yet
-// have data so the admin shell always renders.
+// surface. They degrade gracefully when the underlying tables or queue
+// backend are unavailable so the admin shell always renders.
+
+import { QueueName, getQueue } from '@iss/queue';
+
+export type AdminJobRow = {
+  id: string;
+  type: string;
+  status: string;
+  modelId: string | null;
+  costCredits: number;
+  attempts: number;
+  error: string | null;
+  projectName: string | null;
+  createdAt: Date;
+};
+
+export type AdminQueueRow = {
+  name: string;
+  waiting: number;
+  active: number;
+  completed: number;
+  failed: number;
+  delayed: number;
+  paused: number;
+};
+
+export type AdminWorkerRow = {
+  id: string;
+  queue: string;
+  idleSeconds: number;
+  connectedAt: Date | null;
+};
+
+export type AdminRouteRow = {
+  id: string;
+  providerId: string;
+  providerName: string;
+  modelName: string;
+  capability: string;
+  creditCost: number;
+  enabled: boolean;
+  providerEnabled: boolean;
+  maintenanceMode: boolean;
+  circuitOpen: boolean;
+};
+
+async function withQueue<T>(name: QueueName, fn: (queue: ReturnType<typeof getQueue>) => Promise<T>): Promise<T> {
+  const queue = getQueue(name);
+  try {
+    return await fn(queue);
+  } finally {
+    await queue.close().catch(() => undefined);
+  }
+}
 
 export async function getAdminWorkspaces() {
   return [];
@@ -472,29 +525,121 @@ export async function getAdminInvitations() {
   return [];
 }
 
-export async function getAdminJobs() {
-  return [];
+export async function getAdminJobs(): Promise<AdminJobRow[]> {
+  const jobs = await prisma.job.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      project: { select: { name: true } },
+      jobAttempts: { orderBy: { attemptNumber: 'desc' }, take: 1, select: { attemptNumber: true } },
+    },
+  });
+  return jobs.map((job) => ({
+    id: job.id,
+    type: job.type,
+    status: job.status,
+    modelId: job.modelId,
+    costCredits: job.costCredits,
+    attempts: job.jobAttempts[0]?.attemptNumber ?? job.attempts,
+    error: job.error,
+    projectName: job.project?.name ?? null,
+    createdAt: job.createdAt,
+  }));
 }
 
 export async function getAdminJobDetail(jobId: string) {
+  const job = await prisma.job.findUnique({
+    where: { id: jobId },
+    include: {
+      project: { select: { name: true, ownerId: true } },
+      jobAttempts: { orderBy: { attemptNumber: 'desc' }, take: 5 },
+      provider: { select: { name: true } },
+    },
+  });
+  if (!job) return null;
   return {
-    id: jobId,
-    status: 'UNKNOWN',
-    costCredits: 0,
-    createdAt: new Date(),
+    id: job.id,
+    type: job.type,
+    status: job.status,
+    costCredits: job.costCredits,
+    attempts: job.attempts,
+    error: job.error,
+    modelId: job.modelId,
+    providerId: job.providerId,
+    providerName: job.provider?.name ?? null,
+    projectName: job.project?.name ?? null,
+    input: job.input,
+    output: job.output,
+    createdAt: job.createdAt,
+    startedAt: job.startedAt,
+    finishedAt: job.finishedAt,
+    jobAttempts: job.jobAttempts,
   };
 }
 
-export async function getAdminQueues() {
-  return [];
+export async function getAdminQueues(): Promise<AdminQueueRow[]> {
+  const names = Object.values(QueueName);
+  const rows = await Promise.all(
+    names.map(async (name) => {
+      try {
+        const counts = await withQueue(name, (queue) => queue.getJobCounts());
+        return {
+          name,
+          waiting: counts.waiting ?? 0,
+          active: counts.active ?? 0,
+          completed: counts.completed ?? 0,
+          failed: counts.failed ?? 0,
+          delayed: counts.delayed ?? 0,
+          paused: counts.paused ?? 0,
+        };
+      } catch {
+        return { name, waiting: 0, active: 0, completed: 0, failed: 0, delayed: 0, paused: 0 };
+      }
+    }),
+  );
+  return rows;
 }
 
-export async function getAdminWorkers() {
-  return [];
+export async function getAdminWorkers(): Promise<AdminWorkerRow[]> {
+  const names = Object.values(QueueName);
+  const rows: AdminWorkerRow[] = [];
+  await Promise.all(
+    names.map(async (name) => {
+      try {
+        const workers = await withQueue(name, (queue) => queue.getWorkers());
+        for (const worker of workers) {
+          rows.push({
+            id: String(worker.id ?? `${name}-worker`),
+            queue: name,
+            idleSeconds: Number(worker.idle ?? 0),
+            connectedAt: worker.age ? new Date(Date.now() - Number(worker.age) * 1000) : null,
+          });
+        }
+      } catch {
+        // Queue backend unavailable; skip this worker group.
+      }
+    }),
+  );
+  return rows;
 }
 
-export async function getAdminRouting() {
-  return [];
+export async function getAdminRouting(): Promise<AdminRouteRow[]> {
+  const models = await prisma.providerModel.findMany({
+    orderBy: [{ capability: 'asc' }, { creditCost: 'asc' }],
+    include: { provider: true },
+  });
+  return models.map((model) => ({
+    id: model.id,
+    providerId: model.providerId,
+    providerName: model.provider.name,
+    modelName: model.name,
+    capability: model.capability,
+    creditCost: model.creditCost,
+    enabled: model.enabled,
+    providerEnabled: model.provider.enabled,
+    maintenanceMode: model.provider.maintenanceMode,
+    circuitOpen: model.provider.circuitOpen,
+  }));
 }
 
 export async function getAdminPlans() {

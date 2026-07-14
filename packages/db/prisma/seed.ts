@@ -193,6 +193,12 @@ export async function seedDatabase(client = prisma) {
         cost: 6,
         providerConfig: { kind: 'openai-compatible' },
       },
+      {
+        name: 'mock-audio-model',
+        capability: 'text_to_audio',
+        cost: 12,
+        providerConfig: { kind: 'openai-compatible' },
+      },
     ];
 
     for (const spec of modelSpecs) {
