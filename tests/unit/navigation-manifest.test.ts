@@ -12,8 +12,11 @@ const APP = resolve(process.cwd(), 'applications/web/src/app');
 
 function pageExists(href: string): boolean {
   const clean = href.replace(/^\//, '');
+  const appClean = clean.startsWith('app') ? clean.substring(3).replace(/^\//, '') : clean;
   const candidates = [
-    resolve(APP, `(dashboard)/${clean}/page.tsx`),
+    resolve(APP, `(app)/${appClean || 'page'}/page.tsx`),
+    resolve(APP, `(app)/${appClean}/page.tsx`),
+    resolve(APP, `(auth)/${clean}/page.tsx`),
     resolve(APP, `(admin)/${clean}/page.tsx`),
     resolve(APP, `(public)/${clean}/page.tsx`),
     resolve(APP, `${clean}/page.tsx`),
@@ -22,12 +25,19 @@ function pageExists(href: string): boolean {
 }
 
 describe('shell navigation integrity', () => {
-  const appShell = readFileSync(resolve(process.cwd(), 'applications/web/src/components/AppShell.tsx'), 'utf8');
-  const hrefs = Array.from(appShell.matchAll(/href:\s*'([^']+)'/g)).map((m) => m[1]);
-  const uniqueHrefs = Array.from(new Set(hrefs)).filter((href) => href.startsWith('/'));
+  const customerShell = readFileSync(resolve(process.cwd(), 'applications/web/src/components/shells/CustomerShell.tsx'), 'utf8');
+  const adminShell = readFileSync(resolve(process.cwd(), 'applications/web/src/components/shells/AdminShell.tsx'), 'utf8');
+  const publicShell = readFileSync(resolve(process.cwd(), 'applications/web/src/components/shells/PublicShell.tsx'), 'utf8');
+
+  const hrefs = [
+    ...Array.from(customerShell.matchAll(/href:\s*'([^']+)'/g)).map((m) => m[1]),
+    ...Array.from(adminShell.matchAll(/href:\s*'([^']+)'/g)).map((m) => m[1]),
+    ...Array.from(publicShell.matchAll(/href:\s*'([^']+)'/g)).map((m) => m[1]),
+  ];
+  const uniqueHrefs = Array.from(new Set(hrefs)).filter((href) => href.startsWith('/') && !href.startsWith('/api') && !href.includes('$'));
 
   it('defines at least the core navigation surface', () => {
-    expect(uniqueHrefs.length).toBeGreaterThan(8);
+    expect(uniqueHrefs.length).toBeGreaterThan(15);
   });
 
   it.each(uniqueHrefs)('navigates to a real page for %s', (href) => {
@@ -35,7 +45,7 @@ describe('shell navigation integrity', () => {
   });
 
   it('does not ship a placeholder brand label', () => {
-    expect(appShell).not.toContain('aria-label="Lunexa"');
-    expect(appShell).not.toContain('>Lunexa<');
+    expect(customerShell).not.toContain('aria-label="Lunexa"');
+    expect(customerShell).not.toContain('>Lunexa<');
   });
 });

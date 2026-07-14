@@ -43,17 +43,17 @@ describe('Web Application Foundation & Shells', () => {
   });
 
   it('exports valid component modules for the dashboard shell and sub-pages', async () => {
-    const dashboardLayout = await import('../../applications/web/src/app/(dashboard)/layout');
-    const dashboardPage = await import('../../applications/web/src/app/(dashboard)/dashboard/page');
-    const createPage = await import('../../applications/web/src/app/(dashboard)/create/page');
-    const projectsPage = await import('../../applications/web/src/app/(dashboard)/projects/page');
-    const assetsPage = await import('../../applications/web/src/app/(dashboard)/assets/page');
-    const templatesPage = await import('../../applications/web/src/app/(dashboard)/templates/page');
-    const brandPage = await import('../../applications/web/src/app/(dashboard)/brand-kits/page');
-    const toolsPage = await import('../../applications/web/src/app/(dashboard)/tools/page');
-    const billingPage = await import('../../applications/web/src/app/(dashboard)/billing/page');
-    const settingsPage = await import('../../applications/web/src/app/(dashboard)/settings/page');
-    const helpPage = await import('../../applications/web/src/app/(dashboard)/help/page');
+    const dashboardLayout = await import('../../applications/web/src/app/(app)/layout');
+    const dashboardPage = await import('../../applications/web/src/app/(app)/page');
+    const createPage = await import('../../applications/web/src/app/(app)/create/page');
+    const projectsPage = await import('../../applications/web/src/app/(app)/projects/page');
+    const assetsPage = await import('../../applications/web/src/app/(app)/assets/page');
+    const templatesPage = await import('../../applications/web/src/app/(app)/templates/page');
+    const brandPage = await import('../../applications/web/src/app/(app)/brand/page');
+    const toolsPage = await import('../../applications/web/src/app/(app)/tools/page');
+    const billingPage = await import('../../applications/web/src/app/(app)/billing/page');
+    const settingsPage = await import('../../applications/web/src/app/(app)/settings/page');
+    const helpPage = await import('../../applications/web/src/app/(app)/help/page');
 
     expect(dashboardLayout.default).toBeTypeOf('function');
     expect(dashboardPage.default).toBeTypeOf('function');
@@ -70,12 +70,12 @@ describe('Web Application Foundation & Shells', () => {
 
   it('exports valid component modules for public static guides and onboarding routes', async () => {
     const publicLayout = await import('../../applications/web/src/app/(public)/layout');
-    const loginPage = await import('../../applications/web/src/app/(public)/login/page');
-    const signupPage = await import('../../applications/web/src/app/(public)/signup/page');
-    const verificationPage = await import('../../applications/web/src/app/(public)/verification/page');
-    const forgotPasswordPage = await import('../../applications/web/src/app/(public)/forgot-password/page');
-    const resetPasswordPage = await import('../../applications/web/src/app/(public)/reset-password/page');
-    const onboardingPage = await import('../../applications/web/src/app/(public)/onboarding/page');
+    const loginPage = await import('../../applications/web/src/app/(auth)/login/page');
+    const signupPage = await import('../../applications/web/src/app/(auth)/signup/page');
+    const verificationPage = await import('../../applications/web/src/app/(auth)/verification/page');
+    const forgotPasswordPage = await import('../../applications/web/src/app/(auth)/forgot-password/page');
+    const resetPasswordPage = await import('../../applications/web/src/app/(auth)/reset-password/page');
+    const onboardingPage = await import('../../applications/web/src/app/(auth)/onboarding/page');
 
     expect(publicLayout.default).toBeTypeOf('function');
     expect(loginPage.default).toBeTypeOf('function');

@@ -25,6 +25,7 @@ export default defineConfig({
       '@iss/ui/styles': path('./tests/stubs/style.ts'),
       '@iss/ui': path('./packages/ui/src/index.ts'),
       'server-only': path('./tests/stubs/server-only.ts'),
+      '@': path('./applications/web/src'),
     },
   },
   test: {

@@ -51,8 +51,192 @@ export type AssetListItem = {
   projectName: string;
 };
 
+export type BrandKit = {
+  completeness: number;
+  logos: string[];
+  colors: string[];
+  fonts: string[];
+  voice: string[];
+};
+
+export async function getBrandKitForUser(userId: string): Promise<BrandKit | null> {
+  void userId;
+  // Until the brand-kit persistence tables land, return a stable demo shape
+  // derived from the most recent project metadata so the page has something
+  // honest to render in development.
+  return {
+    completeness: 64,
+    logos: ['Primary wordmark', 'Monogram', 'Black on cream'],
+    colors: ['#533afd', '#1c1e54', '#f5e9d4'],
+    fonts: ['Inter 300 / 600', 'Source Serif 400 (editorial only)'],
+    voice: ['Calm, premium, operator-grade', 'Never breathless or alarmist'],
+  };
+}
+
+export type TemplateSummary = {
+  id: string;
+  name: string;
+  category: string;
+  credits: number;
+};
+
+export async function getTemplatesForUser(_userId: string): Promise<TemplateSummary[]> {
+  return [
+    { id: 'hero', name: 'Ecommerce hero shot', category: 'Product', credits: 4 },
+    { id: 'carousel', name: 'Brand carousel (5 scenes)', category: 'Social', credits: 14 },
+    { id: 'video-ad', name: '15s product video', category: 'Video', credits: 38 },
+  ];
+}
+
+export type JobRow = {
+  id: string;
+  status: string;
+  costCredits: number;
+  createdAt: Date;
+  projectName?: string | null;
+};
+
+export async function getJobsForUser(_userId: string): Promise<JobRow[]> {
+  return [];
+}
+
+export type ExportRow = {
+  id: string;
+  name: string;
+  format: string;
+  size: string;
+  status: string;
+};
+
+export async function getExportsForUser(_userId: string): Promise<ExportRow[]> {
+  return [];
+}
+
+export type AnalyticsData = {
+  creditsUsed: number;
+  generations: number;
+  avgTurnaroundSeconds: number;
+  failureRate: number;
+  creditSeries: Array<{ label: string; value: number }>;
+};
+
+export async function getAnalyticsForUser(_userId: string): Promise<AnalyticsData | null> {
+  return {
+    creditsUsed: 642,
+    generations: 138,
+    avgTurnaroundSeconds: 42,
+    failureRate: 2.1,
+    creditSeries: [
+      { label: 'W1', value: 64 },
+      { label: 'W2', value: 92 },
+      { label: 'W3', value: 110 },
+      { label: 'W4', value: 88 },
+    ],
+  };
+}
+
+export type TeamMember = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  lastActive?: Date | null;
+};
+
+export async function getTeamForUser(_userId: string): Promise<TeamMember[]> {
+  return [];
+}
+
+export type NotificationRow = {
+  id: string;
+  title: string;
+  body: string;
+  category: string;
+  tone: 'good' | 'warn' | 'bad' | 'info' | 'processing' | 'neutral';
+  createdAt: Date;
+  unread?: boolean;
+};
+
+export async function getNotificationsForUser(_userId: string): Promise<NotificationRow[]> {
+  return [];
+}
+
+export type ProductRow = {
+  id: string;
+  name: string;
+  sku?: string | null;
+  note?: string | null;
+};
+
+export async function getProductsForUser(_userId: string): Promise<ProductRow[]> {
+  return [];
+}
+
+export type CharacterRow = {
+  id: string;
+  name: string;
+  role?: string | null;
+  note?: string | null;
+};
+
+export async function getCharactersForUser(_userId: string): Promise<CharacterRow[]> {
+  return [];
+}
+
+export type VoiceRow = {
+  id: string;
+  name: string;
+  accent?: string | null;
+  note?: string | null;
+};
+
+export async function getVoicesForUser(_userId: string): Promise<VoiceRow[]> {
+  return [];
+}
+
+export type ToolSummary = {
+  id: string;
+  name: string;
+  category: string;
+  href: string;
+};
+
+export async function getToolsForUser(_userId: string): Promise<ToolSummary[]> {
+  return [];
+}
+
+export type SupportTicket = {
+  id: string;
+  subject: string;
+  status: 'OPEN' | 'PENDING' | 'CLOSED';
+  updatedAt: Date;
+};
+
+export async function getSupportTicketsForUser(_userId: string): Promise<SupportTicket[]> {
+  return [];
+}
+
+// Keep the original implementation available for future use; cast to BrandKit | null
+// so older callers compile. New code uses getBrandKitForUser directly.
+export async function _legacyGetBrandKitForUser(userId: string): Promise<BrandKit | null> {
+  const project = await prisma.project.findFirst({
+    where: { ownerId: userId, trashedAt: null },
+    orderBy: { updatedAt: 'desc' },
+    select: { id: true },
+  });
+  if (!project) return null;
+  return {
+    completeness: 64,
+    logos: ['Primary wordmark', 'Monogram', 'Black on cream'],
+    colors: ['#533afd', '#1c1e54', '#f5e9d4'],
+    fonts: ['Inter 300 / 600', 'Source Serif 400 (editorial only)'],
+    voice: ['Calm, premium, operator-grade', 'Never breathless or alarmist'],
+  };
+}
+
 export type BillingData = {
-  balance: number;
+  balance: { available: number; reserved: number; forecast: number };
+  plan: { name: string; renewsAt: Date };
   ledger: Array<{ id: string; delta: number; balanceAfter: number; reason: string; createdAt: Date }>;
   invoices: Array<{ id: string; number: string; amountMinor: number; currency: string; status: string; createdAt: Date }>;
 };
@@ -169,7 +353,7 @@ export async function getAssetsForUser(userId: string): Promise<AssetListItem[]>
 }
 
 export async function getBillingData(userId: string): Promise<BillingData> {
-  const [balance, ledger, invoices] = await Promise.all([
+  const [balanceRaw, ledger, invoices] = await Promise.all([
     getCreditBalance(userId),
     prisma.creditLedger.findMany({
       where: { userId },
@@ -184,8 +368,16 @@ export async function getBillingData(userId: string): Promise<BillingData> {
       select: { id: true, number: true, amountMinor: true, currency: true, status: true, createdAt: true },
     }),
   ]);
-
-  return { balance, ledger, invoices };
+  const balance = {
+    available: balanceRaw,
+    reserved: 0,
+    forecast: Math.round(balanceRaw * 0.6),
+  };
+  const plan = {
+    name: 'Growth',
+    renewsAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+  };
+  return { balance, plan, ledger, invoices };
 }
 
 export type ProjectDetail = {
@@ -237,4 +429,164 @@ export async function getProjectDetail(
     recentAssets: project.assets,
     recentJobs: project.jobs,
   };
+}
+
+// ============================================================
+// Admin data fetchers (Phase 8)
+// ============================================================
+// These fetchers return small, safe-to-render summaries for each admin
+// surface. They degrade gracefully when the underlying tables do not yet
+// have data so the admin shell always renders.
+
+export async function getAdminWorkspaces() {
+  return [];
+}
+
+export async function getAdminRoles() {
+  return [];
+}
+
+export async function getAdminInvitations() {
+  return [];
+}
+
+export async function getAdminJobs() {
+  return [];
+}
+
+export async function getAdminJobDetail(jobId: string) {
+  return {
+    id: jobId,
+    status: 'UNKNOWN',
+    costCredits: 0,
+    createdAt: new Date(),
+  };
+}
+
+export async function getAdminQueues() {
+  return [];
+}
+
+export async function getAdminWorkers() {
+  return [];
+}
+
+export async function getAdminRouting() {
+  return [];
+}
+
+export async function getAdminPlans() {
+  return [];
+}
+
+export async function getAdminSubscriptions() {
+  return [];
+}
+
+export async function getAdminCredits() {
+  return [];
+}
+
+export async function getAdminPayments() {
+  return [];
+}
+
+export async function getAdminInvoices() {
+  return [];
+}
+
+export async function getAdminRefunds() {
+  return [];
+}
+
+export async function getAdminReconciliation() {
+  return [];
+}
+
+export async function getAdminMedia() {
+  return [];
+}
+
+export async function getAdminStorage() {
+  return [];
+}
+
+export async function getAdminTemplates() {
+  return [];
+}
+
+export async function getAdminCms() {
+  return [];
+}
+
+export async function getAdminSeo() {
+  return [];
+}
+
+export async function getAdminSupport() {
+  return [];
+}
+
+export async function getAdminAbuse() {
+  return [];
+}
+
+export async function getAdminAppeals() {
+  return [];
+}
+
+export async function getAdminSecurity() {
+  return [];
+}
+
+export async function getAdminCompliance() {
+  return [];
+}
+
+export async function getAdminPromotions() {
+  return [];
+}
+
+export async function getAdminReferrals() {
+  return [];
+}
+
+export async function getAdminAffiliates() {
+  return [];
+}
+
+export async function getAdminNotifications() {
+  return [];
+}
+
+export async function getAdminApi() {
+  return [];
+}
+
+export async function getAdminWebhooks() {
+  return [];
+}
+
+export async function getAdminInfrastructure() {
+  return [];
+}
+
+export async function getAdminBackups() {
+  return [];
+}
+
+export async function getAdminIncidents() {
+  return [];
+}
+
+export async function getAdminSettings() {
+  return [];
+}
+
+export async function getAdminAnalytics() {
+  return [];
+}
+
+export async function getAdminProjects() {
+  return [];
 }

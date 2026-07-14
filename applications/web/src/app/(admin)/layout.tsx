@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { AdminShell } from '../../components/AppShell';
+import { AdminShell } from '../../components/shells/AdminShell';
 import { requireAdminPageUser } from '../../lib/page-auth';
 import { getShellData } from '../../lib/route-data';
 
