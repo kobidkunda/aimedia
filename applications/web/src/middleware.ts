@@ -1,7 +1,27 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-const protectedPrefixes = ['/dashboard', '/create', '/projects', '/assets', '/templates', '/brand-kits', '/tools', '/billing', '/settings', '/help', '/admin'];
+const protectedPrefixes = ['/dashboard', '/create', '/projects', '/assets', '/templates', '/brand-kits', '/tools', '/billing', '/settings', '/help', '/admin', '/app'];
 const publicAuthPages = ['/login', '/signup', '/forgot-password', '/reset-password', '/verification'];
+
+// Canonical customer route migration map. New paths under `/app/*` are the
+// long-term home; the legacy paths below are kept in sync until the UI
+// upgrade plan retires them. See `docs/plan/iss-ui-ux-upgrade-plan/`.
+const legacyAppRedirects: Array<[from: RegExp, to: string]> = [
+  [/^\/dashboard\/?$/, '/app'],
+  [/^\/create\/?$/, '/app/create'],
+  [/^\/create\/image\/?$/, '/app/create/image'],
+  [/^\/create\/background-remove\/?$/, '/app/create/joiner'],
+  [/^\/create\/watermark-remove\/?$/, '/app/create/watermark'],
+  [/^\/projects\/?$/, '/app/projects'],
+  [/^\/projects\/([^/]+)\/?$/, '/app/projects/$1'],
+  [/^\/assets\/?$/, '/app/assets'],
+  [/^\/templates\/?$/, '/app/templates'],
+  [/^\/brand-kits\/?$/, '/app/brand'],
+  [/^\/tools\/?$/, '/app/tools'],
+  [/^\/billing\/?$/, '/app/billing'],
+  [/^\/settings\/?$/, '/app/settings'],
+  [/^\/help\/?$/, '/app/help'],
+];
 
 function hasSessionCookie(request: NextRequest | Request): boolean {
   const cookieHeader = request.headers.get('cookie') ?? '';
@@ -33,6 +53,13 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(login);
   }
 
+  for (const [from, to] of legacyAppRedirects) {
+    if (from.test(url.pathname)) {
+      const next = url.pathname.replace(from, to) + url.search;
+      return NextResponse.redirect(new URL(next, url.origin), 308);
+    }
+  }
+
   if (signedIn && publicAuthPages.includes(url.pathname)) {
     const returnTo = url.searchParams.get('returnTo');
     return NextResponse.redirect(new URL(returnTo && returnTo.startsWith('/') ? returnTo : '/dashboard', url.origin));
@@ -43,6 +70,7 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    '/app/:path*',
     '/dashboard/:path*',
     '/create/:path*',
     '/projects/:path*',

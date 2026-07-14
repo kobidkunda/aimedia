@@ -1,8 +1,5 @@
-export function Brand({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className="brand" aria-label="ISS">
-      <span className="brandMark" aria-hidden="true"><i /><i /><i /></span>
-      {!compact && <span className="brandWord">ISS</span>}
-    </div>
-  );
-}
+// Re-export the new canonical BrandMark component. The legacy `Brand` alias is
+// preserved so existing imports keep working while the rest of the application
+// is migrated to `BrandMark`.
+export { BrandMark as Brand, BrandMark } from './brand/BrandMark';
+export type { BrandMarkProps, BrandSize, BrandVariant } from './brand/BrandMark';

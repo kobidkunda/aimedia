@@ -1,136 +1,267 @@
 /* =========================================================
    Design tokens — @iss/ui
-   Default surface: light.  Dark surface requires [data-theme='dark'].
+   Aligned with `DESIGN.md` (AI Media Platform Design System).
+
+   Palette anchors:
+     --color-primary      indigo      #533afd
+     --color-primary-deep deep indigo #4434d4
+     --color-brand-dark-900 deep navy #1c1e54
+     --color-ink          text        #0d253d
+
+   Surfaces:
+     light  → white / cream / hairline
+     dark   → deep-navy / dark-panel (editor/admin)
+
+   Spacing follows an 8px rhythm with 2/4/12px micro-tuning.
    ========================================================= */
 
-/* ---------- Shared / invariant tokens ---------- */
+/* ---------- Invariant tokens (independent of theme) ---------- */
 :root {
-  /* Brand + status hues */
-  --accent:         #7c3aed;
-  --accent-2:       #22d3ee;
-  --good:           #059669;
-  --warn:           #b45309;
-  --bad:            #dc2626;
-  --info:           #2563eb;
+  /* Brand */
+  --color-primary:        #533afd;
+  --color-primary-soft:   #665efd;
+  --color-primary-deep:   #4434d4;
+  --color-primary-press:  #2e2b8c;
+  --color-primary-subdued:#eceaff;
 
-  /* Spacing scale (4 px base) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 40px;
-  --space-8: 64px;
+  /* Brand dark anchors (used on editor / dark-canvas surfaces) */
+  --color-brand-dark-900: #1c1e54;
+  --color-brand-dark-800: #2a2e74;
+  --color-brand-dark-700: #3a3f9b;
+
+  /* Accent palette (used sparingly for illustration, never as primary CTA) */
+  --color-ruby:    #ea2261;
+  --color-magenta: #f96bee;
+  --color-orange:  #f3aa62;
+  --color-cream:   #f5e9d4;
+  --color-green:   #20b982;
+  --color-cyan:    #40b7dc;
+
+  /* Aliases for primitives that previously consumed --accent / --accent-2 */
+  --accent:   var(--color-primary);
+  --accent-2: var(--color-primary-soft);
+
+  /* Status */
+  --color-success:        #16a271;
+  --color-success-soft:   #d8f3e8;
+  --color-warning:        #c47a2c;
+  --color-warning-soft:   #fbe9d3;
+  --color-danger:         #c8334b;
+  --color-danger-soft:    #fbd9e0;
+  --color-info:           #2f8fbf;
+  --color-info-soft:      #d6ecf6;
+  --color-neutral:        #51607a;
+  --color-neutral-soft:   #e3e8ee;
+  --color-processing:     #665efd;
+  --color-processing-soft:#eceaff;
+
+  --good: var(--color-success);
+  --warn: var(--color-warning);
+  --bad:  var(--color-danger);
+  --info: var(--color-info);
+
+  /* Spacing — 8px rhythm with 2/4/12px fine values */
+  --space-0: 0;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-11: 64px;
+  --space-12: 80px;
+  --space-13: 96px;
+  --space-14: 120px;
 
   /* Typography */
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-size-xs:   0.75rem;
-  --font-size-sm:   0.85rem;
-  --font-size-md:   1rem;
-  --font-size-lg:   1.25rem;
-  --font-size-xl:   1.75rem;
-  --font-size-2xl:  2.5rem;
-  --font-size-3xl:  3.5rem;
-  --font-weight-normal: 400;
-  --font-weight-medium: 600;
-  --font-weight-bold:   800;
-  --line-height-tight:  1.1;
-  --line-height-normal: 1.6;
-  --letter-spacing-tight:   -0.02em;
-  --letter-spacing-eyebrow:  0.16em;
+  --font-sans: var(--font-inter, Inter), "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-inter, Inter), "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Radius */
-  --radius-sm:   6px;
-  --radius-md:   12px;
-  --radius-lg:   18px;
-  --radius-xl:   26px;
-  --radius-pill: 999px;
+  --font-size-2xs: 0.6875rem;
+  --font-size-xs:  0.75rem;
+  --font-size-sm:  0.875rem;
+  --font-size-md:  1rem;
+  --font-size-lg:  1.125rem;
+  --font-size-xl:  1.375rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2.25rem;
+  --font-size-4xl: 3rem;
+  --font-size-5xl: 4rem;
+  --font-size-display: clamp(2.5rem, 5vw, 4.5rem);
+
+  --font-weight-light:    300;
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  --line-height-tight:  1.05;
+  --line-height-snug:   1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed:1.7;
+
+  --letter-spacing-display: -0.022em;
+  --letter-spacing-tight:   -0.012em;
+  --letter-spacing-normal:  0;
+  --letter-spacing-eyebrow: 0.16em;
+
+  /* Radius (matches approved scale) */
+  --radius-xs:    4px;
+  --radius-sm:    6px;
+  --radius-md:    8px;
+  --radius-lg:    12px;
+  --radius-xl:    16px;
+  --radius-2xl:   20px;
+  --radius-pill:  999px;
 
   /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 12px 40px rgba(15, 23, 42, 0.10);
-  --shadow-lg: 0 24px 80px rgba(15, 23, 42, 0.14);
+  --shadow-1: 0 1px 3px rgba(13, 37, 61, 0.08);
+  --shadow-2: 0 8px 24px rgba(13, 37, 61, 0.08), 0 2px 6px rgba(13, 37, 61, 0.04);
+  --shadow-3: 0 16px 40px rgba(13, 37, 61, 0.12), 0 4px 12px rgba(13, 37, 61, 0.05);
+  --shadow-4: 0 32px 80px rgba(13, 37, 61, 0.18);
+  --shadow-deep-1: 0 1px 3px rgba(7, 29, 52, 0.30);
+  --shadow-deep-2: 0 16px 48px rgba(7, 29, 52, 0.45);
 
   /* Motion */
   --motion-fast: 120ms;
   --motion-base: 200ms;
   --motion-slow: 320ms;
+  --motion-slower: 480ms;
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Z-index */
-  --z-header: 50;
-  --z-drawer: 60;
-  --z-modal:  70;
-  --z-toast:  80;
+  --z-base:    1;
+  --z-sticky:  20;
+  --z-header:  50;
+  --z-drawer:  60;
+  --z-modal:   70;
+  --z-toast:   80;
+  --z-tooltip: 90;
+
+  /* Layout */
+  --content-max: 1200px;
+  --content-narrow: 880px;
+  --sidebar-width: 256px;
+  --sidebar-width-collapsed: 72px;
+  --topbar-height: 64px;
+  --mobile-bottom-nav-height: 64px;
 }
 
-/* ---------- Light theme (default) ---------- */
+/* ---------- Light theme (default marketing / customer) ---------- */
 :root,
 :root[data-theme='light'] {
   color-scheme: light;
 
-  /* Surface */
-  --bg:             #f6f8fc;
-  --panel:          #ffffff;
-  --panel-soft:     #eef2f9;
-  --surface-raised: #ffffff;
+  /* Surfaces */
+  --canvas:        #ffffff;
+  --canvas-soft:   #f6f9fc;
+  --canvas-cream:  #f5e9d4;
+  --bg:            var(--canvas-soft);
+  --panel:         #ffffff;
+  --panel-soft:    #f6f9fc;
+  --surface-raised:#ffffff;
 
-  /* Borders */
-  --line:           rgba(15, 23, 42, 0.12);
-  --line-strong:    rgba(15, 23, 42, 0.24);
+  /* Borders / hairlines */
+  --hairline:       #e3e8ee;
+  --hairline-input: #c9d6e4;
+  --line:           var(--hairline);
+  --line-strong:    rgba(13, 37, 61, 0.22);
 
   /* Text */
-  --text:           #0f172a;
-  --muted:          #51607a;
-  --text-inverse:   #f8fafc;
+  --ink:           #0d253d;
+  --ink-secondary: #273951;
+  --muted:         #64748d;
+  --text:          var(--ink);
+  --text-inverse:  #ffffff;
 
   /* Elevation overrides for light */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 12px 40px rgba(15, 23, 42, 0.10);
-  --shadow-lg: 0 24px 80px rgba(15, 23, 42, 0.14);
+  --shadow-sm: var(--shadow-1);
+  --shadow-md: var(--shadow-2);
+  --shadow-lg: var(--shadow-3);
+  --shadow-xl: var(--shadow-4);
+
+  /* Focus */
+  --focus-ring:        0 0 0 2px var(--color-primary-subdued), 0 0 0 4px var(--color-primary);
+  --focus-ring-danger: 0 0 0 2px var(--color-danger-soft), 0 0 0 4px var(--color-danger);
 }
 
-/* ---------- Dark theme ---------- */
-:root[data-theme='dark'] {
+/* ---------- Dark / deep-navy surface (editor, admin, brand-dark) ---------- */
+:root[data-theme='dark'],
+:root[data-surface='dark'] {
   color-scheme: dark;
 
-  /* Surface */
-  --bg:             #080b12;
-  --panel:          #111827;
-  --panel-soft:     #182235;
-  --surface-raised: #1e293b;
+  --canvas:        #0d1124;
+  --canvas-soft:   #11163a;
+  --canvas-cream:  #1c1e54;
+  --dark-canvas:   #071d34;
+  --dark-panel:    #111a2f;
+  --bg:            var(--dark-canvas);
+  --panel:         var(--dark-panel);
+  --panel-soft:    #18243f;
+  --surface-raised:#1a2541;
 
-  /* Borders */
-  --line:           rgba(148, 163, 184, 0.22);
-  --line-strong:    rgba(148, 163, 184, 0.40);
+  --hairline:       rgba(148, 163, 184, 0.18);
+  --hairline-input: rgba(148, 163, 184, 0.32);
+  --line:           var(--hairline);
+  --line-strong:    rgba(148, 163, 184, 0.42);
 
-  /* Text */
-  --text:           #e5eefc;
-  --muted:          #93a4ba;
-  --text-inverse:   #080b12;
+  --ink:           #e7ecf7;
+  --ink-secondary: #b6c1d8;
+  --muted:         #93a4ba;
+  --text:          var(--ink);
+  --text-inverse:  #071d34;
 
-  /* Status colours adjusted for dark backgrounds */
-  --good:   #34d399;
-  --warn:   #fbbf24;
-  --bad:    #f87171;
-  --info:   #60a5fa;
+  --good:   #4fd6a4;
+  --warn:   #f3c084;
+  --bad:    #ff8aa3;
+  --info:   #7cc5e8;
 
-  /* Elevation on dark */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
-  --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.32);
+  --shadow-sm: var(--shadow-deep-1);
+  --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --shadow-lg: var(--shadow-deep-2);
+  --shadow-xl: 0 40px 100px rgba(0, 0, 0, 0.55);
+
+  --focus-ring: 0 0 0 2px rgba(102, 94, 253, 0.32), 0 0 0 4px var(--color-primary-soft);
 }
 
-/* Honour reduced-motion preference */
+/* ---------- Global typography defaults ---------- */
+:where(body) {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" 1, "cv11" 1;
+  font-variant-ligatures: common-ligatures contextual;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Forced-colors / high contrast ---------- */
+@media (forced-colors: active) {
+  :root {
+    --line: CanvasText;
+    --line-strong: CanvasText;
+    --focus-ring: 0 0 0 2px Highlight;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-fast: 0ms;
     --motion-base: 0ms;
     --motion-slow: 0ms;
+    --motion-slower: 0ms;
   }
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
