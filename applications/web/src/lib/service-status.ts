@@ -1,5 +1,12 @@
 import 'server-only';
 
+import prismaDefault from '@iss/db';
+import { Redis as IORedis } from 'ioredis';
+import { getQueue, QueueName } from '@iss/queue';
+import { checkStorageAccess } from '@iss/storage';
+import logger from '@iss/observability';
+import { buildAdapterConfig, createAdapter } from '@iss/providers';
+
 /**
  * Live service-status probing for the admin console.
  *
@@ -133,19 +140,6 @@ export function capabilityLabel(capability: string): string {
       return capability;
   }
 }
-
-/**
- * Orchestrates every probe in parallel and produces a unified
- * `ServiceStatusReport`. The orchestrator never throws; a failing probe is
- * reported as a `down` row and logged through `@iss/observability`.
- */
-import prismaDefault from '@iss/db';
-import { Redis as IORedis } from 'ioredis';
-import { getQueue, QueueName } from '@iss/queue';
-import { checkStorageAccess } from '@iss/storage';
-import logger from '@iss/observability';
-
-import { buildAdapterConfig, createAdapter } from '@iss/providers';
 
 type PrismaLike = typeof prismaDefault;
 type RedisLike = Pick<IORedis, 'ping' | 'quit'>;
