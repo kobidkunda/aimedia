@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  DEGRADED_THRESHOLD_MS,
+  PROBE_TIMEOUT_MS,
+  REQUIRED_CAPABILITIES,
+  buildSummary,
+  capabilityLabel,
+  classifyProbeResult,
+  runProbe,
+} from '../../applications/web/src/lib/service-status';
+
+describe('classifyProbeResult', () => {
+  it('returns operational for fast successful probes', () => {
+    expect(classifyProbeResult({ ok: true, latencyMs: 25 })).toBe('operational');
+  });
+
+  it('returns degraded when latency exceeds the threshold', () => {
+    expect(classifyProbeResult({ ok: true, latencyMs: DEGRADED_THRESHOLD_MS + 1 })).toBe('degraded');
+  });
+
+  it('returns down when the probe failed', () => {
+    expect(classifyProbeResult({ ok: false, latencyMs: 12, message: 'boom' })).toBe('down');
+  });
+
+  it('returns disabled when the probe reports a disabled dependency', () => {
+    expect(classifyProbeResult({ ok: true, latencyMs: 1, message: 'disabled' })).toBe('disabled');
+    expect(classifyProbeResult({ ok: true, latencyMs: 1, message: '  DISABLED ' })).toBe('disabled');
+  });
+
+  it('returns not-configured when no dependency is registered', () => {
+    expect(classifyProbeResult({ ok: false, latencyMs: 1, message: 'not-configured' })).toBe(
+      'not-configured',
+    );
+  });
+});
+
+describe('runProbe', () => {
+  it('returns the probe result on success', async () => {
+    const result = await runProbe(async () => ({ ok: true, latencyMs: 5 }));
+    expect(result.ok).toBe(true);
+    expect(result.latencyMs).toBeGreaterThanOrEqual(0);
+  });
+
+  it('converts thrown errors into a down result with the error message', async () => {
+    const result = await runProbe(async () => {
+      throw new Error('connection refused');
+    });
+    expect(result.ok).toBe(false);
+    expect(result.message).toBe('connection refused');
+  });
+
+  it('times out slow probes within the configured budget', async () => {
+    const result = await runProbe(async () => {
+      await new Promise((resolve) => setTimeout(resolve, PROBE_TIMEOUT_MS + 100));
+      return { ok: true, latencyMs: 0 };
+    });
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain('probe timeout');
+  });
+});
+
+describe('buildSummary', () => {
+  it('counts rows by state', () => {
+    const summary = buildSummary([
+      { id: 'a', group: 'infrastructure', label: 'a', detail: '', state: 'operational', checkedAt: '' },
+      { id: 'b', group: 'runtime', label: 'b', detail: '', state: 'operational', checkedAt: '' },
+      { id: 'c', group: 'capability', label: 'c', detail: '', state: 'down', checkedAt: '' },
+      { id: 'd', group: 'capability', label: 'd', detail: '', state: 'not-configured', checkedAt: '' },
+    ]);
+    expect(summary.operational).toBe(2);
+    expect(summary.down).toBe(1);
+    expect(summary['not-configured']).toBe(1);
+    expect(summary.degraded).toBe(0);
+    expect(summary.disabled).toBe(0);
+  });
+});
+
+describe('capability coverage', () => {
+  it('advertises every required capability including STT', () => {
+    expect(REQUIRED_CAPABILITIES).toContain('speech_to_text');
+    expect(REQUIRED_CAPABILITIES).toContain('text_to_audio');
+    expect(REQUIRED_CAPABILITIES).toContain('text_generation');
+  });
+
+  it('returns human friendly labels for known capabilities', () => {
+    expect(capabilityLabel('text_to_audio')).toContain('TTS');
+    expect(capabilityLabel('speech_to_text')).toContain('STT');
+    expect(capabilityLabel('unknown_capability')).toBe('unknown_capability');
+  });
+});
