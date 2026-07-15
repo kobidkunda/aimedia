@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import {
+  Activity,
   AlertOctagon,
   BarChart3,
   Bell,
@@ -130,6 +131,7 @@ const NAV_GROUPS: AdminGroup[] = [
     items: [
       { label: 'API', href: '/admin/api', icon: Plug },
       { label: 'Webhooks', href: '/admin/webhooks', icon: Send },
+      { label: 'Service status', href: '/admin/status', icon: Activity },
       { label: 'Infrastructure', href: '/admin/infrastructure', icon: Cloud },
       { label: 'Backups', href: '/admin/backups', icon: Database },
       { label: 'Incidents', href: '/admin/incidents', icon: AlertOctagon },

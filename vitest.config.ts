@@ -5,6 +5,9 @@ import { defineConfig } from 'vitest/config';
 const path = (value: string) => fileURLToPath(new URL(value, import.meta.url));
 
 export default defineConfig({
+  esbuild: {
+    jsx: 'automatic',
+  },
   resolve: {
     alias: {
       '@iss/ai-gateway': path('./packages/ai-gateway/src/index.ts'),
