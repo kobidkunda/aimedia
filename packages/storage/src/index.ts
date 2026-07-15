@@ -4,6 +4,7 @@ import {
   PutObjectCommand,
   GetObjectCommand,
   DeleteObjectCommand,
+  HeadBucketCommand,
   HeadObjectCommand,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
@@ -88,6 +89,16 @@ export async function objectExists(bucket: BucketName, key: string, env: Env = l
   } catch {
     return false;
   }
+}
+
+/**
+ * Verifies that the configured object-store endpoint is reachable and that
+ * the application can access the selected bucket. Unlike objectExists this
+ * surfaces permission and transport failures instead of converting them to
+ * `false`, which makes it suitable for health probes.
+ */
+export async function checkStorageAccess(bucket: BucketName = 'uploads', env: Env = loadEnv()): Promise<void> {
+  await s3(env).send(new HeadBucketCommand({ Bucket: bucketFor(bucket, env) }));
 }
 
 /**

@@ -141,8 +141,8 @@ export function capabilityLabel(capability: string): string {
  */
 import prismaDefault from '@iss/db';
 import { Redis as IORedis } from 'ioredis';
-import { Queue, QueueName } from '@iss/queue';
-import { objectExists } from '@iss/storage';
+import { getQueue, QueueName } from '@iss/queue';
+import { checkStorageAccess } from '@iss/storage';
 import logger from '@iss/observability';
 
 import { buildAdapterConfig, createAdapter } from '@iss/providers';
@@ -211,7 +211,7 @@ async function probeRedis(): Promise<ProbeOutcome> {
 async function probeObjectStorage(): Promise<ProbeOutcome> {
   const start = Date.now();
   try {
-    await objectExists('uploads', '__health__');
+    await checkStorageAccess('uploads');
     return { ok: true, latencyMs: Date.now() - start };
   } catch (err) {
     return {
@@ -244,17 +244,56 @@ async function probeWebApi(): Promise<ProbeOutcome> {
   }
 }
 
+async function probeHttpUrl(url: string, expectedOk = true): Promise<ProbeOutcome> {
+  const start = Date.now();
+  try {
+    const res = await fetch(url, {
+      method: 'GET',
+      signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
+      redirect: 'manual',
+    });
+    const ok = expectedOk ? res.ok : res.status < 500;
+    return {
+      ok,
+      latencyMs: Date.now() - start,
+      message: ok ? undefined : `status ${res.status}`,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      latencyMs: Date.now() - start,
+      message: err instanceof Error ? err.message : String(err),
+    };
+  }
+}
+
 async function probeQueue(name: QueueName): Promise<ProbeOutcome> {
   const start = Date.now();
-  const queue = new Queue(name, {
-    connection: {
-      host: new URL(process.env.REDIS_URL ?? 'redis://localhost:6379').hostname,
-      port: Number(new URL(process.env.REDIS_URL ?? 'redis://localhost:6379').port || 6379),
-    },
-  });
+  const queue = getQueue(name);
   try {
     await queue.getJobCounts();
     return { ok: true, latencyMs: Date.now() - start };
+  } catch (err) {
+    return {
+      ok: false,
+      latencyMs: Date.now() - start,
+      message: err instanceof Error ? err.message : String(err),
+    };
+  } finally {
+    await queue.close().catch(() => undefined);
+  }
+}
+
+async function probeWorkers(name: QueueName): Promise<ProbeOutcome> {
+  const start = Date.now();
+  const queue = getQueue(name);
+  try {
+    const workers = await queue.getWorkers();
+    return {
+      ok: workers.length > 0,
+      latencyMs: Date.now() - start,
+      message: workers.length > 0 ? `${workers.length} worker(s) connected` : 'no workers connected',
+    };
   } catch (err) {
     return {
       ok: false,
@@ -292,7 +331,7 @@ async function probeProvider(providerId: string): Promise<ProbeOutcome> {
         timeoutMs: record.timeoutMs,
         maxRetries: record.maxRetries,
         region: record.region,
-        encryptionKey: process.env.PROVIDER_ENCRYPTION_KEY ?? '',
+        encryptionKey: process.env.ENCRYPTION_KEY_BASE64 ?? '',
       },
       model ? { name: model.name, capability: model.capability, config: model.config } : null,
     );
@@ -345,6 +384,33 @@ export async function collectServiceStatus(): Promise<ServiceStatusReport> {
     { id: 'postgres', group: 'infrastructure', label: 'PostgreSQL', detail: 'Primary relational store', run: probePostgres },
     { id: 'redis', group: 'infrastructure', label: 'Redis', detail: 'Cache, queues, locks, rate limits', run: probeRedis },
     { id: 'object_storage', group: 'infrastructure', label: 'Object storage (MinIO/S3)', detail: 'Uploads, generated assets, invoices, exports', run: probeObjectStorage },
+    {
+      id: 'mailpit',
+      group: 'infrastructure',
+      label: 'Mailpit',
+      detail: 'Docker development SMTP capture service',
+      run: () =>
+        process.env.NODE_ENV === 'production' && !process.env.MAILPIT_STATUS_URL
+          ? Promise.resolve({ ok: true, latencyMs: 0, message: 'disabled' })
+          : probeHttpUrl(process.env.MAILPIT_STATUS_URL ?? 'http://127.0.0.1:8025/api/v1/info'),
+    },
+    {
+      id: 'adminer',
+      group: 'infrastructure',
+      label: 'Adminer',
+      detail: 'Optional Docker database administration profile',
+      run: () =>
+        process.env.ADMINER_STATUS_URL
+          ? probeHttpUrl(process.env.ADMINER_STATUS_URL, false)
+          : Promise.resolve({ ok: true, latencyMs: 0, message: 'disabled' }),
+    },
+    {
+      id: 'minio_init',
+      group: 'infrastructure',
+      label: 'MinIO bucket initializer',
+      detail: 'One-shot Docker startup job; bucket access is verified by the MinIO/S3 probe',
+      run: () => Promise.resolve({ ok: true, latencyMs: 0, message: 'disabled' }),
+    },
     { id: 'web_api', group: 'runtime', label: 'Web API', detail: 'Public Next.js health endpoint', run: probeWebApi },
     ...queueNames.map((name) => ({
       id: `queue:${name}`,
@@ -352,6 +418,13 @@ export async function collectServiceStatus(): Promise<ServiceStatusReport> {
       label: `Queue · ${name}`,
       detail: 'BullMQ queue depth and reachability',
       run: () => probeQueue(name as QueueName),
+    })),
+    ...queueNames.map((name) => ({
+      id: `workers:${name}`,
+      group: 'runtime' as const,
+      label: `Workers · ${name}`,
+      detail: 'Connected BullMQ worker processes',
+      run: () => probeWorkers(name as QueueName),
     })),
   ];
 
@@ -369,7 +442,7 @@ export async function collectServiceStatus(): Promise<ServiceStatusReport> {
   const results = await Promise.allSettled(probes.map((p) => runProbe(p.run)));
 
   const rows: StatusRow[] = results.map((outcome, index) => {
-    const probe = probes[index];
+    const probe = probes[index]!;
     const checkedAt = new Date().toISOString();
     if (outcome.status === 'rejected') {
       logger.warn({ probe: probe.id, err: outcome.reason }, 'service_status_probe_rejected');

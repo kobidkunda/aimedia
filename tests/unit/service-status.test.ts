@@ -1,4 +1,36 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+const pgMock = vi.fn().mockResolvedValue([{ ok: 1 }]);
+const redisMock = vi.fn().mockResolvedValue('PONG');
+const s3Mock = vi.fn().mockResolvedValue(true);
+
+vi.mock('@iss/db', () => ({
+  default: {
+    $queryRaw: vi.fn(async () => pgMock()),
+    provider: { findMany: vi.fn(async () => []) },
+    providerModel: { findMany: vi.fn(async () => []) },
+  },
+}));
+vi.mock('ioredis', () => ({
+  Redis: class {
+    ping = vi.fn(async () => redisMock());
+    quit = vi.fn(async () => undefined);
+    on = vi.fn();
+  },
+}));
+vi.mock('@iss/storage', () => ({
+  checkStorageAccess: vi.fn(async () => {
+    await s3Mock();
+  }),
+}));
+vi.mock('@iss/queue', () => ({
+  QueueName: { generation: 'generation', media: 'media', system: 'system' },
+  getQueue: vi.fn(() => ({
+    getJobCounts: vi.fn(async () => ({ waiting: 0 })),
+    getWorkers: vi.fn(async () => [{ id: 'worker-1' }]),
+    close: vi.fn(async () => undefined),
+  })),
+}));
 
 import {
   DEGRADED_THRESHOLD_MS,
@@ -101,6 +133,9 @@ describe('capability coverage', () => {
 
     // Runtime probes.
     expect(ids).toContain('web_api');
+    expect(ids).toContain('workers:generation');
+    expect(ids).toContain('workers:media');
+    expect(ids).toContain('workers:system');
     for (const capability of REQUIRED_CAPABILITIES) {
       expect(ids).toContain(`capability:${capability}`);
     }
