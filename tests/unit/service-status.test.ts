@@ -7,6 +7,7 @@ import {
   buildSummary,
   capabilityLabel,
   classifyProbeResult,
+  collectServiceStatus,
   runProbe,
 } from '../../applications/web/src/lib/service-status';
 
@@ -87,5 +88,25 @@ describe('capability coverage', () => {
     expect(capabilityLabel('text_to_audio')).toContain('TTS');
     expect(capabilityLabel('speech_to_text')).toContain('STT');
     expect(capabilityLabel('unknown_capability')).toBe('unknown_capability');
+  });
+
+  it('probes every required target and aggregates a summary', async () => {
+    const report = await collectServiceStatus();
+    const ids = report.rows.map((row) => row.id);
+
+    // Infrastructure probes.
+    expect(ids).toContain('postgres');
+    expect(ids).toContain('redis');
+    expect(ids).toContain('object_storage');
+
+    // Runtime probes.
+    expect(ids).toContain('web_api');
+    for (const capability of REQUIRED_CAPABILITIES) {
+      expect(ids).toContain(`capability:${capability}`);
+    }
+
+    const totals = Object.values(report.summary).reduce((acc, n) => acc + n, 0);
+    expect(totals).toBe(report.rows.length);
+    expect(typeof report.generatedAt).toBe('string');
   });
 });
