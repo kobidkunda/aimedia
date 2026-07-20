@@ -215,4 +215,144 @@ describe('uploaded video normalization', () => {
     }
     expect(normalizeVideoForBrowser).not.toHaveBeenCalled();
   });
+
+  it('accepts case-mangled declared sourceMimes after lowercasing them', async () => {
+    const { normalizeUploadedVideo } = await import(
+      '../../applications/worker-media/src/processors/normalize-upload'
+    );
+    const stages: string[] = [];
+    const dir = await mkdtemp(join(tmpdir(), 'iss-video-upload-normalization-mime-case-'));
+    try {
+      await normalizeUploadedVideo(
+        {
+          jobId: 'job-4c',
+          jobInput: {
+            operation: 'normalize_upload',
+            uploadSessionId: 'session-1',
+            assetId: 'asset-1',
+            sourceMime: 'VIDEO/MP4',
+          },
+          onStage: (stage) => stages.push(stage),
+        },
+        dir,
+      );
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+    expect(normalizeVideoForBrowser).toHaveBeenCalledOnce();
+    // The worker emitted a stage event announcing the normalisation so the
+    // audit trail captures the original (case-mangled) value.
+    expect(stages.some((s) => s === 'decoding')).toBe(true);
+  });
+
+  it('strips MIME parameters such as ;codecs=avc1 from the declared sourceMime', async () => {
+    const { normalizeUploadedVideo } = await import(
+      '../../applications/worker-media/src/processors/normalize-upload'
+    );
+    const dir = await mkdtemp(join(tmpdir(), 'iss-video-upload-normalization-mime-params-'));
+    try {
+      await normalizeUploadedVideo(
+        {
+          jobId: 'job-4d',
+          jobInput: {
+            operation: 'normalize_upload',
+            uploadSessionId: 'session-1',
+            assetId: 'asset-1',
+            sourceMime: 'video/mp4; codecs="avc1.42E01E"',
+          },
+        },
+        dir,
+      );
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+    expect(normalizeVideoForBrowser).toHaveBeenCalledOnce();
+  });
+
+  it('trims surrounding whitespace before validating the declared sourceMime', async () => {
+    const { normalizeUploadedVideo } = await import(
+      '../../applications/worker-media/src/processors/normalize-upload'
+    );
+    const dir = await mkdtemp(join(tmpdir(), 'iss-video-upload-normalization-mime-trim-'));
+    try {
+      await normalizeUploadedVideo(
+        {
+          jobId: 'job-4e',
+          jobInput: {
+            operation: 'normalize_upload',
+            uploadSessionId: 'session-1',
+            assetId: 'asset-1',
+            sourceMime: '  video/webm\t',
+          },
+        },
+        dir,
+      );
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+    expect(normalizeVideoForBrowser).toHaveBeenCalledOnce();
+  });
+
+  it('handles every mismatched video/* pair without throwing', async () => {
+    const { normalizeUploadedVideo } = await import(
+      '../../applications/worker-media/src/processors/normalize-upload'
+    );
+    const cases: Array<{ declared: string; session: string }> = [
+      { declared: 'video/mp4', session: 'video/webm' },
+      { declared: 'video/webm', session: 'video/mp4' },
+      { declared: 'video/quicktime', session: 'video/mp4' },
+      { declared: 'video/x-matroska', session: 'video/webm' },
+      { declared: 'video/mp4; codecs=avc1.42E01E', session: 'video/webm' },
+      { declared: 'VIDEO/MP4', session: 'video/quicktime' },
+      { declared: '  video/mp4  ', session: 'video/webm' },
+    ];
+    for (const { declared, session } of cases) {
+      // Reset the quarantined asset mock so the per-case state is clean.
+      prisma.uploadSession.findUnique.mockResolvedValueOnce({
+        id: 'session-1', status: 'QUARANTINED', mimeType: session, filename: 'gemini.webm',
+        storageKey: 'uploads/user-1/gemini.webm', projectId: 'project-1',
+      });
+      prisma.asset.findFirst.mockResolvedValueOnce({
+        id: 'asset-1', storageKey: 'projects/project-1/assets/asset-1.webm', status: 'QUARANTINED', metadata: {},
+      });
+      const dir = await mkdtemp(join(tmpdir(), 'iss-video-upload-normalization-mime-table-'));
+      try {
+        await expect(
+          normalizeUploadedVideo(
+            {
+              jobId: `job-${declared}-${session}`,
+              jobInput: {
+                operation: 'normalize_upload',
+                uploadSessionId: 'session-1',
+                assetId: 'asset-1',
+                sourceMime: declared,
+              },
+            },
+            dir,
+          ),
+        ).resolves.toEqual({ assetId: 'asset-1' });
+      } finally {
+        await rm(dir, { recursive: true, force: true });
+      }
+    }
+  });
+
+  it('exposes a reusable normalizeSourceMime helper for the contract layer', async () => {
+    const { normalizeSourceMime } = await import(
+      '../../applications/worker-media/src/processors/normalize-upload'
+    );
+    expect(normalizeSourceMime('video/mp4')).toBe('video/mp4');
+    expect(normalizeSourceMime('VIDEO/MP4')).toBe('video/mp4');
+    expect(normalizeSourceMime('  Video/WebM  ')).toBe('video/webm');
+    expect(normalizeSourceMime('video/mp4; codecs=avc1')).toBe('video/mp4');
+    expect(normalizeSourceMime('video/webm;profile=foo')).toBe('video/webm');
+    expect(normalizeSourceMime('image/png')).toBe('image/png');
+    expect(normalizeSourceMime(null)).toBeNull();
+    expect(normalizeSourceMime(undefined)).toBeNull();
+    expect(normalizeSourceMime(123)).toBeNull();
+    expect(normalizeSourceMime('')).toBeNull();
+    expect(normalizeSourceMime('   ')).toBeNull();
+    expect(normalizeSourceMime(';codecs=avc1')).toBeNull();
+    expect(normalizeSourceMime('video/')).toBeNull();
+  });
 });
