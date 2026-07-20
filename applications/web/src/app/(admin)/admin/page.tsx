@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { CircleDollarSign, Coins, RefreshCcw, Tag, Users } from "lucide-react";
+
 import prisma from "@iss/db";
 import { BarChart, Card, StatusPill } from "@iss/ui";
 import { PageHeader } from "../../../components/PagePrimitives";
@@ -53,6 +56,24 @@ export default async function AdminDashboardPage() {
         <Metric label="Active Queues" value={`\${activeJobs} jobs`} detail="Active or queued in BullMQ" />
         <Metric label="Active Providers" value={`\${providersCount} enabled`} detail="AI interfaces active" />
       </div>
+      <Card>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", flexWrap: "wrap" }}>
+          <div>
+            <h2 style={{ margin: 0 }}>Quick actions</h2>
+            <p className="ui-muted" style={{ margin: "4px 0 0 0", fontSize: "var(--font-size-xs)" }}>
+              Common administrative tasks. Every change is captured in the audit log.
+            </p>
+          </div>
+        </div>
+        <div className="adminPage__quickActions" style={{ marginTop: "var(--space-3)" }}>
+          <QuickAction href="/admin/credits" icon={<Coins size={18} aria-hidden="true" />} title="Add credits to a user" hint="Grant, refund, or adjust the credit balance of any account." />
+          <QuickAction href="/admin/users" icon={<Users size={18} aria-hidden="true" />} title="Manage users" hint="Search accounts, change roles, or revoke access." />
+          <QuickAction href="/admin/plans" icon={<Tag size={18} aria-hidden="true" />} title="Edit plans" hint="Update plan pricing, credit grants, and feature lists." />
+          <QuickAction href="/admin/subscriptions" icon={<RefreshCcw size={18} aria-hidden="true" />} title="Adjust subscriptions" hint="Change plan, status, or cancellation state for any subscription." />
+          <QuickAction href="/admin/payments" icon={<CircleDollarSign size={18} aria-hidden="true" />} title="Review payments" hint="Inspect captured charges, refunds, and gateway status." />
+        </div>
+      </Card>
+
       <div className="grid two">
         <Card>
           <h2>Job distribution</h2>
@@ -80,5 +101,47 @@ function Metric({ label, value, detail }: { label: string; value: string; detail
       <strong>{value}</strong>
       <p>{detail}</p>
     </article>
+  );
+}
+
+function QuickAction({ href, icon, title, hint }: { href: string; icon: React.ReactNode; title: string; hint: string }) {
+  return (
+    <Link
+      href={href}
+      className="adminPage__quickAction"
+      style={{
+        display: "flex",
+        alignItems: "flex-start",
+        gap: "12px",
+        padding: "12px 14px",
+        border: "1px solid var(--hairline)",
+        borderRadius: "var(--radius-md)",
+        background: "var(--canvas-soft)",
+        textDecoration: "none",
+        color: "inherit",
+        transition: "background 120ms ease, border-color 120ms ease",
+      }}
+    >
+      <span
+        aria-hidden="true"
+        style={{
+          flex: "0 0 auto",
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: "32px",
+          height: "32px",
+          borderRadius: "50%",
+          background: "var(--primary-soft, rgba(83, 58, 253, 0.12))",
+          color: "var(--primary, #533afd)",
+        }}
+      >
+        {icon}
+      </span>
+      <span style={{ display: "grid", gap: "2px" }}>
+        <strong style={{ fontSize: "var(--font-size-sm)" }}>{title}</strong>
+        <span className="ui-muted" style={{ fontSize: "var(--font-size-xs)" }}>{hint}</span>
+      </span>
+    </Link>
   );
 }
