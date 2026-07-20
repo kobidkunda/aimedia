@@ -315,14 +315,24 @@ export async function runRemoveVisibleWatermark(ctx: RemoveWatermarkContext, dir
         attestation: input.attestation,
         correlationId: jobId,
       };
-    const engineResult = input.inputKind === 'video'
+    const videoContext = input.inputKind === 'video'
       ? await runCancellableVideoEngine({
         inputPath: sourcePath,
         outputPath,
         mimeType: source.mimeType as 'video/mp4' | 'video/webm' | 'video/quicktime',
         timeoutMs: VIDEO_TIMEOUT_MS,
         isCancelled: () => isJobCancelled(jobId),
-      }).then((result) => ({
+      })
+      : null;
+    if (videoContext) {
+      await audit(jobId, 'engine.actual', 'upstream video engine reported actual cleanup controls', {
+        actualDenoiseBackend: videoContext.actualDenoiseBackend,
+        actualControls: videoContext.actualControls,
+        engineDurationMs: videoContext.durationMs,
+      });
+    }
+    const engineResult = videoContext
+      ? {
         jobId,
         success: true as const,
         engine: ENGINE_NAME,
@@ -330,12 +340,17 @@ export async function runRemoveVisibleWatermark(ctx: RemoveWatermarkContext, dir
         outputSignedUrl: 'local-worker-output',
         profileId: input.profileId ?? 'gemini-visible-v1',
         profileVersion: WATERMARK_POLICY_VERSION,
-        detectorConfidence: result.confidence ?? 0,
-        metrics: { insideMaskChanged: result.applied, outsideMaskChanged: false, outsideMaskChangeMagnitude: 0, outputChecksumDiffers: true, blank: false, transparent: false, detectorConfidenceAfter: 0 },
+        detectorConfidence: videoContext.confidence ?? 0,
+        metrics: { insideMaskChanged: videoContext.applied, outsideMaskChanged: false, outsideMaskChangeMagnitude: 0, outputChecksumDiffers: true, blank: false, transparent: false, detectorConfidenceAfter: 0 },
         errorCode: null,
         errorMessage: null,
-        resultMetadata: result.meta,
-      }))
+        resultMetadata: {
+          ...videoContext.meta,
+          actualDenoiseBackend: videoContext.actualDenoiseBackend,
+          actualControls: videoContext.actualControls,
+          engineDurationMs: videoContext.durationMs,
+        },
+      }
       : await Promise.race([
         ENGINE_CLIENT.process(engineRequest, sourceBytes, outputPath),
         new Promise<never>((_, reject) => setTimeout(() => reject(Object.assign(new Error('Watermark processing timed out.'), { code: 'engine_timeout' })), 120_000)),
@@ -401,6 +416,9 @@ export async function runRemoveVisibleWatermark(ctx: RemoveWatermarkContext, dir
         engineVersion: ENGINE_VERSION,
         inputKind: input.inputKind,
         denoiseBackend: input.inputKind === 'video' ? 'allenk-fdncnn-browser-spike' : null,
+        actualDenoiseBackend: (engineResult.resultMetadata as { actualDenoiseBackend?: string | null } | null)?.actualDenoiseBackend ?? null,
+        actualControls: (engineResult.resultMetadata as { actualControls?: Record<string, unknown> | null } | null)?.actualControls ?? null,
+        engineDurationMs: (engineResult.resultMetadata as { engineDurationMs?: number | null } | null)?.engineDurationMs ?? null,
         allowLowConfidence: false,
         adaptiveAlpha: input.inputKind === 'video',
         sourceMimeType: source.mimeType,
