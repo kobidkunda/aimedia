@@ -337,6 +337,76 @@ describe('uploaded video normalization', () => {
     }
   });
 
+  it('normalises case-mangled session mimes so the declared-vs-session comparison is canonical', async () => {
+    const { normalizeUploadedVideo } = await import(
+      '../../applications/worker-media/src/processors/normalize-upload'
+    );
+    // Session was stored as uppercase; the declared field is the canonical
+    // lowercase form. The worker should accept this without emitting a
+    // spurious "differs from session" warning, because the two values are
+    // actually the same after canonicalisation.
+    prisma.uploadSession.findUnique.mockResolvedValueOnce({
+      id: 'session-1', status: 'QUARANTINED', mimeType: 'VIDEO/MP4', filename: 'gemini.webm',
+      storageKey: 'uploads/user-1/gemini.webm', projectId: 'project-1',
+    });
+    prisma.asset.findFirst.mockResolvedValueOnce({
+      id: 'asset-1', storageKey: 'projects/project-1/assets/asset-1.webm', status: 'QUARANTINED', metadata: {},
+    });
+    const stages: string[] = [];
+    const dir = await mkdtemp(join(tmpdir(), 'iss-video-upload-normalization-session-case-'));
+    try {
+      await normalizeUploadedVideo(
+        {
+          jobId: 'job-4f',
+          jobInput: {
+            operation: 'normalize_upload',
+            uploadSessionId: 'session-1',
+            assetId: 'asset-1',
+            sourceMime: 'video/mp4',
+          },
+          onStage: (stage) => stages.push(stage),
+        },
+        dir,
+      );
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+    expect(normalizeVideoForBrowser).toHaveBeenCalledOnce();
+    // No mismatch stage event should have been emitted because the
+    // canonicalised session mime and the declared mime are both `video/mp4`.
+    expect(stages.some((s) => s.includes('differs from session'))).toBe(false);
+  });
+
+  it('rejects sessions whose mime is not a well-formed video type after canonicalisation', async () => {
+    const { normalizeUploadedVideo } = await import(
+      '../../applications/worker-media/src/processors/normalize-upload'
+    );
+    prisma.uploadSession.findUnique.mockResolvedValueOnce({
+      id: 'session-1', status: 'QUARANTINED', mimeType: 'application/octet-stream', filename: 'gemini.webm',
+      storageKey: 'uploads/user-1/gemini.webm', projectId: 'project-1',
+    });
+    const dir = await mkdtemp(join(tmpdir(), 'iss-video-upload-normalization-bad-session-'));
+    try {
+      await expect(
+        normalizeUploadedVideo(
+          {
+            jobId: 'job-4g',
+            jobInput: {
+              operation: 'normalize_upload',
+              uploadSessionId: 'session-1',
+              assetId: 'asset-1',
+              sourceMime: 'video/mp4',
+            },
+          },
+          dir,
+        ),
+      ).rejects.toThrow(/Queued video upload is unavailable for normalization/);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+    expect(normalizeVideoForBrowser).not.toHaveBeenCalled();
+  });
+
   it('exposes a reusable normalizeSourceMime helper for the contract layer', async () => {
     const { normalizeSourceMime } = await import(
       '../../applications/worker-media/src/processors/normalize-upload'

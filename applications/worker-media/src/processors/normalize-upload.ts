@@ -31,18 +31,20 @@ export async function normalizeUploadedVideo(input: NormalizeUploadInput, dir: s
   await input.onStage?.('decoding', 'Verifying quarantined upload session');
   await input.onProgress?.(5);
   const session = await prisma.uploadSession.findUnique({ where: { id: uploadSessionId } });
-  if (!session || session.status !== 'QUARANTINED' || !session.projectId || !session.mimeType.startsWith('video/')) {
+  if (!session || session.status !== 'QUARANTINED' || !session.projectId) {
     throw new Error('Queued video upload is unavailable for normalization');
   }
-  // The session's mime type is the authoritative value: it is what the upload
-  // pipeline actually sniffed from the file bytes (and is what the asset was
-  // created with). The job-input `sourceMime` is advisory — different code
-  // paths (browser uploads, native apps, retries) can declare slightly
-  // different labels (for example the asset row is always written as
-  // `video/webm` once quarantined, even when the session is `video/mp4`).
-  // Accept any video/* pair as long as both are video. We log a warning so
-  // the mismatch is visible in the audit trail without failing the job.
-  const sessionMime = session.mimeType;
+  // The session's `mimeType` was persisted at upload-init time. It can be
+  // case-mangled (e.g. `VIDEO/MP4`) or carry MIME parameters
+  // (e.g. `video/mp4; codecs=avc1`). Normalise it through the same rule we
+  // use for the declared `sourceMime` so the gate, the family check, and
+  // the declared-vs-session comparison below all compare canonical values.
+  // We bail when the session's mime is missing the slash or has an empty
+  // subtype, in which case the upload is not a video at all.
+  const sessionMime = normalizeSourceMime(session.mimeType);
+  if (!sessionMime || !sessionMime.startsWith('video/')) {
+    throw new Error('Queued video upload is unavailable for normalization');
+  }
   const declaredRaw = input.jobInput.sourceMime;
   // The declared `sourceMime` comes from the caller (or from the persisted
   // asset row, which is always normalised to `video/webm` for video uploads).
