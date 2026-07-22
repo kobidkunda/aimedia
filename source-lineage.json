@@ -1,0 +1,414 @@
+[
+  {
+    "source": "design/reference-ui/user-dashboard/05-image-studio.png",
+    "crop_box": [
+      556,
+      194,
+      1157,
+      891
+    ],
+    "output_base": "radiant-glow-serum",
+    "variants": {
+      "square": [
+        1024,
+        1024
+      ],
+      "portrait": [
+        1024,
+        1280
+      ],
+      "landscape": [
+        1600,
+        900
+      ],
+      "thumb": [
+        480,
+        480
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/01-homepage.png",
+    "crop_box": [
+      420,
+      94,
+      904,
+      468
+    ],
+    "output_base": "creative-workspace-marketing",
+    "variants": {
+      "landscape": [
+        1440,
+        900
+      ],
+      "card": [
+        960,
+        720
+      ],
+      "thumb": [
+        480,
+        360
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/01-homepage.png",
+    "crop_box": [
+      22,
+      1420,
+      918,
+      1646
+    ],
+    "output_base": "spectrum-cta-banner",
+    "variants": {
+      "wide": [
+        1600,
+        400
+      ],
+      "og": [
+        1200,
+        630
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/04-models.png",
+    "crop_box": [
+      536,
+      60,
+      918,
+      365
+    ],
+    "output_base": "model-cubes",
+    "variants": {
+      "landscape": [
+        1200,
+        800
+      ],
+      "square": [
+        900,
+        900
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/06-tools.png",
+    "crop_box": [
+      450,
+      54,
+      876,
+      370
+    ],
+    "output_base": "creative-toolbox",
+    "variants": {
+      "landscape": [
+        1200,
+        800
+      ],
+      "square": [
+        900,
+        900
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/07-pricing.png",
+    "crop_box": [
+      520,
+      48,
+      915,
+      338
+    ],
+    "output_base": "pricing-k-cube",
+    "variants": {
+      "landscape": [
+        1200,
+        800
+      ],
+      "square": [
+        900,
+        900
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/10-enterprise.png",
+    "crop_box": [
+      406,
+      91,
+      914,
+      465
+    ],
+    "output_base": "enterprise-architecture",
+    "variants": {
+      "landscape": [
+        1440,
+        900
+      ],
+      "card": [
+        960,
+        600
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/08-ecommerce-solution.png",
+    "crop_box": [
+      421,
+      87,
+      904,
+      469
+    ],
+    "output_base": "ecommerce-workspace",
+    "variants": {
+      "landscape": [
+        1440,
+        900
+      ],
+      "card": [
+        960,
+        600
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/user-dashboard/04-assets.png",
+    "crop_box": [
+      432,
+      592,
+      671,
+      793
+    ],
+    "output_base": "summer-collection",
+    "variants": {
+      "landscape": [
+        1200,
+        800
+      ],
+      "square": [
+        900,
+        900
+      ],
+      "thumb": [
+        480,
+        360
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/user-dashboard/04-assets.png",
+    "crop_box": [
+      676,
+      592,
+      914,
+      793
+    ],
+    "output_base": "hydrating-cream",
+    "variants": {
+      "landscape": [
+        1200,
+        800
+      ],
+      "square": [
+        900,
+        900
+      ],
+      "thumb": [
+        480,
+        360
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/user-dashboard/04-assets.png",
+    "crop_box": [
+      919,
+      592,
+      1158,
+      793
+    ],
+    "output_base": "lifestyle-portrait",
+    "variants": {
+      "portrait": [
+        900,
+        1200
+      ],
+      "square": [
+        900,
+        900
+      ],
+      "thumb": [
+        480,
+        480
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/user-dashboard/04-assets.png",
+    "crop_box": [
+      676,
+      804,
+      914,
+      995
+    ],
+    "output_base": "sunlit-serum",
+    "variants": {
+      "landscape": [
+        1200,
+        800
+      ],
+      "square": [
+        900,
+        900
+      ],
+      "thumb": [
+        480,
+        360
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/user-dashboard/04-assets.png",
+    "crop_box": [
+      919,
+      804,
+      1158,
+      995
+    ],
+    "output_base": "night-repair-cream",
+    "variants": {
+      "landscape": [
+        1200,
+        800
+      ],
+      "square": [
+        900,
+        900
+      ],
+      "thumb": [
+        480,
+        360
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/09-customers-case-studies.png",
+    "crop_box": [
+      33,
+      354,
+      205,
+      654
+    ],
+    "output_base": "case-skincare",
+    "variants": {
+      "portrait": [
+        900,
+        1200
+      ],
+      "thumb": [
+        450,
+        600
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/09-customers-case-studies.png",
+    "crop_box": [
+      211,
+      354,
+      375,
+      654
+    ],
+    "output_base": "case-sneaker",
+    "variants": {
+      "portrait": [
+        900,
+        1200
+      ],
+      "thumb": [
+        450,
+        600
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/09-customers-case-studies.png",
+    "crop_box": [
+      562,
+      354,
+      724,
+      654
+    ],
+    "output_base": "case-coffee",
+    "variants": {
+      "portrait": [
+        900,
+        1200
+      ],
+      "thumb": [
+        450,
+        600
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/09-customers-case-studies.png",
+    "crop_box": [
+      733,
+      354,
+      907,
+      654
+    ],
+    "output_base": "case-headphones",
+    "variants": {
+      "portrait": [
+        900,
+        1200
+      ],
+      "thumb": [
+        450,
+        600
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/frontend/03-product-ads.png",
+    "crop_box": [
+      375,
+      115,
+      916,
+      610
+    ],
+    "output_base": "campaign-builder-marketing",
+    "variants": {
+      "landscape": [
+        1440,
+        1000
+      ],
+      "card": [
+        960,
+        667
+      ]
+    }
+  },
+  {
+    "source": "design/reference-ui/user-dashboard/07-product-ad-builder.png",
+    "crop_box": [
+      221,
+      248,
+      596,
+      566
+    ],
+    "output_base": "selected-product-panel",
+    "variants": {
+      "landscape": [
+        1200,
+        900
+      ],
+      "square": [
+        900,
+        900
+      ]
+    }
+  }
+]

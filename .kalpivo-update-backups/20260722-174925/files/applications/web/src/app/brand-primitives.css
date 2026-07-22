@@ -1,0 +1,330 @@
+/*
+ * Application-owned Kalpivo primitives.
+ *
+ * These bridge the application-local components while shared package
+ * primitives are progressively adopted across every route family.
+ */
+
+.kalpivoLogoLink {
+  align-items: center;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.kalpivoLogo {
+  align-items: center;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kalpivoLogo__asset {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: var(--kalpivo-logo-width);
+}
+
+.kalpivoLogo--mark {
+  display: inline-flex;
+}
+
+.kalpivoLogo__tagline {
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  max-width: 320px;
+  text-align: center;
+}
+
+.kalpivoLogo--reversed .kalpivoLogo__tagline,
+.kalpivoLogo--mono-light .kalpivoLogo__tagline {
+  color: currentColor;
+  opacity: .72;
+}
+
+.kalpivoButton {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--space-3);
+  justify-content: center;
+  line-height: 1.2;
+  position: relative;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard);
+}
+
+.kalpivoButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.kalpivoButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.kalpivoButton:focus-visible {
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+.kalpivoButton:disabled {
+  cursor: not-allowed;
+  opacity: .56;
+}
+
+.kalpivoButton--sm {
+  font-size: var(--font-size-sm);
+  min-height: 36px;
+  padding: 8px 14px;
+}
+
+.kalpivoButton--md {
+  font-size: var(--font-size-sm);
+  min-height: 42px;
+  padding: 10px 18px;
+}
+
+.kalpivoButton--lg {
+  font-size: var(--font-size-md);
+  min-height: 48px;
+  padding: 13px 22px;
+}
+
+.kalpivoButton--icon {
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  width: 42px;
+}
+
+.kalpivoButton--gradient {
+  background: var(--gradient-kalpivo);
+  box-shadow: 0 10px 22px rgb(123 77 255 / .22);
+  color: var(--color-brand-navy);
+}
+
+.kalpivoButton--gradient:hover:not(:disabled) {
+  box-shadow: 0 14px 28px rgb(123 77 255 / .30);
+}
+
+.kalpivoButton--primary {
+  background: var(--color-primary);
+  box-shadow: 0 8px 18px rgb(45 127 249 / .25);
+  color: var(--color-on-primary);
+}
+
+.kalpivoButton--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.kalpivoButton--secondary,
+.kalpivoButton--outline {
+  background: var(--color-canvas);
+  border-color: var(--color-hairline-strong);
+  color: var(--color-ink);
+}
+
+.kalpivoButton--secondary:hover:not(:disabled),
+.kalpivoButton--outline:hover:not(:disabled) {
+  background: var(--color-canvas-soft);
+  border-color: var(--color-primary);
+}
+
+.kalpivoButton--glass {
+  backdrop-filter: blur(16px);
+  background: rgb(255 255 255 / .72);
+  border-color: rgb(255 255 255 / .88);
+  color: var(--color-ink);
+}
+
+.kalpivoButton--ghost {
+  background: transparent;
+  color: var(--color-ink-secondary);
+}
+
+.kalpivoButton--ghost:hover:not(:disabled) {
+  background: var(--color-canvas-soft);
+  color: var(--color-ink);
+}
+
+.kalpivoButton--danger {
+  background: var(--color-danger);
+  color: var(--color-on-primary);
+}
+
+.kalpivoButton__spinner {
+  animation: kalpivo-spin 700ms linear infinite;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  height: 1em;
+  width: 1em;
+}
+
+.kalpivoCard {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-xl);
+  color: var(--color-ink);
+  min-width: 0;
+}
+
+.kalpivoCard--glass {
+  backdrop-filter: blur(18px);
+  background: rgb(255 255 255 / .78);
+  box-shadow: var(--shadow-2);
+}
+
+.kalpivoCard--solid {
+  box-shadow: var(--shadow-1);
+}
+
+.kalpivoCard--gradient-border {
+  background:
+    linear-gradient(var(--color-canvas), var(--color-canvas)) padding-box,
+    var(--gradient-kalpivo) border-box;
+  border-color: transparent;
+}
+
+.kalpivoCard--interactive {
+  box-shadow: var(--shadow-1);
+  transition:
+    border-color var(--motion-base) var(--ease-standard),
+    box-shadow var(--motion-base) var(--ease-standard),
+    transform var(--motion-base) var(--ease-standard);
+}
+
+.kalpivoCard--interactive:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-2);
+  transform: translateY(-2px);
+}
+
+.kalpivoCard--glow-cyan {
+  box-shadow: 0 0 0 1px rgb(45 127 249 / .16), 0 16px 38px rgb(45 127 249 / .14);
+}
+
+.kalpivoCard--glow-purple {
+  box-shadow: 0 0 0 1px rgb(123 77 255 / .16), 0 16px 38px rgb(123 77 255 / .14);
+}
+
+.kalpivoCard--glow-emerald {
+  box-shadow: 0 0 0 1px rgb(22 138 91 / .16), 0 16px 38px rgb(22 138 91 / .14);
+}
+
+.kalpivoCard--glow-amber {
+  box-shadow: 0 0 0 1px rgb(215 130 18 / .16), 0 16px 38px rgb(215 130 18 / .14);
+}
+
+.kalpivoCard__header,
+.kalpivoCard__body,
+.kalpivoCard__footer {
+  padding: var(--space-7);
+}
+
+.kalpivoCard__header {
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.kalpivoCard__footer {
+  border-top: 1px solid var(--color-hairline);
+}
+
+.kalpivoBadge {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--space-2);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.kalpivoBadge--sm {
+  padding: 4px 8px;
+}
+
+.kalpivoBadge--md {
+  padding: 6px 10px;
+}
+
+.kalpivoBadge--cyan {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+}
+
+.kalpivoBadge--purple {
+  background: var(--color-violet-soft);
+  color: #6037D0;
+}
+
+.kalpivoBadge--emerald {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.kalpivoBadge--amber {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.kalpivoBadge--rose {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.kalpivoBadge--outline {
+  background: transparent;
+  border-color: var(--color-hairline-strong);
+  color: var(--color-ink-secondary);
+}
+
+.kalpivoBadge--slate {
+  background: var(--color-neutral-soft);
+  color: var(--color-neutral);
+}
+
+.kalpivoBadge__pulse {
+  animation: kalpivo-pulse 1.6s ease-in-out infinite;
+  background: currentColor;
+  border-radius: 50%;
+  height: 6px;
+  width: 6px;
+}
+
+@keyframes kalpivo-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kalpivo-pulse {
+  50% { opacity: .38; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kalpivoButton,
+  .kalpivoCard--interactive {
+    transition: none;
+  }
+
+  .kalpivoButton:hover:not(:disabled),
+  .kalpivoCard--interactive:hover {
+    transform: none;
+  }
+
+  .kalpivoButton__spinner,
+  .kalpivoBadge__pulse {
+    animation: none;
+  }
+}

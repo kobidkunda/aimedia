@@ -1,0 +1,2983 @@
+{
+  "name": "Kalpivo complete frontend update",
+  "version": "2026.07.22.2",
+  "target": "aimedia main application root",
+  "default_mode": "full",
+  "payloads": {
+    "full": {
+      "files": {
+        "DESIGN.md": {
+          "sha256": "c3558f03effa981a79d2078e444f34787d235211b1ff6bfbd2996c29ff5219bf",
+          "bytes": 58126
+        },
+        "applications/web/AGENTS.md": {
+          "sha256": "99a6c13cfce1bbf0e1330581b4f8fa8e4bbab09e9ed5c30d9f6125185ce92e85",
+          "bytes": 2754
+        },
+        "applications/web/feature-manifest.json": {
+          "sha256": "1920a393cd64c19f5e2d13f27407f80a1a08b985cd926eb73fcbf7c8321fe5be",
+          "bytes": 2164
+        },
+        "applications/web/next.config.ts": {
+          "sha256": "d889c07ef4b700c2e75c06abfde8d63c21aa7614373d76dbb04b3e9c50e5c3f6",
+          "bytes": 4294
+        },
+        "applications/web/package.json": {
+          "sha256": "96b018323961928f67e31fe92508513b765459fd7b341389475eb3825010ed02",
+          "bytes": 1067
+        },
+        "applications/web/public/brand/apple-touch-icon.png": {
+          "sha256": "7f6515d8c76e7ffc9d793c2432b8222004beba3c07c983a92b704196ad3059bc",
+          "bytes": 6213
+        },
+        "applications/web/public/brand/favicon-16.png": {
+          "sha256": "134bae00c245a9307c67cea3e2b4bb6eabed8ee6c19f8c8bcf652736b650b710",
+          "bytes": 716
+        },
+        "applications/web/public/brand/favicon-32.png": {
+          "sha256": "d4404461c0f63e7e52ab561111605fd0a57b80a50cb68700248233c5647e89ae",
+          "bytes": 1027
+        },
+        "applications/web/public/brand/favicon.svg": {
+          "sha256": "327986f2b55db3a3e8fd3931a5dcd60927241fb943b7e7d1c53b4d1b2d13ac4e",
+          "bytes": 925
+        },
+        "applications/web/public/brand/icon-192.png": {
+          "sha256": "82cee0f1517589ea2b2166510ee3da7dd19ea31fb10bb317796d23dd4fcf16cf",
+          "bytes": 6627
+        },
+        "applications/web/public/brand/icon-512.png": {
+          "sha256": "c1c59d62d6d6db838c8f0307d913773827fee6b1b9f21fb3c5f9fe0185ddd7cc",
+          "bytes": 14879
+        },
+        "applications/web/public/brand/kalpivo-app-icon-light.svg": {
+          "sha256": "fdbedbcfe775368bf7bf47d2001880dc85795f0d00c26f6f2f33012ddf7fbdf6",
+          "bytes": 1043
+        },
+        "applications/web/public/brand/kalpivo-app-icon.svg": {
+          "sha256": "6f478eefece54e13154c3ca574de925be1cd4eeda7f9da59fa812c1523730af4",
+          "bytes": 998
+        },
+        "applications/web/public/brand/kalpivo-category-ads.svg": {
+          "sha256": "2a32ed78ca2acde07874968e8311501b58b1244238fb2f5ee8fb93741ed064ef",
+          "bytes": 335
+        },
+        "applications/web/public/brand/kalpivo-category-api.svg": {
+          "sha256": "257033639c9c172ee33687add2864b83452092de4d0911dc411d5f29e176cd30",
+          "bytes": 330
+        },
+        "applications/web/public/brand/kalpivo-category-brand.svg": {
+          "sha256": "7ba5e8c4a6252018e9d9564296f07a8e71d4bb518016be1809e7983b7792d81d",
+          "bytes": 301
+        },
+        "applications/web/public/brand/kalpivo-category-images.svg": {
+          "sha256": "2697f2a5ee0ffe7a53ae6fcefcb3ddb8ead76c13ba852cbef4433033841efadd",
+          "bytes": 356
+        },
+        "applications/web/public/brand/kalpivo-category-video.svg": {
+          "sha256": "01744e94c94dbd44522da5f987ef6e4664daadfd50d60f89fc3f27f1d2315566",
+          "bytes": 318
+        },
+        "applications/web/public/brand/kalpivo-category-voice.svg": {
+          "sha256": "18c4ad060bae7e9b79e60d6464d1254bc4ee6553edee9a46a5f1e122157a24b9",
+          "bytes": 361
+        },
+        "applications/web/public/brand/kalpivo-creation-spark.svg": {
+          "sha256": "bffcdc42bf741c8922e491c6fbefe70ee405a7140d42067f74591d977dad1794",
+          "bytes": 792
+        },
+        "applications/web/public/brand/kalpivo-email-header.svg": {
+          "sha256": "f057efcaee13158d7b0e372e8b509dd67ac94d722cbff2c2d8334bc704b3a633",
+          "bytes": 1083
+        },
+        "applications/web/public/brand/kalpivo-logo-monochrome-dark.svg": {
+          "sha256": "276afdfd95bd6c97c090897da8cc4a63787259c6f9aff368359951fb54d7dde6",
+          "bytes": 525
+        },
+        "applications/web/public/brand/kalpivo-logo-monochrome-light.svg": {
+          "sha256": "f35de2d2a1bc7d78fd8af531f4fe5e8fdec2a1fceebd58504f5c079837fd9213",
+          "bytes": 525
+        },
+        "applications/web/public/brand/kalpivo-logo-primary.svg": {
+          "sha256": "e1fe33c6c08fcdb2a0b20f4a69b3687ad9a028dd5888245cf4bde5a3f8042e18",
+          "bytes": 1008
+        },
+        "applications/web/public/brand/kalpivo-logo-reversed.svg": {
+          "sha256": "50ffce6846dceb680ee2e6360f1e1cb2bbf12ac05797cf1dc3b93229c1d1688f",
+          "bytes": 1001
+        },
+        "applications/web/public/brand/kalpivo-logo-stacked-tagline.svg": {
+          "sha256": "b7b6aa96f078624c186ddfbb72f78bfd2b1b91f8b37e5b9e3a5d70c4b34121fa",
+          "bytes": 1206
+        },
+        "applications/web/public/brand/kalpivo-mark-primary.svg": {
+          "sha256": "b0e040ea5971820e05a03eff3dcf1dbb0bf8d6b73d12ce4ecef4badf15b4f191",
+          "bytes": 887
+        },
+        "applications/web/public/brand/kalpivo-mark-reversed.svg": {
+          "sha256": "87c0e7a58037a65b2168f14240c811154eb26a8beb684132b97d66ba95a43bec",
+          "bytes": 887
+        },
+        "applications/web/public/brand/kalpivo-og-image-1200x630.png": {
+          "sha256": "5c5fee8700dde3ab0fdf507d0e86d2347d6c983ada8d2eecbf542b3695691a1b",
+          "bytes": 56584
+        },
+        "applications/web/public/brand/kalpivo-og-image.svg": {
+          "sha256": "4620c7a198df3b89a2e19ff4eb6590d8ad0ff4b027295be6813f5cd78d2e7e5f",
+          "bytes": 1618
+        },
+        "applications/web/public/brand/kalpivo-social-avatar.svg": {
+          "sha256": "8e115a0b8b6855bf224cf5b13da205cc05af7b8989017530e2c26456fe3305b2",
+          "bytes": 1011
+        },
+        "applications/web/public/brand/kalpivo-spectrum-mesh.svg": {
+          "sha256": "2463f3902b794dfcb0204790ca0701c79f443eb85abe9a0daf57284ce41c47af",
+          "bytes": 1049
+        },
+        "applications/web/public/brand/kalpivo-spectrum-strip.svg": {
+          "sha256": "247eee4ddbf152bf01dd05a7cb62ead30e6ac702238e5c68857fd5d8e5d1a852",
+          "bytes": 488
+        },
+        "applications/web/public/brand/manifest.webmanifest": {
+          "sha256": "147c4f8816e86b838feaaa304a1f217c8600f9c75980b2487051234685316cb3",
+          "bytes": 441
+        },
+        "applications/web/public/kalpivo-v2/backgrounds/grid-dark.svg": {
+          "sha256": "949e655712564af9cb8f88dcb73b41e12ee79afb422446f7e5e0bb9185ebf257",
+          "bytes": 241
+        },
+        "applications/web/public/kalpivo-v2/backgrounds/spectrum-mesh-dark.svg": {
+          "sha256": "d295a584ecbbb9131e1c9b73bc61dab606f5ce52abd7de66e17840687c899049",
+          "bytes": 1039
+        },
+        "applications/web/public/kalpivo-v2/backgrounds/spectrum-wave-dark.svg": {
+          "sha256": "04532ccdc1712b426acb6f54272aa630e4436a3ded6cacab026020b4298d0477",
+          "bytes": 1253
+        },
+        "applications/web/public/kalpivo-v2/illustrations/spark-orb.svg": {
+          "sha256": "1bb280dfb7fd62eab55b5eafd9597d6473d9293e95f4d8112850988b2aeedbd1",
+          "bytes": 700
+        },
+        "applications/web/public/kalpivo-v2/media/campaign-builder-marketing-card.jpg": {
+          "sha256": "1165f0d5640ddbb8bf387c1bec155af88aa5e1d62a7a2556f49d68c94b12a2db",
+          "bytes": 137133
+        },
+        "applications/web/public/kalpivo-v2/media/campaign-builder-marketing-card.webp": {
+          "sha256": "502e20a055d7bc2b7d89d3f402a195e533b8962d692daeadf35f0380efa3aa57",
+          "bytes": 87012
+        },
+        "applications/web/public/kalpivo-v2/media/campaign-builder-marketing-landscape.jpg": {
+          "sha256": "0c0b13a61f56e82e22b525da154527e0704844a154bb9936a28fc7339a2ea28f",
+          "bytes": 238347
+        },
+        "applications/web/public/kalpivo-v2/media/campaign-builder-marketing-landscape.webp": {
+          "sha256": "427ac8aadc0003a61ae710f9af119fc2ee738a31f4189009ce35960a7e32444b",
+          "bytes": 137950
+        },
+        "applications/web/public/kalpivo-v2/media/campaign-builder-marketing-source.png": {
+          "sha256": "c1df8303df8d6f8c5d75bd17f975164c73b0b9f09c0ccbf0f07c6659fd5089f6",
+          "bytes": 400546
+        },
+        "applications/web/public/kalpivo-v2/media/case-coffee-portrait.jpg": {
+          "sha256": "d4d2e107e569c6d5b5a563cef57a065609b374423fc8f561606c15a82faa712c",
+          "bytes": 120448
+        },
+        "applications/web/public/kalpivo-v2/media/case-coffee-portrait.webp": {
+          "sha256": "338179e122e9d6bf1affd5acca67f93cc6b38abfadadc571dbebb7f9083faf5d",
+          "bytes": 61086
+        },
+        "applications/web/public/kalpivo-v2/media/case-coffee-source.png": {
+          "sha256": "9ab2f86fda2bea3963701dd8c9baad32b80c95fab4ae63987a7eaa117530517e",
+          "bytes": 76332
+        },
+        "applications/web/public/kalpivo-v2/media/case-coffee-thumb.jpg": {
+          "sha256": "5f9a6d8199bde9ee2897688041ebc54216a5bb6b40c58da2a2f2aea5ef5356a0",
+          "bytes": 45808
+        },
+        "applications/web/public/kalpivo-v2/media/case-coffee-thumb.webp": {
+          "sha256": "08d79804b5fd81488acd785428ebb3cea55581d93ededdda375cfe8047ed3716",
+          "bytes": 29080
+        },
+        "applications/web/public/kalpivo-v2/media/case-headphones-portrait.jpg": {
+          "sha256": "9ce0e6af72649e00dbe39494c0e9c68e7b2457a002365cbf598048f04a002d6c",
+          "bytes": 100377
+        },
+        "applications/web/public/kalpivo-v2/media/case-headphones-portrait.webp": {
+          "sha256": "c4be75cf314efa02ea04bdde78fd527a300a42aa5704ab759279d77c20f4a12c",
+          "bytes": 46644
+        },
+        "applications/web/public/kalpivo-v2/media/case-headphones-source.png": {
+          "sha256": "073ba60eb204ed1fcdb512327696f6b5ab3fff6ded07eb6215995d62a5e3aaa0",
+          "bytes": 71347
+        },
+        "applications/web/public/kalpivo-v2/media/case-headphones-thumb.jpg": {
+          "sha256": "fdbc0944c0f1cc2ccb4dbd6ea87a49e6882555385d5c018775b6b57313ff0f98",
+          "bytes": 38212
+        },
+        "applications/web/public/kalpivo-v2/media/case-headphones-thumb.webp": {
+          "sha256": "eb12989344358ac2cd227f30665bce8a87b46f88b190c4b8711a2f4ba0d305bb",
+          "bytes": 21012
+        },
+        "applications/web/public/kalpivo-v2/media/case-skincare-portrait.jpg": {
+          "sha256": "4e6d58231e37d384a0311fd6a18d5d4eec8677a634ee47e69e59a7043b02b499",
+          "bytes": 128275
+        },
+        "applications/web/public/kalpivo-v2/media/case-skincare-portrait.webp": {
+          "sha256": "6f92d0df248febc326dc008dcef6b7e0bcdaba9deb8c7262a67df7e0113ed7e6",
+          "bytes": 65536
+        },
+        "applications/web/public/kalpivo-v2/media/case-skincare-source.png": {
+          "sha256": "29199fc50eda4da3b70ef2ce0ea027397319c07b550a5eaa6d5a82abb89eb5d2",
+          "bytes": 83641
+        },
+        "applications/web/public/kalpivo-v2/media/case-skincare-thumb.jpg": {
+          "sha256": "a18954b366be83da8224901dbcc0da00dccba690475bc4405325ec68654f4618",
+          "bytes": 48772
+        },
+        "applications/web/public/kalpivo-v2/media/case-skincare-thumb.webp": {
+          "sha256": "28314cbcbbf0bd554fde1d12246191b4ab49e6e9179c13f0343ac543bc5ce26e",
+          "bytes": 30926
+        },
+        "applications/web/public/kalpivo-v2/media/case-sneaker-portrait.jpg": {
+          "sha256": "adc550ca5cd5ef0c45e43b1f65a96d6db416cd8654740987cf133bc1dded9bf8",
+          "bytes": 127546
+        },
+        "applications/web/public/kalpivo-v2/media/case-sneaker-portrait.webp": {
+          "sha256": "591031b1183f61d49404ec70a9512af56468aaff25402da4919ac22cd5312113",
+          "bytes": 65630
+        },
+        "applications/web/public/kalpivo-v2/media/case-sneaker-source.png": {
+          "sha256": "3104aea23f76d9e5ba10f20c27f05c598beb29edd066de17857a96b84ca23f3a",
+          "bytes": 80605
+        },
+        "applications/web/public/kalpivo-v2/media/case-sneaker-thumb.jpg": {
+          "sha256": "9f2327bb2dd5a86f21bb6db8157d1baea1cf80e0107b82c666c5b24a7ea32056",
+          "bytes": 48125
+        },
+        "applications/web/public/kalpivo-v2/media/case-sneaker-thumb.webp": {
+          "sha256": "774cd78a92c41a8990b0679bb9b9eea5c5bebbdbc993771d7d89afce56f8dc2b",
+          "bytes": 30004
+        },
+        "applications/web/public/kalpivo-v2/media/creative-toolbox-landscape.jpg": {
+          "sha256": "21054c3db29118b6b34a286893d29e829ebd52fc1e507606cc34f56d3fe9d341",
+          "bytes": 109901
+        },
+        "applications/web/public/kalpivo-v2/media/creative-toolbox-landscape.webp": {
+          "sha256": "94970c60ee58aba99ab90e54a696a7cdb75aad1893f43d701217383ffe07ded9",
+          "bytes": 54456
+        },
+        "applications/web/public/kalpivo-v2/media/creative-toolbox-source.png": {
+          "sha256": "b73f7a074ab5eef386de3dba90c571b170ceba0c14ef6a85bc53f3e0969a26c1",
+          "bytes": 156702
+        },
+        "applications/web/public/kalpivo-v2/media/creative-toolbox-square.jpg": {
+          "sha256": "62129a6a6bb1f48e4423c3b878bd24130ff568546ef01f0c1bdcf4b7ca696c41",
+          "bytes": 101113
+        },
+        "applications/web/public/kalpivo-v2/media/creative-toolbox-square.webp": {
+          "sha256": "30f13d1527d5be0b810a7cf6aeaf3b1799f1b8b4fe7d08cdba722277e76244fd",
+          "bytes": 53314
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-card.jpg": {
+          "sha256": "cf91458f9b9098f22c1993f0910853cf1a4a89346afa17fab7021fb33abb958d",
+          "bytes": 119652
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-card.webp": {
+          "sha256": "b7d88ab249aae1a623c5ea396d9a779f252c909ec657e6b154f7e19cc98e3c45",
+          "bytes": 73288
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-landscape.jpg": {
+          "sha256": "6a0730995951a6c80f72ee32b3cb8c82f87615d4f7e62f69cbf6ee6735d7769d",
+          "bytes": 182777
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-landscape.webp": {
+          "sha256": "5fba0650bc4ae41e8f2b1da75fb127d0908427361b9a6d1d00a34c74c682c14b",
+          "bytes": 101562
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-source.png": {
+          "sha256": "8e200cd59cc07a220ab01566fd7962b0d0af6e17cb3078265f20da5dfbbf8e5d",
+          "bytes": 241623
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-thumb.jpg": {
+          "sha256": "772fc2d1bb7604281ca9c6d3e54cbe16019b1865918fbd3d5498c387a1861df7",
+          "bytes": 48471
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-thumb.webp": {
+          "sha256": "39d8cfdd1d2796c3688949855252a4dd91d6af7132d7c5e333980a1e718be951",
+          "bytes": 31728
+        },
+        "applications/web/public/kalpivo-v2/media/ecommerce-workspace-card.jpg": {
+          "sha256": "62640f7125b43b347712fa27d426104db81047c7f57f2154a4f5e438e2184931",
+          "bytes": 96575
+        },
+        "applications/web/public/kalpivo-v2/media/ecommerce-workspace-card.webp": {
+          "sha256": "a938cb97170a894b816c8d2b6dce97911a2aff16f5f9b7be57e5b353e490875b",
+          "bytes": 58552
+        },
+        "applications/web/public/kalpivo-v2/media/ecommerce-workspace-landscape.jpg": {
+          "sha256": "cdb0f2aa67c6102cc8e7912d73a9de5e9265e669a3cb428bcc279b1ce1fe736b",
+          "bytes": 170521
+        },
+        "applications/web/public/kalpivo-v2/media/ecommerce-workspace-landscape.webp": {
+          "sha256": "8631e78a02b82dbf8336cac5dcd46bda648067173beaec7faaa93f70af93074d",
+          "bytes": 93746
+        },
+        "applications/web/public/kalpivo-v2/media/ecommerce-workspace-source.png": {
+          "sha256": "725a505d24fbbbeaef79bcd80ebfb2330cf3011e7d5d7c306fb75bbb601680b0",
+          "bytes": 239446
+        },
+        "applications/web/public/kalpivo-v2/media/enterprise-architecture-card.jpg": {
+          "sha256": "f27e5fa1235e3999a7b098c46b5b375633fee17ffe59bd81918e638e5b66be81",
+          "bytes": 77993
+        },
+        "applications/web/public/kalpivo-v2/media/enterprise-architecture-card.webp": {
+          "sha256": "76561dc6bd3991350f1840c279beec0b8f593084fad26d9beaa92bffcdc5ab82",
+          "bytes": 44368
+        },
+        "applications/web/public/kalpivo-v2/media/enterprise-architecture-landscape.jpg": {
+          "sha256": "79eb4e7e72493f3c525641a14e3505e7de1f99a981e6d5405b3654b075b12201",
+          "bytes": 138801
+        },
+        "applications/web/public/kalpivo-v2/media/enterprise-architecture-landscape.webp": {
+          "sha256": "e15690a55de1848f5993c00ddd95e93ed13db6a05b749c76b709265074cc5cb4",
+          "bytes": 73080
+        },
+        "applications/web/public/kalpivo-v2/media/enterprise-architecture-source.png": {
+          "sha256": "027d2c9fe5423c89ce7a9c994470d5d491026ed89d95d7047a5c4d5c16135bad",
+          "bytes": 196502
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-landscape.jpg": {
+          "sha256": "c58aa2e87df152698a89fb3e595eeb7dcffd38469457a29a7eff606ed29825c0",
+          "bytes": 107221
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-landscape.webp": {
+          "sha256": "184ac20936cc3d2896d3e58cbbba680b79c8a9ad8117b4299cd7966a1298a185",
+          "bytes": 50876
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-source.png": {
+          "sha256": "319e247fe69006ed84780b016ae6592b59121db0ef738e75c0d3f0f8deec3cbe",
+          "bytes": 73376
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-square.jpg": {
+          "sha256": "33233da26cb2557ada58f1407f8446dbd0279e6ec711f98802d4712f62e5f035",
+          "bytes": 97336
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-square.webp": {
+          "sha256": "e29cbc3b4aab29e8f8e9456f8db30ccba5cd195998fdc1103858ee84bc4032aa",
+          "bytes": 46588
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-thumb.jpg": {
+          "sha256": "46feb8da132789a239469888bd728bd8b769f5a0120fcf71b8458afe9886177b",
+          "bytes": 33996
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-thumb.webp": {
+          "sha256": "d395f28cdeef2965c3ff514488545c97c8172688473d8d4e2198cdf550d99617",
+          "bytes": 21286
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-portrait.jpg": {
+          "sha256": "d4cca9e19e9cc3273ff3b27ab2722bfa58f9f4c86f44a917395339254ebb442b",
+          "bytes": 100960
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-portrait.webp": {
+          "sha256": "5619249168809db380cfab8baa2c99ebd49633fe068c37e555e0fab78f2b0e3e",
+          "bytes": 47988
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-source.png": {
+          "sha256": "ee7194f114e47d6db0c63cc918b84e08bf65320fcf1ba2283b3c338066602b48",
+          "bytes": 70007
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-square.jpg": {
+          "sha256": "09b5d8f6fbd20e26994d588e046bebbb4d71c2a6f51236f89e242101c9c5fdc7",
+          "bytes": 88121
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-square.webp": {
+          "sha256": "2c4accf8224351df92d022571548badf1c8fb0276fbbac7215e10c11641fd89d",
+          "bytes": 43324
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-thumb.jpg": {
+          "sha256": "bb731a06b2ea02fb4870cf93763439b7f345db49dbe127cdf4e6df7ba7da504a",
+          "bytes": 36737
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-thumb.webp": {
+          "sha256": "0948b51354b0d30e9ef230eb743e8e29311dbff08944e164d664ff12c54f2047",
+          "bytes": 21214
+        },
+        "applications/web/public/kalpivo-v2/media/model-cubes-landscape.jpg": {
+          "sha256": "8640d34ecd7bce27fd5a1969baa96904a42795f5fec32fa828d882206abacae9",
+          "bytes": 107041
+        },
+        "applications/web/public/kalpivo-v2/media/model-cubes-landscape.webp": {
+          "sha256": "828681d3841454f4f7a1add3a0862d4b683182b83f3afac338073764c14c5eb0",
+          "bytes": 53804
+        },
+        "applications/web/public/kalpivo-v2/media/model-cubes-source.png": {
+          "sha256": "d0cd1354edec41c85e9a888ef8c6033766d93a84bb28c0e1ab5dfd8b07b20b10",
+          "bytes": 142423
+        },
+        "applications/web/public/kalpivo-v2/media/model-cubes-square.jpg": {
+          "sha256": "8983ce9f955c06138f8124c4450aeeec54ff99ee873ff858cf2b1521aed0fcec",
+          "bytes": 94129
+        },
+        "applications/web/public/kalpivo-v2/media/model-cubes-square.webp": {
+          "sha256": "5a6b3cfdbea058e59e6dea93c27f18ae29368dc3a4935d24b9bdfd965d129876",
+          "bytes": 47976
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-landscape.jpg": {
+          "sha256": "df1970961aa41ed1edaef80dc1a99de0902a49d11a19d7403a5ace08117841f8",
+          "bytes": 95669
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-landscape.webp": {
+          "sha256": "0cae0c4170cd2c15ebd8106bcbcded6c4e3cd1ce1a8b21acd80ab1fa5cff9161",
+          "bytes": 43778
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-source.png": {
+          "sha256": "2bf9729caf96cba045b97dc978ad1b269b2da81c3128dcd183c8a544ae561e31",
+          "bytes": 64977
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-square.jpg": {
+          "sha256": "8ad38e6ddf6723805d76cf5541efc8867652f5e53cede31fae23ecbd5e257989",
+          "bytes": 82675
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-square.webp": {
+          "sha256": "95aa700018f2870ae81b2153c80e5df972e674e786bba299096a0b8b9ec89cc2",
+          "bytes": 38052
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-thumb.jpg": {
+          "sha256": "e91584f7b5f74edc8c958608a1a57b85e1d994ba77c68b5b6f9d5e8b398c6b9e",
+          "bytes": 29529
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-thumb.webp": {
+          "sha256": "681b404182a63bb0d2d5fe0437dafde2169cdb21db3d5956ab3138cb5ff51daf",
+          "bytes": 17090
+        },
+        "applications/web/public/kalpivo-v2/media/pricing-k-cube-landscape.jpg": {
+          "sha256": "400dfabceedf5ae022bea256b6a0cebf95b1fc657c52c3e26a754d65bd9cc83c",
+          "bytes": 105256
+        },
+        "applications/web/public/kalpivo-v2/media/pricing-k-cube-landscape.webp": {
+          "sha256": "f980314079419a280676535aa351c194a80619614c854c65e70045047a63971b",
+          "bytes": 54324
+        },
+        "applications/web/public/kalpivo-v2/media/pricing-k-cube-source.png": {
+          "sha256": "e125af5e97264e07bb950048e018f078025b639e0d3bea98a85128c237a93ed9",
+          "bytes": 149994
+        },
+        "applications/web/public/kalpivo-v2/media/pricing-k-cube-square.jpg": {
+          "sha256": "2c3b7c2469af8359be6ac294a34f4b56f40031109cb05492ae27c172174aa394",
+          "bytes": 91172
+        },
+        "applications/web/public/kalpivo-v2/media/pricing-k-cube-square.webp": {
+          "sha256": "93922045eaccdd53a7874e68f7ab312f3c635f8da39fc4b03e6160092b0b70d6",
+          "bytes": 47140
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-landscape.jpg": {
+          "sha256": "2bccd521fa386b9a52436e96b13f5c71d2abb5bdc6ee60bedc34bd33b20fb1de",
+          "bytes": 182456
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-landscape.webp": {
+          "sha256": "8d65126004a583a9f1db6b9bcbdf01070222eb9fa4ac2b570d7e1995c7547044",
+          "bytes": 99360
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-portrait.jpg": {
+          "sha256": "20d6dd2cdf3e1986b38c6b4243e3bad7f06445fcc93699aafb939e65f6807417",
+          "bytes": 193062
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-portrait.webp": {
+          "sha256": "d062d7c025b9c31cd573e1aa86b8c137bdf6ffe940342733e06b7046fc555415",
+          "bytes": 108396
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-source.png": {
+          "sha256": "9276ab768239d483e419e64c67beb9348ea2513c3f8398aa32bdc2f49884e1d1",
+          "bytes": 551022
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-square.jpg": {
+          "sha256": "bef204b4ab1d03479b38b513955fa924f561a5f4b4f0728022dabc80759c712a",
+          "bytes": 159218
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-square.webp": {
+          "sha256": "a41285bd348fb5b7748f9aedfc45b62205f1d47e2bc7b63891603a0effb63b5d",
+          "bytes": 91248
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-thumb.jpg": {
+          "sha256": "e0a89fe23bb9b2446d455523ab2c946d6d2a3db14b0e696a896052da47e6a867",
+          "bytes": 53592
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-thumb.webp": {
+          "sha256": "573c69f3b04ced868bfce18957ff26e59eabf89b78280868dd97dff7b884825d",
+          "bytes": 37200
+        },
+        "applications/web/public/kalpivo-v2/media/selected-product-panel-landscape.jpg": {
+          "sha256": "9ca6e979dd6dc7a48b8721fbbcfb70e94218e0a9c08f83d07be124a9eceb804b",
+          "bytes": 132897
+        },
+        "applications/web/public/kalpivo-v2/media/selected-product-panel-landscape.webp": {
+          "sha256": "63249e047927ad1c0026fef60aeb0e480fa052a43e6dfd5f56384927f68ea288",
+          "bytes": 73218
+        },
+        "applications/web/public/kalpivo-v2/media/selected-product-panel-source.png": {
+          "sha256": "b6ef0eb4adc49964cc2943f3ab99bf02f63c88bac3b8dcae840d28869c40ce6c",
+          "bytes": 152566
+        },
+        "applications/web/public/kalpivo-v2/media/selected-product-panel-square.jpg": {
+          "sha256": "9747398b38d9b83bec60d75a81d20244a85c55d30771bbc415a945eaf3c96e3f",
+          "bytes": 112499
+        },
+        "applications/web/public/kalpivo-v2/media/selected-product-panel-square.webp": {
+          "sha256": "4d424493e11b547d3a3dbb5c2ecb849eee41d59cb028ee68cb07594d57ab7b2f",
+          "bytes": 64988
+        },
+        "applications/web/public/kalpivo-v2/media/spectrum-cta-banner-og.jpg": {
+          "sha256": "57b15cd9ed9b0e4eea5bdc185a9112973cbe3c0959ee8595f10504d209ed2c16",
+          "bytes": 99273
+        },
+        "applications/web/public/kalpivo-v2/media/spectrum-cta-banner-og.webp": {
+          "sha256": "bf2450bc7b3884c13419e41ffb3085a703e94d435c94aea415e139302277fcb5",
+          "bytes": 55388
+        },
+        "applications/web/public/kalpivo-v2/media/spectrum-cta-banner-source.png": {
+          "sha256": "2de7be3ec0755b9a41ee7533e6482f3ac65154197cbdb4884aab530dc68d8b93",
+          "bytes": 219634
+        },
+        "applications/web/public/kalpivo-v2/media/spectrum-cta-banner-wide.jpg": {
+          "sha256": "ecb9f1d857ef32d057be6dc51d2fce0720a6b855f933cf79d85637106ebdb8cc",
+          "bytes": 90552
+        },
+        "applications/web/public/kalpivo-v2/media/spectrum-cta-banner-wide.webp": {
+          "sha256": "f86f1b4eec12c2c793449bdf0177bbea9415fcee4614acc5b280b6008c6a4021",
+          "bytes": 51160
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-landscape.jpg": {
+          "sha256": "c4ad0a3ec7ae87bfcd7dcf6db26af236cce18e5b64d1aa5643c19c4aa54d3de1",
+          "bytes": 99455
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-landscape.webp": {
+          "sha256": "4c1ade0e0cad67eb50a8bc63980c865bbe6e0f63f9d41352ae077cf10f25110a",
+          "bytes": 47280
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-source.png": {
+          "sha256": "717ec2a1a2550db472fdf4c340b96ae6545129553be32ce770a38550f4503d2f",
+          "bytes": 66556
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-square.jpg": {
+          "sha256": "085a30cfbcd34a663b83a63adf20256ecb6e7a84831291866e14fcdb02dc0328",
+          "bytes": 87637
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-square.webp": {
+          "sha256": "96ceabd549345b866939fcfecd860222362e6f850f55740a6e7c8b5937d5998a",
+          "bytes": 42128
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-thumb.jpg": {
+          "sha256": "03de51b5612b2b08e90cf4838937647bd4846f41705940197a4b844ef325a0ef",
+          "bytes": 31418
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-thumb.webp": {
+          "sha256": "18e218822439318afe8c229723a4dfa058020fcb90d1c87c3bc03bbd5382f3d6",
+          "bytes": 19060
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-landscape.jpg": {
+          "sha256": "677e1978ff61bc757c055811ad5ad64cd4945f9d07de1de83309c39aabd0e61c",
+          "bytes": 109046
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-landscape.webp": {
+          "sha256": "25f8eeba4cbe3ca125ecbfe102f4480a3960eaf59506d44dc4a32f6ec317f27e",
+          "bytes": 57028
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-source.png": {
+          "sha256": "0f733eb6db5decb081e436c5dd5deeb95f7f7912b1eb329b3ace9c41db4976f8",
+          "bytes": 70677
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-square.jpg": {
+          "sha256": "c03c00a8a0a8d145fbdec07f55c9855df7c3a3c7c0a8039fa2de74403f555a8b",
+          "bytes": 96259
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-square.webp": {
+          "sha256": "c05a3c8e37edc6b0137b342aae076147d279120ea8ad1b1a84b6cb96301fbdc9",
+          "bytes": 51278
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-thumb.jpg": {
+          "sha256": "41310e87cc340ae37208ff590b8110764a6ee44f332b2eacdf2c9f29c12a2dd6",
+          "bytes": 34085
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-thumb.webp": {
+          "sha256": "8a24e4caac6bc60037c76f4b1e85400a2b449e3e8365aeac11c5a639566dc4e7",
+          "bytes": 22186
+        },
+        "applications/web/scripts/verify-kalpivo-v2-assets.mjs": {
+          "sha256": "2e7d7a0a119474d38be1565eb61dc9a4b3fa740e0e593dda3f692a87d0dbb778",
+          "bytes": 2625
+        },
+        "applications/web/src/app/(admin)/admin/abuse/page.tsx": {
+          "sha256": "d2b3d36d871d69fea62908b0b742cd65b7afba83d38603b3c0008d88c53daf3a",
+          "bytes": 649
+        },
+        "applications/web/src/app/(admin)/admin/affiliates/page.tsx": {
+          "sha256": "3ca77c7c30e00a97c502b26296d5ab5c644ab71dd664dccec6d474e6b011afb0",
+          "bytes": 667
+        },
+        "applications/web/src/app/(admin)/admin/analytics/page.tsx": {
+          "sha256": "d175c72c618ae65205ab9715e0bb5422b643f4b7091e93ade7c9a8e7213945d5",
+          "bytes": 659
+        },
+        "applications/web/src/app/(admin)/admin/api/page.tsx": {
+          "sha256": "40f8d351b3edad6837d18b879f8043229072ce0cc7b58e25536a9b2ca1e76e23",
+          "bytes": 625
+        },
+        "applications/web/src/app/(admin)/admin/appeals/page.tsx": {
+          "sha256": "f99e9d5a84c8c8b552cc9c5070f4eb853cdd183bcebf9ffcf4125b7f44a305a9",
+          "bytes": 659
+        },
+        "applications/web/src/app/(admin)/admin/audit-log/page.tsx": {
+          "sha256": "de583b4fe4fd61ba424a9d43a8ff0abb2dcd649130a89118f1fee70f46ce6a28",
+          "bytes": 2185
+        },
+        "applications/web/src/app/(admin)/admin/backups/page.tsx": {
+          "sha256": "08e1610c92ebdae76418c05f8f52ad0033abc78a6770f522963ff64dd7be7ce7",
+          "bytes": 645
+        },
+        "applications/web/src/app/(admin)/admin/cms/page.tsx": {
+          "sha256": "43c1552a1cbcf0a42b7a05d8b3ba35f750be1132cc83218c2a35c08ee6dcd87f",
+          "bytes": 638
+        },
+        "applications/web/src/app/(admin)/admin/compliance/page.tsx": {
+          "sha256": "fc306d79773354a3643e817baebfccaf2597accfd4cb6ff8657217e77795a34d",
+          "bytes": 678
+        },
+        "applications/web/src/app/(admin)/admin/credits/CreditsClient.tsx": {
+          "sha256": "9bc00f6a45176f0f89f815015a1f91e2ccb2f5e99608c889f46f20e9e115b26b",
+          "bytes": 6777
+        },
+        "applications/web/src/app/(admin)/admin/credits/page.tsx": {
+          "sha256": "e91b56628c916aa2f05204ec29451cb4886d3ea4bf8aba928278915c1a2630a1",
+          "bytes": 664
+        },
+        "applications/web/src/app/(admin)/admin/incidents/page.tsx": {
+          "sha256": "1a3cafbe57e5221ea62851a76f78df81388706d0977c979c2f3c418b5516fb7c",
+          "bytes": 661
+        },
+        "applications/web/src/app/(admin)/admin/infrastructure/page.tsx": {
+          "sha256": "b12e874eb1c35392aad8348d01ddfb03eebc521bf45478b7680ecd0477a17972",
+          "bytes": 687
+        },
+        "applications/web/src/app/(admin)/admin/invitations/page.tsx": {
+          "sha256": "f95ff161793619442b5b4b6dd7277877197e0b12c8889dd20bc49390105a18a7",
+          "bytes": 676
+        },
+        "applications/web/src/app/(admin)/admin/invoices/page.tsx": {
+          "sha256": "d14d5e09ff9e6642662de672d4a01b259a8ed6fde9bba2a9afb0af0d5e7c40b3",
+          "bytes": 661
+        },
+        "applications/web/src/app/(admin)/admin/jobs/[jobId]/page.tsx": {
+          "sha256": "5b227ef4c02800582c0af6c618b66ab91cf7814e823e7fee5dc87a585d2cb5a2",
+          "bytes": 864
+        },
+        "applications/web/src/app/(admin)/admin/jobs/page.tsx": {
+          "sha256": "3e2322549291c69a63bd7b924425792ab2faa637892465e62ff6d54fd2414803",
+          "bytes": 2643
+        },
+        "applications/web/src/app/(admin)/admin/live/LiveOpsClient.tsx": {
+          "sha256": "241793eb439e2f6de0c4b1f358ad67e1ad033ce55de7d3013ce077e0035fe16b",
+          "bytes": 5874
+        },
+        "applications/web/src/app/(admin)/admin/live/page.tsx": {
+          "sha256": "e8953345210d5a3492f0a9ea8a5d4b306721efe292084026acd069ec045ae2b9",
+          "bytes": 1310
+        },
+        "applications/web/src/app/(admin)/admin/media/page.tsx": {
+          "sha256": "84834389834473249c6d72df7fd13380db42c2ec7b553fe3572606d6bded23e4",
+          "bytes": 667
+        },
+        "applications/web/src/app/(admin)/admin/models/ModelsClient.tsx": {
+          "sha256": "ff142e178d0bbed78e8f7b814c254642d27504bd5b7ff661f02f9ad6528f5fea",
+          "bytes": 9807
+        },
+        "applications/web/src/app/(admin)/admin/models/page.tsx": {
+          "sha256": "da3f5b938fcef56294bed473840baed30bcb4b7dbc65ff7add203749a390c6a9",
+          "bytes": 1482
+        },
+        "applications/web/src/app/(admin)/admin/moderation/ModerationClient.tsx": {
+          "sha256": "acd79c531836157368c657a1a3388153ca2f5e406eb8e7899270ac83c4e77dff",
+          "bytes": 7083
+        },
+        "applications/web/src/app/(admin)/admin/moderation/page.tsx": {
+          "sha256": "a706497b6c15b6a52923b4d4e465675b71a606a0a0c82b81efda06a4e18006a9",
+          "bytes": 1153
+        },
+        "applications/web/src/app/(admin)/admin/notifications/page.tsx": {
+          "sha256": "0fb757f72ed446318d9b3396d2e8ec4ef7524c75f3f054259e8327e8efb3f921",
+          "bytes": 682
+        },
+        "applications/web/src/app/(admin)/admin/page.tsx": {
+          "sha256": "43de569fec390f6018cb3e0ba885110a228f7e1c76b3cfd62e4156fca6f1721f",
+          "bytes": 5875
+        },
+        "applications/web/src/app/(admin)/admin/payments/page.tsx": {
+          "sha256": "28b37a8e0c244f1a8bdc35fa45d5f9c6a7bd68ed4a72c5cc0cd7807c129a870b",
+          "bytes": 668
+        },
+        "applications/web/src/app/(admin)/admin/plans/PlansClient.tsx": {
+          "sha256": "67ccb1f0a656083c4bc61c86ef19efebc8937904daa2c12e60721f9a837ef6a5",
+          "bytes": 8605
+        },
+        "applications/web/src/app/(admin)/admin/plans/page.tsx": {
+          "sha256": "b06f3c56bc4230d405c2da0463f11e0ff153511da21d40acd623a983fe937c7e",
+          "bytes": 637
+        },
+        "applications/web/src/app/(admin)/admin/pricing/page.tsx": {
+          "sha256": "a1d0e7c394c047925837a53d0b7e4354164966cf6f98bb0f4fb7256bef880823",
+          "bytes": 2254
+        },
+        "applications/web/src/app/(admin)/admin/projects/page.tsx": {
+          "sha256": "76da4d92cc4a91b5c791849f4b09cb2eb5ee34e9181975e580ddcf885967c335",
+          "bytes": 674
+        },
+        "applications/web/src/app/(admin)/admin/promotions/page.tsx": {
+          "sha256": "3f92726b2edad1845bdd144f47713d6915f81cd644a51518fd439939725cecc0",
+          "bytes": 662
+        },
+        "applications/web/src/app/(admin)/admin/providers/ProvidersClient.tsx": {
+          "sha256": "136eb327c1dd992a466a27eea6d720af42731676da724d34302ff600d7ef32eb",
+          "bytes": 6686
+        },
+        "applications/web/src/app/(admin)/admin/providers/page.tsx": {
+          "sha256": "6394fc3fc922c180909059513f79863513611dc8a12d78063837f9a3b595c12c",
+          "bytes": 1213
+        },
+        "applications/web/src/app/(admin)/admin/queues/page.tsx": {
+          "sha256": "6c1d5a85a1d933d0fb297f9e78aedf840738ba29684583dc52fa0bb4436d8dc2",
+          "bytes": 1830
+        },
+        "applications/web/src/app/(admin)/admin/reconciliation/page.tsx": {
+          "sha256": "36b1c7db6e4184228c819e65820c07124653793bd1570bd4e3679bb6c80c0b3f",
+          "bytes": 701
+        },
+        "applications/web/src/app/(admin)/admin/referrals/page.tsx": {
+          "sha256": "e8734e385e0b71a22632a10c37f08fc1d395f53111d635142aca4a4cbc060f42",
+          "bytes": 651
+        },
+        "applications/web/src/app/(admin)/admin/refunds/page.tsx": {
+          "sha256": "2e2bad829913d21a926af150a747692d183b4958e66c5283ecf284bc2f3d08d9",
+          "bytes": 652
+        },
+        "applications/web/src/app/(admin)/admin/roles/page.tsx": {
+          "sha256": "e2b2633b92c6c1605dfcc1e8ce4a5fd8ac775580ecd4a997b1a7a60b8688a687",
+          "bytes": 667
+        },
+        "applications/web/src/app/(admin)/admin/routing/human/HumanRoutingClient.tsx": {
+          "sha256": "9ea41373d42dfc4689432a0b2d64f7d8cf48ffc9ca4cf495c50d361988a54c61",
+          "bytes": 6924
+        },
+        "applications/web/src/app/(admin)/admin/routing/human/page.tsx": {
+          "sha256": "77c8f9b1e09240a2d86477f992845c6d77724cb8ea4d472f881dd2f6bc925a3d",
+          "bytes": 1232
+        },
+        "applications/web/src/app/(admin)/admin/routing/page.tsx": {
+          "sha256": "dfe61ec3c9439cb1239875de9b412ed1085126656ca7a6b3177093d1f384efba",
+          "bytes": 2240
+        },
+        "applications/web/src/app/(admin)/admin/security/page.tsx": {
+          "sha256": "64714f145ac52578343d169c84a05cc37b36ebabc79453ef913f806ebaa36bf0",
+          "bytes": 671
+        },
+        "applications/web/src/app/(admin)/admin/seo/page.tsx": {
+          "sha256": "79543a703e42d001a10365f939f902f5259454500b109c48b561d3565b9f7a89",
+          "bytes": 644
+        },
+        "applications/web/src/app/(admin)/admin/settings/page.tsx": {
+          "sha256": "499a0e43afcd1e6ac858b44f86011a19c493ccad0d66aa80b3642eac7925ba2f",
+          "bytes": 678
+        },
+        "applications/web/src/app/(admin)/admin/status/StatusClient.tsx": {
+          "sha256": "6d5ff92ff0243829dcbf166c4abbdd03c5cb907c8c9f90af62ec298e7c62ad46",
+          "bytes": 3983
+        },
+        "applications/web/src/app/(admin)/admin/status/page.tsx": {
+          "sha256": "643df4267c9a98fe1a80e6907583018c0ff64affc8b3f127522fb493eec0a474",
+          "bytes": 1045
+        },
+        "applications/web/src/app/(admin)/admin/storage/page.tsx": {
+          "sha256": "9fbeb5f52a70562b8af802b6c1b3bab4a862861d8fc2062a474bff3789f3399e",
+          "bytes": 664
+        },
+        "applications/web/src/app/(admin)/admin/subscriptions/SubscriptionsClient.tsx": {
+          "sha256": "ed4322352c346be3eecd3e04199a1176240d948df59ffe159917419bf503d65f",
+          "bytes": 5820
+        },
+        "applications/web/src/app/(admin)/admin/subscriptions/page.tsx": {
+          "sha256": "5a3a2351ce852e61a806159f8b32408cc1af43708f2f2232d7cb033c1adbcc52",
+          "bytes": 690
+        },
+        "applications/web/src/app/(admin)/admin/support/page.tsx": {
+          "sha256": "d08226402d0dee4a3a192083842eb5b60ba0a4725c843d7844cdc628549165c9",
+          "bytes": 650
+        },
+        "applications/web/src/app/(admin)/admin/templates/page.tsx": {
+          "sha256": "551737d863c43ae892c354f85fc963443f1112c90f58f7fb78999f4120820898",
+          "bytes": 672
+        },
+        "applications/web/src/app/(admin)/admin/users/UsersClient.tsx": {
+          "sha256": "dc948d5c9333cfcc4465b5951693042a3c24ca73d88281592952af68a5b4e1a2",
+          "bytes": 9882
+        },
+        "applications/web/src/app/(admin)/admin/users/page.tsx": {
+          "sha256": "862896bb321c51a58306f1a7046a6901b3c229409cf23571fa9a39d8b452f4b8",
+          "bytes": 1118
+        },
+        "applications/web/src/app/(admin)/admin/webhooks/page.tsx": {
+          "sha256": "2537ab21a0dda964534ce3f22e9270968f0cfc42e8d33ad4030b7431e73a5cd6",
+          "bytes": 655
+        },
+        "applications/web/src/app/(admin)/admin/workers/page.tsx": {
+          "sha256": "56c71f597132f337ecc32fbe309a1929d6590e1ba198bdaf4b1846bc45099682",
+          "bytes": 1762
+        },
+        "applications/web/src/app/(admin)/admin/workspaces/page.tsx": {
+          "sha256": "95d4da1b8ba6c146c8aa7efe4fd947967c6086ef1d9a2ceb1094f813637ec8bd",
+          "bytes": 677
+        },
+        "applications/web/src/app/(admin)/layout.tsx": {
+          "sha256": "8f91bff4487db01434581a9e8167be7ccd8535f8beb44445bfd5d40459debfdb",
+          "bytes": 370
+        },
+        "applications/web/src/app/(app)/app/analytics/page.tsx": {
+          "sha256": "c5d6ee09b172b2c129c155d0f666cdc8eafd2192500c75fa0816ac18cbcb959b",
+          "bytes": 2250
+        },
+        "applications/web/src/app/(app)/app/assets/[assetId]/page.tsx": {
+          "sha256": "42b093d19b58c0fbd636407e11a26696013d92057f0bbd5f7983a2074168659a",
+          "bytes": 8993
+        },
+        "applications/web/src/app/(app)/app/assets/page.tsx": {
+          "sha256": "1ae5da4650893fcdfdb50847caaf35bfb349867c50b2476c12de879a14c36b5c",
+          "bytes": 3297
+        },
+        "applications/web/src/app/(app)/app/billing/page.tsx": {
+          "sha256": "eb6a984a78e4a31f2b3a91c9c7b9611eddae178975c656e5799395d8e7332d69",
+          "bytes": 5105
+        },
+        "applications/web/src/app/(app)/app/brand/page.tsx": {
+          "sha256": "99d7852f0c154283d8246260022c427fd5d95c6c1362578850e2458af3008841",
+          "bytes": 2905
+        },
+        "applications/web/src/app/(app)/app/characters/page.tsx": {
+          "sha256": "2e6bd0afbf1cd9d7c0a30ebbd853c1dff63d7cc70b6818dee3b999f306d90ae2",
+          "bytes": 1872
+        },
+        "applications/web/src/app/(app)/app/create/director/page.tsx": {
+          "sha256": "9f00d3a953fb5d6c0b7c5b8217d9a42b3f10986dfa0270b6b7e99fc8a1f07ebf",
+          "bytes": 350
+        },
+        "applications/web/src/app/(app)/app/create/image/page.tsx": {
+          "sha256": "25b207814a66adccce9f627aed14eb85f6efeff557dcf59cffa2c0aaca6cb4d4",
+          "bytes": 312
+        },
+        "applications/web/src/app/(app)/app/create/joiner/page.tsx": {
+          "sha256": "73c4cfc3e786545906d9871833ebfd2d939299985c411c37859a49b91288e107",
+          "bytes": 312
+        },
+        "applications/web/src/app/(app)/app/create/page.tsx": {
+          "sha256": "bb9948fc526bd18b3fb8404392ab5db75fc5813cfb643ed3ed054438bd4c0f57",
+          "bytes": 3235
+        },
+        "applications/web/src/app/(app)/app/create/product-ad/page.tsx": {
+          "sha256": "1ab7510533b272cda4545ecf2ef233fe82812d13850ce57e0cf0cbe0ca1b10f4",
+          "bytes": 340
+        },
+        "applications/web/src/app/(app)/app/create/video/page.tsx": {
+          "sha256": "2b009a969c095864d57bb10b752c4114d5d274d0ae0b2b66414401df1b776c9d",
+          "bytes": 14819
+        },
+        "applications/web/src/app/(app)/app/create/voiceover/page.tsx": {
+          "sha256": "dd3fd58b49ffecb9bc89c5c4fb0e60a032712396126252eaf71821208e298ac3",
+          "bytes": 329
+        },
+        "applications/web/src/app/(app)/app/create/watermark/page.tsx": {
+          "sha256": "21b3b90c8ae386091c6784083a7d0ce1e1b69566393e36daf4f657295b7d9d46",
+          "bytes": 346
+        },
+        "applications/web/src/app/(app)/app/design-system/page.tsx": {
+          "sha256": "de64d2d7f69cdeb0ac56a4ecf1c4307e04938fa72dedb506fb1ea30c423068e4",
+          "bytes": 3014
+        },
+        "applications/web/src/app/(app)/app/editor/[projectId]/page.tsx": {
+          "sha256": "a3907003c219434c033777b649d6ffffb75a366c42801c5d5325b7c0b5d40290",
+          "bytes": 799
+        },
+        "applications/web/src/app/(app)/app/exports/page.tsx": {
+          "sha256": "04eacd8acf2051c42926bfe4541a8d75b6287ccf6f2497c5195cce24fb61efff",
+          "bytes": 2198
+        },
+        "applications/web/src/app/(app)/app/help/page.tsx": {
+          "sha256": "039dc0544e1c1502ce78ca73407e426478e7d77c12824c4dd9b993d9bbf4701d",
+          "bytes": 3403
+        },
+        "applications/web/src/app/(app)/app/jobs/[jobId]/page.tsx": {
+          "sha256": "2dbf031ae21d8c82977327f915432ea92945dac6afbbcbf7e53c5446f5156302",
+          "bytes": 4620
+        },
+        "applications/web/src/app/(app)/app/jobs/page.tsx": {
+          "sha256": "70e34cebaabe292e11e3d9c32dbef82d9ac67597de0a83b008b032de8675a82d",
+          "bytes": 4754
+        },
+        "applications/web/src/app/(app)/app/notifications/page.tsx": {
+          "sha256": "58978e5ef4480a3f4ffae071f3cc98cf3b53a34fdac5d898fd5b2a9b0aa6aaf1",
+          "bytes": 1889
+        },
+        "applications/web/src/app/(app)/app/page.tsx": {
+          "sha256": "50e1d38f8bcdc6cdf737c4355d34562c55a107a18fb9b904167911b902728c83",
+          "bytes": 522
+        },
+        "applications/web/src/app/(app)/app/products/page.tsx": {
+          "sha256": "c2b71d85b825363c968367d5fe31e009985159618e97851cff455c10d153202c",
+          "bytes": 1900
+        },
+        "applications/web/src/app/(app)/app/projects/[projectId]/page.tsx": {
+          "sha256": "ebf385fec1b2d829b3f1c5f5f555e86d5cd5b8183941aaddac13774f4ce32424",
+          "bytes": 3163
+        },
+        "applications/web/src/app/(app)/app/projects/page.tsx": {
+          "sha256": "b33ef066c076ac6a21c8cf815bf61fb0492ed9412fc0ea7b269082cc6ad8c4fc",
+          "bytes": 2936
+        },
+        "applications/web/src/app/(app)/app/settings/page.tsx": {
+          "sha256": "aad36a7c4ba86cc5d03defe10c0a88333b660d64bcdf715742726dc2701d6564",
+          "bytes": 3774
+        },
+        "applications/web/src/app/(app)/app/team/page.tsx": {
+          "sha256": "f9e9f2a77af827e6d5a4863d469422ac22e41e365243e629da4dded1a7c4f2b2",
+          "bytes": 2466
+        },
+        "applications/web/src/app/(app)/app/templates/[templateId]/page.tsx": {
+          "sha256": "fedef8f09b9a11e8ea7aa1c361a2490d004317165f3100003ad16b2eec86a8d0",
+          "bytes": 7141
+        },
+        "applications/web/src/app/(app)/app/templates/page.tsx": {
+          "sha256": "a9f0551d8434e90bcf4a5d0d72663f38c72be122cef2e0d359c5d24fda9552ee",
+          "bytes": 2347
+        },
+        "applications/web/src/app/(app)/app/tools/page.tsx": {
+          "sha256": "73dda9272b85b1da2eaa5fc3b5d77f98cea8a15e0b8ddd3a3ebe82aa78609305",
+          "bytes": 2775
+        },
+        "applications/web/src/app/(app)/app/voices/page.tsx": {
+          "sha256": "f084bb05dcb77a42100a6343e8df5b8b6fd3a9e624929064492bec0a3c40b6c1",
+          "bytes": 1832
+        },
+        "applications/web/src/app/(app)/layout.tsx": {
+          "sha256": "129952d26466d1436ef1b019372ef16d38f84355e1dee9a79a406fa097f9fd7b",
+          "bytes": 485
+        },
+        "applications/web/src/app/(auth)/account-restricted/page.tsx": {
+          "sha256": "28fa7028db63e7e6e8b5a8647478be6dcac2b3b87fa5de54f58f4afed0500e29",
+          "bytes": 1808
+        },
+        "applications/web/src/app/(auth)/checkout/CheckoutClient.tsx": {
+          "sha256": "aacb4639d1b2f6904581b4742cf7235079f5afe49130767931b1077e6eaf617c",
+          "bytes": 12043
+        },
+        "applications/web/src/app/(auth)/checkout/page.tsx": {
+          "sha256": "fa87bfd13666405c6fdc3ba719631b849246a32085f3a00751f18a13fca14183",
+          "bytes": 1614
+        },
+        "applications/web/src/app/(auth)/forgot-password/ForgotPasswordForm.tsx": {
+          "sha256": "3a645fac432d00334e3a5d33935fe0ad9c24c967cdb1907eb3b682bbc0cc9cde",
+          "bytes": 2227
+        },
+        "applications/web/src/app/(auth)/forgot-password/page.tsx": {
+          "sha256": "25bf77a2b4c0dae358e718e600d9ae3dc1dd6aaf7f481230d7544b15882c66e9",
+          "bytes": 871
+        },
+        "applications/web/src/app/(auth)/invite/[token]/page.tsx": {
+          "sha256": "2e351f82d5c8be1b4dd99d261b4dc9546cb23dd712e276ba43898e5626c5220f",
+          "bytes": 1154
+        },
+        "applications/web/src/app/(auth)/layout.tsx": {
+          "sha256": "f07865ed76d7481ee1a38e43814e4db2a597f3b7a3cc542a5057c3e71b9e9297",
+          "bytes": 480
+        },
+        "applications/web/src/app/(auth)/login/LoginForm.tsx": {
+          "sha256": "00b9855775e0de345a90d153550bc406c56a0441ac7c1f6f71b48ad1a41ea44f",
+          "bytes": 3632
+        },
+        "applications/web/src/app/(auth)/login/page.tsx": {
+          "sha256": "e35b026c3483d64de444562637633a446621f6d941752a10d82b00dd523c3478",
+          "bytes": 1036
+        },
+        "applications/web/src/app/(auth)/onboarding/OnboardingWizard.tsx": {
+          "sha256": "89d430b3287f392b93232978ce807e86be1ec775f56e60a39db2dbd303a1fbc0",
+          "bytes": 6913
+        },
+        "applications/web/src/app/(auth)/onboarding/page.tsx": {
+          "sha256": "2de7fdaf57907e89cba5a3a46b849b490ea4245ac036eb7fd952ff370d001495",
+          "bytes": 964
+        },
+        "applications/web/src/app/(auth)/purchase/success/page.tsx": {
+          "sha256": "37231b80ee0ba9a4be2a7b7f994111ce2462e7cb277ecf145b7eeb70d6f1820a",
+          "bytes": 1781
+        },
+        "applications/web/src/app/(auth)/reset-password/ResetPasswordForm.tsx": {
+          "sha256": "fc6071cb33c7e2a9b134e361d8d68903fcbf091b91e2f55a346ad297f77ca99e",
+          "bytes": 2547
+        },
+        "applications/web/src/app/(auth)/reset-password/page.tsx": {
+          "sha256": "ea768d5b079557fd6e7accfe2a74edf6beeb4779e9cf991d5dd21339333aecd3",
+          "bytes": 637
+        },
+        "applications/web/src/app/(auth)/signup/SignupForm.tsx": {
+          "sha256": "972e82c43119edfa03814148efa8de64f11405527f182baefecaf6ac9b252140",
+          "bytes": 3426
+        },
+        "applications/web/src/app/(auth)/signup/page.tsx": {
+          "sha256": "6b3696afa86b1d1bb3a3a6d46c6cc0ab39882331f466c2e72f93b04a96186429",
+          "bytes": 825
+        },
+        "applications/web/src/app/(auth)/two-factor/OtpInput.tsx": {
+          "sha256": "ef56dff20262bbb7aa937ca88d95eea2ab4e046a82f5aa59a17c286e8173dcb3",
+          "bytes": 2267
+        },
+        "applications/web/src/app/(auth)/two-factor/TwoFactorForm.tsx": {
+          "sha256": "ae9a94492b36cb5e09c201a3e54633bc9a18dc6877abcd7b4900ef4e0f964f9a",
+          "bytes": 2112
+        },
+        "applications/web/src/app/(auth)/two-factor/page.tsx": {
+          "sha256": "ca2d563639cee90a9cd716d70e168fa3327f098b2530dd6bb0b1e5cb370a515e",
+          "bytes": 630
+        },
+        "applications/web/src/app/(auth)/verification/VerificationForm.tsx": {
+          "sha256": "f94174a9f6228b584247d813ef4c66450161b2936cb9b806aa17a5aaa470f291",
+          "bytes": 2207
+        },
+        "applications/web/src/app/(auth)/verification/page.tsx": {
+          "sha256": "50dcf5603979d9991f980855c42667a447cf5166d68577410a7e23ed6ab01793",
+          "bytes": 862
+        },
+        "applications/web/src/app/(public)/about/page.tsx": {
+          "sha256": "1a3ced67e2735f7bfd5f0b4c24532bf3ad7451749162dd6f53c8722ecb9bb3b3",
+          "bytes": 2266
+        },
+        "applications/web/src/app/(public)/acceptable-use/page.tsx": {
+          "sha256": "43edea02145cb4c93dadb672c88881e3dff065e9d07999829f66d5d25f407ad0",
+          "bytes": 1271
+        },
+        "applications/web/src/app/(public)/ai-image-editor/page.tsx": {
+          "sha256": "35041f112243170f6eb21feb1bd7602f1d076fdeb30a80679ba00c9c8986a184",
+          "bytes": 2779
+        },
+        "applications/web/src/app/(public)/ai-video-generator/page.tsx": {
+          "sha256": "8ccb5442a37418e08403c69228fb8285a2118dd0a67da44e112db6ab582d830b",
+          "bytes": 2779
+        },
+        "applications/web/src/app/(public)/blog/[slug]/page.tsx": {
+          "sha256": "f57a58635f598bb917904574b47e6e58e8ac09504e250e20d5811471dc0c3bfb",
+          "bytes": 2291
+        },
+        "applications/web/src/app/(public)/blog/page.tsx": {
+          "sha256": "ad43149e9ef72f60905cc996782da85c55836014dd611782255dd7db166fa1da",
+          "bytes": 2498
+        },
+        "applications/web/src/app/(public)/contact/page.tsx": {
+          "sha256": "744b10d02c823787201d36936387fe5accb0390d0a0b7e6f7876bd811e1dc951",
+          "bytes": 3077
+        },
+        "applications/web/src/app/(public)/copyright/page.tsx": {
+          "sha256": "bfad6ce2be5133c8a1e929702af11da824e69d0c9952530736959ad7554c47f1",
+          "bytes": 1007
+        },
+        "applications/web/src/app/(public)/customers/page.tsx": {
+          "sha256": "a780cf5c38a10d3a3dac964a04702839dbf823ae8680e8b078f86918ec90c4b0",
+          "bytes": 2308
+        },
+        "applications/web/src/app/(public)/enterprise/page.tsx": {
+          "sha256": "6f9c2232bccc439fb5681cc2314d37391878e12d9c5dde18dccae5de0991c0ce",
+          "bytes": 2253
+        },
+        "applications/web/src/app/(public)/features/analytics/page.tsx": {
+          "sha256": "acdaf0b804b9ce5c5478c546b63848c82b2b15098529ce72232c7a09f895d91f",
+          "bytes": 1512
+        },
+        "applications/web/src/app/(public)/features/collaboration/page.tsx": {
+          "sha256": "d1a083629cf5c6425a6d378477ccf18de9325ab3e2177e30c2d5223f143418b7",
+          "bytes": 1854
+        },
+        "applications/web/src/app/(public)/features/page.tsx": {
+          "sha256": "6d28c904e015a8a72d216956750e87b3601ef35d3d482e3e8bc4bbd1ed1d74bd",
+          "bytes": 4807
+        },
+        "applications/web/src/app/(public)/help/page.tsx": {
+          "sha256": "467c64aa58723cc965f4e2ed4d374f6e89ab79f191922564f67eaabcaca18f98",
+          "bytes": 1972
+        },
+        "applications/web/src/app/(public)/integrations/page.tsx": {
+          "sha256": "e88eeaf36902d89249c8be3ac735db2fa1da20f6f4aa1f4a9970e273319097f2",
+          "bytes": 4291
+        },
+        "applications/web/src/app/(public)/layout.tsx": {
+          "sha256": "a9e53a969e6c8dc550ccc29ac6c8fd9dfa14589bde855b9f227bf575273c0475",
+          "bytes": 300
+        },
+        "applications/web/src/app/(public)/models/page.tsx": {
+          "sha256": "dacc7b55aefc4dfbafd22dce3fb443999a92237c3b656524b99a27570bdfbb69",
+          "bytes": 1184
+        },
+        "applications/web/src/app/(public)/page.tsx": {
+          "sha256": "0984ba0d4f900112de9dca7ece5b1ca825404eb68048d406673e481970bc1c9b",
+          "bytes": 6315
+        },
+        "applications/web/src/app/(public)/pricing/page.tsx": {
+          "sha256": "dc8a48a4f464d37a0ffff35f86c893a255063f6ae0abbb731029bd133296d622",
+          "bytes": 7913
+        },
+        "applications/web/src/app/(public)/privacy/page.tsx": {
+          "sha256": "4559c8e45acf42ed82759e7c7f2f479702c8224ed48a9ba4c7e2a00159a807c3",
+          "bytes": 1501
+        },
+        "applications/web/src/app/(public)/product-ad-generator/page.tsx": {
+          "sha256": "098cdeaaad1f58aba971358353515fae576514f2e5f943450b6218046b2b4893",
+          "bytes": 2777
+        },
+        "applications/web/src/app/(public)/refund/page.tsx": {
+          "sha256": "a90d59e2d30cb6ec03912e83a5f2e2c125f718776f53d81bd950a38683306917",
+          "bytes": 1194
+        },
+        "applications/web/src/app/(public)/resources/page.tsx": {
+          "sha256": "168377c157f648304acdfc68927828e02f39cae34de7cbf2f5e15ef519269d28",
+          "bytes": 2673
+        },
+        "applications/web/src/app/(public)/solutions/agencies/page.tsx": {
+          "sha256": "3ac3ea743e990c8e2bc8fe5c739dfd17aa248fcbcb80e1230587a0be27bf1344",
+          "bytes": 1830
+        },
+        "applications/web/src/app/(public)/solutions/creators/page.tsx": {
+          "sha256": "8d7973cbfbf910f9082521ce9742cca68dcaa05b596361c112a6b917dae42be4",
+          "bytes": 1292
+        },
+        "applications/web/src/app/(public)/solutions/ecommerce/page.tsx": {
+          "sha256": "7f0355e27980a9ee11cdafa4aeb158924783b2c8459b26a0e35ebff6450a7544",
+          "bytes": 1331
+        },
+        "applications/web/src/app/(public)/solutions/fmcg/page.tsx": {
+          "sha256": "3d9c0cc2097241c12fd35aea86619b16cba492b4baf1e79a01f7118444db59b6",
+          "bytes": 1295
+        },
+        "applications/web/src/app/(public)/solutions/local-business/page.tsx": {
+          "sha256": "cce840bb0b55564784d98398ed50e05e73c67e22e9376185c73998b43fefad4b",
+          "bytes": 1335
+        },
+        "applications/web/src/app/(public)/solutions/marketing/page.tsx": {
+          "sha256": "0013d9d522698d4c0af7a4da66c0c0dffa2165b181b9678b0e5c99ea6a39390a",
+          "bytes": 1355
+        },
+        "applications/web/src/app/(public)/solutions/page.tsx": {
+          "sha256": "440b5c263fac68f0d4ec9f7e65745621f2d0bbe25314d21e0f99c0091c6e69a8",
+          "bytes": 3319
+        },
+        "applications/web/src/app/(public)/status/page.tsx": {
+          "sha256": "105af17eb9837dc7d1e11348237f20fe7236abe0e156af564b3af90a2d4bd145",
+          "bytes": 1034
+        },
+        "applications/web/src/app/(public)/templates/page.tsx": {
+          "sha256": "a1cdb21923e23825d3c1a6cfcdc96cb1b54721d64b4bd2f9fbc730a355a3cdee",
+          "bytes": 3057
+        },
+        "applications/web/src/app/(public)/terms/page.tsx": {
+          "sha256": "a4a36e85f5dfe48d9bd7dc1656aa62a391ec305d895829c359497c2b1b06bfc6",
+          "bytes": 1409
+        },
+        "applications/web/src/app/(public)/tools/page.tsx": {
+          "sha256": "9747ea7eb02d82dc4248412ad1faaf47c96ab04a52d02689aed147999f48b29c",
+          "bytes": 2392
+        },
+        "applications/web/src/app/(public)/trust/page.tsx": {
+          "sha256": "4fae55cd51c867c1ae9e54ea5065050d6573318de5e21554d9283f6ef8f3e743",
+          "bytes": 3704
+        },
+        "applications/web/src/app/api/admin/credit-adjustments/route.ts": {
+          "sha256": "9b7040e98a9ba0efd4afde0928dbf7cb37025652c68219577772ae24f686ef47",
+          "bytes": 4076
+        },
+        "applications/web/src/app/api/admin/jobs/route.ts": {
+          "sha256": "7940660801e983f1e148af05f576d7def4fb3531db0ac3a1460cafb2fb715a2e",
+          "bytes": 3219
+        },
+        "applications/web/src/app/api/admin/models/route.ts": {
+          "sha256": "556341c06e98026576fd2fcb87535753f7669c98047d9dc73001346d66873b8f",
+          "bytes": 6368
+        },
+        "applications/web/src/app/api/admin/moderation/route.ts": {
+          "sha256": "c1e72c3a65c29f5d07f5430652af7557fad6bd325ce5e3a098a7ef80f83e4957",
+          "bytes": 3311
+        },
+        "applications/web/src/app/api/admin/plans/route.ts": {
+          "sha256": "df7ecfea21aeaa9b5ba1d5b94cf885b5b914e4998d4338f46695c734da81092a",
+          "bytes": 5009
+        },
+        "applications/web/src/app/api/admin/providers/route.ts": {
+          "sha256": "1890a5e859d8cf2fcadd6645b0c590f6b75e8f693d94af6059a1b4fb7b382542",
+          "bytes": 6869
+        },
+        "applications/web/src/app/api/admin/roles/[roleName]/permissions/route.ts": {
+          "sha256": "0383b582cd319701cc9de866646b4c0c71a82c04fb61d5a63d05c73adfc6eeb4",
+          "bytes": 1656
+        },
+        "applications/web/src/app/api/admin/routing/human/resolve/route.ts": {
+          "sha256": "47c9e1091c16598429e13635d9fd3a85edde84c79a31042ff29a2f6f83034dc6",
+          "bytes": 3230
+        },
+        "applications/web/src/app/api/admin/status/route.ts": {
+          "sha256": "b39b2b3ae5ed2e972ab922953ec8ebf0a8b7d4b203e30294c6472e9e9e1292d7",
+          "bytes": 899
+        },
+        "applications/web/src/app/api/admin/subscriptions/[subscriptionId]/route.ts": {
+          "sha256": "355555c744aa5e367a309fc1e428bcb82a27eaa499e6fd6af9ec16e6d1bdc8dd",
+          "bytes": 4925
+        },
+        "applications/web/src/app/api/admin/users/route.ts": {
+          "sha256": "97fa7e627690a8878759d9a59137272991209a7cd951c09e62ad9f2ffd1982e8",
+          "bytes": 2818
+        },
+        "applications/web/src/app/api/assets/[assetId]/route.ts": {
+          "sha256": "f6d4849066ce6ba268556a4b388c0bd28a9f541555ca8f96bfe5cc887170e34a",
+          "bytes": 3080
+        },
+        "applications/web/src/app/api/assets/clean-upload/route.ts": {
+          "sha256": "9035cd85f6b69826fbb3e4e073d59b940f3958e6ad9aa77aa2829659be79e0ae",
+          "bytes": 8508
+        },
+        "applications/web/src/app/api/assets/route.ts": {
+          "sha256": "6dff608ea4da6c7f1c9c46bd44acdcdd9747ca91b18bb6d7da1eee3a9605150d",
+          "bytes": 4708
+        },
+        "applications/web/src/app/api/assets/upload/complete/route.ts": {
+          "sha256": "53f0d43b812da59f5653ead87be14c062574e9dbef2ead98bef3472417f25a8c",
+          "bytes": 1025
+        },
+        "applications/web/src/app/api/assets/upload/init/route.ts": {
+          "sha256": "44a80274a59e892470c0f6674976178c69b7cadb5846bfb479b814ed7d2bcdaa",
+          "bytes": 1865
+        },
+        "applications/web/src/app/api/auth/[...all]/route.ts": {
+          "sha256": "de0dffd711ea19791f984dd05b13bd120a3318217584d0cbda859143db7859da",
+          "bytes": 151
+        },
+        "applications/web/src/app/api/billing/checkout/route.ts": {
+          "sha256": "cc4f104c46dffcce434ee7ee04d868b24658176032bdcb04400145cadd3aaa21",
+          "bytes": 4327
+        },
+        "applications/web/src/app/api/billing/credits/route.ts": {
+          "sha256": "6d0fd55051a22b057b2276ed4796941fd84cca342de700bcf6950e1a0f8d2c1a",
+          "bytes": 1282
+        },
+        "applications/web/src/app/api/billing/invoices/route.ts": {
+          "sha256": "1356deb8f346b0656235c7a5965771c74cf22fc12ae808bc2bb0591d0196e15d",
+          "bytes": 4496
+        },
+        "applications/web/src/app/api/billing/payments/route.ts": {
+          "sha256": "21ffabd2f1d2cbeacbd7c166705d490114e3d7a3e157e315ac9a0660292af9bc",
+          "bytes": 2146
+        },
+        "applications/web/src/app/api/billing/plans/route.ts": {
+          "sha256": "0c9146cf1b690c1f125110f2cab9b6284ad04c34d77897731b184492e5d4fac3",
+          "bytes": 841
+        },
+        "applications/web/src/app/api/brand-kits/route.ts": {
+          "sha256": "8400832e60edb66e0f18f063057b77b554b406969f80d316da8d89c382a85c16",
+          "bytes": 1434
+        },
+        "applications/web/src/app/api/health/route.ts": {
+          "sha256": "dad15ca1d659c5239e3ebe7e3f267c2a16922555b9817036050d7e114e28f225",
+          "bytes": 1047
+        },
+        "applications/web/src/app/api/jobs/[jobId]/cancel/route.ts": {
+          "sha256": "90e045a9dd26ae7ba099b433b245d95f61191617f976e48a91d57eb0150ea781",
+          "bytes": 3922
+        },
+        "applications/web/src/app/api/jobs/[jobId]/retry/route.ts": {
+          "sha256": "2f201ef524e7af9ed747d8c5245630dce2afcd232bfb5f13f7046c0c738670eb",
+          "bytes": 4038
+        },
+        "applications/web/src/app/api/jobs/route.ts": {
+          "sha256": "39489a70f2079b9535a79c5cb9ac7d1925050e0bdc91f9d43d1938cf2646a75c",
+          "bytes": 14050
+        },
+        "applications/web/src/app/api/notifications/route.ts": {
+          "sha256": "6a3b09a1f6722b4f7d93caba2ffc26fd7b6fa81239136a3e7bfb33dbe3b9703e",
+          "bytes": 2399
+        },
+        "applications/web/src/app/api/product-ad/drafts/route.ts": {
+          "sha256": "459e7d0eb676d14beabd5502704d7053b3ae28c55ee431058b74ff9bfa3dc7ba",
+          "bytes": 4963
+        },
+        "applications/web/src/app/api/product-ad/export/route.ts": {
+          "sha256": "f70d732041a2f7c684eaa349f185614d40806f8c23bd0d4cabfc0e6f5bd020c5",
+          "bytes": 4156
+        },
+        "applications/web/src/app/api/projects/[projectId]/route.ts": {
+          "sha256": "b79cc292d74648fab4548312831b8df0ee806d0291d561cffcb390fb3b81dbe0",
+          "bytes": 3841
+        },
+        "applications/web/src/app/api/projects/route.ts": {
+          "sha256": "9d69716c529ef2183ffdb00408ea667cde0d85a17116ad0e8912747c5ffc796f",
+          "bytes": 2073
+        },
+        "applications/web/src/app/api/providers/route.ts": {
+          "sha256": "d72939a158f8029fe1f666dcc2b18142a7ae4bf26d847a28c7da22a5cf0558e6",
+          "bytes": 1181
+        },
+        "applications/web/src/app/api/support/[ticketId]/messages/route.ts": {
+          "sha256": "18c707ae3bba3a9b9ac035b56241b295e5b4908b1f97904c041b54d1b2048920",
+          "bytes": 3784
+        },
+        "applications/web/src/app/api/support/route.ts": {
+          "sha256": "f38f77405984ded52afad5302abe504eddd73ea2fa78837ebd6c881424541492",
+          "bytes": 1638
+        },
+        "applications/web/src/app/api/test-role/route.ts": {
+          "sha256": "fb5ae59c845708af87d11c43f877cddfa23cb16180e2fc1b3349db7e6590e90d",
+          "bytes": 205
+        },
+        "applications/web/src/app/api/users/profile/route.ts": {
+          "sha256": "d60a6008dcce7406a6508124aaf887221bc67332fef415f5b9b54b2bb0edd264",
+          "bytes": 890
+        },
+        "applications/web/src/app/api/watermark/detect/route.ts": {
+          "sha256": "a5a562ee4585ae672420bcbe9954106fd8803ac08de9d495561613a2351524ce",
+          "bytes": 2538
+        },
+        "applications/web/src/app/api/workspaces/[workspaceId]/invitations/route.ts": {
+          "sha256": "6209db116279b00a82d5f2efdd3dd8c48f9b2898f9b5824adee95e3b3e77b42a",
+          "bytes": 4520
+        },
+        "applications/web/src/app/api/workspaces/[workspaceId]/members/route.ts": {
+          "sha256": "03acaf911b1143d34844cd6bc644ad0bb0bcc270694109c14c59907ae5067191",
+          "bytes": 4462
+        },
+        "applications/web/src/app/api/workspaces/route.ts": {
+          "sha256": "a695341e76d4e24314806baea3522d1feef32a3154c5412f4efba9dfa76043a8",
+          "bytes": 3414
+        },
+        "applications/web/src/app/brand-primitives.css": {
+          "sha256": "fc883ee5dbfeac2c88a738b40647436c0165a3f40f2199369e9ce724c048be32",
+          "bytes": 6955
+        },
+        "applications/web/src/app/customer-shell.css": {
+          "sha256": "77aa4f57329019eb649441fb1b44e0503706f11e25953aa0c0ff2065c7c0aa32",
+          "bytes": 4064
+        },
+        "applications/web/src/app/design-preview/[surface]/[screen]/page.tsx": {
+          "sha256": "92674b2c6e0b5655a3d2de6beaa781c3a5e416b32406fa112237fe13dfd17a6e",
+          "bytes": 315
+        },
+        "applications/web/src/app/design-preview/layout.tsx": {
+          "sha256": "498af5e4e3955afb19e5649d3216b51fb28b42351a70406111bcaceaca27d7cb",
+          "bytes": 331
+        },
+        "applications/web/src/app/design-preview/page.tsx": {
+          "sha256": "58c9f66d566e34ef4d94f754454a7af19e9add4aeb9c57a3f037177ecf2a5c5e",
+          "bytes": 1637
+        },
+        "applications/web/src/app/design-preview/preview.css": {
+          "sha256": "85dc7fadcbbd09479c6383e8c8e6246170171c6df0977643e134272f3ecaca3b",
+          "bytes": 21259
+        },
+        "applications/web/src/app/design-preview/reference-toolbar.css": {
+          "sha256": "76bee15b5db81f16a4fbd4737d57876192f5a712da0cb1c8b807d3d99b3af7ca",
+          "bytes": 2895
+        },
+        "applications/web/src/app/error.tsx": {
+          "sha256": "00bc700b98ec27449d270ef36c015aa93ff130c3fed8ee6254357fd01cafac6f",
+          "bytes": 492
+        },
+        "applications/web/src/app/global-error.tsx": {
+          "sha256": "8d16c9b2f8573195170dc0940e32a481a5312b0dc2912e6072a130a0d1ede38c",
+          "bytes": 604
+        },
+        "applications/web/src/app/kalpivo-foundation.css": {
+          "sha256": "fa88006bc089a67898ffd36f8e657aa31339aae34fadab19df73d915ef3c696e",
+          "bytes": 5892
+        },
+        "applications/web/src/app/layout.tsx": {
+          "sha256": "ed5d80ec3670c91e148b286ddd0b033433acbf4198b11f8819afd7ccd2852a09",
+          "bytes": 2388
+        },
+        "applications/web/src/app/loading.tsx": {
+          "sha256": "04c8aa63489af0e15ccb547add819b9d6fee04508a09678763f00b8f6e187347",
+          "bytes": 309
+        },
+        "applications/web/src/app/maintenance/page.tsx": {
+          "sha256": "77d5b0246bc8431fe77a126a594388babd9903f040fc80881800c0bad6604977",
+          "bytes": 387
+        },
+        "applications/web/src/app/manifest.ts": {
+          "sha256": "4000bd7b8eb025fdd3e0b64bd7ac02cfacfb8567e3f2d62333bbc08db8982bf7",
+          "bytes": 581
+        },
+        "applications/web/src/app/not-found.tsx": {
+          "sha256": "3c97c840e5c61e5044959809d0e2fbc6df146b509fc8c3a6f28442afd78b5712",
+          "bytes": 411
+        },
+        "applications/web/src/app/offline/page.tsx": {
+          "sha256": "246cba7e9d00ce27b52c330686e470d889eb74947e031d4ec448686d94c3cab6",
+          "bytes": 494
+        },
+        "applications/web/src/app/page.tsx": {
+          "sha256": "d828ae2766d9d6add31d3c6d733ec2acd70a09803060c884c8cbb38650f31529",
+          "bytes": 7431
+        },
+        "applications/web/src/app/public-pages.css": {
+          "sha256": "5ab36e901ee806121f03bb7981721b1efa003681a1eecc4a9f0d1f9298ebc7e1",
+          "bytes": 9222
+        },
+        "applications/web/src/app/public-shell.css": {
+          "sha256": "7ecd37236995ff2c14e8a3767344db00db857fe421de5fc4a78a7a75ac07d743",
+          "bytes": 4521
+        },
+        "applications/web/src/app/robots.ts": {
+          "sha256": "cb362f652df9dab4656cf37e8d494dc31d761afedc7ad76b52a2ece52a639fd9",
+          "bytes": 360
+        },
+        "applications/web/src/app/sitemap.ts": {
+          "sha256": "f629b8ef8781829ac6097f56183c90270dbb2e80fc147544f63e562588fe9e61",
+          "bytes": 784
+        },
+        "applications/web/src/app/styles.css": {
+          "sha256": "153e9ac58b02fb9c3797145461dd4b633d9a7a0c9f4331f9f086e02cc6ef7174",
+          "bytes": 117456
+        },
+        "applications/web/src/app/utility-compat.css": {
+          "sha256": "9ea604d4234a2d662f10a44af05abd93de5bd21b3a5109e256a04ff89eea1b94",
+          "bytes": 13759
+        },
+        "applications/web/src/components/PagePrimitives.tsx": {
+          "sha256": "2791279a8a47e6ea8838031e7b496b0e53d681aa89696d79623623fe8c4eaddf",
+          "bytes": 1061
+        },
+        "applications/web/src/components/admin/AdminPage.tsx": {
+          "sha256": "712de1e5955d9d0ee66c0e9a1d6ba70b713d5d8f85fdb733b4719d09d9dee08e",
+          "bytes": 923
+        },
+        "applications/web/src/components/admin/AdminSensitiveActionDialog.tsx": {
+          "sha256": "7ebcdd3b21bf06de068f1b86d6005004bbe63394163678daa941a2be22194e83",
+          "bytes": 2120
+        },
+        "applications/web/src/components/admin/AdminTable.tsx": {
+          "sha256": "85b10ed6a197bce0acfc50011d0a528aef051b1d71b70a69ec76089c0c551ea5",
+          "bytes": 1238
+        },
+        "applications/web/src/components/brand/BrandMark.tsx": {
+          "sha256": "8ab207ac4e40c51f4e093b471582757d2e306ea6f91b54bd0ee88b48d5c8863d",
+          "bytes": 1811
+        },
+        "applications/web/src/components/brand/KalpivoCategoryIcon.tsx": {
+          "sha256": "f48533d7174204228940cbbec7dfade742501d920deeb44cf6f8c8509832958f",
+          "bytes": 743
+        },
+        "applications/web/src/components/brand/KalpivoLogo.tsx": {
+          "sha256": "39081ac0425a1ec7449d168792e41a61b9faf3cb962b132acd44d0655cb3b995",
+          "bytes": 3255
+        },
+        "applications/web/src/components/brand.tsx": {
+          "sha256": "d52e0f22af8c1c7e5d1e64b41f30b88b2d7bd119a98c0e73b3f9cfe014f67c02",
+          "bytes": 310
+        },
+        "applications/web/src/components/creation/ClipJoiner.tsx": {
+          "sha256": "f2f3cc56a00d4d7b108f362535bb96d0848d5150b09f388d90c014dbf408e763",
+          "bytes": 2588
+        },
+        "applications/web/src/components/creation/EditorInspector.tsx": {
+          "sha256": "57455f7634f23a59891d0eaaab97355d0f705292dc9aadfaa8ffb81d7d6aee2d",
+          "bytes": 449
+        },
+        "applications/web/src/components/creation/EditorMediaRail.tsx": {
+          "sha256": "1c016f9d94a56abad75ada0bd50fbc326fb5bd3a0542c7b4b57c3807ed2bfcdd",
+          "bytes": 1676
+        },
+        "applications/web/src/components/creation/EditorTimeline.tsx": {
+          "sha256": "6647b07b93787f657d6ae7ddca43bcf8b7bde0adf11b9462231cc8353274c624",
+          "bytes": 1302
+        },
+        "applications/web/src/components/creation/EditorWorkspace.tsx": {
+          "sha256": "6f56818c41a6f602a29ad24aeeac93ee700e2b8cbedbe718713380e3499ef4be",
+          "bytes": 668
+        },
+        "applications/web/src/components/creation/ImageStudio.tsx": {
+          "sha256": "ff23088ecfd73b1b1ee3c771595590b7af075bd6796d4433071c8ab9a8e56b25",
+          "bytes": 39110
+        },
+        "applications/web/src/components/creation/LongVideoDirector.tsx": {
+          "sha256": "2e3187e192bbc91f8c7efb56c85ea4236887a1a6bcd2f43499509047f7eaa2e1",
+          "bytes": 3142
+        },
+        "applications/web/src/components/creation/ProductAdBuilder.tsx": {
+          "sha256": "5aca4b9b82a706fc4deab48b25a39268eaa185563f9ebc037c63881a4749a79b",
+          "bytes": 63825
+        },
+        "applications/web/src/components/creation/VoiceoverStudio.tsx": {
+          "sha256": "889dccb1395de56e41bcd1095fa4cf54ff5ad4a6daba7e0351b2e92955f96cf4",
+          "bytes": 30384
+        },
+        "applications/web/src/components/creation/WatermarkWorkflow.tsx": {
+          "sha256": "8ff894897805643ce25b5720ade5db6dbf4bca7dada04f550f04ede0ef5df432",
+          "bytes": 39154
+        },
+        "applications/web/src/components/creation/watermark/worker.ts": {
+          "sha256": "008f59dce09a4031dcb873d733e28b6605bf2b184bcad13c0ea3d90db0265b05",
+          "bytes": 2994
+        },
+        "applications/web/src/components/customer/CreditDisplay.tsx": {
+          "sha256": "24b55a646d77a8db29cc8f19c35676492d448ea8bc43ddaed5db8446c3a1746c",
+          "bytes": 3253
+        },
+        "applications/web/src/components/customer/CustomerDashboard.tsx": {
+          "sha256": "6e2eaf1d446ff3a5c0c8cfe7cd46cfcb1cbe30f6e096a371f3d2e8c81f58dcf0",
+          "bytes": 7441
+        },
+        "applications/web/src/components/icons.tsx": {
+          "sha256": "1779f1fb17a7e53b35b561956cae94e31b28015050885aea3197df33960f1a50",
+          "bytes": 1294
+        },
+        "applications/web/src/components/kalpivo-v2/AdminScreen.tsx": {
+          "sha256": "14257e8160d228d94f125a968d9b2e3b8f5c0dd4bb6d056692be1720d24d526a",
+          "bytes": 2263
+        },
+        "applications/web/src/components/kalpivo-v2/Brand.tsx": {
+          "sha256": "82da979d4500ab85ddedce6887e2b632a9efed3e7ee439734989032751f3bab5",
+          "bytes": 265
+        },
+        "applications/web/src/components/kalpivo-v2/KalpivoDesignPreview.tsx": {
+          "sha256": "883d191aee92a2f87135998c6dec90b92647dbdf73c32b451c31abd91d0e0863",
+          "bytes": 816
+        },
+        "applications/web/src/components/kalpivo-v2/Primitives.tsx": {
+          "sha256": "0348e28e63b0735d19a909472e535c984d15eff751c1464e98b669ffaf69dd17",
+          "bytes": 4155
+        },
+        "applications/web/src/components/kalpivo-v2/PublicScreen.tsx": {
+          "sha256": "579a122510c10f61bafb525b8fccbd2e14da0bdf7785ca807d86e9cfa000000a",
+          "bytes": 4045
+        },
+        "applications/web/src/components/kalpivo-v2/ReferenceToolbar.tsx": {
+          "sha256": "f07dd4b0e078f81f2326bdce03b9096c4087a50e5af242ccc869d808b1191983",
+          "bytes": 619
+        },
+        "applications/web/src/components/kalpivo-v2/Shells.tsx": {
+          "sha256": "8505898eedd2ff13ccb19f9725ec2bcf7cd705067ef4b2a50eb8f9ba1856f4c9",
+          "bytes": 5349
+        },
+        "applications/web/src/components/kalpivo-v2/WorkspaceScreen.tsx": {
+          "sha256": "fe32672aee78d837abdec74403a4dac21fd999a2725336da47439d556e2673d9",
+          "bytes": 4317
+        },
+        "applications/web/src/components/marketing/AssetProof.tsx": {
+          "sha256": "80e543a9a8230a4f3b1aace08c53ee5d2a40c1c4c716e42f222d4e5ac2484cc7",
+          "bytes": 868
+        },
+        "applications/web/src/components/marketing/BeforeAfter.tsx": {
+          "sha256": "a7d65be517fedb0e2740d661717a2ab805a729f36cb595cc783d3da25691e9c3",
+          "bytes": 976
+        },
+        "applications/web/src/components/marketing/CaseStudyCard.tsx": {
+          "sha256": "47481cf92ab99cc9b6cdc181db1f5df50f9ae7ad0b1573cbab1f51b58bfd0179",
+          "bytes": 1052
+        },
+        "applications/web/src/components/marketing/ContentSafety.tsx": {
+          "sha256": "55e4285f29b98ea49d4f3a7f4e80e542751354731f1c8ab983dca1f2030150d7",
+          "bytes": 1196
+        },
+        "applications/web/src/components/marketing/ConversionBand.tsx": {
+          "sha256": "76f80872288b4dd164902010a6f94f63acb243f9620c7cbba9bec43fd2b6d2b4",
+          "bytes": 1395
+        },
+        "applications/web/src/components/marketing/CostComparison.tsx": {
+          "sha256": "b1aaacdd95d5f8c124c23e0ebc2e083a5f07e022b1d491bd73441870d3c04402",
+          "bytes": 2249
+        },
+        "applications/web/src/components/marketing/CreationPromptDemo.tsx": {
+          "sha256": "8815ea98efb34a253b9c2714c6aad80932bafa89d5e8bde4cd4806b09f4ad884",
+          "bytes": 1775
+        },
+        "applications/web/src/components/marketing/CreditCalculator.tsx": {
+          "sha256": "2130cff8b3db4d509ac9fed2a9e8771d92653925c4d5bb62d64f28c164d0d89d",
+          "bytes": 2459
+        },
+        "applications/web/src/components/marketing/EthicalUrgencyBanner.tsx": {
+          "sha256": "78457e1a8e3866967ecaea68155c599e1eb8434602b52e86f96a28d22cdaf0fd",
+          "bytes": 778
+        },
+        "applications/web/src/components/marketing/FAQSection.tsx": {
+          "sha256": "3cb6e3fd5afd067c7657c3eb59b78bb92fe8efa9d60e22d4e0afe3f7178321fe",
+          "bytes": 1134
+        },
+        "applications/web/src/components/marketing/FeatureBand.tsx": {
+          "sha256": "006fe23156e3d7e43b7bee64192c3e6527648bf9db3b69c0d84af7bec9ebceb1",
+          "bytes": 2358
+        },
+        "applications/web/src/components/marketing/FeatureStory.tsx": {
+          "sha256": "dd420cdcd38c33bb98c8ec2abb5d36c60cf129d907df36cd8e956e010e3ed794",
+          "bytes": 737
+        },
+        "applications/web/src/components/marketing/FinalConversionBand.tsx": {
+          "sha256": "f05745bdc9d50e2a660068acf3c4c5fb0a30425115ca7084dd227141daab1e3b",
+          "bytes": 1190
+        },
+        "applications/web/src/components/marketing/GradientHero.tsx": {
+          "sha256": "3500d76a31b1812aea40da9239a956bbef4e1a5c2da0d5916828bbdee32cec7e",
+          "bytes": 1992
+        },
+        "applications/web/src/components/marketing/LegalPage.tsx": {
+          "sha256": "199e18c155d69de73bc704fd65d48f07e56c0b5b1229d8fa8e0b98c5edb74b3d",
+          "bytes": 1029
+        },
+        "applications/web/src/components/marketing/LogoStrip.tsx": {
+          "sha256": "436c3743675a7110aac36487f1d9c125e98082c71534a4854b6b09a1f9d8c53a",
+          "bytes": 653
+        },
+        "applications/web/src/components/marketing/MediaFeature.tsx": {
+          "sha256": "9b28668bacb95d2702508d835a8217af70c4b88ea2b53970a0d66b6872fe88f5",
+          "bytes": 1612
+        },
+        "applications/web/src/components/marketing/ModelComparison.tsx": {
+          "sha256": "686b18558de61a6c5c6b3068b2deb9eb4182a1e7cf3fef007139835c8a5d5334",
+          "bytes": 2600
+        },
+        "applications/web/src/components/marketing/OutcomeSelector.tsx": {
+          "sha256": "4592bfc8834c0a6c56a8d3e09afbaa1996481fd366ba030e397097eec1ec5341",
+          "bytes": 2544
+        },
+        "applications/web/src/components/marketing/PageHero.tsx": {
+          "sha256": "dddb29a2f88eac48d57113f7c3c50235ee56e2dba3c28e2bd6bec7e573a904ed",
+          "bytes": 2234
+        },
+        "applications/web/src/components/marketing/PricingPlans.tsx": {
+          "sha256": "28a9606238af2435ab0605143fd396beacc77f585f9046160835edb2fcd1026b",
+          "bytes": 7406
+        },
+        "applications/web/src/components/marketing/PricingPreview.tsx": {
+          "sha256": "5e3405b87f43a552f0d662a00bfb86c6f980cf510a375401e466182102cad914",
+          "bytes": 1987
+        },
+        "applications/web/src/components/marketing/ProductAdCalculator.tsx": {
+          "sha256": "ce807ec60dbb50e771021ea0d2554674d7fba3ba0ce2b78eecdd9728b8a82317",
+          "bytes": 2116
+        },
+        "applications/web/src/components/marketing/ProductWorkflowDemo.tsx": {
+          "sha256": "cfc12760260d3a4625c3a837df55a43b6d64bd20efa8a1e92181dbe866e2406e",
+          "bytes": 2070
+        },
+        "applications/web/src/components/marketing/ProofStrip.tsx": {
+          "sha256": "7d29b68ecd745c85237f0aabafb69aee28ba90d141da7c3352d5f237f7c05ad1",
+          "bytes": 910
+        },
+        "applications/web/src/components/marketing/StickyMobileCTA.tsx": {
+          "sha256": "2a96c4a26d9191fc21009f9a3d983276ec4566177bb3e3aeb96a0bed23a00f57",
+          "bytes": 970
+        },
+        "applications/web/src/components/marketing/TemplateCarousel.tsx": {
+          "sha256": "1c156e9c2420c9c2ecf01a6cf1a96d5f6e3bfd86f2c6d154fcf23513dec2c0e7",
+          "bytes": 2971
+        },
+        "applications/web/src/components/marketing/TrustPanel.tsx": {
+          "sha256": "79544422b90181925d288001836cc4791a31d72bbdc241d565940fdc4454b47a",
+          "bytes": 1289
+        },
+        "applications/web/src/components/marketing/assets/AssetCaption.tsx": {
+          "sha256": "940a5430ba5ba7cb6b9bf0e778215b4488a0778f83c1cf04b9d2925e105a0ebd",
+          "bytes": 387
+        },
+        "applications/web/src/components/marketing/assets/AssetGlow.tsx": {
+          "sha256": "2313b53ccd17da5e0bf36b15ffc8c5140b5f10ea09598e512d14914bc8d0be69",
+          "bytes": 452
+        },
+        "applications/web/src/components/marketing/assets/FeatureProductAsset.tsx": {
+          "sha256": "3adc7ffd6c3b2dab29383a970e440f82b07efab935390f00889666cdac5ba231",
+          "bytes": 2451
+        },
+        "applications/web/src/components/marketing/assets/HeroProductAsset.tsx": {
+          "sha256": "74b3a66a231a2722586cea002c59a1a7f1b77fb645555c67f75ded96d14945da",
+          "bytes": 1654
+        },
+        "applications/web/src/components/marketing/assets/MarketingAsset.tsx": {
+          "sha256": "f3cca579210fff41292c18e8f0b43a55f3e30d5c0eb5724a6279c112ce8fe9c9",
+          "bytes": 2547
+        },
+        "applications/web/src/components/seo/JsonLd.tsx": {
+          "sha256": "daf15d8e23792daaf50612c3f39cc202f30d1aeb47a34668ab3b822b5b64bc2e",
+          "bytes": 379
+        },
+        "applications/web/src/components/shells/AccountMenu.tsx": {
+          "sha256": "67ff1b754b4f46cba1d55ba4863cc386223914c8b6af21b7322142e41d568762",
+          "bytes": 1937
+        },
+        "applications/web/src/components/shells/AdminShell.tsx": {
+          "sha256": "c0c6e0df7e602eb172172913613b1354b347b48882ef38306043a6020b0d77ca",
+          "bytes": 8174
+        },
+        "applications/web/src/components/shells/AuthShell.tsx": {
+          "sha256": "103070cbc9ef697f1b03aa4a4919e5b486f1803a4d99ee23cf0a581c3b2cb2d6",
+          "bytes": 2268
+        },
+        "applications/web/src/components/shells/CustomerShell.tsx": {
+          "sha256": "06e001e86290ac8919b9a025fed0f08a33ca7c81e078b5fc644f90f8880c4ffe",
+          "bytes": 6561
+        },
+        "applications/web/src/components/shells/EditorShell.tsx": {
+          "sha256": "683c44e82b773c9afe1dca8e7be03290dac4dadac9006733085ce6271bd38b1b",
+          "bytes": 2914
+        },
+        "applications/web/src/components/shells/GlobalCommandMenu.tsx": {
+          "sha256": "4f3d326e44a7acb076e0eee193127680c75f56521d6b3770d24a109cf1f5d6e9",
+          "bytes": 2875
+        },
+        "applications/web/src/components/shells/GlobalJobTray.tsx": {
+          "sha256": "fe413862f2a342edfeee301bac5f037a1cc2cea1eb5636b30006a02e39130e05",
+          "bytes": 2931
+        },
+        "applications/web/src/components/shells/MobileBottomNav.tsx": {
+          "sha256": "b4a0dffbc5d5a1307d86dab19d5f14b0333e73af2976417291fa6f92100989fb",
+          "bytes": 1241
+        },
+        "applications/web/src/components/shells/NotificationCenter.tsx": {
+          "sha256": "359b6aa3b6f032e37f40f3967ad8c03f37fccc5e04013d1abb3fcd88fd894520",
+          "bytes": 2451
+        },
+        "applications/web/src/components/shells/PublicShell.tsx": {
+          "sha256": "d3bb89bedb6aee0f2eba0635118dc976ec3f387c58a7d6b8078ae41f90d7e30a",
+          "bytes": 8364
+        },
+        "applications/web/src/components/shells/WorkspaceSwitcher.tsx": {
+          "sha256": "74d6417eb416a95a67adc46775f1abe32f84c963d28536e584d5b3a4e5656b8c",
+          "bytes": 2210
+        },
+        "applications/web/src/components/ui/Badge.tsx": {
+          "sha256": "be9ac8f38283d6de26facbd1feb51aa846a46d13f8a7e5f4d497399d4f577848",
+          "bytes": 669
+        },
+        "applications/web/src/components/ui/Button.tsx": {
+          "sha256": "4d0d4a26ef95647bdd45da5f718825a72f2cee73959b9a47917459f5478d90b2",
+          "bytes": 1206
+        },
+        "applications/web/src/components/ui/Card.tsx": {
+          "sha256": "a5f6290ca4e12b553deb7857e8129f52826165dbb447881124f32f089c626785",
+          "bytes": 1393
+        },
+        "applications/web/src/components/ui/Input.tsx": {
+          "sha256": "71e9c63c74f396568f65e43fb8f6a8cb404ba26eaf3ebf6ac22ec42af00c75d1",
+          "bytes": 2155
+        },
+        "applications/web/src/components/ui.tsx": {
+          "sha256": "0dcf878ec3528abcd64e3d42278a1bade1516e7eaca9960d4823b294fe4dfbd7",
+          "bytes": 3206
+        },
+        "applications/web/src/data/blog-posts.ts": {
+          "sha256": "16fc1977cac1f68ed13979c76d09e590e83bf40c08b576abe2cc4a765e8e41a4",
+          "bytes": 2873
+        },
+        "applications/web/src/data/compliance.ts": {
+          "sha256": "7e1472d9d60048d1019cb2935c7bab77dbe35b33b6bfac84cc988f554cb79282",
+          "bytes": 1248
+        },
+        "applications/web/src/data/kalpivo-v2-preview-data.ts": {
+          "sha256": "72cfc74376aa8614c4f168683f6dd5fcdb5c5ecb5e5da3cd359844ea40990f7f",
+          "bytes": 34898
+        },
+        "applications/web/src/data/marketing-assets.ts": {
+          "sha256": "0c5686f837a6ab18431b04139eea589b0bc6341900c7f57db396733d729ba955",
+          "bytes": 5124
+        },
+        "applications/web/src/data/public-navigation.ts": {
+          "sha256": "32dc7de5c70b1c6e4df6063fdfb20acae7e44e8fcc33423b528ce629b0839020",
+          "bytes": 423
+        },
+        "applications/web/src/data/public-pages.ts": {
+          "sha256": "dd29edc959504369d8361e344393b25f638e2f27151d90f78b823eaca716dbe9",
+          "bytes": 3385
+        },
+        "applications/web/src/data/types.ts": {
+          "sha256": "95dcf17e9b66d364e69765fa5943673f0540751b8bf18b0b7d65c308f9615b7b",
+          "bytes": 163
+        },
+        "applications/web/src/lib/api-auth.ts": {
+          "sha256": "d7670ac4ba5344bb7e295315fc36ca08e59f72e30c0d93731f55b5a1ee773802",
+          "bytes": 6957
+        },
+        "applications/web/src/lib/brand-config.ts": {
+          "sha256": "9f6aba187bee525fa02b3a6c63c26cc10ea3a269701e72e2e3e1127f69c0b878",
+          "bytes": 802
+        },
+        "applications/web/src/lib/job-queue-routing.ts": {
+          "sha256": "f3a7046a49cfb11183b48c592d2cbab6d4ccc40396804da102e33dd94ae617a1",
+          "bytes": 1042
+        },
+        "applications/web/src/lib/page-auth.ts": {
+          "sha256": "2b890787a79c413e595614aca51f2ba8866ec3cebf6365c903aa14eee701ba3c",
+          "bytes": 1540
+        },
+        "applications/web/src/lib/route-data.ts": {
+          "sha256": "d7898d7e0e5726dcf8619f270c784a9822f2e4ccd816603a6e36fdc1a19366e3",
+          "bytes": 43197
+        },
+        "applications/web/src/lib/seo.ts": {
+          "sha256": "3f7903f42f18a2234897175cc7703c1888672f071b6f0d80a4157067c3870bce",
+          "bytes": 2004
+        },
+        "applications/web/src/lib/service-status.ts": {
+          "sha256": "cbb86707870de4512fd6da7780a5cb12db9621be2d48a214a7b89654c01e6aa1",
+          "bytes": 16387
+        },
+        "docs/kalpivo-ui-upgrade/ASSET-PATHS.md": {
+          "sha256": "1f65ae10f6d2891e6a5348e47b6703fd7b0a02bfd0a1c3a295f94d854ef99be2",
+          "bytes": 13372
+        },
+        "docs/kalpivo-ui-upgrade/GITHUB-STATUS.md": {
+          "sha256": "8868422e3dd12b187fa5bc4f7474e10f33d16d32d2e96c4f59cc8dabfa90b530",
+          "bytes": 579
+        },
+        "docs/kalpivo-ui-upgrade/IMPLEMENTATION.md": {
+          "sha256": "5854a406aa7b09845131e323dc0b0fed3b67d6e6f36f940601b89705a355ab56",
+          "bytes": 3695
+        },
+        "docs/kalpivo-ui-upgrade/INSTALL-UPDATE-ZIP.md": {
+          "sha256": "3cc523f2cdb6c182e933b148a5ce55acdb74e7a16fd2e2a42ca52ebd5bf3908f",
+          "bytes": 1082
+        },
+        "docs/kalpivo-ui-upgrade/README.md": {
+          "sha256": "4e123e1617e3993ff6155a7cc0c91fccb4765283c6787bb350ae704f17d4c5d5",
+          "bytes": 1158
+        },
+        "docs/kalpivo-ui-upgrade/VALIDATION-REPORT.md": {
+          "sha256": "46d43e0541acee453e5f048dc7561fc9a9759d5d68b342618254c7ca3f43a085",
+          "bytes": 2082
+        },
+        "packages/ui/src/components/Badge.tsx": {
+          "sha256": "6581ddbb06d52b1adfd7bf7998ade63396355b804294be57232483a386f6c9d3",
+          "bytes": 752
+        },
+        "packages/ui/src/components/Button.tsx": {
+          "sha256": "e092090ccdb00c3953efa10848b7fd85a28d1d2944a4700ba4a7c09d8b939e0b",
+          "bytes": 1100
+        },
+        "packages/ui/src/components/Card.tsx": {
+          "sha256": "26bf0f3d08bd0458040f2a5e4fa4664762d0a77d49dae7950e0968562406201c",
+          "bytes": 1233
+        },
+        "packages/ui/src/components/Chart.tsx": {
+          "sha256": "af522fe4d966a9eb09b2b81e4a2787ca9cf3b8bcd43fc54a63a4f96bade3f264",
+          "bytes": 2074
+        },
+        "packages/ui/src/components/Dialog.tsx": {
+          "sha256": "c1ed3d8724ef3e61e8e0c3426b48aa8fd94428ebbd45fbb1decf20d1e3012678",
+          "bytes": 2756
+        },
+        "packages/ui/src/components/Drawer.tsx": {
+          "sha256": "682a0e2a1da9706fa3195de18737905647cf45792c511cd038accca30ba06b21",
+          "bytes": 2791
+        },
+        "packages/ui/src/components/EmptyState.tsx": {
+          "sha256": "52a3074846214b8e6f123c336a233e991ca02ad12172eea1af9a3618c36cba15",
+          "bytes": 1471
+        },
+        "packages/ui/src/components/Feedback.tsx": {
+          "sha256": "6917c5d21d0b69157a979038a4085d4be940838c20ee1379f5e73dbe8551e1a2",
+          "bytes": 1441
+        },
+        "packages/ui/src/components/Input.tsx": {
+          "sha256": "89f56a7e55d281d64bc8fce385217a0e151ea356888c6037d185750006110c89",
+          "bytes": 2481
+        },
+        "packages/ui/src/components/Table.tsx": {
+          "sha256": "c14af5ff2da60cf2fdd920134ef974f8045809ba131971b6dc4a26a609b46cf2",
+          "bytes": 1717
+        },
+        "packages/ui/src/components/Tabs.tsx": {
+          "sha256": "b2d5719fd1a87a4c8ea72b9939342b181a820138d317102d0020058fd45ad16c",
+          "bytes": 2869
+        },
+        "packages/ui/src/components/Toast.tsx": {
+          "sha256": "5b793b493a9b9e3b6ca7e9af6f96c832e3c93b0b56dcb00a2ec816a72d616cf9",
+          "bytes": 2096
+        },
+        "packages/ui/src/index.ts": {
+          "sha256": "8dc24a147bf6b2062a2cfba0bcc8b25b36eedb46ac79b9488d3fa4e9e3f4024b",
+          "bytes": 1009
+        },
+        "packages/ui/src/styles/components.css": {
+          "sha256": "5ab8f8accbd0dca53c2b65810d63dbce2e2598fa6c036d4844f7e28a7895ebda",
+          "bytes": 31842
+        },
+        "packages/ui/src/styles/tokens.css": {
+          "sha256": "1aa966fc4a668e1346fbbe09628f3251b7c69fe7ba2a972cc2f5fd425725e900",
+          "bytes": 8515
+        },
+        "packages/ui/src/utils/cx.ts": {
+          "sha256": "8f5a08aac3a2d13b985bd124e146e57760477e288ecb255314ab8b28dcfcf2c0",
+          "bytes": 125
+        },
+        "tools/kalpivo-update/README.md": {
+          "sha256": "89dc2ce43136ce7c1a0c80ed96abbb3d1231bce6a8d46a4f02220ff492f70ba8",
+          "bytes": 428
+        },
+        "tools/kalpivo-update/__pycache__/build_update_zip.cpython-313.pyc": {
+          "sha256": "289451592717a0e63d001e7151cb827dfc27ab4ee9e78df985628cb09281f6df",
+          "bytes": 16448
+        },
+        "tools/kalpivo-update/__pycache__/extract_update.cpython-313.pyc": {
+          "sha256": "8dd3cf8a0c65be25c209f9f608d4318e0952145a5e9dbfe20f62de954915c982",
+          "bytes": 15196
+        },
+        "tools/kalpivo-update/build_update_zip.py": {
+          "sha256": "6b6684e93a7a2e64050d86ac7b343030ec82b7730cd15b931b8f1e0d5998b6a1",
+          "bytes": 12079
+        },
+        "tools/kalpivo-update/extract_update": {
+          "sha256": "ac337b0dafb6a8c4bc06167a726df34bcd683cea5bfcb3c3c2ca1f9a223b6d4c",
+          "bytes": 132
+        },
+        "tools/kalpivo-update/extract_update.ps1": {
+          "sha256": "10c741d34974ab4f6f5071ef17a32d3b0f22ea612562c94e3224a30a9ac5d302",
+          "bytes": 124
+        },
+        "tools/kalpivo-update/extract_update.py": {
+          "sha256": "b367b8ffdffb6de9e5d9d84e32e4648c815583db222d9fa9496e580e8db8d007",
+          "bytes": 9116
+        },
+        "tools/kalpivo-update/template-pages/PROMOTION-GUIDE.md": {
+          "sha256": "705c1e16342e68c1c486e6cfde3e1d4097c0dec39eab8afbb5d5ba4937e600ca",
+          "bytes": 620
+        },
+        "tools/kalpivo-update/template-pages/admin/01-overview.tsx.example": {
+          "sha256": "52a39f391c2377c10278c00033ce016aa6a7b632a412ce63254bb7a98afe2f71",
+          "bytes": 485
+        },
+        "tools/kalpivo-update/template-pages/admin/02-users.tsx.example": {
+          "sha256": "4c98d676a020bdf34ad22e7502759fe423c021eac818f5fd1d19ef452a2ac8cb",
+          "bytes": 482
+        },
+        "tools/kalpivo-update/template-pages/admin/03-workspaces.tsx.example": {
+          "sha256": "e32960766ea76385af5da27431b2b106e2a65fd684cd2507b7f4bb92770bff1f",
+          "bytes": 502
+        },
+        "tools/kalpivo-update/template-pages/admin/04-providers.tsx.example": {
+          "sha256": "709123b6ddde89461a706f3da90ac23f5f883b49747434a45df4ac302f2c3c0e",
+          "bytes": 498
+        },
+        "tools/kalpivo-update/template-pages/admin/05-models.tsx.example": {
+          "sha256": "30fd1204fafb3986741be8481603012b7892539742f3d6e409ee7a920ca7c348",
+          "bytes": 486
+        },
+        "tools/kalpivo-update/template-pages/admin/06-routing.tsx.example": {
+          "sha256": "26a7fa678567c2515fbd51757d778ae34ca1e7503aea753f4b5b740464f6910b",
+          "bytes": 490
+        },
+        "tools/kalpivo-update/template-pages/admin/07-jobs-queues.tsx.example": {
+          "sha256": "323faa02b2d5bca3c78ce903a7f1de93dde8a4651e2fdb6545315714c2ccdd62",
+          "bytes": 498
+        },
+        "tools/kalpivo-update/template-pages/admin/08-revenue.tsx.example": {
+          "sha256": "a344062d887f89686cbaf58de3bbbb2ce88609a2012f20ab281f48129d6d20b1",
+          "bytes": 488
+        },
+        "tools/kalpivo-update/template-pages/admin/09-trust.tsx.example": {
+          "sha256": "52ab9cc49f0ce087c69b20838f46f7f6e2c7f45b348c342a2530387cfca37385",
+          "bytes": 487
+        },
+        "tools/kalpivo-update/template-pages/admin/10-infrastructure.tsx.example": {
+          "sha256": "bfebfe150684c4ed05f7fee854b2578503f8f1fbf48a8b8ecb5422957feca0a5",
+          "bytes": 518
+        },
+        "tools/kalpivo-update/template-pages/frontend/01-home.tsx.example": {
+          "sha256": "9bfbcb8e98e0acec6e2864e96e2a4ce3d5ce52a7d224bda655bc483f0b6ae318",
+          "bytes": 477
+        },
+        "tools/kalpivo-update/template-pages/frontend/02-features.tsx.example": {
+          "sha256": "9c6b873814a786ea9b3b77024f3fbb6014fc561438b5e3ae701339dd7e243921",
+          "bytes": 497
+        },
+        "tools/kalpivo-update/template-pages/frontend/03-product-ads.tsx.example": {
+          "sha256": "a3dbfeda765a3b7eac2ffab6c7fb4e23011450aad76494c6756cfdaf464b489d",
+          "bytes": 508
+        },
+        "tools/kalpivo-update/template-pages/frontend/04-models.tsx.example": {
+          "sha256": "2ba56d977fa43a832e4ba2cbec68ce6d861fd46d8dc507c6f5dba09f62bf8c80",
+          "bytes": 489
+        },
+        "tools/kalpivo-update/template-pages/frontend/05-templates.tsx.example": {
+          "sha256": "ac01e45b78c1b657d0291cbdd7cfdf7badb01e8905828bc3ce904e13777aad47",
+          "bytes": 501
+        },
+        "tools/kalpivo-update/template-pages/frontend/06-tools.tsx.example": {
+          "sha256": "605bb3daac236e60309a0bc61602f25690a59cdb4b2959abbcb851e337104f0c",
+          "bytes": 485
+        },
+        "tools/kalpivo-update/template-pages/frontend/07-pricing.tsx.example": {
+          "sha256": "431ce55f75b42435cb917e521786966a526b5dff6a8d4400a65301ba7e28aecc",
+          "bytes": 493
+        },
+        "tools/kalpivo-update/template-pages/frontend/08-ecommerce.tsx.example": {
+          "sha256": "ff0cf94c6e316849706de62708cb91dec52fa41f36ccdefd5d03110b31d65ddc",
+          "bytes": 511
+        },
+        "tools/kalpivo-update/template-pages/frontend/09-customers.tsx.example": {
+          "sha256": "17a4a936bab67a360f8e1a24f0384d4944e45c5c0f49939c608ac6117388a5f5",
+          "bytes": 501
+        },
+        "tools/kalpivo-update/template-pages/frontend/10-enterprise.tsx.example": {
+          "sha256": "12789dab05953284604d6a6e884aa34264543298e259043ca948168fc79da406",
+          "bytes": 505
+        },
+        "tools/kalpivo-update/template-pages/user/01-home.tsx.example": {
+          "sha256": "cf1721d1c47d3816062dd204e20b011ea9545141167967b908827b44878e9e72",
+          "bytes": 481
+        },
+        "tools/kalpivo-update/template-pages/user/02-create.tsx.example": {
+          "sha256": "63705fef278202b034fea8ebc439b812a196389cd0747604fb5dd476ea878406",
+          "bytes": 494
+        },
+        "tools/kalpivo-update/template-pages/user/03-projects.tsx.example": {
+          "sha256": "0fe170499fbc80a0b9a3877f4444be72d756ad56d2ebed02d5f7c1ef60895ea1",
+          "bytes": 502
+        },
+        "tools/kalpivo-update/template-pages/user/04-assets.tsx.example": {
+          "sha256": "2b2ee85061b27b045738a1247c18008bf96c4cccf61c31e84b678e256385719a",
+          "bytes": 494
+        },
+        "tools/kalpivo-update/template-pages/user/05-image-studio.tsx.example": {
+          "sha256": "5bcd0d48f00401398c782313435e7813cd3a4e765ce8a8906a4ef0bfaf077932",
+          "bytes": 517
+        },
+        "tools/kalpivo-update/template-pages/user/06-video-studio.tsx.example": {
+          "sha256": "6eb9305c885c4907d579e2f23b8967cd30fd5ca5397ab9c83246c7327a32d270",
+          "bytes": 517
+        },
+        "tools/kalpivo-update/template-pages/user/07-product-ad.tsx.example": {
+          "sha256": "826071360e384beba472489af3e686e4bd6606e91e5253943b87709577b4d4f1",
+          "bytes": 516
+        },
+        "tools/kalpivo-update/template-pages/user/08-templates.tsx.example": {
+          "sha256": "a178ba50ace7fa43074e02b3f9cad2b4e8c2ce8362fe01303cb06865e3fdcf35",
+          "bytes": 506
+        },
+        "tools/kalpivo-update/template-pages/user/09-analytics.tsx.example": {
+          "sha256": "2b11e118153a271276e5bc695adb8ec77841076f321feffdf0c8b936fab6aa1e",
+          "bytes": 506
+        },
+        "tools/kalpivo-update/template-pages/user/10-billing.tsx.example": {
+          "sha256": "a089802501fd4cb10847239dcb1027973b88c623d5307e05ba011d551caf4efd",
+          "bytes": 498
+        }
+      }
+    },
+    "safe": {
+      "files": {
+        "DESIGN.md": {
+          "sha256": "c3558f03effa981a79d2078e444f34787d235211b1ff6bfbd2996c29ff5219bf",
+          "bytes": 58126
+        },
+        "applications/web/package.json": {
+          "sha256": "96b018323961928f67e31fe92508513b765459fd7b341389475eb3825010ed02",
+          "bytes": 1067
+        },
+        "applications/web/public/brand/apple-touch-icon.png": {
+          "sha256": "7f6515d8c76e7ffc9d793c2432b8222004beba3c07c983a92b704196ad3059bc",
+          "bytes": 6213
+        },
+        "applications/web/public/brand/favicon-16.png": {
+          "sha256": "134bae00c245a9307c67cea3e2b4bb6eabed8ee6c19f8c8bcf652736b650b710",
+          "bytes": 716
+        },
+        "applications/web/public/brand/favicon-32.png": {
+          "sha256": "d4404461c0f63e7e52ab561111605fd0a57b80a50cb68700248233c5647e89ae",
+          "bytes": 1027
+        },
+        "applications/web/public/brand/favicon.svg": {
+          "sha256": "327986f2b55db3a3e8fd3931a5dcd60927241fb943b7e7d1c53b4d1b2d13ac4e",
+          "bytes": 925
+        },
+        "applications/web/public/brand/icon-192.png": {
+          "sha256": "82cee0f1517589ea2b2166510ee3da7dd19ea31fb10bb317796d23dd4fcf16cf",
+          "bytes": 6627
+        },
+        "applications/web/public/brand/icon-512.png": {
+          "sha256": "c1c59d62d6d6db838c8f0307d913773827fee6b1b9f21fb3c5f9fe0185ddd7cc",
+          "bytes": 14879
+        },
+        "applications/web/public/brand/kalpivo-app-icon-light.svg": {
+          "sha256": "fdbedbcfe775368bf7bf47d2001880dc85795f0d00c26f6f2f33012ddf7fbdf6",
+          "bytes": 1043
+        },
+        "applications/web/public/brand/kalpivo-app-icon.svg": {
+          "sha256": "6f478eefece54e13154c3ca574de925be1cd4eeda7f9da59fa812c1523730af4",
+          "bytes": 998
+        },
+        "applications/web/public/brand/kalpivo-category-ads.svg": {
+          "sha256": "2a32ed78ca2acde07874968e8311501b58b1244238fb2f5ee8fb93741ed064ef",
+          "bytes": 335
+        },
+        "applications/web/public/brand/kalpivo-category-api.svg": {
+          "sha256": "257033639c9c172ee33687add2864b83452092de4d0911dc411d5f29e176cd30",
+          "bytes": 330
+        },
+        "applications/web/public/brand/kalpivo-category-brand.svg": {
+          "sha256": "7ba5e8c4a6252018e9d9564296f07a8e71d4bb518016be1809e7983b7792d81d",
+          "bytes": 301
+        },
+        "applications/web/public/brand/kalpivo-category-images.svg": {
+          "sha256": "2697f2a5ee0ffe7a53ae6fcefcb3ddb8ead76c13ba852cbef4433033841efadd",
+          "bytes": 356
+        },
+        "applications/web/public/brand/kalpivo-category-video.svg": {
+          "sha256": "01744e94c94dbd44522da5f987ef6e4664daadfd50d60f89fc3f27f1d2315566",
+          "bytes": 318
+        },
+        "applications/web/public/brand/kalpivo-category-voice.svg": {
+          "sha256": "18c4ad060bae7e9b79e60d6464d1254bc4ee6553edee9a46a5f1e122157a24b9",
+          "bytes": 361
+        },
+        "applications/web/public/brand/kalpivo-creation-spark.svg": {
+          "sha256": "bffcdc42bf741c8922e491c6fbefe70ee405a7140d42067f74591d977dad1794",
+          "bytes": 792
+        },
+        "applications/web/public/brand/kalpivo-email-header.svg": {
+          "sha256": "f057efcaee13158d7b0e372e8b509dd67ac94d722cbff2c2d8334bc704b3a633",
+          "bytes": 1083
+        },
+        "applications/web/public/brand/kalpivo-logo-monochrome-dark.svg": {
+          "sha256": "276afdfd95bd6c97c090897da8cc4a63787259c6f9aff368359951fb54d7dde6",
+          "bytes": 525
+        },
+        "applications/web/public/brand/kalpivo-logo-monochrome-light.svg": {
+          "sha256": "f35de2d2a1bc7d78fd8af531f4fe5e8fdec2a1fceebd58504f5c079837fd9213",
+          "bytes": 525
+        },
+        "applications/web/public/brand/kalpivo-logo-primary.svg": {
+          "sha256": "e1fe33c6c08fcdb2a0b20f4a69b3687ad9a028dd5888245cf4bde5a3f8042e18",
+          "bytes": 1008
+        },
+        "applications/web/public/brand/kalpivo-logo-reversed.svg": {
+          "sha256": "50ffce6846dceb680ee2e6360f1e1cb2bbf12ac05797cf1dc3b93229c1d1688f",
+          "bytes": 1001
+        },
+        "applications/web/public/brand/kalpivo-logo-stacked-tagline.svg": {
+          "sha256": "b7b6aa96f078624c186ddfbb72f78bfd2b1b91f8b37e5b9e3a5d70c4b34121fa",
+          "bytes": 1206
+        },
+        "applications/web/public/brand/kalpivo-mark-primary.svg": {
+          "sha256": "b0e040ea5971820e05a03eff3dcf1dbb0bf8d6b73d12ce4ecef4badf15b4f191",
+          "bytes": 887
+        },
+        "applications/web/public/brand/kalpivo-mark-reversed.svg": {
+          "sha256": "87c0e7a58037a65b2168f14240c811154eb26a8beb684132b97d66ba95a43bec",
+          "bytes": 887
+        },
+        "applications/web/public/brand/kalpivo-og-image-1200x630.png": {
+          "sha256": "5c5fee8700dde3ab0fdf507d0e86d2347d6c983ada8d2eecbf542b3695691a1b",
+          "bytes": 56584
+        },
+        "applications/web/public/brand/kalpivo-og-image.svg": {
+          "sha256": "4620c7a198df3b89a2e19ff4eb6590d8ad0ff4b027295be6813f5cd78d2e7e5f",
+          "bytes": 1618
+        },
+        "applications/web/public/brand/kalpivo-social-avatar.svg": {
+          "sha256": "8e115a0b8b6855bf224cf5b13da205cc05af7b8989017530e2c26456fe3305b2",
+          "bytes": 1011
+        },
+        "applications/web/public/brand/kalpivo-spectrum-mesh.svg": {
+          "sha256": "2463f3902b794dfcb0204790ca0701c79f443eb85abe9a0daf57284ce41c47af",
+          "bytes": 1049
+        },
+        "applications/web/public/brand/kalpivo-spectrum-strip.svg": {
+          "sha256": "247eee4ddbf152bf01dd05a7cb62ead30e6ac702238e5c68857fd5d8e5d1a852",
+          "bytes": 488
+        },
+        "applications/web/public/brand/manifest.webmanifest": {
+          "sha256": "147c4f8816e86b838feaaa304a1f217c8600f9c75980b2487051234685316cb3",
+          "bytes": 441
+        },
+        "applications/web/public/kalpivo-v2/backgrounds/grid-dark.svg": {
+          "sha256": "949e655712564af9cb8f88dcb73b41e12ee79afb422446f7e5e0bb9185ebf257",
+          "bytes": 241
+        },
+        "applications/web/public/kalpivo-v2/backgrounds/spectrum-mesh-dark.svg": {
+          "sha256": "d295a584ecbbb9131e1c9b73bc61dab606f5ce52abd7de66e17840687c899049",
+          "bytes": 1039
+        },
+        "applications/web/public/kalpivo-v2/backgrounds/spectrum-wave-dark.svg": {
+          "sha256": "04532ccdc1712b426acb6f54272aa630e4436a3ded6cacab026020b4298d0477",
+          "bytes": 1253
+        },
+        "applications/web/public/kalpivo-v2/illustrations/spark-orb.svg": {
+          "sha256": "1bb280dfb7fd62eab55b5eafd9597d6473d9293e95f4d8112850988b2aeedbd1",
+          "bytes": 700
+        },
+        "applications/web/public/kalpivo-v2/media/campaign-builder-marketing-card.jpg": {
+          "sha256": "1165f0d5640ddbb8bf387c1bec155af88aa5e1d62a7a2556f49d68c94b12a2db",
+          "bytes": 137133
+        },
+        "applications/web/public/kalpivo-v2/media/campaign-builder-marketing-card.webp": {
+          "sha256": "502e20a055d7bc2b7d89d3f402a195e533b8962d692daeadf35f0380efa3aa57",
+          "bytes": 87012
+        },
+        "applications/web/public/kalpivo-v2/media/campaign-builder-marketing-landscape.jpg": {
+          "sha256": "0c0b13a61f56e82e22b525da154527e0704844a154bb9936a28fc7339a2ea28f",
+          "bytes": 238347
+        },
+        "applications/web/public/kalpivo-v2/media/campaign-builder-marketing-landscape.webp": {
+          "sha256": "427ac8aadc0003a61ae710f9af119fc2ee738a31f4189009ce35960a7e32444b",
+          "bytes": 137950
+        },
+        "applications/web/public/kalpivo-v2/media/campaign-builder-marketing-source.png": {
+          "sha256": "c1df8303df8d6f8c5d75bd17f975164c73b0b9f09c0ccbf0f07c6659fd5089f6",
+          "bytes": 400546
+        },
+        "applications/web/public/kalpivo-v2/media/case-coffee-portrait.jpg": {
+          "sha256": "d4d2e107e569c6d5b5a563cef57a065609b374423fc8f561606c15a82faa712c",
+          "bytes": 120448
+        },
+        "applications/web/public/kalpivo-v2/media/case-coffee-portrait.webp": {
+          "sha256": "338179e122e9d6bf1affd5acca67f93cc6b38abfadadc571dbebb7f9083faf5d",
+          "bytes": 61086
+        },
+        "applications/web/public/kalpivo-v2/media/case-coffee-source.png": {
+          "sha256": "9ab2f86fda2bea3963701dd8c9baad32b80c95fab4ae63987a7eaa117530517e",
+          "bytes": 76332
+        },
+        "applications/web/public/kalpivo-v2/media/case-coffee-thumb.jpg": {
+          "sha256": "5f9a6d8199bde9ee2897688041ebc54216a5bb6b40c58da2a2f2aea5ef5356a0",
+          "bytes": 45808
+        },
+        "applications/web/public/kalpivo-v2/media/case-coffee-thumb.webp": {
+          "sha256": "08d79804b5fd81488acd785428ebb3cea55581d93ededdda375cfe8047ed3716",
+          "bytes": 29080
+        },
+        "applications/web/public/kalpivo-v2/media/case-headphones-portrait.jpg": {
+          "sha256": "9ce0e6af72649e00dbe39494c0e9c68e7b2457a002365cbf598048f04a002d6c",
+          "bytes": 100377
+        },
+        "applications/web/public/kalpivo-v2/media/case-headphones-portrait.webp": {
+          "sha256": "c4be75cf314efa02ea04bdde78fd527a300a42aa5704ab759279d77c20f4a12c",
+          "bytes": 46644
+        },
+        "applications/web/public/kalpivo-v2/media/case-headphones-source.png": {
+          "sha256": "073ba60eb204ed1fcdb512327696f6b5ab3fff6ded07eb6215995d62a5e3aaa0",
+          "bytes": 71347
+        },
+        "applications/web/public/kalpivo-v2/media/case-headphones-thumb.jpg": {
+          "sha256": "fdbc0944c0f1cc2ccb4dbd6ea87a49e6882555385d5c018775b6b57313ff0f98",
+          "bytes": 38212
+        },
+        "applications/web/public/kalpivo-v2/media/case-headphones-thumb.webp": {
+          "sha256": "eb12989344358ac2cd227f30665bce8a87b46f88b190c4b8711a2f4ba0d305bb",
+          "bytes": 21012
+        },
+        "applications/web/public/kalpivo-v2/media/case-skincare-portrait.jpg": {
+          "sha256": "4e6d58231e37d384a0311fd6a18d5d4eec8677a634ee47e69e59a7043b02b499",
+          "bytes": 128275
+        },
+        "applications/web/public/kalpivo-v2/media/case-skincare-portrait.webp": {
+          "sha256": "6f92d0df248febc326dc008dcef6b7e0bcdaba9deb8c7262a67df7e0113ed7e6",
+          "bytes": 65536
+        },
+        "applications/web/public/kalpivo-v2/media/case-skincare-source.png": {
+          "sha256": "29199fc50eda4da3b70ef2ce0ea027397319c07b550a5eaa6d5a82abb89eb5d2",
+          "bytes": 83641
+        },
+        "applications/web/public/kalpivo-v2/media/case-skincare-thumb.jpg": {
+          "sha256": "a18954b366be83da8224901dbcc0da00dccba690475bc4405325ec68654f4618",
+          "bytes": 48772
+        },
+        "applications/web/public/kalpivo-v2/media/case-skincare-thumb.webp": {
+          "sha256": "28314cbcbbf0bd554fde1d12246191b4ab49e6e9179c13f0343ac543bc5ce26e",
+          "bytes": 30926
+        },
+        "applications/web/public/kalpivo-v2/media/case-sneaker-portrait.jpg": {
+          "sha256": "adc550ca5cd5ef0c45e43b1f65a96d6db416cd8654740987cf133bc1dded9bf8",
+          "bytes": 127546
+        },
+        "applications/web/public/kalpivo-v2/media/case-sneaker-portrait.webp": {
+          "sha256": "591031b1183f61d49404ec70a9512af56468aaff25402da4919ac22cd5312113",
+          "bytes": 65630
+        },
+        "applications/web/public/kalpivo-v2/media/case-sneaker-source.png": {
+          "sha256": "3104aea23f76d9e5ba10f20c27f05c598beb29edd066de17857a96b84ca23f3a",
+          "bytes": 80605
+        },
+        "applications/web/public/kalpivo-v2/media/case-sneaker-thumb.jpg": {
+          "sha256": "9f2327bb2dd5a86f21bb6db8157d1baea1cf80e0107b82c666c5b24a7ea32056",
+          "bytes": 48125
+        },
+        "applications/web/public/kalpivo-v2/media/case-sneaker-thumb.webp": {
+          "sha256": "774cd78a92c41a8990b0679bb9b9eea5c5bebbdbc993771d7d89afce56f8dc2b",
+          "bytes": 30004
+        },
+        "applications/web/public/kalpivo-v2/media/creative-toolbox-landscape.jpg": {
+          "sha256": "21054c3db29118b6b34a286893d29e829ebd52fc1e507606cc34f56d3fe9d341",
+          "bytes": 109901
+        },
+        "applications/web/public/kalpivo-v2/media/creative-toolbox-landscape.webp": {
+          "sha256": "94970c60ee58aba99ab90e54a696a7cdb75aad1893f43d701217383ffe07ded9",
+          "bytes": 54456
+        },
+        "applications/web/public/kalpivo-v2/media/creative-toolbox-source.png": {
+          "sha256": "b73f7a074ab5eef386de3dba90c571b170ceba0c14ef6a85bc53f3e0969a26c1",
+          "bytes": 156702
+        },
+        "applications/web/public/kalpivo-v2/media/creative-toolbox-square.jpg": {
+          "sha256": "62129a6a6bb1f48e4423c3b878bd24130ff568546ef01f0c1bdcf4b7ca696c41",
+          "bytes": 101113
+        },
+        "applications/web/public/kalpivo-v2/media/creative-toolbox-square.webp": {
+          "sha256": "30f13d1527d5be0b810a7cf6aeaf3b1799f1b8b4fe7d08cdba722277e76244fd",
+          "bytes": 53314
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-card.jpg": {
+          "sha256": "cf91458f9b9098f22c1993f0910853cf1a4a89346afa17fab7021fb33abb958d",
+          "bytes": 119652
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-card.webp": {
+          "sha256": "b7d88ab249aae1a623c5ea396d9a779f252c909ec657e6b154f7e19cc98e3c45",
+          "bytes": 73288
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-landscape.jpg": {
+          "sha256": "6a0730995951a6c80f72ee32b3cb8c82f87615d4f7e62f69cbf6ee6735d7769d",
+          "bytes": 182777
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-landscape.webp": {
+          "sha256": "5fba0650bc4ae41e8f2b1da75fb127d0908427361b9a6d1d00a34c74c682c14b",
+          "bytes": 101562
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-source.png": {
+          "sha256": "8e200cd59cc07a220ab01566fd7962b0d0af6e17cb3078265f20da5dfbbf8e5d",
+          "bytes": 241623
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-thumb.jpg": {
+          "sha256": "772fc2d1bb7604281ca9c6d3e54cbe16019b1865918fbd3d5498c387a1861df7",
+          "bytes": 48471
+        },
+        "applications/web/public/kalpivo-v2/media/creative-workspace-marketing-thumb.webp": {
+          "sha256": "39d8cfdd1d2796c3688949855252a4dd91d6af7132d7c5e333980a1e718be951",
+          "bytes": 31728
+        },
+        "applications/web/public/kalpivo-v2/media/ecommerce-workspace-card.jpg": {
+          "sha256": "62640f7125b43b347712fa27d426104db81047c7f57f2154a4f5e438e2184931",
+          "bytes": 96575
+        },
+        "applications/web/public/kalpivo-v2/media/ecommerce-workspace-card.webp": {
+          "sha256": "a938cb97170a894b816c8d2b6dce97911a2aff16f5f9b7be57e5b353e490875b",
+          "bytes": 58552
+        },
+        "applications/web/public/kalpivo-v2/media/ecommerce-workspace-landscape.jpg": {
+          "sha256": "cdb0f2aa67c6102cc8e7912d73a9de5e9265e669a3cb428bcc279b1ce1fe736b",
+          "bytes": 170521
+        },
+        "applications/web/public/kalpivo-v2/media/ecommerce-workspace-landscape.webp": {
+          "sha256": "8631e78a02b82dbf8336cac5dcd46bda648067173beaec7faaa93f70af93074d",
+          "bytes": 93746
+        },
+        "applications/web/public/kalpivo-v2/media/ecommerce-workspace-source.png": {
+          "sha256": "725a505d24fbbbeaef79bcd80ebfb2330cf3011e7d5d7c306fb75bbb601680b0",
+          "bytes": 239446
+        },
+        "applications/web/public/kalpivo-v2/media/enterprise-architecture-card.jpg": {
+          "sha256": "f27e5fa1235e3999a7b098c46b5b375633fee17ffe59bd81918e638e5b66be81",
+          "bytes": 77993
+        },
+        "applications/web/public/kalpivo-v2/media/enterprise-architecture-card.webp": {
+          "sha256": "76561dc6bd3991350f1840c279beec0b8f593084fad26d9beaa92bffcdc5ab82",
+          "bytes": 44368
+        },
+        "applications/web/public/kalpivo-v2/media/enterprise-architecture-landscape.jpg": {
+          "sha256": "79eb4e7e72493f3c525641a14e3505e7de1f99a981e6d5405b3654b075b12201",
+          "bytes": 138801
+        },
+        "applications/web/public/kalpivo-v2/media/enterprise-architecture-landscape.webp": {
+          "sha256": "e15690a55de1848f5993c00ddd95e93ed13db6a05b749c76b709265074cc5cb4",
+          "bytes": 73080
+        },
+        "applications/web/public/kalpivo-v2/media/enterprise-architecture-source.png": {
+          "sha256": "027d2c9fe5423c89ce7a9c994470d5d491026ed89d95d7047a5c4d5c16135bad",
+          "bytes": 196502
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-landscape.jpg": {
+          "sha256": "c58aa2e87df152698a89fb3e595eeb7dcffd38469457a29a7eff606ed29825c0",
+          "bytes": 107221
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-landscape.webp": {
+          "sha256": "184ac20936cc3d2896d3e58cbbba680b79c8a9ad8117b4299cd7966a1298a185",
+          "bytes": 50876
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-source.png": {
+          "sha256": "319e247fe69006ed84780b016ae6592b59121db0ef738e75c0d3f0f8deec3cbe",
+          "bytes": 73376
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-square.jpg": {
+          "sha256": "33233da26cb2557ada58f1407f8446dbd0279e6ec711f98802d4712f62e5f035",
+          "bytes": 97336
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-square.webp": {
+          "sha256": "e29cbc3b4aab29e8f8e9456f8db30ccba5cd195998fdc1103858ee84bc4032aa",
+          "bytes": 46588
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-thumb.jpg": {
+          "sha256": "46feb8da132789a239469888bd728bd8b769f5a0120fcf71b8458afe9886177b",
+          "bytes": 33996
+        },
+        "applications/web/public/kalpivo-v2/media/hydrating-cream-thumb.webp": {
+          "sha256": "d395f28cdeef2965c3ff514488545c97c8172688473d8d4e2198cdf550d99617",
+          "bytes": 21286
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-portrait.jpg": {
+          "sha256": "d4cca9e19e9cc3273ff3b27ab2722bfa58f9f4c86f44a917395339254ebb442b",
+          "bytes": 100960
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-portrait.webp": {
+          "sha256": "5619249168809db380cfab8baa2c99ebd49633fe068c37e555e0fab78f2b0e3e",
+          "bytes": 47988
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-source.png": {
+          "sha256": "ee7194f114e47d6db0c63cc918b84e08bf65320fcf1ba2283b3c338066602b48",
+          "bytes": 70007
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-square.jpg": {
+          "sha256": "09b5d8f6fbd20e26994d588e046bebbb4d71c2a6f51236f89e242101c9c5fdc7",
+          "bytes": 88121
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-square.webp": {
+          "sha256": "2c4accf8224351df92d022571548badf1c8fb0276fbbac7215e10c11641fd89d",
+          "bytes": 43324
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-thumb.jpg": {
+          "sha256": "bb731a06b2ea02fb4870cf93763439b7f345db49dbe127cdf4e6df7ba7da504a",
+          "bytes": 36737
+        },
+        "applications/web/public/kalpivo-v2/media/lifestyle-portrait-thumb.webp": {
+          "sha256": "0948b51354b0d30e9ef230eb743e8e29311dbff08944e164d664ff12c54f2047",
+          "bytes": 21214
+        },
+        "applications/web/public/kalpivo-v2/media/model-cubes-landscape.jpg": {
+          "sha256": "8640d34ecd7bce27fd5a1969baa96904a42795f5fec32fa828d882206abacae9",
+          "bytes": 107041
+        },
+        "applications/web/public/kalpivo-v2/media/model-cubes-landscape.webp": {
+          "sha256": "828681d3841454f4f7a1add3a0862d4b683182b83f3afac338073764c14c5eb0",
+          "bytes": 53804
+        },
+        "applications/web/public/kalpivo-v2/media/model-cubes-source.png": {
+          "sha256": "d0cd1354edec41c85e9a888ef8c6033766d93a84bb28c0e1ab5dfd8b07b20b10",
+          "bytes": 142423
+        },
+        "applications/web/public/kalpivo-v2/media/model-cubes-square.jpg": {
+          "sha256": "8983ce9f955c06138f8124c4450aeeec54ff99ee873ff858cf2b1521aed0fcec",
+          "bytes": 94129
+        },
+        "applications/web/public/kalpivo-v2/media/model-cubes-square.webp": {
+          "sha256": "5a6b3cfdbea058e59e6dea93c27f18ae29368dc3a4935d24b9bdfd965d129876",
+          "bytes": 47976
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-landscape.jpg": {
+          "sha256": "df1970961aa41ed1edaef80dc1a99de0902a49d11a19d7403a5ace08117841f8",
+          "bytes": 95669
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-landscape.webp": {
+          "sha256": "0cae0c4170cd2c15ebd8106bcbcded6c4e3cd1ce1a8b21acd80ab1fa5cff9161",
+          "bytes": 43778
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-source.png": {
+          "sha256": "2bf9729caf96cba045b97dc978ad1b269b2da81c3128dcd183c8a544ae561e31",
+          "bytes": 64977
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-square.jpg": {
+          "sha256": "8ad38e6ddf6723805d76cf5541efc8867652f5e53cede31fae23ecbd5e257989",
+          "bytes": 82675
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-square.webp": {
+          "sha256": "95aa700018f2870ae81b2153c80e5df972e674e786bba299096a0b8b9ec89cc2",
+          "bytes": 38052
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-thumb.jpg": {
+          "sha256": "e91584f7b5f74edc8c958608a1a57b85e1d994ba77c68b5b6f9d5e8b398c6b9e",
+          "bytes": 29529
+        },
+        "applications/web/public/kalpivo-v2/media/night-repair-cream-thumb.webp": {
+          "sha256": "681b404182a63bb0d2d5fe0437dafde2169cdb21db3d5956ab3138cb5ff51daf",
+          "bytes": 17090
+        },
+        "applications/web/public/kalpivo-v2/media/pricing-k-cube-landscape.jpg": {
+          "sha256": "400dfabceedf5ae022bea256b6a0cebf95b1fc657c52c3e26a754d65bd9cc83c",
+          "bytes": 105256
+        },
+        "applications/web/public/kalpivo-v2/media/pricing-k-cube-landscape.webp": {
+          "sha256": "f980314079419a280676535aa351c194a80619614c854c65e70045047a63971b",
+          "bytes": 54324
+        },
+        "applications/web/public/kalpivo-v2/media/pricing-k-cube-source.png": {
+          "sha256": "e125af5e97264e07bb950048e018f078025b639e0d3bea98a85128c237a93ed9",
+          "bytes": 149994
+        },
+        "applications/web/public/kalpivo-v2/media/pricing-k-cube-square.jpg": {
+          "sha256": "2c3b7c2469af8359be6ac294a34f4b56f40031109cb05492ae27c172174aa394",
+          "bytes": 91172
+        },
+        "applications/web/public/kalpivo-v2/media/pricing-k-cube-square.webp": {
+          "sha256": "93922045eaccdd53a7874e68f7ab312f3c635f8da39fc4b03e6160092b0b70d6",
+          "bytes": 47140
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-landscape.jpg": {
+          "sha256": "2bccd521fa386b9a52436e96b13f5c71d2abb5bdc6ee60bedc34bd33b20fb1de",
+          "bytes": 182456
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-landscape.webp": {
+          "sha256": "8d65126004a583a9f1db6b9bcbdf01070222eb9fa4ac2b570d7e1995c7547044",
+          "bytes": 99360
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-portrait.jpg": {
+          "sha256": "20d6dd2cdf3e1986b38c6b4243e3bad7f06445fcc93699aafb939e65f6807417",
+          "bytes": 193062
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-portrait.webp": {
+          "sha256": "d062d7c025b9c31cd573e1aa86b8c137bdf6ffe940342733e06b7046fc555415",
+          "bytes": 108396
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-source.png": {
+          "sha256": "9276ab768239d483e419e64c67beb9348ea2513c3f8398aa32bdc2f49884e1d1",
+          "bytes": 551022
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-square.jpg": {
+          "sha256": "bef204b4ab1d03479b38b513955fa924f561a5f4b4f0728022dabc80759c712a",
+          "bytes": 159218
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-square.webp": {
+          "sha256": "a41285bd348fb5b7748f9aedfc45b62205f1d47e2bc7b63891603a0effb63b5d",
+          "bytes": 91248
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-thumb.jpg": {
+          "sha256": "e0a89fe23bb9b2446d455523ab2c946d6d2a3db14b0e696a896052da47e6a867",
+          "bytes": 53592
+        },
+        "applications/web/public/kalpivo-v2/media/radiant-glow-serum-thumb.webp": {
+          "sha256": "573c69f3b04ced868bfce18957ff26e59eabf89b78280868dd97dff7b884825d",
+          "bytes": 37200
+        },
+        "applications/web/public/kalpivo-v2/media/selected-product-panel-landscape.jpg": {
+          "sha256": "9ca6e979dd6dc7a48b8721fbbcfb70e94218e0a9c08f83d07be124a9eceb804b",
+          "bytes": 132897
+        },
+        "applications/web/public/kalpivo-v2/media/selected-product-panel-landscape.webp": {
+          "sha256": "63249e047927ad1c0026fef60aeb0e480fa052a43e6dfd5f56384927f68ea288",
+          "bytes": 73218
+        },
+        "applications/web/public/kalpivo-v2/media/selected-product-panel-source.png": {
+          "sha256": "b6ef0eb4adc49964cc2943f3ab99bf02f63c88bac3b8dcae840d28869c40ce6c",
+          "bytes": 152566
+        },
+        "applications/web/public/kalpivo-v2/media/selected-product-panel-square.jpg": {
+          "sha256": "9747398b38d9b83bec60d75a81d20244a85c55d30771bbc415a945eaf3c96e3f",
+          "bytes": 112499
+        },
+        "applications/web/public/kalpivo-v2/media/selected-product-panel-square.webp": {
+          "sha256": "4d424493e11b547d3a3dbb5c2ecb849eee41d59cb028ee68cb07594d57ab7b2f",
+          "bytes": 64988
+        },
+        "applications/web/public/kalpivo-v2/media/spectrum-cta-banner-og.jpg": {
+          "sha256": "57b15cd9ed9b0e4eea5bdc185a9112973cbe3c0959ee8595f10504d209ed2c16",
+          "bytes": 99273
+        },
+        "applications/web/public/kalpivo-v2/media/spectrum-cta-banner-og.webp": {
+          "sha256": "bf2450bc7b3884c13419e41ffb3085a703e94d435c94aea415e139302277fcb5",
+          "bytes": 55388
+        },
+        "applications/web/public/kalpivo-v2/media/spectrum-cta-banner-source.png": {
+          "sha256": "2de7be3ec0755b9a41ee7533e6482f3ac65154197cbdb4884aab530dc68d8b93",
+          "bytes": 219634
+        },
+        "applications/web/public/kalpivo-v2/media/spectrum-cta-banner-wide.jpg": {
+          "sha256": "ecb9f1d857ef32d057be6dc51d2fce0720a6b855f933cf79d85637106ebdb8cc",
+          "bytes": 90552
+        },
+        "applications/web/public/kalpivo-v2/media/spectrum-cta-banner-wide.webp": {
+          "sha256": "f86f1b4eec12c2c793449bdf0177bbea9415fcee4614acc5b280b6008c6a4021",
+          "bytes": 51160
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-landscape.jpg": {
+          "sha256": "c4ad0a3ec7ae87bfcd7dcf6db26af236cce18e5b64d1aa5643c19c4aa54d3de1",
+          "bytes": 99455
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-landscape.webp": {
+          "sha256": "4c1ade0e0cad67eb50a8bc63980c865bbe6e0f63f9d41352ae077cf10f25110a",
+          "bytes": 47280
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-source.png": {
+          "sha256": "717ec2a1a2550db472fdf4c340b96ae6545129553be32ce770a38550f4503d2f",
+          "bytes": 66556
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-square.jpg": {
+          "sha256": "085a30cfbcd34a663b83a63adf20256ecb6e7a84831291866e14fcdb02dc0328",
+          "bytes": 87637
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-square.webp": {
+          "sha256": "96ceabd549345b866939fcfecd860222362e6f850f55740a6e7c8b5937d5998a",
+          "bytes": 42128
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-thumb.jpg": {
+          "sha256": "03de51b5612b2b08e90cf4838937647bd4846f41705940197a4b844ef325a0ef",
+          "bytes": 31418
+        },
+        "applications/web/public/kalpivo-v2/media/summer-collection-thumb.webp": {
+          "sha256": "18e218822439318afe8c229723a4dfa058020fcb90d1c87c3bc03bbd5382f3d6",
+          "bytes": 19060
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-landscape.jpg": {
+          "sha256": "677e1978ff61bc757c055811ad5ad64cd4945f9d07de1de83309c39aabd0e61c",
+          "bytes": 109046
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-landscape.webp": {
+          "sha256": "25f8eeba4cbe3ca125ecbfe102f4480a3960eaf59506d44dc4a32f6ec317f27e",
+          "bytes": 57028
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-source.png": {
+          "sha256": "0f733eb6db5decb081e436c5dd5deeb95f7f7912b1eb329b3ace9c41db4976f8",
+          "bytes": 70677
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-square.jpg": {
+          "sha256": "c03c00a8a0a8d145fbdec07f55c9855df7c3a3c7c0a8039fa2de74403f555a8b",
+          "bytes": 96259
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-square.webp": {
+          "sha256": "c05a3c8e37edc6b0137b342aae076147d279120ea8ad1b1a84b6cb96301fbdc9",
+          "bytes": 51278
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-thumb.jpg": {
+          "sha256": "41310e87cc340ae37208ff590b8110764a6ee44f332b2eacdf2c9f29c12a2dd6",
+          "bytes": 34085
+        },
+        "applications/web/public/kalpivo-v2/media/sunlit-serum-thumb.webp": {
+          "sha256": "8a24e4caac6bc60037c76f4b1e85400a2b449e3e8365aeac11c5a639566dc4e7",
+          "bytes": 22186
+        },
+        "applications/web/scripts/verify-kalpivo-v2-assets.mjs": {
+          "sha256": "2e7d7a0a119474d38be1565eb61dc9a4b3fa740e0e593dda3f692a87d0dbb778",
+          "bytes": 2625
+        },
+        "applications/web/src/app/design-preview/[surface]/[screen]/page.tsx": {
+          "sha256": "92674b2c6e0b5655a3d2de6beaa781c3a5e416b32406fa112237fe13dfd17a6e",
+          "bytes": 315
+        },
+        "applications/web/src/app/design-preview/layout.tsx": {
+          "sha256": "498af5e4e3955afb19e5649d3216b51fb28b42351a70406111bcaceaca27d7cb",
+          "bytes": 331
+        },
+        "applications/web/src/app/design-preview/page.tsx": {
+          "sha256": "58c9f66d566e34ef4d94f754454a7af19e9add4aeb9c57a3f037177ecf2a5c5e",
+          "bytes": 1637
+        },
+        "applications/web/src/app/design-preview/preview.css": {
+          "sha256": "85dc7fadcbbd09479c6383e8c8e6246170171c6df0977643e134272f3ecaca3b",
+          "bytes": 21259
+        },
+        "applications/web/src/app/design-preview/reference-toolbar.css": {
+          "sha256": "76bee15b5db81f16a4fbd4737d57876192f5a712da0cb1c8b807d3d99b3af7ca",
+          "bytes": 2895
+        },
+        "applications/web/src/app/kalpivo-foundation.css": {
+          "sha256": "fa88006bc089a67898ffd36f8e657aa31339aae34fadab19df73d915ef3c696e",
+          "bytes": 5892
+        },
+        "applications/web/src/components/brand/BrandMark.tsx": {
+          "sha256": "8ab207ac4e40c51f4e093b471582757d2e306ea6f91b54bd0ee88b48d5c8863d",
+          "bytes": 1811
+        },
+        "applications/web/src/components/brand/KalpivoCategoryIcon.tsx": {
+          "sha256": "f48533d7174204228940cbbec7dfade742501d920deeb44cf6f8c8509832958f",
+          "bytes": 743
+        },
+        "applications/web/src/components/brand/KalpivoLogo.tsx": {
+          "sha256": "39081ac0425a1ec7449d168792e41a61b9faf3cb962b132acd44d0655cb3b995",
+          "bytes": 3255
+        },
+        "applications/web/src/components/brand.tsx": {
+          "sha256": "d52e0f22af8c1c7e5d1e64b41f30b88b2d7bd119a98c0e73b3f9cfe014f67c02",
+          "bytes": 310
+        },
+        "applications/web/src/components/kalpivo-v2/AdminScreen.tsx": {
+          "sha256": "14257e8160d228d94f125a968d9b2e3b8f5c0dd4bb6d056692be1720d24d526a",
+          "bytes": 2263
+        },
+        "applications/web/src/components/kalpivo-v2/Brand.tsx": {
+          "sha256": "82da979d4500ab85ddedce6887e2b632a9efed3e7ee439734989032751f3bab5",
+          "bytes": 265
+        },
+        "applications/web/src/components/kalpivo-v2/KalpivoDesignPreview.tsx": {
+          "sha256": "883d191aee92a2f87135998c6dec90b92647dbdf73c32b451c31abd91d0e0863",
+          "bytes": 816
+        },
+        "applications/web/src/components/kalpivo-v2/Primitives.tsx": {
+          "sha256": "0348e28e63b0735d19a909472e535c984d15eff751c1464e98b669ffaf69dd17",
+          "bytes": 4155
+        },
+        "applications/web/src/components/kalpivo-v2/PublicScreen.tsx": {
+          "sha256": "579a122510c10f61bafb525b8fccbd2e14da0bdf7785ca807d86e9cfa000000a",
+          "bytes": 4045
+        },
+        "applications/web/src/components/kalpivo-v2/ReferenceToolbar.tsx": {
+          "sha256": "f07dd4b0e078f81f2326bdce03b9096c4087a50e5af242ccc869d808b1191983",
+          "bytes": 619
+        },
+        "applications/web/src/components/kalpivo-v2/Shells.tsx": {
+          "sha256": "8505898eedd2ff13ccb19f9725ec2bcf7cd705067ef4b2a50eb8f9ba1856f4c9",
+          "bytes": 5349
+        },
+        "applications/web/src/components/kalpivo-v2/WorkspaceScreen.tsx": {
+          "sha256": "fe32672aee78d837abdec74403a4dac21fd999a2725336da47439d556e2673d9",
+          "bytes": 4317
+        },
+        "applications/web/src/data/kalpivo-v2-preview-data.ts": {
+          "sha256": "72cfc74376aa8614c4f168683f6dd5fcdb5c5ecb5e5da3cd359844ea40990f7f",
+          "bytes": 34898
+        },
+        "applications/web/src/lib/brand-config.ts": {
+          "sha256": "9f6aba187bee525fa02b3a6c63c26cc10ea3a269701e72e2e3e1127f69c0b878",
+          "bytes": 802
+        },
+        "docs/kalpivo-ui-upgrade/ASSET-PATHS.md": {
+          "sha256": "1f65ae10f6d2891e6a5348e47b6703fd7b0a02bfd0a1c3a295f94d854ef99be2",
+          "bytes": 13372
+        },
+        "docs/kalpivo-ui-upgrade/GITHUB-STATUS.md": {
+          "sha256": "8868422e3dd12b187fa5bc4f7474e10f33d16d32d2e96c4f59cc8dabfa90b530",
+          "bytes": 579
+        },
+        "docs/kalpivo-ui-upgrade/IMPLEMENTATION.md": {
+          "sha256": "5854a406aa7b09845131e323dc0b0fed3b67d6e6f36f940601b89705a355ab56",
+          "bytes": 3695
+        },
+        "docs/kalpivo-ui-upgrade/INSTALL-UPDATE-ZIP.md": {
+          "sha256": "3cc523f2cdb6c182e933b148a5ce55acdb74e7a16fd2e2a42ca52ebd5bf3908f",
+          "bytes": 1082
+        },
+        "docs/kalpivo-ui-upgrade/README.md": {
+          "sha256": "4e123e1617e3993ff6155a7cc0c91fccb4765283c6787bb350ae704f17d4c5d5",
+          "bytes": 1158
+        },
+        "docs/kalpivo-ui-upgrade/VALIDATION-REPORT.md": {
+          "sha256": "46d43e0541acee453e5f048dc7561fc9a9759d5d68b342618254c7ca3f43a085",
+          "bytes": 2082
+        },
+        "packages/ui/src/components/Badge.tsx": {
+          "sha256": "6581ddbb06d52b1adfd7bf7998ade63396355b804294be57232483a386f6c9d3",
+          "bytes": 752
+        },
+        "packages/ui/src/components/Button.tsx": {
+          "sha256": "e092090ccdb00c3953efa10848b7fd85a28d1d2944a4700ba4a7c09d8b939e0b",
+          "bytes": 1100
+        },
+        "packages/ui/src/components/Card.tsx": {
+          "sha256": "26bf0f3d08bd0458040f2a5e4fa4664762d0a77d49dae7950e0968562406201c",
+          "bytes": 1233
+        },
+        "packages/ui/src/components/Chart.tsx": {
+          "sha256": "af522fe4d966a9eb09b2b81e4a2787ca9cf3b8bcd43fc54a63a4f96bade3f264",
+          "bytes": 2074
+        },
+        "packages/ui/src/components/Dialog.tsx": {
+          "sha256": "c1ed3d8724ef3e61e8e0c3426b48aa8fd94428ebbd45fbb1decf20d1e3012678",
+          "bytes": 2756
+        },
+        "packages/ui/src/components/Drawer.tsx": {
+          "sha256": "682a0e2a1da9706fa3195de18737905647cf45792c511cd038accca30ba06b21",
+          "bytes": 2791
+        },
+        "packages/ui/src/components/EmptyState.tsx": {
+          "sha256": "52a3074846214b8e6f123c336a233e991ca02ad12172eea1af9a3618c36cba15",
+          "bytes": 1471
+        },
+        "packages/ui/src/components/Feedback.tsx": {
+          "sha256": "6917c5d21d0b69157a979038a4085d4be940838c20ee1379f5e73dbe8551e1a2",
+          "bytes": 1441
+        },
+        "packages/ui/src/components/Input.tsx": {
+          "sha256": "89f56a7e55d281d64bc8fce385217a0e151ea356888c6037d185750006110c89",
+          "bytes": 2481
+        },
+        "packages/ui/src/components/Table.tsx": {
+          "sha256": "c14af5ff2da60cf2fdd920134ef974f8045809ba131971b6dc4a26a609b46cf2",
+          "bytes": 1717
+        },
+        "packages/ui/src/components/Tabs.tsx": {
+          "sha256": "b2d5719fd1a87a4c8ea72b9939342b181a820138d317102d0020058fd45ad16c",
+          "bytes": 2869
+        },
+        "packages/ui/src/components/Toast.tsx": {
+          "sha256": "5b793b493a9b9e3b6ca7e9af6f96c832e3c93b0b56dcb00a2ec816a72d616cf9",
+          "bytes": 2096
+        },
+        "packages/ui/src/index.ts": {
+          "sha256": "8dc24a147bf6b2062a2cfba0bcc8b25b36eedb46ac79b9488d3fa4e9e3f4024b",
+          "bytes": 1009
+        },
+        "packages/ui/src/styles/components.css": {
+          "sha256": "5ab8f8accbd0dca53c2b65810d63dbce2e2598fa6c036d4844f7e28a7895ebda",
+          "bytes": 31842
+        },
+        "packages/ui/src/styles/tokens.css": {
+          "sha256": "1aa966fc4a668e1346fbbe09628f3251b7c69fe7ba2a972cc2f5fd425725e900",
+          "bytes": 8515
+        },
+        "packages/ui/src/utils/cx.ts": {
+          "sha256": "8f5a08aac3a2d13b985bd124e146e57760477e288ecb255314ab8b28dcfcf2c0",
+          "bytes": 125
+        },
+        "tools/kalpivo-update/README.md": {
+          "sha256": "89dc2ce43136ce7c1a0c80ed96abbb3d1231bce6a8d46a4f02220ff492f70ba8",
+          "bytes": 428
+        },
+        "tools/kalpivo-update/__pycache__/build_update_zip.cpython-313.pyc": {
+          "sha256": "289451592717a0e63d001e7151cb827dfc27ab4ee9e78df985628cb09281f6df",
+          "bytes": 16448
+        },
+        "tools/kalpivo-update/__pycache__/extract_update.cpython-313.pyc": {
+          "sha256": "8dd3cf8a0c65be25c209f9f608d4318e0952145a5e9dbfe20f62de954915c982",
+          "bytes": 15196
+        },
+        "tools/kalpivo-update/build_update_zip.py": {
+          "sha256": "6b6684e93a7a2e64050d86ac7b343030ec82b7730cd15b931b8f1e0d5998b6a1",
+          "bytes": 12079
+        },
+        "tools/kalpivo-update/extract_update": {
+          "sha256": "ac337b0dafb6a8c4bc06167a726df34bcd683cea5bfcb3c3c2ca1f9a223b6d4c",
+          "bytes": 132
+        },
+        "tools/kalpivo-update/extract_update.ps1": {
+          "sha256": "10c741d34974ab4f6f5071ef17a32d3b0f22ea612562c94e3224a30a9ac5d302",
+          "bytes": 124
+        },
+        "tools/kalpivo-update/extract_update.py": {
+          "sha256": "b367b8ffdffb6de9e5d9d84e32e4648c815583db222d9fa9496e580e8db8d007",
+          "bytes": 9116
+        },
+        "tools/kalpivo-update/template-pages/PROMOTION-GUIDE.md": {
+          "sha256": "705c1e16342e68c1c486e6cfde3e1d4097c0dec39eab8afbb5d5ba4937e600ca",
+          "bytes": 620
+        },
+        "tools/kalpivo-update/template-pages/admin/01-overview.tsx.example": {
+          "sha256": "52a39f391c2377c10278c00033ce016aa6a7b632a412ce63254bb7a98afe2f71",
+          "bytes": 485
+        },
+        "tools/kalpivo-update/template-pages/admin/02-users.tsx.example": {
+          "sha256": "4c98d676a020bdf34ad22e7502759fe423c021eac818f5fd1d19ef452a2ac8cb",
+          "bytes": 482
+        },
+        "tools/kalpivo-update/template-pages/admin/03-workspaces.tsx.example": {
+          "sha256": "e32960766ea76385af5da27431b2b106e2a65fd684cd2507b7f4bb92770bff1f",
+          "bytes": 502
+        },
+        "tools/kalpivo-update/template-pages/admin/04-providers.tsx.example": {
+          "sha256": "709123b6ddde89461a706f3da90ac23f5f883b49747434a45df4ac302f2c3c0e",
+          "bytes": 498
+        },
+        "tools/kalpivo-update/template-pages/admin/05-models.tsx.example": {
+          "sha256": "30fd1204fafb3986741be8481603012b7892539742f3d6e409ee7a920ca7c348",
+          "bytes": 486
+        },
+        "tools/kalpivo-update/template-pages/admin/06-routing.tsx.example": {
+          "sha256": "26a7fa678567c2515fbd51757d778ae34ca1e7503aea753f4b5b740464f6910b",
+          "bytes": 490
+        },
+        "tools/kalpivo-update/template-pages/admin/07-jobs-queues.tsx.example": {
+          "sha256": "323faa02b2d5bca3c78ce903a7f1de93dde8a4651e2fdb6545315714c2ccdd62",
+          "bytes": 498
+        },
+        "tools/kalpivo-update/template-pages/admin/08-revenue.tsx.example": {
+          "sha256": "a344062d887f89686cbaf58de3bbbb2ce88609a2012f20ab281f48129d6d20b1",
+          "bytes": 488
+        },
+        "tools/kalpivo-update/template-pages/admin/09-trust.tsx.example": {
+          "sha256": "52ab9cc49f0ce087c69b20838f46f7f6e2c7f45b348c342a2530387cfca37385",
+          "bytes": 487
+        },
+        "tools/kalpivo-update/template-pages/admin/10-infrastructure.tsx.example": {
+          "sha256": "bfebfe150684c4ed05f7fee854b2578503f8f1fbf48a8b8ecb5422957feca0a5",
+          "bytes": 518
+        },
+        "tools/kalpivo-update/template-pages/frontend/01-home.tsx.example": {
+          "sha256": "9bfbcb8e98e0acec6e2864e96e2a4ce3d5ce52a7d224bda655bc483f0b6ae318",
+          "bytes": 477
+        },
+        "tools/kalpivo-update/template-pages/frontend/02-features.tsx.example": {
+          "sha256": "9c6b873814a786ea9b3b77024f3fbb6014fc561438b5e3ae701339dd7e243921",
+          "bytes": 497
+        },
+        "tools/kalpivo-update/template-pages/frontend/03-product-ads.tsx.example": {
+          "sha256": "a3dbfeda765a3b7eac2ffab6c7fb4e23011450aad76494c6756cfdaf464b489d",
+          "bytes": 508
+        },
+        "tools/kalpivo-update/template-pages/frontend/04-models.tsx.example": {
+          "sha256": "2ba56d977fa43a832e4ba2cbec68ce6d861fd46d8dc507c6f5dba09f62bf8c80",
+          "bytes": 489
+        },
+        "tools/kalpivo-update/template-pages/frontend/05-templates.tsx.example": {
+          "sha256": "ac01e45b78c1b657d0291cbdd7cfdf7badb01e8905828bc3ce904e13777aad47",
+          "bytes": 501
+        },
+        "tools/kalpivo-update/template-pages/frontend/06-tools.tsx.example": {
+          "sha256": "605bb3daac236e60309a0bc61602f25690a59cdb4b2959abbcb851e337104f0c",
+          "bytes": 485
+        },
+        "tools/kalpivo-update/template-pages/frontend/07-pricing.tsx.example": {
+          "sha256": "431ce55f75b42435cb917e521786966a526b5dff6a8d4400a65301ba7e28aecc",
+          "bytes": 493
+        },
+        "tools/kalpivo-update/template-pages/frontend/08-ecommerce.tsx.example": {
+          "sha256": "ff0cf94c6e316849706de62708cb91dec52fa41f36ccdefd5d03110b31d65ddc",
+          "bytes": 511
+        },
+        "tools/kalpivo-update/template-pages/frontend/09-customers.tsx.example": {
+          "sha256": "17a4a936bab67a360f8e1a24f0384d4944e45c5c0f49939c608ac6117388a5f5",
+          "bytes": 501
+        },
+        "tools/kalpivo-update/template-pages/frontend/10-enterprise.tsx.example": {
+          "sha256": "12789dab05953284604d6a6e884aa34264543298e259043ca948168fc79da406",
+          "bytes": 505
+        },
+        "tools/kalpivo-update/template-pages/user/01-home.tsx.example": {
+          "sha256": "cf1721d1c47d3816062dd204e20b011ea9545141167967b908827b44878e9e72",
+          "bytes": 481
+        },
+        "tools/kalpivo-update/template-pages/user/02-create.tsx.example": {
+          "sha256": "63705fef278202b034fea8ebc439b812a196389cd0747604fb5dd476ea878406",
+          "bytes": 494
+        },
+        "tools/kalpivo-update/template-pages/user/03-projects.tsx.example": {
+          "sha256": "0fe170499fbc80a0b9a3877f4444be72d756ad56d2ebed02d5f7c1ef60895ea1",
+          "bytes": 502
+        },
+        "tools/kalpivo-update/template-pages/user/04-assets.tsx.example": {
+          "sha256": "2b2ee85061b27b045738a1247c18008bf96c4cccf61c31e84b678e256385719a",
+          "bytes": 494
+        },
+        "tools/kalpivo-update/template-pages/user/05-image-studio.tsx.example": {
+          "sha256": "5bcd0d48f00401398c782313435e7813cd3a4e765ce8a8906a4ef0bfaf077932",
+          "bytes": 517
+        },
+        "tools/kalpivo-update/template-pages/user/06-video-studio.tsx.example": {
+          "sha256": "6eb9305c885c4907d579e2f23b8967cd30fd5ca5397ab9c83246c7327a32d270",
+          "bytes": 517
+        },
+        "tools/kalpivo-update/template-pages/user/07-product-ad.tsx.example": {
+          "sha256": "826071360e384beba472489af3e686e4bd6606e91e5253943b87709577b4d4f1",
+          "bytes": 516
+        },
+        "tools/kalpivo-update/template-pages/user/08-templates.tsx.example": {
+          "sha256": "a178ba50ace7fa43074e02b3f9cad2b4e8c2ce8362fe01303cb06865e3fdcf35",
+          "bytes": 506
+        },
+        "tools/kalpivo-update/template-pages/user/09-analytics.tsx.example": {
+          "sha256": "2b11e118153a271276e5bc695adb8ec77841076f321feffdf0c8b936fab6aa1e",
+          "bytes": 506
+        },
+        "tools/kalpivo-update/template-pages/user/10-billing.tsx.example": {
+          "sha256": "a089802501fd4cb10847239dcb1027973b88c623d5307e05ba011d551caf4efd",
+          "bytes": 498
+        }
+      }
+    }
+  },
+  "reference_ui_count": 30,
+  "runtime_asset_count": 115,
+  "template_count": 30
+}

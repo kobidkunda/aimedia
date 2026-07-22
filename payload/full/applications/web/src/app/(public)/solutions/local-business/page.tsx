@@ -1,0 +1,6 @@
+import type { Metadata } from 'next';
+import { PageHero } from '@/components/marketing/PageHero';
+import { FeatureBand } from '@/components/marketing/FeatureBand';
+import { ConversionBand } from '@/components/marketing/ConversionBand';
+export const metadata: Metadata = { title: 'AI Media for Local Business | Kalpivo', description: 'Create polished promotions, explainers and social media without an agency production cycle.' };
+export default function LocalBusinessPage() { return <><PageHero eyebrow="For local business" title="Professional promotions without an agency production cycle." subtitle="Use templates, your own products and simple prompts to create social posts, short videos and local campaigns." primaryCta={{ label: 'Start free', href: '/signup?intent=local-business' }} secondaryCta={{ label: 'Browse templates', href: '/templates' }} asset="ast5" /><FeatureBand eyebrow="Simple start" title="Pick a template, add your product and choose the channels." body="Kalpivo keeps the workflow clear and shows the credit estimate before generation." bullets={['Ready-to-customize templates', 'Product-safe scenes', 'Square, portrait and landscape exports']} asset="ast2" /><ConversionBand cream title="Create the next promotion in-house." primaryCta={{ label: 'Start free', href: '/signup?intent=local-business' }} /></>; }

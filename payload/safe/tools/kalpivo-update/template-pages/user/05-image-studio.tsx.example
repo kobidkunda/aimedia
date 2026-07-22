@@ -1,0 +1,11 @@
+// Visual template for target route: /app/create/image
+// Keep the route's existing server loader, authorization and mutations when promoting this UI.
+import { getPreviewScreen } from '@/data/kalpivo-v2-preview-data';
+import { WorkspaceScreen } from '@/components/kalpivo-v2/WorkspaceScreen';
+
+const screen = getPreviewScreen('user', 'image-studio');
+if (!screen) throw new Error('Missing Kalpivo template: user/image-studio');
+
+export function ImageStudioTemplate() {
+  return <WorkspaceScreen screen={screen} />;
+}

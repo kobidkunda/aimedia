@@ -1,7 +1,12 @@
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const root = resolve(process.cwd(), 'applications/web/public/kalpivo-v2');
+const publicRoot = resolve(process.cwd(), 'applications/web/public');
+const assetRoot = join(publicRoot, 'kalpivo-v2');
+const registryPath = resolve(
+  process.cwd(),
+  'applications/web/src/data/kalpivo-v2-preview-data.ts',
+);
 const required = [
   'backgrounds/spectrum-wave-dark.svg',
   'backgrounds/spectrum-mesh-dark.svg',
@@ -15,7 +20,20 @@ const required = [
   'media/enterprise-architecture-landscape.webp',
 ];
 
-const missing = required.filter((relative) => !existsSync(join(root, relative)));
+if (!existsSync(registryPath)) {
+  console.error(`Missing Kalpivo template registry: ${registryPath}`);
+  process.exit(1);
+}
+
+const registrySource = readFileSync(registryPath, 'utf8');
+const registryAssets = [...registrySource.matchAll(/`?\$\{media\}\/([^`'"}]+)`?/g)].map(
+  (match) => `media/${match[1]}`,
+);
+const absoluteAssets = [...registrySource.matchAll(/['"](\/kalpivo-v2\/[^'"]+)['"]/g)].map(
+  (match) => match[1].replace('/kalpivo-v2/', ''),
+);
+const allRequired = [...new Set([...required, ...registryAssets, ...absoluteAssets])];
+const missing = allRequired.filter((relative) => !existsSync(join(assetRoot, relative)));
 if (missing.length) {
   console.error('Missing Kalpivo v2 assets:\n' + missing.map((item) => `- ${item}`).join('\n'));
   process.exit(1);
@@ -28,11 +46,25 @@ function walk(directory) {
   });
 }
 
-const files = walk(root);
+const files = walk(assetRoot);
 const empty = files.filter((path) => statSync(path).size === 0);
 if (empty.length) {
   console.error('Zero-byte assets found:\n' + empty.join('\n'));
   process.exit(1);
 }
 
-console.log(`Kalpivo v2 assets verified: ${files.length} files.`);
+const publicCount = (
+  registrySource.match(/referenceImage:\s*'\/design-reference\/frontend\//g) ?? []
+).length;
+const userCount = (registrySource.match(/userBase\(/g) ?? []).length;
+const adminCount = (registrySource.match(/adminBase\(/g) ?? []).length;
+if (publicCount !== 10 || userCount !== 10 || adminCount !== 10) {
+  console.error(
+    `Expected 10 templates per surface; found ${publicCount} frontend, ${userCount} user and ${adminCount} admin.`,
+  );
+  process.exit(1);
+}
+
+console.log(
+  `Kalpivo v2 verified: ${files.length} assets, ${publicCount} frontend templates, ${userCount} user templates and ${adminCount} admin templates.`,
+);

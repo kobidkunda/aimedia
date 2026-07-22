@@ -1,0 +1,11 @@
+// Visual template for target route: /tools
+// Keep the route's existing server loader, authorization and mutations when promoting this UI.
+import { getPreviewScreen } from '@/data/kalpivo-v2-preview-data';
+import { PublicScreen } from '@/components/kalpivo-v2/PublicScreen';
+
+const screen = getPreviewScreen('frontend', 'tools');
+if (!screen) throw new Error('Missing Kalpivo template: frontend/tools');
+
+export function ToolsTemplate() {
+  return <PublicScreen screen={screen} />;
+}

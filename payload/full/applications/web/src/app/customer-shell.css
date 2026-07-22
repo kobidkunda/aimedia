@@ -1,0 +1,218 @@
+.customerShell {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  background: var(--canvas-soft);
+}
+
+@media (min-width: 1024px) {
+  .customerShell {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+}
+
+.customerShell__skip {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-4);
+  z-index: var(--z-tooltip);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.customerShell__skip:focus {
+  left: var(--space-5);
+}
+
+.customerShell__sidebar {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100vh;
+  overflow-y: auto;
+  padding: var(--space-5);
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--hairline);
+}
+
+@media (min-width: 1024px) {
+  .customerShell__sidebar {
+    display: flex;
+  }
+}
+
+.customerShell__sidebarHead,
+.customerShell__topbar,
+.customerShell__topbarActions {
+  display: flex;
+  align-items: center;
+}
+
+.customerShell__sidebarHead {
+  justify-content: space-between;
+}
+
+.customerShell__brandLink,
+.customerShell__collapse,
+.customerShell__mobileToggle,
+.customerShell__command {
+  display: inline-flex;
+}
+
+.customerShell__collapse,
+.customerShell__mobileToggle,
+.customerShell__command {
+  color: var(--muted);
+}
+
+.customerShell__mobileToggle {
+  display: none;
+}
+
+.customerShell__create {
+  justify-content: center;
+}
+
+.customerShell__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.customerShell__navHeading {
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  color: var(--muted);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+}
+
+.customerShell__navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  color: var(--ink-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.customerShell__navItem:hover {
+  background: var(--canvas-soft);
+  color: var(--ink);
+}
+
+.customerShell__navItem--active {
+  background: var(--color-primary-subdued);
+  color: var(--color-primary-deep);
+}
+
+.customerShell__navBadge {
+  margin-left: auto;
+}
+
+.customerShell__sidebarFoot {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: auto;
+}
+
+.customerShell__column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.customerShell__topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-7);
+  border-bottom: 1px solid var(--hairline);
+  background: rgb(255 255 255 / .9);
+  backdrop-filter: blur(10px);
+}
+
+.customerShell__topbarHead {
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.customerShell__title {
+  margin: 0;
+}
+
+.customerShell__subtitle {
+  font-size: var(--font-size-sm);
+}
+
+.customerShell__topbarActions {
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.customerShell__main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-7);
+}
+
+.customerShell__bottomNav {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: var(--space-2);
+  border-top: 1px solid var(--hairline);
+  background: var(--panel);
+}
+
+.customerShell__bottomItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: var(--space-2) 0;
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.customerShell__bottomItem--active {
+  color: var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .customerShell__topbar {
+    padding: var(--space-4);
+  }
+
+  .customerShell__mobileToggle {
+    display: inline-flex;
+  }
+
+  .customerShell__command,
+  .customerShell__topbarActions > .globalJobTray {
+    display: none;
+  }
+
+  .customerShell__main {
+    padding: var(--space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .customerShell__bottomNav {
+    display: none;
+  }
+}

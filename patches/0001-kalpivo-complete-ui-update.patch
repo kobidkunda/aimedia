@@ -1,0 +1,175 @@
+diff --git a/applications/web/package.json b/applications/web/package.json
+index 635f5edd39ddeb63da4a0b60d255a6132d5fa2a5..0851f18896f0f9f442c005b1c94dedffb59d19e5 100644
+--- a/applications/web/package.json
++++ b/applications/web/package.json
+@@ -8,7 +8,8 @@
+     "build": "next build",
+     "start": "next start -H 0.0.0.0",
+     "typecheck": "tsc --noEmit",
+-    "lint": "tsc --noEmit"
++    "lint": "tsc --noEmit",
++    "verify:kalpivo": "node scripts/verify-kalpivo-v2-assets.mjs"
+   },
+   "dependencies": {
+     "@iss/ai-gateway": "workspace:*",
+diff --git a/applications/web/scripts/verify-kalpivo-v2-assets.mjs b/applications/web/scripts/verify-kalpivo-v2-assets.mjs
+index 03bdd891b48036abc3fbbe7350840bde055d88c4..d31f29210e222bc88624b97b96aecc829c0aa6f5 100644
+--- a/applications/web/scripts/verify-kalpivo-v2-assets.mjs
++++ b/applications/web/scripts/verify-kalpivo-v2-assets.mjs
+@@ -1,7 +1,12 @@
+-import { existsSync, readdirSync, statSync } from 'node:fs';
++import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+ import { join, resolve } from 'node:path';
+ 
+-const root = resolve(process.cwd(), 'applications/web/public/kalpivo-v2');
++const publicRoot = resolve(process.cwd(), 'applications/web/public');
++const assetRoot = join(publicRoot, 'kalpivo-v2');
++const registryPath = resolve(
++  process.cwd(),
++  'applications/web/src/data/kalpivo-v2-preview-data.ts',
++);
+ const required = [
+   'backgrounds/spectrum-wave-dark.svg',
+   'backgrounds/spectrum-mesh-dark.svg',
+@@ -15,7 +20,20 @@ const required = [
+   'media/enterprise-architecture-landscape.webp',
+ ];
+ 
+-const missing = required.filter((relative) => !existsSync(join(root, relative)));
++if (!existsSync(registryPath)) {
++  console.error(`Missing Kalpivo template registry: ${registryPath}`);
++  process.exit(1);
++}
++
++const registrySource = readFileSync(registryPath, 'utf8');
++const registryAssets = [...registrySource.matchAll(/`?\$\{media\}\/([^`'"}]+)`?/g)].map(
++  (match) => `media/${match[1]}`,
++);
++const absoluteAssets = [...registrySource.matchAll(/['"](\/kalpivo-v2\/[^'"]+)['"]/g)].map(
++  (match) => match[1].replace('/kalpivo-v2/', ''),
++);
++const allRequired = [...new Set([...required, ...registryAssets, ...absoluteAssets])];
++const missing = allRequired.filter((relative) => !existsSync(join(assetRoot, relative)));
+ if (missing.length) {
+   console.error('Missing Kalpivo v2 assets:\n' + missing.map((item) => `- ${item}`).join('\n'));
+   process.exit(1);
+@@ -28,11 +46,25 @@ function walk(directory) {
+   });
+ }
+ 
+-const files = walk(root);
++const files = walk(assetRoot);
+ const empty = files.filter((path) => statSync(path).size === 0);
+ if (empty.length) {
+   console.error('Zero-byte assets found:\n' + empty.join('\n'));
+   process.exit(1);
+ }
+ 
+-console.log(`Kalpivo v2 assets verified: ${files.length} files.`);
++const publicCount = (
++  registrySource.match(/referenceImage:\s*'\/design-reference\/frontend\//g) ?? []
++).length;
++const userCount = (registrySource.match(/userBase\(/g) ?? []).length;
++const adminCount = (registrySource.match(/adminBase\(/g) ?? []).length;
++if (publicCount !== 10 || userCount !== 10 || adminCount !== 10) {
++  console.error(
++    `Expected 10 templates per surface; found ${publicCount} frontend, ${userCount} user and ${adminCount} admin.`,
++  );
++  process.exit(1);
++}
++
++console.log(
++  `Kalpivo v2 verified: ${files.length} assets, ${publicCount} frontend templates, ${userCount} user templates and ${adminCount} admin templates.`,
++);
+diff --git a/applications/web/src/app/design-preview/layout.tsx b/applications/web/src/app/design-preview/layout.tsx
+index ebcdd55ff38f678147d3dadc4b57813eeb273dd2..3832756c85b1a11ee575c390428f5b08099206ee 100644
+--- a/applications/web/src/app/design-preview/layout.tsx
++++ b/applications/web/src/app/design-preview/layout.tsx
+@@ -1,5 +1,6 @@
+ import type { ReactNode } from 'react';
+ import './preview.css';
++import './reference-toolbar.css';
+ 
+ export const metadata = {
+   title: 'Kalpivo UI implementation preview',
+diff --git a/applications/web/src/app/design-preview/page.tsx b/applications/web/src/app/design-preview/page.tsx
+index 09164262cb7e6b002baf00a1bccf528293464676..010c3a21de7572dbd584277562359741165d7b9a 100644
+--- a/applications/web/src/app/design-preview/page.tsx
++++ b/applications/web/src/app/design-preview/page.tsx
+@@ -4,9 +4,40 @@ import { SCREEN_REGISTRY } from '@/data/kalpivo-v2-preview-data';
+ export default function PreviewIndexPage() {
+   return (
+     <main className="kv2-preview-index">
+-      <header><span>Kalpivo design implementation</span><h1>30 verified route templates</h1><p>Use these preview routes to validate the visual system before integrating it with production data and actions.</p></header>
++      <header>
++        <span>Kalpivo design implementation</span>
++        <h1>30 verified route templates</h1>
++        <p>
++          Review the coded visual system before connecting production data, permissions, mutations,
++          billing actions, provider operations, or unverified commercial claims.
++        </p>
++      </header>
++
+       {Object.entries(SCREEN_REGISTRY).map(([surface, screens]) => (
+-        <section key={surface}><h2>{surface}</h2><div>{Object.values(screens).map((screen) => <Link key={screen.key} href={`/design-preview/${surface}/${screen.key}`}><strong>{screen.title}</strong><span>{screen.route}</span></Link>)}</div></section>
++        <section key={surface}>
++          <div className="kv2-preview-index__heading">
++            <h2>{surface}</h2>
++            <small>{Object.keys(screens).length} templates</small>
++          </div>
++          <div className="kv2-preview-index__grid">
++            {Object.values(screens).map((screen) => (
++              <article className="kv2-preview-index__card" key={screen.key}>
++                {screen.heroAsset ? (
++                  <img src={screen.heroAsset} alt="" />
++                ) : (
++                  <div className="kv2-preview-index__placeholder" aria-hidden="true" />
++                )}
++                <div>
++                  <strong>{screen.title}</strong>
++                  <span>{screen.route}</span>
++                </div>
++                <div className="kv2-preview-index__actions">
++                  <Link href={`/design-preview/${surface}/${screen.key}`}>Open coded template</Link>
++                </div>
++              </article>
++            ))}
++          </div>
++        </section>
+       ))}
+     </main>
+   );
+diff --git a/applications/web/src/components/kalpivo-v2/KalpivoDesignPreview.tsx b/applications/web/src/components/kalpivo-v2/KalpivoDesignPreview.tsx
+index df15ebf0b6d21fe92156dd8b80a0395fb9db56d0..a4e1a07fa2e1c435710d762b5d69b3c51de309d7 100644
+--- a/applications/web/src/components/kalpivo-v2/KalpivoDesignPreview.tsx
++++ b/applications/web/src/components/kalpivo-v2/KalpivoDesignPreview.tsx
+@@ -2,12 +2,26 @@ import { notFound } from 'next/navigation';
+ import { getPreviewScreen } from '@/data/kalpivo-v2-preview-data';
+ import { AdminScreen } from './AdminScreen';
+ import { PublicScreen } from './PublicScreen';
++import { ReferenceToolbar } from './ReferenceToolbar';
+ import { WorkspaceScreen } from './WorkspaceScreen';
+ 
+ export function KalpivoDesignPreview({ surface, screen }: { surface: string; screen: string }) {
+   const config = getPreviewScreen(surface, screen);
+   if (!config) notFound();
+-  if (surface === 'frontend') return <PublicScreen screen={config} />;
+-  if (surface === 'user') return <WorkspaceScreen screen={config} />;
+-  return <AdminScreen screen={config} />;
++
++  const content =
++    surface === 'frontend' ? (
++      <PublicScreen screen={config} />
++    ) : surface === 'user' ? (
++      <WorkspaceScreen screen={config} />
++    ) : (
++      <AdminScreen screen={config} />
++    );
++
++  return (
++    <>
++      <ReferenceToolbar surface={surface} screen={config} />
++      {content}
++    </>
++  );
+ }

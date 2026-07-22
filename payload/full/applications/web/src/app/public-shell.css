@@ -1,0 +1,222 @@
+/*
+ * Public-shell composition. The public surface owns navigation and footer
+ * layout; colors, type, and generic actions remain in shared primitives.
+ */
+
+.publicShell {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  min-height: 100vh;
+}
+
+.publicShell__header {
+  background: rgb(255 255 255 / .88);
+  border-bottom: 1px solid rgb(227 232 242 / .8);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+}
+
+.publicShell__headerInner {
+  align-items: center;
+  display: flex;
+  gap: var(--space-7);
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: calc(var(--content-max) + 48px);
+  min-height: 72px;
+  padding: 0 24px;
+}
+
+.publicShell__nav {
+  align-items: center;
+  display: flex;
+  gap: var(--space-6);
+  margin-inline: auto;
+}
+
+.publicShell__nav a,
+.publicShell__linkGroup a,
+.publicShell__status,
+.publicShell__legal a {
+  color: var(--color-ink-secondary);
+  font-size: var(--font-size-sm);
+  transition: color var(--motion-fast) var(--ease-standard);
+}
+
+.publicShell__nav a:hover,
+.publicShell__linkGroup a:hover,
+.publicShell__status:hover,
+.publicShell__legal a:hover {
+  color: var(--color-primary-hover);
+}
+
+.publicShell__actions {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+}
+
+.publicShell__mobileMenu {
+  display: none;
+  position: relative;
+}
+
+.publicShell__mobileMenu summary {
+  align-items: center;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  cursor: pointer;
+  display: flex;
+  font-size: var(--font-size-sm);
+  min-height: 40px;
+  padding: 8px 12px;
+}
+
+.publicShell__mobileMenu nav {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-3);
+  display: grid;
+  gap: var(--space-1);
+  min-width: 240px;
+  padding: var(--space-3);
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+}
+
+.publicShell__mobileMenu nav a {
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-secondary);
+  font-size: var(--font-size-sm);
+  padding: 10px 12px;
+}
+
+.publicShell__mobileMenu nav a:hover {
+  background: var(--color-canvas-soft);
+  color: var(--color-primary-hover);
+}
+
+.publicShell__main {
+  min-width: 0;
+}
+
+.publicShell__footer {
+  background: var(--color-canvas-soft);
+  border-top: 1px solid var(--color-hairline);
+  margin-top: var(--space-13);
+}
+
+.publicShell__spectrum {
+  background: var(--gradient-kalpivo);
+  height: 3px;
+}
+
+.publicShell__footerInner {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1.75fr) repeat(3, minmax(120px, .8fr));
+  margin: 0 auto;
+  max-width: calc(var(--content-max) + 48px);
+  padding: var(--space-11) 24px var(--space-9);
+}
+
+.publicShell__brand {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 360px;
+}
+
+.publicShell__brand p {
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+.publicShell__status {
+  font-weight: var(--font-weight-semibold);
+  width: fit-content;
+}
+
+.publicShell__linkGroup h2 {
+  color: var(--color-ink);
+  font-size: var(--font-size-sm);
+  margin: 0 0 var(--space-4);
+}
+
+.publicShell__linkGroup ul {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.publicShell__legal {
+  align-items: center;
+  border-top: 1px solid var(--color-hairline);
+  color: var(--color-ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-size-xs);
+  gap: var(--space-4);
+  justify-content: flex-end;
+  margin: 0 auto;
+  max-width: calc(var(--content-max) + 48px);
+  padding: var(--space-5) 24px;
+}
+
+.publicShell__legal span {
+  margin-inline-end: auto;
+}
+
+@media (max-width: 900px) {
+  .publicShell__nav,
+  .publicShell__actions {
+    display: none;
+  }
+
+  .publicShell__mobileMenu {
+    display: block;
+  }
+
+  .publicShell__footerInner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .publicShell__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .publicShell__headerInner {
+    min-height: 64px;
+    padding-inline: 18px;
+  }
+
+  .publicShell__footer {
+    margin-top: var(--space-10);
+  }
+
+  .publicShell__footerInner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: 18px;
+  }
+
+  .publicShell__legal {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-3);
+    justify-content: flex-start;
+    padding-inline: 18px;
+  }
+
+  .publicShell__legal span {
+    margin-inline-end: 0;
+  }
+}

@@ -1,0 +1,11 @@
+// Visual template for target route: /admin/moderation
+// Keep the route's existing server loader, authorization and mutations when promoting this UI.
+import { getPreviewScreen } from '@/data/kalpivo-v2-preview-data';
+import { AdminScreen } from '@/components/kalpivo-v2/AdminScreen';
+
+const screen = getPreviewScreen('admin', 'trust');
+if (!screen) throw new Error('Missing Kalpivo template: admin/trust');
+
+export function TrustTemplate() {
+  return <AdminScreen screen={screen} />;
+}

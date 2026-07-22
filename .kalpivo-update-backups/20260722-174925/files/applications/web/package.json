@@ -1,0 +1,36 @@
+{
+  "name": "@iss/web",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@iss/ai-gateway": "workspace:*",
+    "@iss/auth": "workspace:*",
+    "@iss/billing": "workspace:*",
+    "@iss/config": "workspace:*",
+    "@iss/contracts": "workspace:*",
+    "@iss/credits": "workspace:*",
+    "@iss/db": "workspace:*",
+    "@iss/invoices": "workspace:*",
+    "@iss/media": "workspace:*",
+    "@iss/observability": "workspace:*",
+    "@iss/providers": "workspace:*",
+    "@iss/queue": "workspace:*",
+    "@iss/security": "workspace:*",
+    "@iss/shared": "workspace:*",
+    "@iss/storage": "workspace:*",
+    "@iss/ui": "workspace:*",
+    "@iss/watermark-engine": "workspace:*",
+    "lucide-react": "^1.24.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

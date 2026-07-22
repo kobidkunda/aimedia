@@ -1,0 +1,6 @@
+import type { Metadata } from 'next';
+import { PageHero } from '@/components/marketing/PageHero';
+import { FeatureBand } from '@/components/marketing/FeatureBand';
+import { ConversionBand } from '@/components/marketing/ConversionBand';
+export const metadata: Metadata = { title: 'AI Media for Ecommerce | Kalpivo', description: 'Turn product images into product ads, marketplace stills, videos and channel exports.' };
+export default function EcommercePage() { return <><PageHero eyebrow="For ecommerce" title="Turn each product into a complete launch kit." subtitle="Generate product stills, storyboards, videos and marketplace formats while protecting packaging, logos and product geometry." primaryCta={{ label: 'Create a product ad', href: '/signup?intent=product-ad' }} secondaryCta={{ label: 'See the workflow', href: '/product-ad-generator' }} asset="ast2" /><FeatureBand eyebrow="Product-safe generation" title="Keep the product true while the campaign changes." body="Confirm the details that cannot change, then explore scenes, audiences and formats." bullets={['Product and pack locks', 'Multi-format exports', 'Reusable brand context']} asset="ast2" /><ConversionBand cream title="Launch the next product with one connected workflow." primaryCta={{ label: 'Start creating', href: '/signup?intent=ecommerce' }} /></>; }
