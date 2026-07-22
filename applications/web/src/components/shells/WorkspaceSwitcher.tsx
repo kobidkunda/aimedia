@@ -15,7 +15,7 @@ export interface WorkspaceSwitcherProps {
 }
 
 const DEFAULT_WORKSPACES: Workspace[] = [
-  { id: 'main', name: 'ISS Studio', plan: 'Growth' },
+  { id: 'main', name: 'Kalpivo Studio', plan: 'Growth' },
   { id: 'agency', name: 'Brandlab Agency', plan: 'Scale' },
   { id: 'creator', name: 'Side projects', plan: 'Starter' },
 ];

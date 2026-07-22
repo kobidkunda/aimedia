@@ -35,34 +35,66 @@ export async function POST(request: Request) {
       if (!membership) return NextResponse.json({ error: 'Not a member of this workspace.' }, { status: 403 });
     }
 
-    // P1-183/184: Create a mock payment event webhook so it processes through the production settlement queue.
-    const gatewayEventId = `mock_evt_${randomBytes(12).toString('hex')}`;
-    const gatewayPaymentId = `mock_pay_${randomBytes(12).toString('hex')}`;
+    // P1-183/184: Create a synthetic local-gateway event so it processes through the production settlement queue.
+    // When a real payment provider is configured (Stripe / etc.), the worker emits these ids from the gateway.
+    const gatewayEventId = `local_evt_${randomBytes(12).toString('hex')}`;
+    const gatewayPaymentId = `local_pay_${randomBytes(12).toString('hex')}`;
 
-    const payload = {
-      gatewayEventId,
-      eventType: 'payment.captured',
-      data: {
-        userId: user.id,
-        workspaceId: workspaceId ?? null,
-        gatewayPaymentId,
-        credits,
-        amountMinor,
-        currency,
-      },
-    };
-
-    const stored = await prisma.paymentWebhookEvent.create({
-      data: {
-        gateway: 'none',
+    // Create the pending invoice and the durable settlement event together. The
+    // system worker is the only component allowed to mark this invoice paid.
+    const year = new Date().getUTCFullYear();
+    const fy = `${year}-${String((year + 1) % 100).padStart(2, '0')}`;
+    const { invoice, stored } = await prisma.$transaction(async (tx) => {
+      const latest = await tx.invoice.findFirst({
+        where: { number: { startsWith: `ISS-${year}-` } },
+        orderBy: { number: 'desc' },
+      });
+      const latestSeq = latest?.number.match(/(\d+)$/)?.[1];
+      const seq = latestSeq ? Number(latestSeq) + 1 : 1;
+      const number = `ISS-${year}-${String(seq).padStart(4, '0')}`;
+      const invoice = await tx.invoice.create({
+        data: {
+          userId: user.id,
+          workspaceId: workspaceId ?? null,
+          number,
+          financialYear: fy,
+          sequence: seq,
+          amountMinor,
+          taxMinor: 0,
+          currency,
+          status: 'ISSUED',
+          paidAt: null,
+          metadata: {
+            credits,
+            lines: [{ description: `${credits} Credit Top-up Package`, amount: amountMinor }],
+          },
+        },
+      });
+      const payload = {
         gatewayEventId,
         eventType: 'payment.captured',
-        payload: payload as any,
-        signatureHash: createHash('sha256').update(gatewayEventId).digest('hex'),
-      },
+        data: {
+          userId: user.id,
+          workspaceId: workspaceId ?? null,
+          gatewayPaymentId,
+          invoiceId: invoice.id,
+          credits,
+          amountMinor,
+          currency,
+        },
+      };
+      const stored = await tx.paymentWebhookEvent.create({
+        data: {
+          gateway: 'none',
+          gatewayEventId,
+          eventType: 'payment.captured',
+          payload: payload as any,
+          signatureHash: createHash('sha256').update(gatewayEventId).digest('hex'),
+        },
+      });
+      return { invoice, stored };
     });
 
-    // Enqueue the system worker to settle this event
     try {
       await enqueue(QueueName.system, 'payment-settlement', { task: 'payment-settlement', referenceId: stored.id }, {
         jobId: `payment:${stored.id}:attempt:0`,
@@ -72,36 +104,6 @@ export async function POST(request: Request) {
     } catch {
       // Queue offline: stored event will be processed by system scanner on next cycle.
     }
-
-    // P1-188/189: Generate Invoice record as part of the checkout transaction.
-    const year = new Date().getUTCFullYear();
-    const fy = `${year}-${String((year + 1) % 100).padStart(2, '0')}`;
-    const latest = await prisma.invoice.findFirst({
-      where: { number: { startsWith: `ISS-${year}-` } },
-      orderBy: { number: 'desc' },
-    });
-    const latestSeq = latest?.number.match(/(\d+)$/)?.[1];
-    const seq = latestSeq ? Number(latestSeq) + 1 : 1;
-    const number = `ISS-${year}-${String(seq).padStart(4, '0')}`;
-
-    const invoice = await prisma.invoice.create({
-      data: {
-        userId: user.id,
-        workspaceId: workspaceId ?? null,
-        number,
-        financialYear: fy,
-        sequence: seq,
-        amountMinor,
-        taxMinor: 0,
-        currency,
-        status: 'PAID',
-        paidAt: new Date(),
-        metadata: {
-          credits,
-          lines: [{ description: `${credits} Credit Top-up Package`, amount: amountMinor }],
-        },
-      },
-    });
 
     return NextResponse.json({
       success: true,

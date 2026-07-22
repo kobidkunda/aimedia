@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { ResetPasswordForm } from './ResetPasswordForm';
 
 export const metadata: Metadata = {
-  title: 'Set a new password · ISS',
-  description: 'Choose a new password for your ISS account.',
+  title: 'Set a new password · Kalpivo',
+  description: 'Choose a new password for your Kalpivo account.',
 };
 
 export default function ResetPasswordPage() {

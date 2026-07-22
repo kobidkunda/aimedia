@@ -113,6 +113,6 @@ else
 fi
 
 echo "Starting the application dev server on 0.0.0.0:$PORT..."
-"${SCRIPT_DIR}/run-with-app-env.sh" corepack pnpm dev:web -p "$PORT" &
+corepack pnpm --filter @iss/web dev -p "$PORT" &
 DEV_PID=$!
 wait "${DEV_PID}"

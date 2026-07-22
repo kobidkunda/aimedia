@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Image as ImageIcon, Layers3, Mic, Play, ShieldCheck, Sparkles } from 'lucide-react';
 
 export interface TemplateCard {
   id: string;
@@ -41,10 +42,10 @@ export function TemplateCarousel({ templates }: TemplateCarouselProps) {
 }
 
 export const DEFAULT_TEMPLATES: TemplateCard[] = [
-  { id: 'hero', title: 'Ecommerce hero shot', category: 'Product', credits: 4, popularity: 1280, preview: <div className="ui-media-tile__placeholder">Product</div> },
-  { id: 'carousel', title: 'Brand carousel (5 scenes)', category: 'Social', credits: 14, popularity: 942, preview: <div className="ui-media-tile__placeholder">Carousel</div> },
-  { id: 'video-ad', title: '15s product video', category: 'Video', credits: 38, popularity: 1820, preview: <div className="ui-media-tile__placeholder">Video</div> },
-  { id: 'voice', title: 'Voiceover explainer', category: 'Audio', credits: 12, popularity: 410, preview: <div className="ui-media-tile__placeholder">Audio</div> },
-  { id: 'logo', title: 'Logo concepts (4x)', category: 'Brand', credits: 8, popularity: 720, preview: <div className="ui-media-tile__placeholder">Logo</div> },
-  { id: 'watermark', title: 'Visible watermark removal', category: 'Utility', credits: 6, popularity: 540, preview: <div className="ui-media-tile__placeholder">Watermark</div> },
+  { id: 'hero', title: 'Ecommerce hero shot', category: 'Product', credits: 4, preview: <div className="templatePreview templatePreview--product"><ImageIcon size={28} aria-hidden="true" /><span>Product hero</span></div> },
+  { id: 'carousel', title: 'Brand carousel (5 scenes)', category: 'Social', credits: 14, preview: <div className="templatePreview templatePreview--social"><Layers3 size={28} aria-hidden="true" /><span>5-scene carousel</span></div> },
+  { id: 'video-ad', title: '15s product video', category: 'Video', credits: 38, preview: <div className="templatePreview templatePreview--video"><Play size={28} aria-hidden="true" /><span>15-second video</span></div> },
+  { id: 'voice', title: 'Voiceover explainer', category: 'Audio', credits: 12, preview: <div className="templatePreview templatePreview--audio"><Mic size={28} aria-hidden="true" /><span>Voiceover explainer</span></div> },
+  { id: 'logo', title: 'Logo concepts (4x)', category: 'Brand', credits: 8, preview: <div className="templatePreview templatePreview--brand"><Sparkles size={28} aria-hidden="true" /><span>Logo concepts</span></div> },
+  { id: 'watermark', title: 'Visible watermark workflow', category: 'Utility', credits: 6, preview: <div className="templatePreview templatePreview--utility"><ShieldCheck size={28} aria-hidden="true" /><span>Watermark workflow</span></div> },
 ];

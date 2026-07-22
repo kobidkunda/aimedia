@@ -28,11 +28,9 @@ const ASPECTS = [
   { id: '4:5', label: '4:5 Portrait' },
 ];
 
-const PRESET_REFERENCES = [
-  { label: 'Studio Setting', url: 'https://picsum.photos/id/10/800/800' },
-  { label: 'Modern Lounge', url: 'https://picsum.photos/id/20/800/800' },
-  { label: 'Green Garden', url: 'https://picsum.photos/id/28/800/800' },
-];
+// Reference images are user-uploaded. We deliberately do not seed the studio
+// with third-party URLs because that would violate CSP and ship fake assets.
+const PRESET_REFERENCES: Array<{ label: string; url: string }> = [];
 
 const TEMPLATES = [
   {
@@ -104,13 +102,11 @@ export function ImageStudio() {
   );
   const [negative, setNegative] = useState('');
   const [aspect, setAspect] = useState('1:1');
-  const [model, setModel] = useState('dall-e-3');
+  const [model, setModel] = useState('');
   const [variations, setVariations] = useState(1);
   const [seed, setSeed] = useState('');
 
-  const [modelsList, setModelsList] = useState<ModelItem[]>([
-    { id: 'dall-e-3', name: 'dall-e-3', capability: 'text_to_image', creditCost: 5 },
-  ]);
+  const [modelsList, setModelsList] = useState<ModelItem[]>([]);
   const [projectId, setProjectId] = useState<string | null>(null);
   const [workspaceId, setWorkspaceId] = useState<string | null>(null);
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
@@ -121,9 +117,7 @@ export function ImageStudio() {
   const [activeJobId, setActiveJobId] = useState<string | null>(null);
   const [currentImageUrl, setCurrentImageUrl] = useState<string | null>(null);
   const [currentAssetId, setCurrentAssetId] = useState<string | null>(null);
-  const [currentReferenceUrl, setCurrentReferenceUrl] = useState<string | null>(
-    'https://picsum.photos/id/10/800/800',
-  );
+  const [currentReferenceUrl, setCurrentReferenceUrl] = useState<string | null>(null);
 
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -621,7 +615,10 @@ export function ImageStudio() {
                     type="button"
                     onClick={() => {
                       setPrompt(tpl.prompt);
-                      setModel(tpl.model);
+                      // Pick the first currently-loaded text_to_image model so a template
+                      // never pins the studio to a model that is not configured.
+                      const imageModel = modelsList.find((x) => x.capability === 'text_to_image');
+                      if (imageModel) setModel(imageModel.name);
                       setAspect(tpl.aspect);
                     }}
                     className="px-2 py-1.5 text-[9px] bg-slate-800/50 hover:bg-slate-700/60 text-slate-300 rounded border border-slate-700 text-left transition"
@@ -794,7 +791,7 @@ export function ImageStudio() {
               >
                 {modelsList.map((m) => (
                   <option key={m.id} value={m.name}>
-                    {m.name === 'dall-e-3' ? 'dall-e-3 (Standard)' : m.name}
+                    {m.name}
                   </option>
                 ))}
               </Select>

@@ -1,0 +1,462 @@
+[
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/backgrounds/grid-dark.svg",
+    "bytes": 244
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/backgrounds/spectrum-mesh-dark.svg",
+    "bytes": 1054
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/backgrounds/spectrum-wave-dark.svg",
+    "bytes": 1559
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/illustrations/spark-orb.svg",
+    "bytes": 705
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-card.jpg",
+    "bytes": 137133
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-card.webp",
+    "bytes": 87012
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-landscape.jpg",
+    "bytes": 238347
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-landscape.webp",
+    "bytes": 137950
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-source.png",
+    "bytes": 400546
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-coffee-portrait.jpg",
+    "bytes": 120448
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-coffee-portrait.webp",
+    "bytes": 61086
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-coffee-source.png",
+    "bytes": 76332
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-coffee-thumb.jpg",
+    "bytes": 45808
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-coffee-thumb.webp",
+    "bytes": 29080
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-headphones-portrait.jpg",
+    "bytes": 100377
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-headphones-portrait.webp",
+    "bytes": 46644
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-headphones-source.png",
+    "bytes": 71347
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-headphones-thumb.jpg",
+    "bytes": 38212
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-headphones-thumb.webp",
+    "bytes": 21012
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-skincare-portrait.jpg",
+    "bytes": 128275
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-skincare-portrait.webp",
+    "bytes": 65536
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-skincare-source.png",
+    "bytes": 83641
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-skincare-thumb.jpg",
+    "bytes": 48772
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-skincare-thumb.webp",
+    "bytes": 30926
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-sneaker-portrait.jpg",
+    "bytes": 127546
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-sneaker-portrait.webp",
+    "bytes": 65630
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-sneaker-source.png",
+    "bytes": 80605
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-sneaker-thumb.jpg",
+    "bytes": 48125
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/case-sneaker-thumb.webp",
+    "bytes": 30004
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-toolbox-landscape.jpg",
+    "bytes": 109901
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-toolbox-landscape.webp",
+    "bytes": 54456
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-toolbox-source.png",
+    "bytes": 156702
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-toolbox-square.jpg",
+    "bytes": 101113
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-toolbox-square.webp",
+    "bytes": 53314
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-card.jpg",
+    "bytes": 119652
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-card.webp",
+    "bytes": 73288
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-landscape.jpg",
+    "bytes": 182777
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-landscape.webp",
+    "bytes": 101562
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-source.png",
+    "bytes": 241623
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-thumb.jpg",
+    "bytes": 48471
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-thumb.webp",
+    "bytes": 31728
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/ecommerce-workspace-card.jpg",
+    "bytes": 96575
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/ecommerce-workspace-card.webp",
+    "bytes": 58552
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/ecommerce-workspace-landscape.jpg",
+    "bytes": 170521
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/ecommerce-workspace-landscape.webp",
+    "bytes": 93746
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/ecommerce-workspace-source.png",
+    "bytes": 239446
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/enterprise-architecture-card.jpg",
+    "bytes": 77993
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/enterprise-architecture-card.webp",
+    "bytes": 44368
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/enterprise-architecture-landscape.jpg",
+    "bytes": 138801
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/enterprise-architecture-landscape.webp",
+    "bytes": 73080
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/enterprise-architecture-source.png",
+    "bytes": 196502
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-landscape.jpg",
+    "bytes": 107221
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-landscape.webp",
+    "bytes": 50876
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-source.png",
+    "bytes": 73376
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-square.jpg",
+    "bytes": 97336
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-square.webp",
+    "bytes": 46588
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-thumb.jpg",
+    "bytes": 33996
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-thumb.webp",
+    "bytes": 21286
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-portrait.jpg",
+    "bytes": 100960
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-portrait.webp",
+    "bytes": 47988
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-source.png",
+    "bytes": 70007
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-square.jpg",
+    "bytes": 88121
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-square.webp",
+    "bytes": 43324
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-thumb.jpg",
+    "bytes": 36737
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-thumb.webp",
+    "bytes": 21214
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/model-cubes-landscape.jpg",
+    "bytes": 107041
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/model-cubes-landscape.webp",
+    "bytes": 53804
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/model-cubes-source.png",
+    "bytes": 142423
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/model-cubes-square.jpg",
+    "bytes": 94129
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/model-cubes-square.webp",
+    "bytes": 47976
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-landscape.jpg",
+    "bytes": 95669
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-landscape.webp",
+    "bytes": 43778
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-source.png",
+    "bytes": 64977
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-square.jpg",
+    "bytes": 82675
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-square.webp",
+    "bytes": 38052
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-thumb.jpg",
+    "bytes": 29529
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-thumb.webp",
+    "bytes": 17090
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/pricing-k-cube-landscape.jpg",
+    "bytes": 105256
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/pricing-k-cube-landscape.webp",
+    "bytes": 54324
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/pricing-k-cube-source.png",
+    "bytes": 149994
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/pricing-k-cube-square.jpg",
+    "bytes": 91172
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/pricing-k-cube-square.webp",
+    "bytes": 47140
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-landscape.jpg",
+    "bytes": 182456
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-landscape.webp",
+    "bytes": 99360
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-portrait.jpg",
+    "bytes": 193062
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-portrait.webp",
+    "bytes": 108396
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-source.png",
+    "bytes": 551022
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-square.jpg",
+    "bytes": 159218
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-square.webp",
+    "bytes": 91248
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-thumb.jpg",
+    "bytes": 53592
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-thumb.webp",
+    "bytes": 37200
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/selected-product-panel-landscape.jpg",
+    "bytes": 132897
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/selected-product-panel-landscape.webp",
+    "bytes": 73218
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/selected-product-panel-source.png",
+    "bytes": 152566
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/selected-product-panel-square.jpg",
+    "bytes": 112499
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/selected-product-panel-square.webp",
+    "bytes": 64988
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-og.jpg",
+    "bytes": 99273
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-og.webp",
+    "bytes": 55388
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-source.png",
+    "bytes": 219634
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-wide.jpg",
+    "bytes": 90552
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-wide.webp",
+    "bytes": 51160
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/summer-collection-landscape.jpg",
+    "bytes": 99455
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/summer-collection-landscape.webp",
+    "bytes": 47280
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/summer-collection-source.png",
+    "bytes": 66556
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/summer-collection-square.jpg",
+    "bytes": 87637
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/summer-collection-square.webp",
+    "bytes": 42128
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/summer-collection-thumb.jpg",
+    "bytes": 31418
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/summer-collection-thumb.webp",
+    "bytes": 19060
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-landscape.jpg",
+    "bytes": 109046
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-landscape.webp",
+    "bytes": 57028
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-source.png",
+    "bytes": 70677
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-square.jpg",
+    "bytes": 96259
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-square.webp",
+    "bytes": 51278
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-thumb.jpg",
+    "bytes": 34085
+  },
+  {
+    "path": "assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-thumb.webp",
+    "bytes": 22186
+  }
+]

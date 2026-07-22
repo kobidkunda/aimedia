@@ -107,7 +107,7 @@ export function VoiceoverStudio() {
   const [addSfx, setAddSfx] = useState(false);
 
   const [modelsList, setModelsList] = useState<ModelItem[]>([]);
-  const [model, setModel] = useState('mock-audio-model');
+  const [model, setModel] = useState('');
   const [projectId, setProjectId] = useState<string | null>(null);
   const [workspaceId, setWorkspaceId] = useState<string | null>(null);
   const [creditBalance, setCreditBalance] = useState<number | null>(null);
@@ -133,8 +133,14 @@ export function VoiceoverStudio() {
       const res = await fetch('/api/jobs');
       const data = await res.json();
       if (data.jobs) {
+        // Match any job whose modelId corresponds to a currently-loaded
+        // text_to_audio model. This avoids hard-coding a single model name
+        // and keeps history in sync with whatever the user has configured.
+        const audioModelIds = new Set(
+          modelsList.filter((m) => m.capability === 'text_to_audio').map((m) => m.name),
+        );
         const audioJobs = (data.jobs as JobItem[]).filter(
-          (j) => j.type === 'GENERATION' && j.modelId === 'mock-audio-model'
+          (j) => j.type === 'GENERATION' && j.modelId !== null && audioModelIds.has(j.modelId),
         );
         setHistory(audioJobs);
         return audioJobs;

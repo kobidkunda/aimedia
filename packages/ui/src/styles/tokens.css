@@ -3,10 +3,10 @@
    Aligned with `DESIGN.md` (AI Media Platform Design System).
 
    Palette anchors:
-     --color-primary      indigo      #533afd
-     --color-primary-deep deep indigo #4434d4
-     --color-brand-dark-900 deep navy #1c1e54
-     --color-ink          text        #0d253d
+     --color-primary      Ocean Blue  #2D7FF9
+     --color-primary-deep Ocean hover #176be6
+     --color-brand-dark-900 Kalpivo Navy #0b1b4d
+     --color-ink          text        #0b1b4d
 
    Surfaces:
      light  → white / cream / hairline
@@ -18,28 +18,47 @@
 /* ---------- Invariant tokens (independent of theme) ---------- */
 :root {
   /* Brand */
-  --color-primary:        #533afd;
-  --color-primary-soft:   #665efd;
-  --color-primary-deep:   #4434d4;
-  --color-primary-press:  #2e2b8c;
-  --color-primary-subdued:#eceaff;
+  --color-brand-navy: #0B1B4D;
+  --color-primary: #2D7FF9;
+  --color-primary-soft:   #5c9cff;
+  --color-primary-deep:   #176be6;
+  --color-primary-press:  #0e55bf;
+  --color-primary-subdued:#eaf3ff;
 
   /* Brand dark anchors (used on editor / dark-canvas surfaces) */
-  --color-brand-dark-900: #1c1e54;
-  --color-brand-dark-800: #2a2e74;
-  --color-brand-dark-700: #3a3f9b;
+  --color-brand-dark-900: #0b1b4d;
+  --color-brand-dark-800: #152b68;
+  --color-brand-dark-700: #24418c;
 
   /* Accent palette (used sparingly for illustration, never as primary CTA) */
-  --color-ruby:    #ea2261;
-  --color-magenta: #f96bee;
-  --color-orange:  #f3aa62;
-  --color-cream:   #f5e9d4;
+  --color-ruby:    #ff2d8e;
+  --color-magenta: #ff2d8e;
+  --color-orange:  #ff9d2e;
+  --color-cream:   #fff8eb;
   --color-green:   #20b982;
-  --color-cyan:    #40b7dc;
+  --color-cyan:    #2d7ff9;
+
+  --gradient-kalpivo: linear-gradient(90deg, #2D7FF9 0%, #7B4DFF 24%, #FF2D8E 49%, #FF6A5C 67%, #FF9D2E 84%, #FFC93A 100%);
+  --gradient-kalpivo-cool: linear-gradient(135deg, #2D7FF9 0%, #7B4DFF 54%, #FF2D8E 100%);
+  --gradient-kalpivo-warm: linear-gradient(135deg, #FF2D8E 0%, #FF6A5C 42%, #FF9D2E 72%, #FFC93A 100%);
 
   /* Aliases for primitives that previously consumed --accent / --accent-2 */
+  --primary: var(--color-primary);
+  --primary-deep: var(--color-primary-deep);
+  --primary-press: var(--color-primary-press);
+  --primary-soft: var(--color-primary-soft);
+  --primary-subdued: var(--color-primary-subdued);
+  --dark: var(--color-brand-navy);
+  --dark-2: var(--color-brand-dark-900);
+  --brand-dark: var(--color-brand-navy);
   --accent:   var(--color-primary);
   --accent-2: var(--color-primary-soft);
+  --ruby: var(--color-magenta);
+  --magenta: var(--color-magenta);
+  --orange: var(--color-orange);
+  --green: var(--color-green);
+  --cyan: var(--color-cyan);
+  --cream: var(--color-cream);
 
   /* Status */
   --color-success:        #16a271;
@@ -52,8 +71,8 @@
   --color-info-soft:      #d6ecf6;
   --color-neutral:        #51607a;
   --color-neutral-soft:   #e3e8ee;
-  --color-processing:     #665efd;
-  --color-processing-soft:#eceaff;
+  --color-processing:     #5c9cff;
+  --color-processing-soft:#eaf3ff;
 
   --good: var(--color-success);
   --warn: var(--color-warning);
@@ -78,9 +97,9 @@
   --space-14: 120px;
 
   /* Typography */
-  --font-sans: var(--font-inter, Inter), "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: var(--font-inter, Inter), "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: var(--font-inter, Inter), system-ui, sans-serif;
+  --font-display: var(--font-manrope, Manrope), "Satoshi", var(--font-inter, Inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --font-size-2xs: 0.6875rem;
   --font-size-xs:  0.75rem;
@@ -161,7 +180,7 @@
   /* Surfaces */
   --canvas:        #ffffff;
   --canvas-soft:   #f6f9fc;
-  --canvas-cream:  #f5e9d4;
+  --canvas-cream:  #fff8eb;
   --bg:            var(--canvas-soft);
   --panel:         #ffffff;
   --panel-soft:    #f6f9fc;
@@ -198,7 +217,7 @@
 
   --canvas:        #0d1124;
   --canvas-soft:   #11163a;
-  --canvas-cream:  #1c1e54;
+  --canvas-cream:  #0b1b4d;
   --dark-canvas:   #071d34;
   --dark-panel:    #111a2f;
   --bg:            var(--dark-canvas);

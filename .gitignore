@@ -25,6 +25,7 @@ tests/visual/screenshots/
 *.tsbuildinfo
 
 # Runtime data
+.run/
 infrastructure/backups/*
 !infrastructure/backups/.gitkeep
 *.log
@@ -48,3 +49,10 @@ generated/
 
 # Local Corepack shims
 .bin/
+
+*.next-build*
+*.next-audit*
+
+# Kalpivo backups
+.kalpivo-backup/
+.kalpivo-overlay-backups/

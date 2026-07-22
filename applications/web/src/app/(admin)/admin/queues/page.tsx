@@ -4,7 +4,7 @@ import { getAdminQueues, type AdminQueueRow } from '@/lib/route-data';
 import { Table } from '@iss/ui';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Queues · ISS Admin' };
+export const metadata = { title: 'Queues · Kalpivo Admin' };
 
 function QueueTable({ rows }: { rows: AdminQueueRow[] }) {
   const columns = [

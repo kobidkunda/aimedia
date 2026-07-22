@@ -48,6 +48,13 @@ enum JobStatus {
   REFUNDED
 }
 
+enum JobRoutingMode {
+  AI_ONLY
+  HUMAN_ONLY
+  AI_FALLBACK_TO_HUMAN
+  AI_WITH_HUMAN_REVIEW
+}
+
 enum LedgerReason {
   PURCHASE
   SPEND
@@ -207,6 +214,7 @@ model User {
   characters           Character[]
   voices               Voice[]
   policyAcceptances    PolicyAcceptance[]
+  productAdDrafts      ProductAdDraft[]
 
   @@index([role])
   @@index([banned])
@@ -298,6 +306,7 @@ model Project {
   products       Product[]
   characters     Character[]
   voices         Voice[]
+  productAdDraft ProductAdDraft?
 
   @@index([ownerId])
   @@index([workspaceId])
@@ -340,6 +349,9 @@ model Asset {
   parentAsset     Asset?         @relation("AssetDerivation", fields: [parentAssetId], references: [id])
   derivedAssets   Asset[]        @relation("AssetDerivation")
   deletedAt       DateTime?
+  purpose          String?
+  lineageStatus    String      @default("READY")
+  posterAssetId   String?
   jobs            Job[]
   folderId        String?
   folder          Folder?        @relation(fields: [folderId], references: [id], onDelete: SetNull)
@@ -474,6 +486,18 @@ model Job {
   startedAt           DateTime?
   finishedAt          DateTime?
   scheduledFor        DateTime?
+  progress            Int       @default(0)
+  stage               String?
+  errorCode           String?
+  heartbeatAt         DateTime?
+  cancelRequestedAt   DateTime?
+  retryOfJobId        String?
+  outputAssetId       String?
+  estimatedCredits    Int       @default(0)
+  settledCredits      Int?
+  routingMode         JobRoutingMode            @default(AI_ONLY)
+  routingStatus       String?
+  humanNotes          String?
   project             Project                   @relation(fields: [projectId], references: [id])
   events              QueueEvent[]
   provider            Provider?                 @relation(fields: [providerId], references: [id])
@@ -804,6 +828,7 @@ model Workspace {
   products     Product[]
   characters   Character[]
   voices       Voice[]
+  productAdDrafts ProductAdDraft[]
   payments     Payment[]
   creditLedger CreditLedger[]
   invoices     Invoice[]
@@ -1298,6 +1323,23 @@ model Product {
   @@index([workspaceId, deletedAt])
 }
 
+model ProductAdDraft {
+  id          String    @id @default(cuid())
+  projectId   String    @unique
+  ownerId     String
+  workspaceId String?
+  payload     Json
+  version     Int       @default(1)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  owner       User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+
+  @@index([ownerId, updatedAt])
+  @@index([workspaceId, updatedAt])
+}
+
 model Character {
   id               String     @id @default(cuid())
   ownerId          String
@@ -1437,4 +1479,27 @@ model PolicyAcceptance {
 
   @@unique([policyVersionId, userId])
   @@index([userId, acceptedAt])
+}
+
+model MediaTransform {
+  id                  String   @id @default(cuid())
+  jobId               String   @unique
+  operation           String
+  inputAssetId        String
+  maskAssetId         String?
+  outputAssetId       String?
+  profileId           String?
+  profileVersion      String?
+  detectorConfidence  Float?
+  engine              String
+  engineVersion       String
+  parameters          Json
+  metrics             Json
+  attestation         Json
+  createdAt           DateTime @default(now())
+  completedAt         DateTime?
+
+  @@index([jobId])
+  @@index([inputAssetId])
+  @@index([outputAssetId])
 }

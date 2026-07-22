@@ -1,0 +1,8 @@
+import { FRONTEND_SCREENS } from '@/data/kalpivo-v2-preview-data';
+import { PublicScreen } from '@/components/kalpivo-v2/PublicScreen';
+
+// Visual-only staging example. Before production, move copy and sections into a
+// non-demo public content source and bind pricing/proof values to verified data.
+export default function HomePage() {
+  return <PublicScreen screen={FRONTEND_SCREENS.home!} />;
+}

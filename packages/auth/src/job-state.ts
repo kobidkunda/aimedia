@@ -77,6 +77,7 @@ export async function applyJobTransition(
   if (transition === 'retry') {
     data.attempts = { increment: 0 };
     data.error = null;
+    data.startedAt = null;
     data.finishedAt = null;
   }
 

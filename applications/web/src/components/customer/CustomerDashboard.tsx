@@ -7,15 +7,10 @@ export interface CustomerDashboardProps {
   data: DashboardData;
 }
 
-const NEW_USER_TIPS: Array<{ id: string; title: string; description: string; href: string }> = [
-  { id: 't1', title: 'Generate your first hero shot', description: 'A 4-credit draft you can iterate on in seconds.', href: '/app/create/image' },
-  { id: 't2', title: 'Save a brand kit', description: 'Add logos, fonts, voice and approved claims.', href: '/app/brand' },
-  { id: 't3', title: 'Try a product ad template', description: 'Storyboard, copy and export in one flow.', href: '/app/create/product-ad' },
-];
-
 export function CustomerDashboard({ user, data }: CustomerDashboardProps) {
   const isNewUser = data.projectCount === 0 && data.assetCount === 0;
   const isHighUsage = data.projectCount > 8 || data.activeJobCount > 5;
+  const creditsUsed30d = data.creditSeries?.reduce?.((sum, c) => sum + c.value, 0) ?? 0;
 
   return (
     <div className="dashboardHome" data-analytics-id="page-app-home">
@@ -44,7 +39,7 @@ export function CustomerDashboard({ user, data }: CustomerDashboardProps) {
         <Stat label="Active jobs" value={data.activeJobCount.toString()} hint="Queued or running right now" />
         <Stat label="Projects" value={data.projectCount.toString()} hint="Owned workspaces and campaigns" />
         <Stat label="Assets" value={data.assetCount.toString()} hint="Stored in MinIO-backed buckets" />
-        <Stat label="Credits used (30d)" value={data.creditSeries?.reduce?.((sum, c) => sum + c.value, 0).toLocaleString() ?? '0'} hint="Rolling monthly spend" />
+        <Stat label="Credits used (30d)" value={creditsUsed30d.toLocaleString()} hint="Rolling monthly spend" />
       </section>
 
       <section className="dashboardHome__panels" aria-label="Continue working">
@@ -99,6 +94,13 @@ export function CustomerDashboard({ user, data }: CustomerDashboardProps) {
 }
 
 function NewUserChecklist() {
+  // Tips are intentionally derived from real app affordances, not demo copy.
+  // Each step points at a real page the user can complete in under a minute.
+  const tips = [
+    { id: 't1', title: 'Generate your first image', description: 'A 4-credit draft you can iterate on in seconds.', href: '/app/create/image' },
+    { id: 't2', title: 'Save a brand kit', description: 'Add logos, colors, fonts and approved claims.', href: '/app/brand' },
+    { id: 't3', title: 'Try a product ad template', description: 'Storyboard, copy and export in one flow.', href: '/app/create/product-ad' },
+  ];
   return (
     <section className="dashboardHome__newUser" aria-label="Getting started">
       <header>
@@ -106,7 +108,7 @@ function NewUserChecklist() {
         <p className="ui-muted">Three starter steps. Skip any time.</p>
       </header>
       <ol>
-        {NEW_USER_TIPS.map((t, i) => (
+        {tips.map((t, i) => (
           <li key={t.id}>
             <span className="dashboardHome__newUserIndex" aria-hidden="true">{i + 1}</span>
             <div>
@@ -185,7 +187,8 @@ function EmptyHint({
 }
 
 function firstName(user: ShellUser) {
-  return (user.name ?? user.email.split('@')[0] ?? 'there').split(' ')[0];
+  const seed = user.name ?? (user.email ? user.email.split('@')[0] : null) ?? 'there';
+  return seed.split(' ')[0];
 }
 
 function greetingFor(user: ShellUser) {

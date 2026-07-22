@@ -1,0 +1,1894 @@
+diff --git a/applications/web/src/app/(admin)/admin/abuse/page.tsx b/applications/web/src/app/(admin)/admin/abuse/page.tsx
+old mode 100644
+new mode 100755
+index b511901..7026519
+--- a/applications/web/src/app/(admin)/admin/abuse/page.tsx
++++ b/applications/web/src/app/(admin)/admin/abuse/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminAbuse } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Abuse · ISS Admin' };
++export const metadata = { title: 'Abuse · Kalpivo Admin' };
+ 
+ export default async function AbusePage() {
+   await requireAdminPageUser('/admin/abuse');
+diff --git a/applications/web/src/app/(admin)/admin/affiliates/page.tsx b/applications/web/src/app/(admin)/admin/affiliates/page.tsx
+old mode 100644
+new mode 100755
+index cc5488a..fccd97b
+--- a/applications/web/src/app/(admin)/admin/affiliates/page.tsx
++++ b/applications/web/src/app/(admin)/admin/affiliates/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminAffiliates } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Affiliates · ISS Admin' };
++export const metadata = { title: 'Affiliates · Kalpivo Admin' };
+ 
+ export default async function AffiliatesPage() {
+   await requireAdminPageUser('/admin/affiliates');
+diff --git a/applications/web/src/app/(admin)/admin/analytics/page.tsx b/applications/web/src/app/(admin)/admin/analytics/page.tsx
+old mode 100644
+new mode 100755
+index fce33f1..ab3bf51
+--- a/applications/web/src/app/(admin)/admin/analytics/page.tsx
++++ b/applications/web/src/app/(admin)/admin/analytics/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminAnalytics } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Analytics · ISS Admin' };
++export const metadata = { title: 'Analytics · Kalpivo Admin' };
+ 
+ export default async function AnalyticsPage() {
+   await requireAdminPageUser('/admin/analytics');
+diff --git a/applications/web/src/app/(admin)/admin/api/page.tsx b/applications/web/src/app/(admin)/admin/api/page.tsx
+old mode 100644
+new mode 100755
+index bba6c95..ea45a2f
+--- a/applications/web/src/app/(admin)/admin/api/page.tsx
++++ b/applications/web/src/app/(admin)/admin/api/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminApi } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'API · ISS Admin' };
++export const metadata = { title: 'API · Kalpivo Admin' };
+ 
+ export default async function ApiPage() {
+   await requireAdminPageUser('/admin/api');
+diff --git a/applications/web/src/app/(admin)/admin/appeals/page.tsx b/applications/web/src/app/(admin)/admin/appeals/page.tsx
+old mode 100644
+new mode 100755
+index 442a437..d10ca2b
+--- a/applications/web/src/app/(admin)/admin/appeals/page.tsx
++++ b/applications/web/src/app/(admin)/admin/appeals/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminAppeals } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Appeals · ISS Admin' };
++export const metadata = { title: 'Appeals · Kalpivo Admin' };
+ 
+ export default async function AppealsPage() {
+   await requireAdminPageUser('/admin/appeals');
+diff --git a/applications/web/src/app/(admin)/admin/backups/page.tsx b/applications/web/src/app/(admin)/admin/backups/page.tsx
+old mode 100644
+new mode 100755
+index 8d9dbfb..255c3ea
+--- a/applications/web/src/app/(admin)/admin/backups/page.tsx
++++ b/applications/web/src/app/(admin)/admin/backups/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminBackups } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Backups · ISS Admin' };
++export const metadata = { title: 'Backups · Kalpivo Admin' };
+ 
+ export default async function BackupsPage() {
+   await requireAdminPageUser('/admin/backups');
+diff --git a/applications/web/src/app/(admin)/admin/cms/page.tsx b/applications/web/src/app/(admin)/admin/cms/page.tsx
+old mode 100644
+new mode 100755
+index dfc2f5e..fbf3221
+--- a/applications/web/src/app/(admin)/admin/cms/page.tsx
++++ b/applications/web/src/app/(admin)/admin/cms/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminCms } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'CMS · ISS Admin' };
++export const metadata = { title: 'CMS · Kalpivo Admin' };
+ 
+ export default async function CmsPage() {
+   await requireAdminPageUser('/admin/cms');
+diff --git a/applications/web/src/app/(admin)/admin/compliance/page.tsx b/applications/web/src/app/(admin)/admin/compliance/page.tsx
+old mode 100644
+new mode 100755
+index 82db986..431cfd7
+--- a/applications/web/src/app/(admin)/admin/compliance/page.tsx
++++ b/applications/web/src/app/(admin)/admin/compliance/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminCompliance } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Compliance · ISS Admin' };
++export const metadata = { title: 'Compliance · Kalpivo Admin' };
+ 
+ export default async function CompliancePage() {
+   await requireAdminPageUser('/admin/compliance');
+diff --git a/applications/web/src/app/(admin)/admin/credits/page.tsx b/applications/web/src/app/(admin)/admin/credits/page.tsx
+old mode 100644
+new mode 100755
+index ad63871..2216d7b
+--- a/applications/web/src/app/(admin)/admin/credits/page.tsx
++++ b/applications/web/src/app/(admin)/admin/credits/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminCredits } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Credit ledger · ISS Admin' };
++export const metadata = { title: 'Credit ledger · Kalpivo Admin' };
+ 
+ export default async function CreditsPage() {
+   await requireAdminPageUser('/admin/credits');
+diff --git a/applications/web/src/app/(admin)/admin/incidents/page.tsx b/applications/web/src/app/(admin)/admin/incidents/page.tsx
+old mode 100644
+new mode 100755
+index 687d042..825b412
+--- a/applications/web/src/app/(admin)/admin/incidents/page.tsx
++++ b/applications/web/src/app/(admin)/admin/incidents/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminIncidents } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Incidents · ISS Admin' };
++export const metadata = { title: 'Incidents · Kalpivo Admin' };
+ 
+ export default async function IncidentsPage() {
+   await requireAdminPageUser('/admin/incidents');
+diff --git a/applications/web/src/app/(admin)/admin/infrastructure/page.tsx b/applications/web/src/app/(admin)/admin/infrastructure/page.tsx
+old mode 100644
+new mode 100755
+index 6ac16f9..366f6c2
+--- a/applications/web/src/app/(admin)/admin/infrastructure/page.tsx
++++ b/applications/web/src/app/(admin)/admin/infrastructure/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminInfrastructure } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Infrastructure · ISS Admin' };
++export const metadata = { title: 'Infrastructure · Kalpivo Admin' };
+ 
+ export default async function InfrastructurePage() {
+   await requireAdminPageUser('/admin/infrastructure');
+diff --git a/applications/web/src/app/(admin)/admin/invitations/page.tsx b/applications/web/src/app/(admin)/admin/invitations/page.tsx
+old mode 100644
+new mode 100755
+index 5eda8aa..d72d940
+--- a/applications/web/src/app/(admin)/admin/invitations/page.tsx
++++ b/applications/web/src/app/(admin)/admin/invitations/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminInvitations } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Invitations · ISS Admin' };
++export const metadata = { title: 'Invitations · Kalpivo Admin' };
+ 
+ export default async function InvitationsPage() {
+   await requireAdminPageUser('/admin/invitations');
+diff --git a/applications/web/src/app/(admin)/admin/invoices/page.tsx b/applications/web/src/app/(admin)/admin/invoices/page.tsx
+old mode 100644
+new mode 100755
+index cf4d6d6..ce37802
+--- a/applications/web/src/app/(admin)/admin/invoices/page.tsx
++++ b/applications/web/src/app/(admin)/admin/invoices/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminInvoices } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Invoices · ISS Admin' };
++export const metadata = { title: 'Invoices · Kalpivo Admin' };
+ 
+ export default async function InvoicesPage() {
+   await requireAdminPageUser('/admin/invoices');
+diff --git a/applications/web/src/app/(admin)/admin/jobs/[jobId]/page.tsx b/applications/web/src/app/(admin)/admin/jobs/[jobId]/page.tsx
+old mode 100644
+new mode 100755
+index 596358e..f8044c0
+--- a/applications/web/src/app/(admin)/admin/jobs/[jobId]/page.tsx
++++ b/applications/web/src/app/(admin)/admin/jobs/[jobId]/page.tsx
+@@ -4,7 +4,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminJobDetail } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Job detail · ISS Admin' };
++export const metadata = { title: 'Job detail · Kalpivo Admin' };
+ 
+ export default async function AdminJobDetailPage({ params }: { params: Promise<{ jobId: string }> }) {
+   await requireAdminPageUser('/admin/jobs');
+diff --git a/applications/web/src/app/(admin)/admin/jobs/page.tsx b/applications/web/src/app/(admin)/admin/jobs/page.tsx
+old mode 100644
+new mode 100755
+index f7217ad..2f706fa
+--- a/applications/web/src/app/(admin)/admin/jobs/page.tsx
++++ b/applications/web/src/app/(admin)/admin/jobs/page.tsx
+@@ -5,7 +5,7 @@ import { getAdminJobs, type AdminJobRow } from '@/lib/route-data';
+ import { Badge, Table } from '@iss/ui';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Jobs · ISS Admin' };
++export const metadata = { title: 'Jobs · Kalpivo Admin' };
+ 
+ const STATUS_TONE: Record<string, 'good' | 'neutral' | 'warn' | 'accent'> = {
+   QUEUED: 'neutral',
+diff --git a/applications/web/src/app/(admin)/admin/media/page.tsx b/applications/web/src/app/(admin)/admin/media/page.tsx
+old mode 100644
+new mode 100755
+index b8e66c5..0ffd711
+--- a/applications/web/src/app/(admin)/admin/media/page.tsx
++++ b/applications/web/src/app/(admin)/admin/media/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminMedia } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Media library · ISS Admin' };
++export const metadata = { title: 'Media library · Kalpivo Admin' };
+ 
+ export default async function MediaPage() {
+   await requireAdminPageUser('/admin/media');
+diff --git a/applications/web/src/app/(admin)/admin/notifications/page.tsx b/applications/web/src/app/(admin)/admin/notifications/page.tsx
+old mode 100644
+new mode 100755
+index e83db4e..38d0d94
+--- a/applications/web/src/app/(admin)/admin/notifications/page.tsx
++++ b/applications/web/src/app/(admin)/admin/notifications/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminNotifications } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Notifications · ISS Admin' };
++export const metadata = { title: 'Notifications · Kalpivo Admin' };
+ 
+ export default async function NotificationsPage() {
+   await requireAdminPageUser('/admin/notifications');
+diff --git a/applications/web/src/app/(admin)/admin/payments/page.tsx b/applications/web/src/app/(admin)/admin/payments/page.tsx
+old mode 100644
+new mode 100755
+index 3e5cdc7..f82a0a4
+--- a/applications/web/src/app/(admin)/admin/payments/page.tsx
++++ b/applications/web/src/app/(admin)/admin/payments/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminPayments } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Payments · ISS Admin' };
++export const metadata = { title: 'Payments · Kalpivo Admin' };
+ 
+ export default async function PaymentsPage() {
+   await requireAdminPageUser('/admin/payments');
+diff --git a/applications/web/src/app/(admin)/admin/plans/page.tsx b/applications/web/src/app/(admin)/admin/plans/page.tsx
+old mode 100644
+new mode 100755
+index 425cbb2..7351eab
+--- a/applications/web/src/app/(admin)/admin/plans/page.tsx
++++ b/applications/web/src/app/(admin)/admin/plans/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminPlans } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Plans · ISS Admin' };
++export const metadata = { title: 'Plans · Kalpivo Admin' };
+ 
+ export default async function PlansPage() {
+   await requireAdminPageUser('/admin/plans');
+diff --git a/applications/web/src/app/(admin)/admin/projects/page.tsx b/applications/web/src/app/(admin)/admin/projects/page.tsx
+old mode 100644
+new mode 100755
+index e9968da..5743077
+--- a/applications/web/src/app/(admin)/admin/projects/page.tsx
++++ b/applications/web/src/app/(admin)/admin/projects/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminProjects } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Projects · ISS Admin' };
++export const metadata = { title: 'Projects · Kalpivo Admin' };
+ 
+ export default async function ProjectsPage() {
+   await requireAdminPageUser('/admin/projects');
+diff --git a/applications/web/src/app/(admin)/admin/promotions/page.tsx b/applications/web/src/app/(admin)/admin/promotions/page.tsx
+old mode 100644
+new mode 100755
+index d7e7281..2c538ca
+--- a/applications/web/src/app/(admin)/admin/promotions/page.tsx
++++ b/applications/web/src/app/(admin)/admin/promotions/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminPromotions } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Promotions · ISS Admin' };
++export const metadata = { title: 'Promotions · Kalpivo Admin' };
+ 
+ export default async function PromotionsPage() {
+   await requireAdminPageUser('/admin/promotions');
+diff --git a/applications/web/src/app/(admin)/admin/queues/page.tsx b/applications/web/src/app/(admin)/admin/queues/page.tsx
+old mode 100644
+new mode 100755
+index 8f669ab..ecb39f4
+--- a/applications/web/src/app/(admin)/admin/queues/page.tsx
++++ b/applications/web/src/app/(admin)/admin/queues/page.tsx
+@@ -4,7 +4,7 @@ import { getAdminQueues, type AdminQueueRow } from '@/lib/route-data';
+ import { Table } from '@iss/ui';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Queues · ISS Admin' };
++export const metadata = { title: 'Queues · Kalpivo Admin' };
+ 
+ function QueueTable({ rows }: { rows: AdminQueueRow[] }) {
+   const columns = [
+diff --git a/applications/web/src/app/(admin)/admin/reconciliation/page.tsx b/applications/web/src/app/(admin)/admin/reconciliation/page.tsx
+old mode 100644
+new mode 100755
+index 54acaf7..7e90788
+--- a/applications/web/src/app/(admin)/admin/reconciliation/page.tsx
++++ b/applications/web/src/app/(admin)/admin/reconciliation/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminReconciliation } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Reconciliation · ISS Admin' };
++export const metadata = { title: 'Reconciliation · Kalpivo Admin' };
+ 
+ export default async function ReconciliationPage() {
+   await requireAdminPageUser('/admin/reconciliation');
+diff --git a/applications/web/src/app/(admin)/admin/referrals/page.tsx b/applications/web/src/app/(admin)/admin/referrals/page.tsx
+old mode 100644
+new mode 100755
+index 1bbd101..ef62fe4
+--- a/applications/web/src/app/(admin)/admin/referrals/page.tsx
++++ b/applications/web/src/app/(admin)/admin/referrals/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminReferrals } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Referrals · ISS Admin' };
++export const metadata = { title: 'Referrals · Kalpivo Admin' };
+ 
+ export default async function ReferralsPage() {
+   await requireAdminPageUser('/admin/referrals');
+diff --git a/applications/web/src/app/(admin)/admin/refunds/page.tsx b/applications/web/src/app/(admin)/admin/refunds/page.tsx
+old mode 100644
+new mode 100755
+index c147fb6..efc07dd
+--- a/applications/web/src/app/(admin)/admin/refunds/page.tsx
++++ b/applications/web/src/app/(admin)/admin/refunds/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminRefunds } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Refunds · ISS Admin' };
++export const metadata = { title: 'Refunds · Kalpivo Admin' };
+ 
+ export default async function RefundsPage() {
+   await requireAdminPageUser('/admin/refunds');
+diff --git a/applications/web/src/app/(admin)/admin/roles/page.tsx b/applications/web/src/app/(admin)/admin/roles/page.tsx
+old mode 100644
+new mode 100755
+index e35685b..f6e424c
+--- a/applications/web/src/app/(admin)/admin/roles/page.tsx
++++ b/applications/web/src/app/(admin)/admin/roles/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminRoles } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Roles & permissions · ISS Admin' };
++export const metadata = { title: 'Roles & permissions · Kalpivo Admin' };
+ 
+ export default async function RolesPage() {
+   await requireAdminPageUser('/admin/roles');
+diff --git a/applications/web/src/app/(admin)/admin/routing/page.tsx b/applications/web/src/app/(admin)/admin/routing/page.tsx
+old mode 100644
+new mode 100755
+index 85d9f49..9c08d15
+--- a/applications/web/src/app/(admin)/admin/routing/page.tsx
++++ b/applications/web/src/app/(admin)/admin/routing/page.tsx
+@@ -4,7 +4,7 @@ import { getAdminRouting, type AdminRouteRow } from '@/lib/route-data';
+ import { Badge, Table } from '@iss/ui';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Routing rules · ISS Admin' };
++export const metadata = { title: 'Routing rules · Kalpivo Admin' };
+ 
+ function routeTone(row: AdminRouteRow): 'good' | 'warn' | 'bad' | 'neutral' {
+   if (!row.providerEnabled || !row.enabled) return 'neutral';
+diff --git a/applications/web/src/app/(admin)/admin/security/page.tsx b/applications/web/src/app/(admin)/admin/security/page.tsx
+old mode 100644
+new mode 100755
+index 1fcedab..6032a1e
+--- a/applications/web/src/app/(admin)/admin/security/page.tsx
++++ b/applications/web/src/app/(admin)/admin/security/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminSecurity } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Security · ISS Admin' };
++export const metadata = { title: 'Security · Kalpivo Admin' };
+ 
+ export default async function SecurityPage() {
+   await requireAdminPageUser('/admin/security');
+diff --git a/applications/web/src/app/(admin)/admin/seo/page.tsx b/applications/web/src/app/(admin)/admin/seo/page.tsx
+old mode 100644
+new mode 100755
+index fb7ee03..63a6403
+--- a/applications/web/src/app/(admin)/admin/seo/page.tsx
++++ b/applications/web/src/app/(admin)/admin/seo/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminSeo } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'SEO · ISS Admin' };
++export const metadata = { title: 'SEO · Kalpivo Admin' };
+ 
+ export default async function SeoPage() {
+   await requireAdminPageUser('/admin/seo');
+diff --git a/applications/web/src/app/(admin)/admin/settings/page.tsx b/applications/web/src/app/(admin)/admin/settings/page.tsx
+old mode 100644
+new mode 100755
+index f41afa5..4cbf591
+--- a/applications/web/src/app/(admin)/admin/settings/page.tsx
++++ b/applications/web/src/app/(admin)/admin/settings/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminSettings } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Platform settings · ISS Admin' };
++export const metadata = { title: 'Platform settings · Kalpivo Admin' };
+ 
+ export default async function SettingsPage() {
+   await requireAdminPageUser('/admin/settings');
+diff --git a/applications/web/src/app/(admin)/admin/storage/page.tsx b/applications/web/src/app/(admin)/admin/storage/page.tsx
+old mode 100644
+new mode 100755
+index dafbef5..4fbbc39
+--- a/applications/web/src/app/(admin)/admin/storage/page.tsx
++++ b/applications/web/src/app/(admin)/admin/storage/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminStorage } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Storage · ISS Admin' };
++export const metadata = { title: 'Storage · Kalpivo Admin' };
+ 
+ export default async function StoragePage() {
+   await requireAdminPageUser('/admin/storage');
+diff --git a/applications/web/src/app/(admin)/admin/subscriptions/page.tsx b/applications/web/src/app/(admin)/admin/subscriptions/page.tsx
+old mode 100644
+new mode 100755
+index 046d169..b8b9e35
+--- a/applications/web/src/app/(admin)/admin/subscriptions/page.tsx
++++ b/applications/web/src/app/(admin)/admin/subscriptions/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminSubscriptions } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Subscriptions · ISS Admin' };
++export const metadata = { title: 'Subscriptions · Kalpivo Admin' };
+ 
+ export default async function SubscriptionsPage() {
+   await requireAdminPageUser('/admin/subscriptions');
+diff --git a/applications/web/src/app/(admin)/admin/support/page.tsx b/applications/web/src/app/(admin)/admin/support/page.tsx
+old mode 100644
+new mode 100755
+index a07d555..d9810b8
+--- a/applications/web/src/app/(admin)/admin/support/page.tsx
++++ b/applications/web/src/app/(admin)/admin/support/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminSupport } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Support · ISS Admin' };
++export const metadata = { title: 'Support · Kalpivo Admin' };
+ 
+ export default async function SupportPage() {
+   await requireAdminPageUser('/admin/support');
+diff --git a/applications/web/src/app/(admin)/admin/templates/page.tsx b/applications/web/src/app/(admin)/admin/templates/page.tsx
+old mode 100644
+new mode 100755
+index 9893cd3..6a84fde
+--- a/applications/web/src/app/(admin)/admin/templates/page.tsx
++++ b/applications/web/src/app/(admin)/admin/templates/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminTemplates } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Templates · ISS Admin' };
++export const metadata = { title: 'Templates · Kalpivo Admin' };
+ 
+ export default async function TemplatesPage() {
+   await requireAdminPageUser('/admin/templates');
+diff --git a/applications/web/src/app/(admin)/admin/webhooks/page.tsx b/applications/web/src/app/(admin)/admin/webhooks/page.tsx
+old mode 100644
+new mode 100755
+index 47bcfe2..c2a9867
+--- a/applications/web/src/app/(admin)/admin/webhooks/page.tsx
++++ b/applications/web/src/app/(admin)/admin/webhooks/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminWebhooks } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Webhooks · ISS Admin' };
++export const metadata = { title: 'Webhooks · Kalpivo Admin' };
+ 
+ export default async function WebhooksPage() {
+   await requireAdminPageUser('/admin/webhooks');
+diff --git a/applications/web/src/app/(admin)/admin/workers/page.tsx b/applications/web/src/app/(admin)/admin/workers/page.tsx
+old mode 100644
+new mode 100755
+index f1aacf4..a387a2d
+--- a/applications/web/src/app/(admin)/admin/workers/page.tsx
++++ b/applications/web/src/app/(admin)/admin/workers/page.tsx
+@@ -4,7 +4,7 @@ import { getAdminWorkers, type AdminWorkerRow } from '@/lib/route-data';
+ import { Badge, Table } from '@iss/ui';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Workers · ISS Admin' };
++export const metadata = { title: 'Workers · Kalpivo Admin' };
+ 
+ function WorkerTable({ rows }: { rows: AdminWorkerRow[] }) {
+   const columns = [
+diff --git a/applications/web/src/app/(admin)/admin/workspaces/page.tsx b/applications/web/src/app/(admin)/admin/workspaces/page.tsx
+old mode 100644
+new mode 100755
+index 13d13c2..432978e
+--- a/applications/web/src/app/(admin)/admin/workspaces/page.tsx
++++ b/applications/web/src/app/(admin)/admin/workspaces/page.tsx
+@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
+ import { getAdminWorkspaces } from '@/lib/route-data';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Workspaces · ISS Admin' };
++export const metadata = { title: 'Workspaces · Kalpivo Admin' };
+ 
+ export default async function WorkspacesPage() {
+   await requireAdminPageUser('/admin/workspaces');
+diff --git a/applications/web/src/app/(app)/app/assets/page.tsx b/applications/web/src/app/(app)/app/assets/page.tsx
+old mode 100644
+new mode 100755
+index 1adc0aa..5f5c894
+--- a/applications/web/src/app/(app)/app/assets/page.tsx
++++ b/applications/web/src/app/(app)/app/assets/page.tsx
+@@ -14,7 +14,7 @@ export default async function AssetsPage() {
+         <div>
+           <span className="ui-eyebrow">Library</span>
+           <h1 className="ui-display-md">Assets</h1>
+-          <p className="ui-muted">Every image, video, audio and document ISS has produced or ingested for your workspace.</p>
++          <p className="ui-muted">Every image, video, audio and document Kalpivo has produced or ingested for your workspace.</p>
+         </div>
+         <Link href="/app/create" className="ui-btn ui-btn--primary ui-btn--md">
+           Generate
+diff --git a/applications/web/src/app/(app)/app/create/director/page.tsx b/applications/web/src/app/(app)/app/create/director/page.tsx
+old mode 100644
+new mode 100755
+index aa07bf3..9e98db5
+--- a/applications/web/src/app/(app)/app/create/director/page.tsx
++++ b/applications/web/src/app/(app)/app/create/director/page.tsx
+@@ -1,7 +1,7 @@
+ import { LongVideoDirector } from '@/components/creation/LongVideoDirector';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Long-video director · ISS' };
++export const metadata = { title: 'Long-video director · Kalpivo' };
+ 
+ export default function LongVideoDirectorPage() {
+   return (
+diff --git a/applications/web/src/app/(app)/app/create/image/page.tsx b/applications/web/src/app/(app)/app/create/image/page.tsx
+old mode 100644
+new mode 100755
+index bc190e6..dbff9e4
+--- a/applications/web/src/app/(app)/app/create/image/page.tsx
++++ b/applications/web/src/app/(app)/app/create/image/page.tsx
+@@ -1,7 +1,7 @@
+ import { ImageStudio } from '@/components/creation/ImageStudio';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Image studio · ISS' };
++export const metadata = { title: 'Image studio · Kalpivo' };
+ 
+ export default function ImageStudioPage() {
+   return (
+diff --git a/applications/web/src/app/(app)/app/create/joiner/page.tsx b/applications/web/src/app/(app)/app/create/joiner/page.tsx
+old mode 100644
+new mode 100755
+index 7759451..a27e6ba
+--- a/applications/web/src/app/(app)/app/create/joiner/page.tsx
++++ b/applications/web/src/app/(app)/app/create/joiner/page.tsx
+@@ -1,7 +1,7 @@
+ import { ClipJoiner } from '@/components/creation/ClipJoiner';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Smart clip joiner · ISS' };
++export const metadata = { title: 'Smart clip joiner · Kalpivo' };
+ 
+ export default function ClipJoinerPage() {
+   return (
+diff --git a/applications/web/src/app/(app)/app/create/product-ad/page.tsx b/applications/web/src/app/(app)/app/create/product-ad/page.tsx
+old mode 100644
+new mode 100755
+index 2c4896a..f5ea100
+--- a/applications/web/src/app/(app)/app/create/product-ad/page.tsx
++++ b/applications/web/src/app/(app)/app/create/product-ad/page.tsx
+@@ -1,7 +1,7 @@
+ import { ProductAdBuilder } from '@/components/creation/ProductAdBuilder';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Product advertisement builder · ISS' };
++export const metadata = { title: 'Product advertisement builder · Kalpivo' };
+ 
+ export default function ProductAdPage() {
+   return (
+diff --git a/applications/web/src/app/(app)/app/create/video/page.tsx b/applications/web/src/app/(app)/app/create/video/page.tsx
+old mode 100644
+new mode 100755
+index 80113b3..e4c4b1b
+--- a/applications/web/src/app/(app)/app/create/video/page.tsx
++++ b/applications/web/src/app/(app)/app/create/video/page.tsx
+@@ -31,7 +31,7 @@ interface JobItem {
+ const MODES = [
+   { id: 'text-to-video', title: 'Text to video', description: 'Describe a clip. Get a short, brand-safe render.' },
+   { id: 'image-to-video', title: 'Image to video', description: 'Bring a still to life with subtle motion.' },
+-  { id: 'first-last-frame', title: 'First / last frame', description: 'Set start and end frames; ISS interpolates the motion.' },
++  { id: 'first-last-frame', title: 'First / last frame', description: 'Set start and end frames; Kalpivo interpolates the motion.' },
+   { id: 'reference-video', title: 'Reference video', description: 'Use a reference cut for style, pacing, and mood.' },
+   { id: 'product-video', title: 'Product video', description: 'Hero shot, lifestyle cut, or ad bumpers.' },
+ ];
+diff --git a/applications/web/src/app/(app)/app/create/voiceover/page.tsx b/applications/web/src/app/(app)/app/create/voiceover/page.tsx
+old mode 100644
+new mode 100755
+index ba57448..8094a52
+--- a/applications/web/src/app/(app)/app/create/voiceover/page.tsx
++++ b/applications/web/src/app/(app)/app/create/voiceover/page.tsx
+@@ -1,7 +1,7 @@
+ import { VoiceoverStudio } from '@/components/creation/VoiceoverStudio';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Voiceover studio · ISS' };
++export const metadata = { title: 'Voiceover studio · Kalpivo' };
+ 
+ export default function VoiceoverStudioPage() {
+   return (
+diff --git a/applications/web/src/app/(app)/app/create/watermark/page.tsx b/applications/web/src/app/(app)/app/create/watermark/page.tsx
+old mode 100644
+new mode 100755
+index 864cc5a..174df61
+--- a/applications/web/src/app/(app)/app/create/watermark/page.tsx
++++ b/applications/web/src/app/(app)/app/create/watermark/page.tsx
+@@ -1,7 +1,7 @@
+ import { WatermarkWorkflow } from '@/components/creation/WatermarkWorkflow';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Remove visible watermark · ISS' };
++export const metadata = { title: 'Remove visible watermark · Kalpivo' };
+ 
+ export default function WatermarkPage() {
+   return (
+diff --git a/applications/web/src/app/(app)/app/design-system/page.tsx b/applications/web/src/app/(app)/app/design-system/page.tsx
+old mode 100644
+new mode 100755
+index 5872a7b..eff2275
+--- a/applications/web/src/app/(app)/app/design-system/page.tsx
++++ b/applications/web/src/app/(app)/app/design-system/page.tsx
+@@ -1,41 +1,50 @@
+ import React from 'react';
+-import { EmptyState, ErrorState, PermissionDenied, Skeleton } from '@iss/ui';
++import { Button, Card, EmptyState, ErrorState, PermissionDenied, Skeleton } from '@iss/ui';
++import { BrandMark } from '@/components/brand/BrandMark';
++import { KalpivoCategoryIcon } from '@/components/brand/KalpivoCategoryIcon';
+ 
+-export const metadata = { title: 'Design System Gallery · ISS' };
++export const metadata = { title: 'Kalpivo Design System Gallery' };
++
++const swatches = [
++  ['Ocean Blue', '#2D7FF9'], ['Violet', '#7B4DFF'], ['Magenta', '#FF2D8E'],
++  ['Coral', '#FF6A5C'], ['Orange', '#FF9D2E'], ['Sunshine', '#FFC93A'],
++] as const;
+ 
+ export default function DesignSystemGalleryPage() {
+   return (
+     <div className="page-stack" style={{ padding: '2rem' }}>
+       <header className="page-header">
+-        <p className="eyebrow">Design System</p>
+-        <h1>State Gallery</h1>
+-        <p>A reference area for component states, empty views and loaders outside of operational paths.</p>
++        <p className="eyebrow">Kalpivo design system</p>
++        <h1>Brand and component state gallery</h1>
++        <p>Use this route as the first visual-regression target during the migration.</p>
+       </header>
+ 
+-      <div style={{ display: 'grid', gap: '3rem', gridTemplateColumns: '1fr', marginTop: '2rem' }}>
+-        <section>
+-          <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid var(--color-hairline)', paddingBottom: '0.5rem' }}>Empty States</h2>
+-          <EmptyState title="Nothing here yet" description="Create the first item and this space turns into a working list." />
+-        </section>
+-
+-        <section>
+-          <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid var(--color-hairline)', paddingBottom: '0.5rem' }}>Loading States</h2>
+-          <div className="state-surface" role="status" aria-label="Loading state" style={{ padding: '1.5rem', background: 'var(--color-bg-soft)', borderRadius: '8px', border: '1px solid var(--color-hairline)' }}>
+-            <Skeleton width="40%" />
+-            <Skeleton width="80%" />
+-            <Skeleton variant="rect" height="40px" />
+-          </div>
+-        </section>
++      <section className="kalpivo-brand-preview" aria-labelledby="brand-preview-title">
++        <BrandMark size="lg" />
++        <div>
++          <p className="ui-eyebrow">Brand promise</p>
++          <h2 id="brand-preview-title" className="ui-display-md">Every Model. Every Creative. One Platform.</h2>
++          <p className="ui-muted">Kalpivo Navy provides authority; spectrum color communicates the journey from model input to finished media.</p>
++        </div>
++        <div className="kalpivo-brand-preview__palette">
++          {swatches.map(([name, color]) => <div key={name} className="kalpivo-brand-preview__swatch" style={{ background: color }}>{name}</div>)}
++        </div>
++        <div className="kalpivo-spectrum-rule" />
++        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
++          {(['api','images','video','ads','voice','brand'] as const).map((category) => <KalpivoCategoryIcon key={category} category={category} size={42} />)}
++        </div>
++        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
++          <Button>Application primary</Button>
++          <button className="ui-btn ui-btn--lg kalpivo-cta-spectrum">Marketing spectrum CTA</button>
++          <Button variant="secondary">Secondary</Button>
++        </div>
++      </section>
+ 
+-        <section>
+-          <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid var(--color-hairline)', paddingBottom: '0.5rem' }}>Error States</h2>
+-          <ErrorState title="Unable to load this view" description="Refresh the page or try again after the current request finishes." />
+-        </section>
+-
+-        <section>
+-          <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid var(--color-hairline)', paddingBottom: '0.5rem' }}>Permission States</h2>
+-          <PermissionDenied title="Permission required" description="Ask a workspace admin or owner for access to this area." />
+-        </section>
++      <div style={{ display: 'grid', gap: '3rem', gridTemplateColumns: '1fr', marginTop: '2rem' }}>
++        <section><h2>Empty state</h2><EmptyState title="Your first campaign starts with one product image" description="Upload a product reference to create images, video scenes and advertisements." /></section>
++        <section><h2>Loading state</h2><Card><Skeleton width="40%" /><Skeleton width="80%" /><Skeleton variant="rect" height="40px" /></Card></section>
++        <section><h2>Error state</h2><ErrorState title="Generation did not complete" description="No credits were charged. Retry or use the recommended fallback model." /></section>
++        <section><h2>Permission state</h2><PermissionDenied title="Permission required" description="Ask a workspace admin for access to this brand or project." /></section>
+       </div>
+     </div>
+   );
+diff --git a/applications/web/src/app/(app)/app/editor/[projectId]/page.tsx b/applications/web/src/app/(app)/app/editor/[projectId]/page.tsx
+old mode 100644
+new mode 100755
+index d1a3740..0cfaaa7
+--- a/applications/web/src/app/(app)/app/editor/[projectId]/page.tsx
++++ b/applications/web/src/app/(app)/app/editor/[projectId]/page.tsx
+@@ -5,7 +5,7 @@ import { getProjectDetail } from '@/lib/route-data';
+ import { notFound } from 'next/navigation';
+ 
+ export const dynamic = 'force-dynamic';
+-export const metadata = { title: 'Editor · ISS' };
++export const metadata = { title: 'Editor · Kalpivo' };
+ 
+ export default async function EditorPage({ params }: { params: Promise<{ projectId: string }> }) {
+   const user = await requirePageUser('/app');
+diff --git a/applications/web/src/app/(auth)/account-restricted/page.tsx b/applications/web/src/app/(auth)/account-restricted/page.tsx
+old mode 100644
+new mode 100755
+index 5d26a59..066eb68
+--- a/applications/web/src/app/(auth)/account-restricted/page.tsx
++++ b/applications/web/src/app/(auth)/account-restricted/page.tsx
+@@ -3,8 +3,8 @@ import Link from 'next/link';
+ import { ShieldAlert } from 'lucide-react';
+ 
+ export const metadata: Metadata = {
+-  title: 'Account restricted · ISS',
+-  description: 'Your ISS account is currently restricted.',
++  title: 'Account restricted · Kalpivo',
++  description: 'Your Kalpivo account is currently restricted.',
+ };
+ 
+ export default function AccountRestrictedPage({
+@@ -23,7 +23,7 @@ async function AccountRestrictedContent({ searchParams }: { searchParams: Promis
+         <h1 className="ui-headline">Your account is restricted</h1>
+         <p className="ui-muted">
+           {params?.reason ??
+-            'Your ISS account is currently restricted while we review a recent event. You can review the policy details or open an appeal below.'}
++            'Your Kalpivo account is currently restricted while we review a recent event. You can review the policy details or open an appeal below.'}
+         </p>
+       </header>
+       <div className="ui-page-state ui-page-state--permission">
+diff --git a/applications/web/src/app/(auth)/checkout/page.tsx b/applications/web/src/app/(auth)/checkout/page.tsx
+old mode 100644
+new mode 100755
+index 10c9a29..715a9c1
+--- a/applications/web/src/app/(auth)/checkout/page.tsx
++++ b/applications/web/src/app/(auth)/checkout/page.tsx
+@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
+ import { CheckoutClient } from './CheckoutClient';
+ 
+ export const metadata: Metadata = {
+-  title: 'Checkout · ISS',
++  title: 'Checkout · Kalpivo',
+   description: 'Transparent plan checkout. No setup fees, cancel anytime.',
+ };
+ 
+diff --git a/applications/web/src/app/(auth)/forgot-password/ForgotPasswordForm.tsx b/applications/web/src/app/(auth)/forgot-password/ForgotPasswordForm.tsx
+old mode 100644
+new mode 100755
+index 638076f..f431728
+--- a/applications/web/src/app/(auth)/forgot-password/ForgotPasswordForm.tsx
++++ b/applications/web/src/app/(auth)/forgot-password/ForgotPasswordForm.tsx
+@@ -36,7 +36,7 @@ export function ForgotPasswordForm() {
+       <div className="ui-page-state ui-page-state--success" role="status">
+         <h2 className="ui-title">Check your inbox</h2>
+         <p className="ui-muted">
+-          If <strong>{email}</strong> matches an ISS account, a recovery link is on its way. The link expires in 30 minutes.
++          If <strong>{email}</strong> matches an Kalpivo account, a recovery link is on its way. The link expires in 30 minutes.
+         </p>
+       </div>
+     );
+diff --git a/applications/web/src/app/(auth)/forgot-password/page.tsx b/applications/web/src/app/(auth)/forgot-password/page.tsx
+old mode 100644
+new mode 100755
+index 5f48c10..bc4d635
+--- a/applications/web/src/app/(auth)/forgot-password/page.tsx
++++ b/applications/web/src/app/(auth)/forgot-password/page.tsx
+@@ -3,8 +3,8 @@ import Link from 'next/link';
+ import { ForgotPasswordForm } from './ForgotPasswordForm';
+ 
+ export const metadata: Metadata = {
+-  title: 'Reset your password · ISS',
+-  description: 'ISS will email you a secure recovery link.',
++  title: 'Reset your password · Kalpivo',
++  description: 'Kalpivo will email you a secure recovery link.',
+ };
+ 
+ export default function ForgotPasswordPage() {
+@@ -12,7 +12,7 @@ export default function ForgotPasswordPage() {
+     <div className="authCard" data-analytics-id="page-forgot-password">
+       <header>
+         <h1 className="ui-headline">Reset your password</h1>
+-        <p className="ui-muted">Enter the email tied to your ISS account. We will send you a secure recovery link.</p>
++        <p className="ui-muted">Enter the email tied to your Kalpivo account. We will send you a secure recovery link.</p>
+       </header>
+       <ForgotPasswordForm />
+       <footer>
+diff --git a/applications/web/src/app/(auth)/invite/[token]/page.tsx b/applications/web/src/app/(auth)/invite/[token]/page.tsx
+old mode 100644
+new mode 100755
+index 78db62e..82ece27
+--- a/applications/web/src/app/(auth)/invite/[token]/page.tsx
++++ b/applications/web/src/app/(auth)/invite/[token]/page.tsx
+@@ -3,8 +3,8 @@ import Link from 'next/link';
+ import { MailCheck } from 'lucide-react';
+ 
+ export const metadata: Metadata = {
+-  title: 'Workspace invitation · ISS',
+-  description: 'Accept your invitation to join an ISS workspace.',
++  title: 'Workspace invitation · Kalpivo',
++  description: 'Accept your invitation to join an Kalpivo workspace.',
+ };
+ 
+ export default function InviteAcceptPage({ params }: { params: Promise<{ token: string }> }) {
+diff --git a/applications/web/src/app/(auth)/layout.tsx b/applications/web/src/app/(auth)/layout.tsx
+old mode 100644
+new mode 100755
+index 7e5b44b..10b2348
+--- a/applications/web/src/app/(auth)/layout.tsx
++++ b/applications/web/src/app/(auth)/layout.tsx
+@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
+ import { AuthShell } from '@/components/shells/AuthShell';
+ 
+ const TRUST_STATEMENT =
+-  'Trusted by ambitious ecommerce, agency and creator teams. SOC 2 Type II. GDPR ready.';
++  'AI model APIs and creative production in one workspace. SOC 2 Type II. GDPR ready.';
+ 
+-const HEADING = 'A premium creative operating system for AI media teams.';
++const HEADING = 'Every model. Every creative. One Kalpivo workspace.';
+ 
+ export default function AuthLayout({ children }: { children: ReactNode }) {
+   return (
+diff --git a/applications/web/src/app/(auth)/login/LoginForm.tsx b/applications/web/src/app/(auth)/login/LoginForm.tsx
+old mode 100644
+new mode 100755
+index 62c2806..8c82252
+--- a/applications/web/src/app/(auth)/login/LoginForm.tsx
++++ b/applications/web/src/app/(auth)/login/LoginForm.tsx
+@@ -38,7 +38,7 @@ export function LoginForm({ returnTo }: { returnTo?: string } = {}) {
+         setError(result.message || 'Sign in failed.');
+       }
+     } catch {
+-      setError('Unable to reach ISS right now. Please try again.');
++      setError('Unable to reach Kalpivo right now. Please try again.');
+     } finally {
+       setLoading(false);
+     }
+diff --git a/applications/web/src/app/(auth)/login/page.tsx b/applications/web/src/app/(auth)/login/page.tsx
+old mode 100644
+new mode 100755
+index 4a1a710..353a169
+--- a/applications/web/src/app/(auth)/login/page.tsx
++++ b/applications/web/src/app/(auth)/login/page.tsx
+@@ -3,7 +3,7 @@ import Link from 'next/link';
+ import { LoginForm } from './LoginForm';
+ 
+ export const metadata: Metadata = {
+-  title: 'Sign in · ISS',
++  title: 'Sign in · Kalpivo',
+   description: 'Sign in to manage projects, assets, credits and queued generation work.',
+ };
+ 
+@@ -18,7 +18,7 @@ export default function LoginPage() {
+       <footer>
+         <Link href="/forgot-password" className="ui-btn ui-btn--link ui-btn--sm">Forgot password?</Link>
+         <p className="ui-muted">
+-          New to ISS? <Link href="/signup" className="ui-btn ui-btn--link ui-btn--sm">Create an account</Link>
++          New to Kalpivo? <Link href="/signup" className="ui-btn ui-btn--link ui-btn--sm">Create an account</Link>
+         </p>
+       </footer>
+     </div>
+diff --git a/applications/web/src/app/(auth)/onboarding/page.tsx b/applications/web/src/app/(auth)/onboarding/page.tsx
+old mode 100644
+new mode 100755
+index ad63e06..0c48cf3
+--- a/applications/web/src/app/(auth)/onboarding/page.tsx
++++ b/applications/web/src/app/(auth)/onboarding/page.tsx
+@@ -3,7 +3,7 @@ import Link from 'next/link';
+ import { OnboardingWizard } from './OnboardingWizard';
+ 
+ export const metadata: Metadata = {
+-  title: 'Welcome to ISS · Set up your workspace',
++  title: 'Welcome to Kalpivo · Set up your workspace',
+   description: 'Tell us what you are creating and we will tailor the workspace for you.',
+ };
+ 
+@@ -11,7 +11,7 @@ export default function OnboardingPage() {
+   return (
+     <div className="authCard authCard--wide" data-analytics-id="page-onboarding">
+       <header>
+-        <h1 className="ui-headline">Welcome to ISS</h1>
++        <h1 className="ui-headline">Welcome to Kalpivo</h1>
+         <p className="ui-muted">
+           Three short questions and we will set up your workspace, seed your starter credits, and route you to your first result.
+         </p>
+diff --git a/applications/web/src/app/(auth)/purchase/success/page.tsx b/applications/web/src/app/(auth)/purchase/success/page.tsx
+old mode 100644
+new mode 100755
+index 6a9874d..5eadf6a
+--- a/applications/web/src/app/(auth)/purchase/success/page.tsx
++++ b/applications/web/src/app/(auth)/purchase/success/page.tsx
+@@ -3,7 +3,7 @@ import Link from 'next/link';
+ import { CheckCircle2 } from 'lucide-react';
+ 
+ export const metadata: Metadata = {
+-  title: 'Welcome to ISS · Continue your campaign',
++  title: 'Welcome to Kalpivo · Continue your campaign',
+   description: 'Your upgrade is live. Here is what unlocked.',
+ };
+ 
+@@ -14,7 +14,7 @@ export default function PurchaseSuccessPage() {
+         <span className="purchaseSuccess__icon" aria-hidden="true">
+           <CheckCircle2 size={36} />
+         </span>
+-        <h1 className="ui-headline">You are on ISS Growth</h1>
++        <h1 className="ui-headline">You are on Kalpivo Growth</h1>
+         <p className="ui-muted">
+           1,000 credits have been added to your workspace. Your receipt is on its way to your inbox.
+         </p>
+diff --git a/applications/web/src/app/(auth)/reset-password/page.tsx b/applications/web/src/app/(auth)/reset-password/page.tsx
+old mode 100644
+new mode 100755
+index c85feea..44fd172
+--- a/applications/web/src/app/(auth)/reset-password/page.tsx
++++ b/applications/web/src/app/(auth)/reset-password/page.tsx
+@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
+ import { ResetPasswordForm } from './ResetPasswordForm';
+ 
+ export const metadata: Metadata = {
+-  title: 'Set a new password · ISS',
+-  description: 'Choose a new password for your ISS account.',
++  title: 'Set a new password · Kalpivo',
++  description: 'Choose a new password for your Kalpivo account.',
+ };
+ 
+ export default function ResetPasswordPage() {
+diff --git a/applications/web/src/app/(auth)/signup/SignupForm.tsx b/applications/web/src/app/(auth)/signup/SignupForm.tsx
+old mode 100644
+new mode 100755
+index 607d6e0..d4195c3
+--- a/applications/web/src/app/(auth)/signup/SignupForm.tsx
++++ b/applications/web/src/app/(auth)/signup/SignupForm.tsx
+@@ -37,7 +37,7 @@ export function SignupForm() {
+         setError(result.message || 'Sign up failed.');
+       }
+     } catch {
+-      setError('Unable to reach ISS right now. Please try again.');
++      setError('Unable to reach Kalpivo right now. Please try again.');
+     } finally {
+       setLoading(false);
+     }
+diff --git a/applications/web/src/app/(auth)/signup/page.tsx b/applications/web/src/app/(auth)/signup/page.tsx
+old mode 100644
+new mode 100755
+index 44159df..ecaf85c
+--- a/applications/web/src/app/(auth)/signup/page.tsx
++++ b/applications/web/src/app/(auth)/signup/page.tsx
+@@ -3,7 +3,7 @@ import Link from 'next/link';
+ import { SignupForm } from './SignupForm';
+ 
+ export const metadata: Metadata = {
+-  title: 'Create your ISS account',
++  title: 'Create your Kalpivo account',
+   description: 'Start with 80 free credits. No credit card required.',
+ };
+ 
+@@ -11,7 +11,7 @@ export default function SignupPage() {
+   return (
+     <div className="authCard" data-analytics-id="page-signup">
+       <header>
+-        <h1 className="ui-headline">Create your ISS account</h1>
++        <h1 className="ui-headline">Create your Kalpivo account</h1>
+         <p className="ui-muted">Start with 80 free credits. No credit card required. Cancel anytime.</p>
+       </header>
+       <SignupForm />
+diff --git a/applications/web/src/app/(auth)/two-factor/page.tsx b/applications/web/src/app/(auth)/two-factor/page.tsx
+old mode 100644
+new mode 100755
+index 3d1bc8c..58028de
+--- a/applications/web/src/app/(auth)/two-factor/page.tsx
++++ b/applications/web/src/app/(auth)/two-factor/page.tsx
+@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
+ import { TwoFactorForm } from './TwoFactorForm';
+ 
+ export const metadata: Metadata = {
+-  title: 'Two-factor authentication · ISS',
++  title: 'Two-factor authentication · Kalpivo',
+   description: 'Confirm a one-time code from your authenticator app.',
+ };
+ 
+diff --git a/applications/web/src/app/(auth)/verification/VerificationForm.tsx b/applications/web/src/app/(auth)/verification/VerificationForm.tsx
+old mode 100644
+new mode 100755
+index 6e84ca2..955161a
+--- a/applications/web/src/app/(auth)/verification/VerificationForm.tsx
++++ b/applications/web/src/app/(auth)/verification/VerificationForm.tsx
+@@ -35,7 +35,7 @@ export function VerificationForm() {
+     return (
+       <div className="ui-page-state ui-page-state--success" role="status">
+         <h2 className="ui-title">New link on the way</h2>
+-        <p className="ui-muted">If <strong>{email}</strong> matches an ISS account, a fresh verification link is in your inbox.</p>
++        <p className="ui-muted">If <strong>{email}</strong> matches an Kalpivo account, a fresh verification link is in your inbox.</p>
+       </div>
+     );
+   }
+diff --git a/applications/web/src/app/(auth)/verification/page.tsx b/applications/web/src/app/(auth)/verification/page.tsx
+old mode 100644
+new mode 100755
+index 5e1a35b..246fa68
+--- a/applications/web/src/app/(auth)/verification/page.tsx
++++ b/applications/web/src/app/(auth)/verification/page.tsx
+@@ -3,8 +3,8 @@ import Link from 'next/link';
+ import { VerificationForm } from './VerificationForm';
+ 
+ export const metadata: Metadata = {
+-  title: 'Verify your email · ISS',
+-  description: 'Confirm your email address to unlock your ISS workspace.',
++  title: 'Verify your email · Kalpivo',
++  description: 'Confirm your email address to unlock your Kalpivo workspace.',
+ };
+ 
+ export default function VerificationPage() {
+diff --git a/applications/web/src/app/(public)/layout.tsx b/applications/web/src/app/(public)/layout.tsx
+old mode 100644
+new mode 100755
+index 5d82576..4965979
+--- a/applications/web/src/app/(public)/layout.tsx
++++ b/applications/web/src/app/(public)/layout.tsx
+@@ -1,17 +1,7 @@
+ import type { ReactNode } from 'react';
+-import Link from 'next/link';
+ 
++// Public pages own their shell through PublicShell/MarketingRenderer. The old
++// layout accidentally rendered authentication chrome around every public route.
+ export default function PublicLayout({ children }: { children: ReactNode }) {
+-  return (
+-    <main className="auth-shell">
+-      <section className="auth-brand" aria-labelledby="auth-title">
+-        <Link href="/" className="app-brand"><span>ISS</span><strong>Platform</strong></Link>
+-        <h1 id="auth-title">Media generation for focused creative teams.</h1>
+-        <p>Sign in to manage projects, assets, credits and queued generation work.</p>
+-      </section>
+-      <section className="auth-panel" aria-label="Account access">
+-        {children}
+-      </section>
+-    </main>
+-  );
++  return children;
+ }
+diff --git a/applications/web/src/app/global-error.tsx b/applications/web/src/app/global-error.tsx
+old mode 100644
+new mode 100755
+index 0794bf2..37eacfa
+--- a/applications/web/src/app/global-error.tsx
++++ b/applications/web/src/app/global-error.tsx
+@@ -8,7 +8,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
+     <html lang="en" data-theme="dark">
+       <body>
+         <main className="system-state" role="alert">
+-          <h1>ISS could not start this view</h1>
++          <h1>Kalpivo could not start this view</h1>
+           <p>Refresh the app shell. Internal details are kept out of the browser and recorded in structured logs.</p>
+           <button className="button primary" type="button" onClick={reset}>Reload view</button>
+         </main>
+diff --git a/applications/web/src/app/layout.tsx b/applications/web/src/app/layout.tsx
+old mode 100644
+new mode 100755
+index f9e5238..11c3d13
+--- a/applications/web/src/app/layout.tsx
++++ b/applications/web/src/app/layout.tsx
+@@ -1,28 +1,82 @@
+-import type { Metadata } from 'next';
++import type { Metadata, Viewport } from 'next';
+ import type { ReactNode } from 'react';
+-import { Inter } from 'next/font/google';
++import { Inter, JetBrains_Mono, Manrope } from 'next/font/google';
+ 
+ import '@iss/ui/styles';
+ import './styles.css';
++import './kalpivo-foundation.css';
++
++import { KALPIVO_BRAND } from '@/lib/brand-config';
+ 
+-// Loads Inter weights 300–600 with the stylistic set 01 enabled and
+-// tabular figures available through `.ui-tabular` / `font-variant-numeric`.
+ const inter = Inter({
+   subsets: ['latin'],
+-  weight: ['300', '400', '500', '600'],
++  weight: ['400', '500', '600'],
+   display: 'swap',
+   variable: '--font-inter',
+ });
+ 
++// The approved display face is Satoshi. Manrope is the documented open-source
++// production fallback until licensed Satoshi files are supplied and self-hosted.
++const manrope = Manrope({
++  subsets: ['latin'],
++  weight: ['500', '600', '700'],
++  display: 'swap',
++  variable: '--font-manrope',
++});
++
++const jetbrainsMono = JetBrains_Mono({
++  subsets: ['latin'],
++  weight: ['400', '500'],
++  display: 'swap',
++  variable: '--font-jetbrains-mono',
++});
++
+ export const metadata: Metadata = {
+-  title: 'ISS AI Media Platform',
+-  description:
+-    'One product. An entire campaign. Generate, edit, organise, collaborate and export premium AI media.',
++  title: {
++    default: KALPIVO_BRAND.defaultTitle,
++    template: `%s · ${KALPIVO_BRAND.name}`,
++  },
++  description: KALPIVO_BRAND.description,
++  applicationName: KALPIVO_BRAND.name,
++  icons: {
++    icon: [
++      { url: '/brand/favicon.svg', type: 'image/svg+xml' },
++      { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
++      { url: '/brand/favicon-16.png', sizes: '16x16', type: 'image/png' },
++    ],
++    apple: [{ url: '/brand/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
++  },
++  manifest: '/brand/manifest.webmanifest',
++  openGraph: {
++    type: 'website',
++    siteName: KALPIVO_BRAND.name,
++    title: KALPIVO_BRAND.defaultTitle,
++    description: KALPIVO_BRAND.description,
++    images: [{ url: '/brand/kalpivo-og-image-1200x630.png', width: 1200, height: 630 }],
++  },
++  twitter: {
++    card: 'summary_large_image',
++    title: KALPIVO_BRAND.defaultTitle,
++    description: KALPIVO_BRAND.description,
++    images: ['/brand/kalpivo-og-image-1200x630.png'],
++  },
++};
++
++export const viewport: Viewport = {
++  colorScheme: 'light dark',
++  themeColor: [
++    { media: '(prefers-color-scheme: light)', color: KALPIVO_BRAND.colors.navy },
++    { media: '(prefers-color-scheme: dark)', color: '#07122F' },
++  ],
+ };
+ 
+ export default function RootLayout({ children }: { children: ReactNode }) {
+   return (
+-    <html lang="en" data-theme="light" className={inter.variable}>
++    <html
++      lang="en"
++      data-theme="light"
++      className={`${inter.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
++    >
+       <body className={inter.className}>{children}</body>
+     </html>
+   );
+diff --git a/applications/web/src/app/page.tsx b/applications/web/src/app/page.tsx
+old mode 100644
+new mode 100755
+index 1281162..31ee93a
+--- a/applications/web/src/app/page.tsx
++++ b/applications/web/src/app/page.tsx
+@@ -18,7 +18,7 @@ import { BeforeAfter } from '@/components/marketing/BeforeAfter';
+ import { EthicalUrgencyBanner } from '@/components/marketing/EthicalUrgencyBanner';
+ 
+ export const metadata = {
+-  title: 'ISS — One product. An entire campaign.',
++  title: 'Kalpivo — Every Model. Every Creative. One Platform.',
+   description:
+     'Generate, edit, organise, collaborate and export premium AI media. Trusted by ambitious ecommerce, agency and creator teams.',
+ };
+@@ -75,13 +75,13 @@ export default function HomePage() {
+             oldCost={486}
+             newCost={38}
+             oldLabel="Agency-produced hero asset"
+-            newLabel="ISS-generated hero asset"
++            newLabel="Kalpivo-generated hero asset"
+             unit="asset"
+           />
+           <BeforeAfter
+             before={<div className="ui-media-tile__placeholder">Before</div>}
+             after={<div className="ui-media-tile__placeholder">After</div>}
+-            caption="Drag the handle to see how ISS reframes the same brief."
++            caption="Drag the handle to see how Kalpivo reframes the same brief."
+           />
+         </div>
+       </section>
+@@ -94,7 +94,7 @@ export default function HomePage() {
+             slug="northfield"
+             customer="Northfield Goods"
+             industry="Ecommerce"
+-            quote="We replaced a five-day agency cycle with a same-day ISS workflow. Our hero campaign shipped before the deadline."
++            quote="We replaced a five-day agency cycle with a same-day Kalpivo workflow. Our hero campaign shipped before the deadline."
+             metric={{ value: '94%', label: 'faster turnaround' }}
+           />
+           <CaseStudyCard
+@@ -108,7 +108,7 @@ export default function HomePage() {
+             slug="pioneer-co"
+             customer="Pioneer Co"
+             industry="FMCG"
+-            quote="Brand locks and provenance made legal signoff painless. We trust every asset that comes out of ISS."
++            quote="Brand locks and provenance made legal signoff painless. We trust every asset that comes out of Kalpivo."
+             metric={{ value: '0', label: 'legal escalations' }}
+           />
+         </div>
+@@ -168,7 +168,7 @@ export default function HomePage() {
+       </section>
+ 
+       <FinalConversionBand
+-        title={<>Ready to ship your next campaign with ISS?</>}
++        title={<>Ready to ship your next campaign with Kalpivo?</>}
+         body="Start with 80 free credits. No credit card required. Upgrade only when you need more capacity."
+         primaryCta={{ label: 'Start creating', href: '/signup' }}
+         secondaryCta={{ label: 'Talk to sales', href: '/contact' }}
+diff --git a/applications/web/src/components/brand.tsx b/applications/web/src/components/brand.tsx
+old mode 100644
+new mode 100755
+index 97111cc..c023579
+--- a/applications/web/src/components/brand.tsx
++++ b/applications/web/src/components/brand.tsx
+@@ -1,5 +1,4 @@
+-// Re-export the new canonical BrandMark component. The legacy `Brand` alias is
+-// preserved so existing imports keep working while the rest of the application
+-// is migrated to `BrandMark`.
+ export { BrandMark as Brand, BrandMark } from './brand/BrandMark';
+ export type { BrandMarkProps, BrandSize, BrandVariant } from './brand/BrandMark';
++export { KalpivoCategoryIcon } from './brand/KalpivoCategoryIcon';
++export type { KalpivoCategory, KalpivoCategoryIconProps } from './brand/KalpivoCategoryIcon';
+diff --git a/applications/web/src/components/brand/BrandMark.tsx b/applications/web/src/components/brand/BrandMark.tsx
+old mode 100644
+new mode 100755
+index 5007310..c319a22
+--- a/applications/web/src/components/brand/BrandMark.tsx
++++ b/applications/web/src/components/brand/BrandMark.tsx
+@@ -6,94 +6,59 @@ export type BrandSize = 'sm' | 'md' | 'lg';
+ export interface BrandMarkProps {
+   variant?: BrandVariant;
+   size?: BrandSize;
+-  /** Show the wordmark next to the mark. When false, only the mark is rendered. */
++  /** Show the complete wordmark. When false, render the app mark only. */
+   showWordmark?: boolean;
+-  /** Custom wordmark text. Defaults to "ISS". */
++  /** @deprecated The approved Kalpivo asset is fixed and this value is ignored. */
+   label?: string;
+   className?: string;
+   style?: CSSProperties;
+   ariaLabel?: string;
+ }
+ 
+-const sizeMap: Record<BrandSize, { mark: number; font: number }> = {
+-  sm: { mark: 22, font: 14 },
+-  md: { mark: 28, font: 16 },
+-  lg: { mark: 36, font: 20 },
+-};
++const heights: Record<BrandSize, number> = { sm: 22, md: 28, lg: 36 };
+ 
+ /**
+- * BrandMark renders the canonical ISS glyph and wordmark with light/dark/auto variants.
+- * The glyph is a rotated geometric diamond composed of three indigo wedges, drawn as
+- * inline SVG so it remains crisp at every size and on every surface.
++ * Canonical Kalpivo logo renderer.
++ *
++ * This keeps the old BrandMark import contract so the rebrand can be rolled out
++ * without editing every shell in the same pull request. The wordmark itself is
++ * always loaded from the approved SVG asset instead of being recreated with CSS.
+  */
+ export function BrandMark({
+   variant = 'auto',
+   size = 'md',
+   showWordmark = true,
+-  label = 'ISS',
+   className,
+   style,
+-  ariaLabel = 'ISS',
++  ariaLabel = 'Kalpivo',
+ }: BrandMarkProps) {
+-  const { mark, font } = sizeMap[size];
+-  const surface =
+-    variant === 'auto' ? 'var(--ink)' : variant === 'dark' ? '#ffffff' : 'var(--ink)';
++  const height = heights[size];
++  const reversed = variant === 'dark';
++  const src = showWordmark
++    ? reversed
++      ? '/brand/kalpivo-logo-reversed.svg'
++      : '/brand/kalpivo-logo-primary.svg'
++    : reversed
++      ? '/brand/kalpivo-mark-reversed.svg'
++      : '/brand/kalpivo-mark-primary.svg';
+ 
+   return (
+     <span
+-      className={['iss-brand', `iss-brand--${variant}`, className].filter(Boolean).join(' ')}
+-      style={{ display: 'inline-flex', alignItems: 'center', gap: 10, ...style }}
++      className={['kalpivo-brand', `kalpivo-brand--${variant}`, className]
++        .filter(Boolean)
++        .join(' ')}
++      style={{ display: 'inline-flex', alignItems: 'center', ...style }}
+       aria-label={ariaLabel}
++      role="img"
+     >
+-      <svg
+-        width={mark}
+-        height={mark}
+-        viewBox="0 0 32 32"
+-        fill="none"
+-        xmlns="http://www.w3.org/2000/svg"
++      <img
++        src={src}
++        alt=""
+         aria-hidden="true"
+-      >
+-        <defs>
+-          <linearGradient id="issMarkPrimary" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+-            <stop offset="0" stopColor="#533afd" />
+-            <stop offset="1" stopColor="#665efd" />
+-          </linearGradient>
+-          <linearGradient id="issMarkAccent" x1="6" y1="24" x2="26" y2="8" gradientUnits="userSpaceOnUse">
+-            <stop offset="0" stopColor="#f3aa62" />
+-            <stop offset="1" stopColor="#f96bee" />
+-          </linearGradient>
+-        </defs>
+-        <rect
+-          x="4"
+-          y="4"
+-          width="24"
+-          height="24"
+-          rx="6"
+-          fill="url(#issMarkPrimary)"
+-          transform="rotate(15 16 16)"
+-        />
+-        <path
+-          d="M11 21 L16 11 L21 21 Z"
+-          fill="url(#issMarkAccent)"
+-          opacity="0.92"
+-          transform="rotate(15 16 16)"
+-        />
+-        <circle cx="22" cy="11" r="2.5" fill="#f5e9d4" transform="rotate(15 16 16)" />
+-      </svg>
+-      {showWordmark && (
+-        <span
+-          className="iss-brand__wordmark"
+-          style={{
+-            fontFamily: 'var(--font-display)',
+-            fontWeight: 600,
+-            fontSize: font,
+-            letterSpacing: '0.02em',
+-            color: surface,
+-          }}
+-        >
+-          {label}
+-        </span>
+-      )}
++        width={showWordmark ? Math.round(height * 4.24) : height}
++        height={height}
++        className="kalpivo-brand__asset"
++      />
+     </span>
+   );
+ }
+diff --git a/applications/web/src/components/marketing-renderer.tsx b/applications/web/src/components/marketing-renderer.tsx
+old mode 100644
+new mode 100755
+index bf37f9f..9f36949
+--- a/applications/web/src/components/marketing-renderer.tsx
++++ b/applications/web/src/components/marketing-renderer.tsx
+@@ -1,18 +1,25 @@
+-import type { MarketingConfig } from "@/data/types";
+-import { ArrowRight, Check, CircleDollarSign, Layers3, ShieldCheck, Sparkles, Workflow } from "lucide-react";
+-import { MarketingShell } from "./marketing-shell";
+-import { Button } from "./ui";
++import type { MarketingConfig } from '@/data/types';
++import { ArrowRight, Check, Code2, Image as ImageIcon, Megaphone, ShieldCheck, Video, Workflow } from 'lucide-react';
++import { MarketingShell } from './marketing-shell';
++import { Button } from './ui';
+ 
+-function ProductMockup({ variant }: { variant: MarketingConfig["variant"] }) {
++function ProductMockup({ variant }: { variant: MarketingConfig['variant'] }) {
+   return (
+     <div className={`productMockup mockup-${variant}`}>
+-      <div className="mockupTop"><span/><span/><span/><b>Lunexa workspace</b></div>
++      <div className="mockupTop"><span/><span/><span/><b>Kalpivo workspace</b></div>
+       <div className="mockupBody">
+         <aside><i/><i/><i/><i/><i/></aside>
+         <main>
+-          <div className="mockupMetricRow"><span><small>MRR</small><strong>$124,560</strong></span><span><small>Growth</small><strong>+12.4%</strong></span><span><small>Customers</small><strong>2,340</strong></span></div>
+-          <div className="mockupDark"><div className="mockLine"><i/><i/><i/><i/><i/><i/></div><div className="mockDonut"/></div>
+-          <div className="mockupRows">{[1,2,3,4].map(i => <span key={i}><i/><b/><em/></span>)}</div>
++          <div className="mockupMetricRow">
++            <span><small>Model routes</small><strong>12 active</strong></span>
++            <span><small>Creative jobs</small><strong>28 ready</strong></span>
++            <span><small>Credits</small><strong>8,420</strong></span>
++          </div>
++          <div className="mockupDark">
++            <div className="mockLine"><i/><i/><i/><i/><i/><i/></div>
++            <div className="mockDonut"/>
++          </div>
++          <div className="mockupRows">{['Product input', 'Storyboard', 'Generated scenes', 'Channel exports'].map((label) => <span key={label}><i/><b>{label}</b><em/></span>)}</div>
+         </main>
+         <section><div/><div/><div/></section>
+       </div>
+@@ -22,25 +29,28 @@ function ProductMockup({ variant }: { variant: MarketingConfig["variant"] }) {
+ 
+ function PricingVisual() {
+   const tiers: Array<[string, string, string]> = [
+-    ["Starter", "$0", "For early teams"], ["Growth", "$79", "Most popular"], ["Scale", "$199", "For scaling teams"], ["Enterprise", "Custom", "Maximum control"]
++    ['Free', '$0', 'Create a first result'],
++    ['Creator', '$29', 'For regular creation'],
++    ['Pro', '$99', 'Premium models and tools'],
++    ['Agency', 'Custom', 'Teams and higher volume'],
+   ];
+-  return <div className="pricingVisual">{tiers.map(([name, price, copy], i) => <article className={i === 1 ? "pricingCard featured" : "pricingCard"} key={name}><span>{copy}</span><h3>{name}</h3><strong>{price}</strong><small>{(price ?? "").startsWith("$") ? "/ month" : "Talk to sales"}</small><ul><li><Check/>Customer intelligence</li><li><Check/>Revenue analytics</li><li><Check/>Automation workflows</li><li><Check/>Team collaboration</li></ul><Button secondary={i !== 1}>Choose {name}</Button></article>)}</div>;
++  return <div className="pricingVisual">{tiers.map(([name, price, copy], i) => <article className={i === 2 ? 'pricingCard featured' : 'pricingCard'} key={name}><span>{copy}</span><h3>{name}</h3><strong>{price}</strong><small>{price.startsWith('$') && price !== '$0' ? '/ month' : price === '$0' ? 'Starter credits' : 'Talk to sales'}</small><ul><li><Check/>Model API access</li><li><Check/>Images and video</li><li><Check/>Project workspace</li><li><Check/>Commercial exports</li></ul><Button secondary={i !== 2}>Choose {name}</Button></article>)}</div>;
+ }
+ 
+ function ContactVisual() {
+-  return <div className="contactVisual"><div><label>Name<input placeholder="Alex Morgan"/></label><label>Work email<input placeholder="alex@company.com"/></label><label>Company<input placeholder="Acme Corporation"/></label><label>What can we help with?<textarea placeholder="Tell us about your goals, stack, and timeline."/></label><Button>Send request <ArrowRight size={15}/></Button></div><aside><span><CircleDollarSign/>Sales and pricing</span><span><ShieldCheck/>Security and procurement</span><span><Workflow/>Implementation planning</span><span><Layers3/>Partnership opportunities</span></aside></div>;
++  return <div className="contactVisual"><div><label>Name<input placeholder="Alex Morgan"/></label><label>Work email<input placeholder="alex@company.com"/></label><label>Request type<select defaultValue="creative"><option value="creative">Creative production</option><option value="api">Model API integration</option><option value="enterprise">Enterprise</option><option value="support">Support</option></select></label><label>What are you trying to build?<textarea placeholder="Tell us about the product, model, workflow, volume and timeline."/></label><Button>Send request <ArrowRight size={15}/></Button></div><aside><span><Code2/>Model APIs and providers</span><span><ImageIcon/>Product images</span><span><Video/>Video production</span><span><Megaphone/>Ads and campaigns</span></aside></div>;
+ }
+ 
+ export function MarketingRenderer({ config }: { config: MarketingConfig }) {
+-  const showPricing = config.variant === "pricing";
+-  const showContact = config.variant === "contact";
++  const showPricing = config.variant === 'pricing';
++  const showContact = config.variant === 'contact';
+   return (
+     <MarketingShell>
+       <main>
+         <section className="marketingHero">
+           <div className="marketingMesh"><i/><i/><i/></div>
+           <div className="heroCopy">
+-            <span className="marketingEyebrow"><Sparkles size={15}/>{config.eyebrow}</span>
++            <span className="marketingEyebrow">✦ {config.eyebrow}</span>
+             <h1>{config.title}</h1>
+             <p>{config.subtitle}</p>
+             <div className="heroButtons"><Button>{config.primaryCta} <ArrowRight size={15}/></Button><Button secondary>{config.secondaryCta}</Button></div>
+@@ -51,20 +61,20 @@ export function MarketingRenderer({ config }: { config: MarketingConfig }) {
+           {showContact && <ContactVisual/>}
+         </section>
+ 
+-        <section className="trustBand"><span>ACME</span><span>VERTEX</span><span>PIONEER</span><span>BLUEPEAK</span><span>NORTHFIELD</span><span>SUMMIT</span></section>
++        <section className="trustBand"><span>MODEL APIs</span><span>PRODUCT IMAGES</span><span>VIDEOS</span><span>VOICEOVERS</span><span>ADS</span><span>BRAND ASSETS</span></section>
+ 
+         <section className="featureBand">
+-          <div className="sectionLead"><span>Why Lunexa</span><h2>Designed for decisions, not dashboard noise.</h2><p>Every surface follows a clear hierarchy: understand what changed, why it matters, and what to do next.</p></div>
+-          <div className="featureGrid">{config.features.map((feature, index) => <article key={feature.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{feature.title}</h3><p>{feature.copy}</p><a>Learn more <ArrowRight size={14}/></a></article>)}</div>
++          <div className="sectionLead"><span>Why Kalpivo</span><h2>From model call to finished creative output.</h2><p>Each surface answers what the user can create, what it will cost, what is happening now and what they can do next.</p></div>
++          <div className="featureGrid">{config.features.map((feature, index) => <article key={feature.title}><span>{String(index + 1).padStart(2, '0')}</span><h3>{feature.title}</h3><p>{feature.copy}</p><a>Learn more <ArrowRight size={14}/></a></article>)}</div>
+         </section>
+ 
+         <section className="darkMarketingBand">
+-          <div><span>Measurable impact</span><strong>{config.stat}</strong><p>{config.statLabel}</p></div>
++          <div><span>Connected outcome</span><strong>{config.stat}</strong><p>{config.statLabel}</p></div>
+           <div className="darkMiniChart"><i/><i/><i/><i/><i/><i/></div>
+-          <div><h2>One shared operating rhythm.</h2><p>Give every team a reliable view of the customer and the tools to act without waiting for another spreadsheet or handoff.</p><Button>See the platform <ArrowRight size={15}/></Button></div>
++          <div><h2>Every model. Every creative. One platform.</h2><p>Give developers and creative teams one reliable place to access models, protect brand identity, manage generation jobs and publish finished media.</p><Button>See the platform <ArrowRight size={15}/></Button></div>
+         </section>
+ 
+-        <section className="finalCta"><span>Ready to build a healthier growth system?</span><h2>Bring your customer, revenue, and product workflows together.</h2><div><Button>Start free <ArrowRight size={15}/></Button><Button secondary>Talk to our team</Button></div></section>
++        <section className="finalCta"><span>Ready to connect model access with real production?</span><h2>Start with one product, prompt or API request.</h2><div><Button>Start creating <ArrowRight size={15}/></Button><Button secondary>Talk to our team</Button></div></section>
+       </main>
+     </MarketingShell>
+   );
+diff --git a/applications/web/src/components/marketing-shell.tsx b/applications/web/src/components/marketing-shell.tsx
+old mode 100644
+new mode 100755
+index d1c5999..d9fbad3
+--- a/applications/web/src/components/marketing-shell.tsx
++++ b/applications/web/src/components/marketing-shell.tsx
+@@ -14,15 +14,15 @@ export function MarketingShell({ children }: { children: ReactNode }) {
+       <header className="marketingNav">
+         <Link href="/"><Brand /></Link>
+         <nav>{nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
+-        <div className="marketingActions"><Link href="/dashboard/overview" className="signIn">Sign in</Link><Link href="/contact"><Button>Start free <ArrowRight size={15}/></Button></Link></div>
++        <div className="marketingActions"><Link href="/login" className="signIn">Sign in</Link><Link href="/signup"><Button>Start creating <ArrowRight size={15}/></Button></Link></div>
+         <button className="mobileMenu" aria-label="Open menu"><Menu/></button>
+       </header>
+       {children}
+       <footer className="marketingFooter">
+-        <div><Brand /><p>Revenue operations, beautifully unified.</p></div>
++        <div><Brand /><p>Every Model. Every Creative. One Platform.</p></div>
+         <div><strong>Product</strong><Link href="/features">Features</Link><Link href="/pricing">Pricing</Link><Link href="/integrations">Integrations</Link></div>
+         <div><strong>Company</strong><Link href="/about">About</Link><Link href="/customers">Customers</Link><Link href="/contact">Contact</Link></div>
+-        <div><strong>Resources</strong><Link href="/resources">Guides</Link><Link href="/blog">Journal</Link><Link href="/dashboard/overview">Dashboard demo</Link></div>
++        <div><strong>Resources</strong><Link href="/resources">Guides</Link><Link href="/blog">Journal</Link><Link href="/app">Customer workspace</Link></div>
+       </footer>
+     </div>
+   );
+diff --git a/applications/web/src/components/marketing/CostComparison.tsx b/applications/web/src/components/marketing/CostComparison.tsx
+old mode 100644
+new mode 100755
+index 6937d31..f830e7f
+--- a/applications/web/src/components/marketing/CostComparison.tsx
++++ b/applications/web/src/components/marketing/CostComparison.tsx
+@@ -1,11 +1,11 @@
+ export interface CostComparisonProps {
+   /** Old way cost in dollars per asset. */
+   oldCost: number;
+-  /** ISS cost in dollars per asset. */
++  /** Kalpivo cost in dollars per asset. */
+   newCost: number;
+   /** Plain-language description of the old workflow. */
+   oldLabel: string;
+-  /** Plain-language description of the ISS workflow. */
++  /** Plain-language description of the Kalpivo workflow. */
+   newLabel: string;
+   unit?: string;
+ }
+@@ -25,7 +25,7 @@ export function CostComparison({
+         <span className="ui-eyebrow">Honest value proof</span>
+         <h2 className="ui-display-md">Premium output without the agency overhead.</h2>
+         <p className="ui-muted">
+-          Sampled production teams replacing multi-day creative loops with ISS workflows.
++          Sampled production teams replacing multi-day creative loops with Kalpivo workflows.
+           Numbers shown are sample averages collected across 12 customer studies; your mileage will vary.
+         </p>
+       </div>
+diff --git a/applications/web/src/components/shells/AuthShell.tsx b/applications/web/src/components/shells/AuthShell.tsx
+old mode 100644
+new mode 100755
+index d559c58..bcdab39
+--- a/applications/web/src/components/shells/AuthShell.tsx
++++ b/applications/web/src/components/shells/AuthShell.tsx
+@@ -23,8 +23,8 @@ export interface AuthShellProps {
+ export function AuthShell({
+   children,
+   proof,
+-  heading = 'A premium creative operating system for AI media teams.',
+-  trustStatement = 'Trusted by ambitious ecommerce, agency and creator teams.',
++  heading = 'Turn leading AI models into market-ready creative work.',
++  trustStatement = 'AI model APIs and a connected creative studio in one Kalpivo workspace.',
+ }: AuthShellProps) {
+   const isHidden = !proof;
+   return (
+diff --git a/applications/web/src/components/shells/PublicShell.tsx b/applications/web/src/components/shells/PublicShell.tsx
+old mode 100644
+new mode 100755
+index b5848e7..fabd099
+--- a/applications/web/src/components/shells/PublicShell.tsx
++++ b/applications/web/src/components/shells/PublicShell.tsx
+@@ -6,6 +6,7 @@ import { Menu, X } from 'lucide-react';
+ import { useEffect, useState } from 'react';
+ 
+ import { BrandMark } from '@/components/brand/BrandMark';
++import { KALPIVO_BRAND } from '@/lib/brand-config';
+ 
+ const PRIMARY_NAV: Array<[label: string, href: string]> = [
+   ['Product', '/features'],
+@@ -107,7 +108,7 @@ export function PublicShell({ children, mesh = false, bare = false }: PublicShel
+         data-bare={bare || undefined}
+       >
+         <div className="publicNav__inner">
+-          <Link href="/" aria-label="ISS home" className="publicNav__brand">
++          <Link href="/" aria-label={`${KALPIVO_BRAND.name} home`} className="publicNav__brand">
+             <BrandMark variant="auto" size="md" />
+           </Link>
+           <nav aria-label="Primary" className="publicNav__links">
+@@ -180,7 +181,7 @@ export function PublicShell({ children, mesh = false, bare = false }: PublicShel
+         <div className="publicFooter__inner">
+           <div className="publicFooter__brand">
+             <BrandMark variant="auto" size="lg" showWordmark />
+-            <p>One product. An entire campaign. Premium AI media generation, organisation and export for ambitious teams.</p>
++            <p>{KALPIVO_BRAND.description}</p>
+             <span className="ui-eyebrow ui-eyebrow--muted">Status</span>
+             <span className="ui-badge ui-badge--good" aria-label="All systems operational">
+               <span className="ui-pill__dot" /> All systems operational
+@@ -200,7 +201,7 @@ export function PublicShell({ children, mesh = false, bare = false }: PublicShel
+           </div>
+         </div>
+         <div className="publicFooter__bottom">
+-          <small>(c) {new Date().getFullYear()} ISS. Crafted with care.</small>
++          <small>(c) {new Date().getFullYear()} {KALPIVO_BRAND.name}. Crafted with care.</small>
+           <small>SOC 2 Type II. GDPR ready. Built for creative teams.</small>
+         </div>
+       </footer>
+diff --git a/applications/web/src/components/shells/WorkspaceSwitcher.tsx b/applications/web/src/components/shells/WorkspaceSwitcher.tsx
+old mode 100644
+new mode 100755
+index 7daa821..c997092
+--- a/applications/web/src/components/shells/WorkspaceSwitcher.tsx
++++ b/applications/web/src/components/shells/WorkspaceSwitcher.tsx
+@@ -15,7 +15,7 @@ export interface WorkspaceSwitcherProps {
+ }
+ 
+ const DEFAULT_WORKSPACES: Workspace[] = [
+-  { id: 'main', name: 'ISS Studio', plan: 'Growth' },
++  { id: 'main', name: 'Kalpivo Studio', plan: 'Growth' },
+   { id: 'agency', name: 'Brandlab Agency', plan: 'Scale' },
+   { id: 'creator', name: 'Side projects', plan: 'Starter' },
+ ];
+diff --git a/applications/web/src/data/dashboard-configs.ts b/applications/web/src/data/dashboard-configs.ts
+old mode 100644
+new mode 100755
+index 5062f8b..0a0093f
+--- a/applications/web/src/data/dashboard-configs.ts
++++ b/applications/web/src/data/dashboard-configs.ts
+@@ -19,7 +19,7 @@ const commonColumns = [
+ 
+ const adminConfigsRaw = {
+   overview: {
+-    key: "overview", area: "admin" as const, title: "Admin Overview", subtitle: "Real-time insights and controls for your Lunexa platform.", cta: "Create", variant: "overview" as const,
++    key: "overview", area: "admin" as const, title: "Admin Overview", subtitle: "Real-time insights and controls for your Kalpivo platform.", cta: "Create", variant: "overview" as const,
+     metrics: [
+       { label: "MRR", value: "$124,560", delta: "↑ 12.4% vs last month" },
+       { label: "Active accounts", value: "2,340", delta: "↑ 8.7% vs last month", tone: "green" as Tone },
+@@ -114,7 +114,7 @@ const adminConfigsRaw = {
+       { key: "customer", label: "Report" }, { key: "plan", label: "Type" }, { key: "owner", label: "Generated by" }, { key: "date", label: "Generated on" }, { key: "status", label: "Status" }
+     ], rows: [
+       { customer: "Revenue Report · May 2025", plan: "Scheduled", owner: "System", date: "May 31, 8:00 AM", status: "Completed" }, { customer: "Customer Report · May 2025", plan: "Scheduled", owner: "System", date: "May 31, 8:00 AM", status: "Completed" }, { customer: "Subscription Report · May 2025", plan: "Scheduled", owner: "System", date: "May 31, 8:00 AM", status: "Completed" }, { customer: "Product Report · Q2 2025", plan: "Manual", owner: "Alex Morgan", date: "May 29, 11:12 AM", status: "Completed" }
+-    ], sideTitle: "Schedule a report", sideItems: ["Monthly cadence", "3 recipients", "PDF + summary metrics", "Include Lunexa branding"],
++    ], sideTitle: "Schedule a report", sideItems: ["Monthly cadence", "3 recipients", "PDF + summary metrics", "Include Kalpivo branding"],
+     activity: ["Revenue report exported", "Customer report scheduled", "Storage reached 50%", "Finance recipient added"],
+     upgradeTitle: "Advanced reporting", upgradeCopy: "Automate branded reports and export to BigQuery, S3, Snowflake, or your data warehouse."
+   },
+@@ -123,11 +123,11 @@ const adminConfigsRaw = {
+     metrics: [
+       { label: "Total products", value: "6", delta: "↑ 1" }, { label: "Active plans", value: "18", delta: "↑ 2", tone: "green" as Tone }, { label: "Top selling plan", value: "Growth Pro", delta: "$124,560 MRR", tone: "orange" as Tone }, { label: "Trial conversion", value: "18.6%", delta: "↑ 2.4pp", tone: "cyan" as Tone }, { label: "Avg revenue/customer", value: "$72.40", delta: "↑ 8.7%", tone: "indigo" as Tone }
+     ], chartTitle: "Revenue by product", chartValue: "$594,265", chartDelta: "MRR", chartLegend: [
+-      { label: "Lunexa Core", value: "$441,873", share: "74.3%", tone: "indigo" as Tone }, { label: "Automations", value: "$86,432", share: "14.5%", tone: "ruby" as Tone }, { label: "Insights", value: "$53,120", share: "8.9%", tone: "orange" as Tone }, { label: "Add-ons", value: "$12,840", share: "2.3%", tone: "cyan" as Tone }
++      { label: "Kalpivo Core", value: "$441,873", share: "74.3%", tone: "indigo" as Tone }, { label: "Automations", value: "$86,432", share: "14.5%", tone: "ruby" as Tone }, { label: "Insights", value: "$53,120", share: "8.9%", tone: "orange" as Tone }, { label: "Add-ons", value: "$12,840", share: "2.3%", tone: "cyan" as Tone }
+     ], tableTitle: "Product catalog", columns: [
+       { key: "customer", label: "Product / Plan" }, { key: "plan", label: "Billing" }, { key: "price", label: "Price" }, { key: "status", label: "Status" }, { key: "amount", label: "MRR" }
+     ], rows: [
+-      { customer: "Lunexa Core · Starter", plan: "Monthly", price: "$0", status: "Active", amount: "$0" }, { customer: "Lunexa Core · Pro", plan: "Monthly", price: "$29", status: "Active", amount: "$99,209" }, { customer: "Lunexa Core · Growth", plan: "Monthly", price: "$79", status: "Active", amount: "$182,806" }, { customer: "Automations · Professional", plan: "Monthly", price: "$49", status: "Active", amount: "$41,629" }, { customer: "Insights · Enterprise", plan: "Annual", price: "$199", status: "Active", amount: "$20,721" }
++      { customer: "Kalpivo Core · Starter", plan: "Monthly", price: "$0", status: "Active", amount: "$0" }, { customer: "Kalpivo Core · Pro", plan: "Monthly", price: "$29", status: "Active", amount: "$99,209" }, { customer: "Kalpivo Core · Growth", plan: "Monthly", price: "$79", status: "Active", amount: "$182,806" }, { customer: "Automations · Professional", plan: "Monthly", price: "$49", status: "Active", amount: "$41,629" }, { customer: "Insights · Enterprise", plan: "Annual", price: "$199", status: "Active", amount: "$20,721" }
+     ], sideTitle: "Plan editor", sideItems: ["Unlimited records", "Advanced analytics", "Custom dashboards", "API access", "Priority support"],
+     activity: ["Growth Pro price updated", "API Access add-on enabled", "New coupon created", "Enterprise plan published"],
+     upgradeTitle: "Cross-sell opportunities", upgradeCopy: "Turn usage signals into product-led upsells with targeted plan recommendations."
+diff --git a/applications/web/src/data/marketing-configs.ts b/applications/web/src/data/marketing-configs.ts
+old mode 100644
+new mode 100755
+index 155c908..21eb748
+--- a/applications/web/src/data/marketing-configs.ts
++++ b/applications/web/src/data/marketing-configs.ts
+@@ -1,88 +1,138 @@
+-import type { MarketingConfig } from "./types";
++import type { MarketingConfig } from './types';
+ 
+ export const marketingConfigs: Record<string, MarketingConfig> = {
+   home: {
+-    key: "home", variant: "home", eyebrow: "Revenue operations, beautifully unified", title: "Turn every customer signal into durable growth.", subtitle: "Lunexa brings subscriptions, billing, analytics, automation, and customer intelligence into one premium operating system.", primaryCta: "Start free", secondaryCta: "Explore the product", proof: "Trusted by ambitious teams building recurring revenue.", stat: "32%", statLabel: "faster revenue growth after 90 days",
++    key: 'home', variant: 'home', eyebrow: 'AI models to market-ready media',
++    title: 'Every model. Every creative. One connected platform.',
++    subtitle: 'Use leading AI models through one API, then turn product inputs into images, videos, voiceovers and advertisements without changing tools.',
++    primaryCta: 'Start creating', secondaryCta: 'Explore the platform',
++    proof: 'Built for developers, ecommerce teams, agencies and product marketers.',
++    stat: '1', statLabel: 'workspace from model call to finished campaign',
+     features: [
+-      { title: "One command center", copy: "See revenue, customers, risk, and product usage in one calm, deeply connected workspace." },
+-      { title: "Automate the busywork", copy: "Build recovery, onboarding, reporting, and support flows without stitching together fragile tools." },
+-      { title: "Act before churn", copy: "Surface health signals and next-best actions while there is still time to save and expand the account." }
+-    ]
++      { title: 'One model gateway', copy: 'Connect Claude, GPT and other providers through a consistent API, routing layer and credit system.' },
++      { title: 'Commercial creative studio', copy: 'Create product images, short videos, voiceovers, storyboards and campaign variants in one project.' },
++      { title: 'Brand-safe production', copy: 'Lock product identity, approved claims, colors and logos before generating or editing creative output.' },
++    ],
+   },
+   features: {
+-    key: "features", variant: "features", eyebrow: "Product capabilities", title: "The complete operating layer for recurring revenue.", subtitle: "From first payment to expansion and renewal, every surface is designed to help teams move with confidence.", primaryCta: "See all features", secondaryCta: "Book a walkthrough", proof: "Built for finance, growth, support, and product teams.", stat: "14", statLabel: "connected workflows in one workspace",
++    key: 'features', variant: 'features', eyebrow: 'Connected creation workflow',
++    title: 'From model access to campaign export without broken handoffs.',
++    subtitle: 'Create, refine, organize, collaborate, export and measure across one consistent Kalpivo workspace.',
++    primaryCta: 'See the creation tools', secondaryCta: 'View model APIs',
++    proof: 'The workflow stays connected while every generation keeps its model, cost and version history.',
++    stat: '6', statLabel: 'connected stages from prompt to performance',
+     features: [
+-      { title: "Subscription intelligence", copy: "Understand plan movement, churn drivers, expansion revenue, and trial conversion in real time." },
+-      { title: "Customer health", copy: "Blend product usage, payment behavior, support, and engagement into a clear health score." },
+-      { title: "Reporting without spreadsheets", copy: "Schedule polished reports, export structured data, and share insight with every stakeholder." },
+-      { title: "Extensible by design", copy: "Connect APIs, webhooks, and integrations without compromising the quality of the core experience." }
+-    ]
++      { title: 'Create', copy: 'Generate product imagery, video, audio and advertisements with beginner and professional controls.' },
++      { title: 'Refine', copy: 'Compare versions, upscale, remove backgrounds, replace scenes and move results into the editor.' },
++      { title: 'Organize and collaborate', copy: 'Keep brands, products, characters, assets, projects, comments and approvals together.' },
++      { title: 'Export and measure', copy: 'Validate formats, create channel-specific exports and understand credit and creative performance.' },
++    ],
+   },
+   pricing: {
+-    key: "pricing", variant: "pricing", eyebrow: "Simple, scalable pricing", title: "Start lean. Scale without rebuilding your stack.", subtitle: "Every plan includes the same premium experience. Upgrade when your volume, team, and automation needs grow.", primaryCta: "Start free", secondaryCta: "Talk to sales", proof: "No setup fees. Cancel or change plans anytime.", stat: "20%", statLabel: "saved with annual billing",
++    key: 'pricing', variant: 'pricing', eyebrow: 'Credits that follow the work',
++    title: 'Choose how often you create—not how technical you are.',
++    subtitle: 'Plans combine model API usage, creative generation, storage, export quality and team controls with transparent credit estimates.',
++    primaryCta: 'Start free', secondaryCta: 'Talk to sales',
++    proof: 'No hidden setup fee. Project state remains saved when credits run low.',
++    stat: '20%', statLabel: 'illustrative annual saving; replace with live plan data',
+     features: [
+-      { title: "Starter", copy: "$0 / month · Essential customer and revenue visibility for small teams." },
+-      { title: "Growth", copy: "$79 / month · Advanced analytics, automation, and team collaboration." },
+-      { title: "Scale", copy: "$199 / month · Higher limits, custom branding, priority support, and API access." },
+-      { title: "Enterprise", copy: "Custom · SSO, SCIM, governance, dedicated support, and flexible deployment." }
+-    ]
++      { title: 'Free', copy: 'Starter credits, standard generation and a real first result before payment.' },
++      { title: 'Creator', copy: 'More monthly credits, HD exports and the core creative studio.' },
++      { title: 'Pro', copy: 'Premium models, priority queues, brand controls and advanced editing.' },
++      { title: 'Agency and Enterprise', copy: 'Team seats, shared credits, governance, API volume and dedicated support.' },
++    ],
+   },
+   solutions: {
+-    key: "solutions", variant: "solutions", eyebrow: "Solutions by team", title: "Give every team the clarity to improve the customer journey.", subtitle: "Shared data and purpose-built workflows align finance, growth, product, support, and leadership.", primaryCta: "Explore solutions", secondaryCta: "See customer stories", proof: "A single source of truth without forcing every team into the same workflow.", stat: "5", statLabel: "teams aligned around one customer record",
++    key: 'solutions', variant: 'solutions', eyebrow: 'Solutions by outcome',
++    title: 'Make better product content for every channel and every team.',
++    subtitle: 'Start with the commercial outcome—sell a product, build an advertisement, animate an image or integrate models into your application.',
++    primaryCta: 'Explore solutions', secondaryCta: 'See customer workflows',
++    proof: 'Each solution launches the exact workflow instead of sending users to a generic dashboard.',
++    stat: '7', statLabel: 'target solution families defined in the design system',
+     features: [
+-      { title: "For finance", copy: "Own collections, forecasts, invoices, payouts, and revenue reporting with fewer manual handoffs." },
+-      { title: "For growth", copy: "Measure acquisition quality, activation, conversion, and expansion by segment and channel." },
+-      { title: "For customer success", copy: "Prioritize risk, automate playbooks, and guide every account toward measurable outcomes." },
+-      { title: "For product", copy: "Connect usage behavior to plan value, retention, upgrades, and roadmap decisions." }
+-    ]
++      { title: 'Ecommerce and FMCG', copy: 'Preserve packaging accuracy while generating listings, product scenes, reels and campaign variants.' },
++      { title: 'Agencies and marketing teams', copy: 'Move from concept and storyboard to approvals, edits and multi-format exports.' },
++      { title: 'Creators and local businesses', copy: 'Produce polished content with guided controls, templates and transparent costs.' },
++      { title: 'Developers', copy: 'Access model APIs, routing, webhooks, logs and usage controls through one integration surface.' },
++    ],
+   },
+   customers: {
+-    key: "customers", variant: "customers", eyebrow: "Customer stories", title: "Growth teams choose Lunexa when fragmented tools stop scaling.", subtitle: "See how modern businesses create a calmer operating rhythm and a more valuable customer experience.", primaryCta: "Read customer stories", secondaryCta: "Become a customer", proof: "Teams move faster when insight and execution live together.", stat: "41%", statLabel: "less time spent preparing recurring reports",
++    key: 'customers', variant: 'customers', eyebrow: 'Results, not vanity metrics',
++    title: 'See how teams turn product inputs into finished campaigns.',
++    subtitle: 'Organize stories by time saved, production cost, brand consistency and measurable campaign output.',
++    primaryCta: 'Read customer stories', secondaryCta: 'Recreate a workflow',
++    proof: 'Publish only verified customer evidence and clearly label sample or directional data.',
++    stat: '4', statLabel: 'result categories: speed, cost, engagement and consistency',
+     features: [
+-      { title: "Acme Cloud", copy: "Unified billing and customer health to reduce early-stage churn across three product lines." },
+-      { title: "Vertex Labs", copy: "Built a product-led expansion motion using usage limits and plan recommendations." },
+-      { title: "Pioneer Co", copy: "Automated collections and recovered revenue while improving the customer payment experience." }
+-    ]
++      { title: 'Faster production', copy: 'Compare the previous process with Kalpivo from brief to approved export.' },
++      { title: 'Lower campaign cost', copy: 'Show real generation, editing and team time—not an unsupported headline saving.' },
++      { title: 'Better brand consistency', copy: 'Demonstrate product identity locks, review checkpoints and approved output.' },
++    ],
+   },
+   integrations: {
+-    key: "integrations", variant: "integrations", eyebrow: "Connected by design", title: "Bring your essential tools into one elegant operating layer.", subtitle: "Connect payments, CRM, email, analytics, support, and data infrastructure without losing context.", primaryCta: "Browse integrations", secondaryCta: "View API docs", proof: "Reliable sync, transparent health, and flexible automation.", stat: "99.8%", statLabel: "integration sync health across active workspaces",
++    key: 'integrations', variant: 'integrations', eyebrow: 'Connect the full creative stack',
++    title: 'Bring models, storage, commerce and distribution into one workflow.',
++    subtitle: 'Connect AI providers, object storage, ecommerce systems, social channels, analytics and developer tools without losing project context.',
++    primaryCta: 'Browse integrations', secondaryCta: 'View API docs',
++    proof: 'Every integration should state actions, permissions, setup complexity and current health.',
++    stat: '1 API', statLabel: 'consistent application-facing contract across model providers',
+     features: [
+-      { title: "Payments", copy: "Keep transactions, invoices, refunds, and payout status synchronized with customer records." },
+-      { title: "CRM and lifecycle", copy: "Coordinate account ownership, lifecycle stage, segmentation, and opportunity data." },
+-      { title: "Data and analytics", copy: "Send events, enrich profiles, and export trusted data into your warehouse or BI stack." },
+-      { title: "API and webhooks", copy: "Use scoped keys, event subscriptions, and observable delivery logs for custom workflows." }
+-    ]
++      { title: 'AI model providers', copy: 'Route text, image, video and audio workloads with fallback and cost controls.' },
++      { title: 'Storage and commerce', copy: 'Move product references and generated assets safely between business systems.' },
++      { title: 'Social and messaging', copy: 'Prepare exports for campaign and customer channels with correct format metadata.' },
++      { title: 'Webhooks and developer tools', copy: 'Observe jobs, retries, costs and delivery through scoped integrations.' },
++    ],
+   },
+   resources: {
+-    key: "resources", variant: "resources", eyebrow: "Guides and resources", title: "Practical playbooks for building healthier recurring revenue.", subtitle: "Explore frameworks, benchmarks, templates, and product education created for modern operating teams.", primaryCta: "Explore resources", secondaryCta: "Visit the help center", proof: "Clear, actionable guidance — not generic growth advice.", stat: "120+", statLabel: "guides, templates, and operating playbooks",
++    key: 'resources', variant: 'resources', eyebrow: 'Kalpivo learning center',
++    title: 'Practical guidance for model APIs and commercial AI creative work.',
++    subtitle: 'Find provider setup, prompt guidance, product-photography workflows, advertisement playbooks and integration references.',
++    primaryCta: 'Explore resources', secondaryCta: 'Visit the help center',
++    proof: 'Documentation should connect directly to the relevant tool or API workflow.',
++    stat: '5', statLabel: 'resource paths: learn, build, create, operate and troubleshoot',
+     features: [
+-      { title: "Revenue operations library", copy: "Forecasting, collections, pricing, expansion, reporting, and operating cadence guides." },
+-      { title: "Customer success playbooks", copy: "Onboarding, health scoring, renewal planning, risk management, and expansion motions." },
+-      { title: "Implementation templates", copy: "Reusable checklists, dashboard definitions, lifecycle models, and governance documents." }
+-    ]
++      { title: 'API and provider guides', copy: 'Authentication, model schemas, pricing, routing, webhooks, errors and examples.' },
++      { title: 'Creative playbooks', copy: 'Product images, advertisements, storyboards, voiceovers, editing and channel exports.' },
++      { title: 'Operational help', copy: 'Credits, jobs, failed generations, privacy, rights and support escalation.' },
++    ],
+   },
+   blog: {
+-    key: "blog", variant: "blog", eyebrow: "Lunexa journal", title: "Ideas for operating a more intelligent subscription business.", subtitle: "Product thinking, revenue strategy, customer experience, and practical lessons from ambitious teams.", primaryCta: "Read the latest", secondaryCta: "Subscribe to updates", proof: "Original analysis designed to be useful in the next meeting.", stat: "Weekly", statLabel: "deep, practical articles for operators",
++    key: 'blog', variant: 'blog', eyebrow: 'Kalpivo journal',
++    title: 'Useful ideas at the intersection of AI models and commercial creativity.',
++    subtitle: 'Publish technical comparisons, production workflows, brand-safety practices and outcome-focused creative guidance.',
++    primaryCta: 'Read the latest', secondaryCta: 'Subscribe to updates',
++    proof: 'Every article displays its updated date, sources, related workflow and clear limitations.',
++    stat: '2 audiences', statLabel: 'developers and commercial creative teams',
+     features: [
+-      { title: "Why healthy growth starts with shared definitions", copy: "A practical framework for aligning finance, product, and customer teams around the same metrics." },
+-      { title: "Designing a better failed-payment journey", copy: "How recovery workflows can improve revenue without damaging customer trust." },
+-      { title: "From product usage to expansion signal", copy: "Turn behavioral data into a thoughtful, timely upgrade motion." }
+-    ]
++      { title: 'Model and API analysis', copy: 'Compare capabilities, latency, cost and appropriate use without unsupported rankings.' },
++      { title: 'Product creative workflows', copy: 'Show how to move from a reference image to a complete, channel-ready campaign.' },
++      { title: 'Responsible production', copy: 'Cover rights, provenance, privacy, claims and brand-control practices.' },
++    ],
+   },
+   about: {
+-    key: "about", variant: "about", eyebrow: "About Lunexa", title: "We believe operational software should feel calm, clear, and deeply useful.", subtitle: "Lunexa is built for teams that care about craft, customer outcomes, and sustainable growth.", primaryCta: "Meet the team", secondaryCta: "View open roles", proof: "A product company focused on thoughtful systems, not dashboard noise.", stat: "1", statLabel: "shared mission: make recurring revenue easier to operate",
++    key: 'about', variant: 'about', eyebrow: 'About Kalpivo',
++    title: 'We connect powerful AI models with work businesses can actually publish.',
++    subtitle: 'Kalpivo is designed for teams that need both developer-grade model access and a calm commercial creative workspace.',
++    primaryCta: 'Learn about Kalpivo', secondaryCta: 'Contact the team',
++    proof: 'Every Model. Every Creative. One Platform.',
++    stat: '1 mission', statLabel: 'remove the gap between model access and market-ready output',
+     features: [
+-      { title: "Clarity over complexity", copy: "We reduce cognitive load and reveal the decisions that matter instead of adding more noise." },
+-      { title: "Craft is a business advantage", copy: "A refined interface improves speed, confidence, adoption, and the quality of every customer interaction." },
+-      { title: "Systems should improve over time", copy: "Our products are designed to become more useful as your data, workflows, and team mature." }
+-    ]
++      { title: 'Creative ambition', copy: 'Make advanced generation approachable without hiding the controls professionals need.' },
++      { title: 'Technical reliability', copy: 'Expose costs, provider state, job progress, fallbacks and errors honestly.' },
++      { title: 'Commercial usefulness', copy: 'Design every workflow around a publishable result, not a novelty demo.' },
++    ],
+   },
+   contact: {
+-    key: "contact", variant: "contact", eyebrow: "Contact our team", title: "Tell us what you are building and where your workflow is breaking.", subtitle: "We’ll help you evaluate the right plan, migration path, integrations, and rollout approach.", primaryCta: "Book a conversation", secondaryCta: "Contact support", proof: "Typical response time: under one business day.", stat: "24h", statLabel: "or less for a thoughtful response",
++    key: 'contact', variant: 'contact', eyebrow: 'Contact Kalpivo',
++    title: 'Tell us whether you are integrating models or producing creative work.',
++    subtitle: 'Route the request to sales, enterprise, support, partnerships, billing or copyright with an expected response time before submission.',
++    primaryCta: 'Send a request', secondaryCta: 'Open support',
++    proof: 'Do not promise a response time until it is backed by the support operation.',
++    stat: '6', statLabel: 'separate contact intents defined in the product specification',
+     features: [
+-      { title: "Sales", copy: "Discuss pricing, implementation, security, procurement, and enterprise requirements." },
+-      { title: "Support", copy: "Get help with your workspace, billing, integrations, data, or product configuration." },
+-      { title: "Partnerships", copy: "Explore technology, agency, consulting, and ecosystem opportunities." }
+-    ]
+-  }
++      { title: 'Sales and enterprise', copy: 'Discuss model volume, creative production, security, procurement, SSO and support.' },
++      { title: 'Support and billing', copy: 'Resolve account, project, generation, credit, payment and invoice questions.' },
++      { title: 'Partnerships and copyright', copy: 'Route ecosystem opportunities and rights reports to the correct specialist workflow.' },
++    ],
++  },
+ };

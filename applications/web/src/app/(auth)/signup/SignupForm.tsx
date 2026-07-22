@@ -37,7 +37,7 @@ export function SignupForm() {
         setError(result.message || 'Sign up failed.');
       }
     } catch {
-      setError('Unable to reach ISS right now. Please try again.');
+      setError('Unable to reach Kalpivo right now. Please try again.');
     } finally {
       setLoading(false);
     }

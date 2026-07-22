@@ -32,11 +32,17 @@ import {
   Progress,
   Badge,
 } from '@iss/ui';
+import Link from 'next/link';
+import {
+  createEmptyProductAdDraft,
+  type ProductAdDraftPayload,
+} from '@iss/contracts';
 
 const STEPS = ['Product', 'Campaign', 'Concepts', 'Storyboard', 'Generate', 'Edit', 'Export'] as const;
 type Step = typeof STEPS[number];
 
 interface Concept {
+  id?: string;
   title: string;
   hook: string;
   coreIdea: string;
@@ -50,9 +56,13 @@ interface StoryboardScene {
   title: string;
   prompt: string;
   duration: string;
-  model: 'dall-e-3' | 'mock-video-model' | 'gpt-4o-mini';
+  model: string;
   cost: number;
   capability: string;
+  locked?: boolean;
+  approved?: boolean;
+  jobId?: string | null;
+  outputAssetId?: string | null;
 }
 
 interface JobProgress {
@@ -63,30 +73,46 @@ interface JobProgress {
   prompt: string;
   outputUrls?: string[];
   error?: string | null;
+  /** Set when the worker rejects the job before any reservation is created. */
+  insufficientCredits?: boolean;
+}
+
+function isInsufficientCreditsError(error: unknown): boolean {
+  return typeof error === 'string' && /insufficient credits/i.test(error);
 }
 
 export function ProductAdBuilder() {
   const [step, setStep] = useState<Step>('Product');
   
   // Step 1: Product state
-  const [productName, setProductName] = useState('SuperBrush 2.0');
-  const [brand, setBrand] = useState('AuraCare');
+  const [productName, setProductName] = useState('');
+  const [brand, setBrand] = useState('');
   const [category, setCategory] = useState('Electronics');
-  const [price, setPrice] = useState(89);
-  const [offer, setOffer] = useState('Save 20% off launch week');
-  const [features, setFeatures] = useState('Sonic micro-vibration, 45-day battery charging life, recyclable head bristles');
-  const [websiteUrl, setWebsiteUrl] = useState('https://auracare.media/brush');
-  const [productImage, setProductImage] = useState('/docs/data/mario_PNG125.png');
+  const [price, setPrice] = useState<number>(0);
+  const [offer, setOffer] = useState('');
+  const [features, setFeatures] = useState('');
+  const [websiteUrl, setWebsiteUrl] = useState('');
+  const [productImage, setProductImage] = useState<string>('');
+  const [productImageAssetId, setProductImageAssetId] = useState<string | null>(null);
+  const [productImageUploading, setProductImageUploading] = useState(false);
 
   // Step 2: Campaign state
   const [campaignObjective, setCampaignObjective] = useState('launch');
-  const [targetAudience, setTargetAudience] = useState('Young professionals 22-35 focusing on premium selfcare routines');
+  const [targetAudience, setTargetAudience] = useState('');
   const [tone, setTone] = useState('premium');
   const [platform, setPlatform] = useState('instagram-reel');
-  
+
   // Workspace/Balance state
   const [workspaceId, setWorkspaceId] = useState('');
-  const [availableCredits, setAvailableCredits] = useState(240);
+  const [availableCredits, setAvailableCredits] = useState<number | null>(null);
+  const [projectId, setProjectId] = useState('');
+  const [draftId, setDraftId] = useState('');
+  const [draftVersion, setDraftVersion] = useState<number | null>(null);
+  const [draftLoading, setDraftLoading] = useState(true);
+  const [draftSaving, setDraftSaving] = useState(false);
+  const [draftError, setDraftError] = useState('');
+  const draftSaveTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const skipStoryboardSyncRef = useRef(false);
   
   // Step 3: Concepts state
   const [generatingConcepts, setGeneratingConcepts] = useState(false);
@@ -110,9 +136,22 @@ export function ProductAdBuilder() {
   // Step 7: Export state
   const [exportCodec, setExportCodec] = useState('H.264');
   const [exportResolution, setExportResolution] = useState('720p');
+  const [exportError, setExportError] = useState('');
+  const [exportJobId, setExportJobId] = useState<string | null>(null);
+  const [exportStatus, setExportStatus] = useState<string | null>(null);
   
   // Collapsible inspector logic
   const [inspectorOpen, setInspectorOpen] = useState(true);
+
+  // Available provider models, loaded from /api/providers. The storyboard
+  // scene-generator picks the first enabled model per capability so the UI
+  // works with whatever the admin has configured.
+  const [availableModels, setAvailableModels] = useState<Array<{ name: string; capability: string }>>([]);
+
+  const pickModelForCapability = (capability: string) => {
+    const match = availableModels.find((m) => m.capability === capability);
+    return match ? match.name : '';
+  };
 
   // Load dynamic workspaces and credits balance
   const loadCredits = async () => {
@@ -124,7 +163,7 @@ export function ProductAdBuilder() {
         setWorkspaceId(wsId);
         const balanceRes = await fetch(`/api/billing/credits?workspaceId=${wsId}`);
         const balanceData = await balanceRes.json();
-        setAvailableCredits(balanceData.balance ?? 240);
+        setAvailableCredits(balanceData.balance ?? 0);
       }
     } catch (err) {
       console.warn('Credits endpoints not reachable, falling back to local state', err);
@@ -132,8 +171,266 @@ export function ProductAdBuilder() {
   };
 
   useEffect(() => {
+    (async () => {
+      try {
+        const modelsRes = await fetch('/api/providers');
+        const modelsData = await modelsRes.json();
+        if (Array.isArray(modelsData.models)) {
+          setAvailableModels(modelsData.models);
+        }
+      } catch (err) {
+        console.warn('Provider models endpoint not reachable yet', err);
+      }
+    })();
     loadCredits();
   }, []);
+
+  const toDraftPayload = (): ProductAdDraftPayload => {
+    const empty = createEmptyProductAdDraft();
+    return {
+      ...empty,
+      step,
+      product: {
+        ...empty.product,
+        name: productName,
+        brand,
+        category,
+        price,
+        offer,
+        features,
+        websiteUrl,
+        imageAssetId: productImageAssetId,
+        imageUrl: productImage,
+      },
+      campaign: {
+        ...empty.campaign,
+        objective: campaignObjective,
+        audience: targetAudience,
+        tone,
+        platform,
+      },
+      concepts: concepts.map((concept, index) => ({
+        id: concept.id ?? `concept-${index + 1}`,
+        title: concept.title,
+        hook: concept.hook,
+        coreIdea: concept.coreIdea,
+        visualDirection: concept.visualDirection,
+        cost: concept.cost,
+        musicMood: concept.musicMood,
+      })),
+      selectedConcept,
+      storyboard: {
+        scenes: storyboardScenes.map((scene) => ({
+          ...scene,
+          locked: scene.locked ?? false,
+          approved: scene.approved ?? false,
+          jobId: scene.jobId ?? null,
+          outputAssetId: scene.outputAssetId ?? null,
+        })),
+      },
+      generation: {
+        jobs: jobProgressList.map((job) => ({
+          id: job.id,
+          sceneId: storyboardScenes.find((scene) => scene.title === job.title)?.id ?? job.id,
+          status: job.status,
+          error: job.error ?? null,
+          outputUrls: job.outputUrls ?? [],
+          outputAssetId: null,
+        })),
+      },
+      exportSettings: {
+        ...empty.exportSettings,
+        codec: exportCodec,
+        resolution: exportResolution,
+      },
+    };
+  };
+
+  const applyDraftPayload = (payload: ProductAdDraftPayload) => {
+    setStep(payload.step);
+    setProductName(payload.product.name);
+    setBrand(payload.product.brand);
+    setCategory(payload.product.category);
+    setPrice(payload.product.price);
+    setOffer(payload.product.offer);
+    setFeatures(payload.product.features);
+    setWebsiteUrl(payload.product.websiteUrl);
+    setProductImageAssetId(payload.product.imageAssetId);
+    setProductImage(payload.product.imageUrl);
+    setCampaignObjective(payload.campaign.objective);
+    setTargetAudience(payload.campaign.audience);
+    setTone(payload.campaign.tone);
+    setPlatform(payload.campaign.platform);
+    setConcepts(payload.concepts);
+    setSelectedConcept(payload.selectedConcept);
+    if (payload.storyboard.scenes.length > 0) skipStoryboardSyncRef.current = true;
+    setStoryboardScenes(payload.storyboard.scenes as StoryboardScene[]);
+    setJobProgressList(payload.generation.jobs.map((job) => ({
+      id: job.id,
+      title: payload.storyboard.scenes.find((scene) => scene.id === job.sceneId)?.title ?? 'Storyboard scene',
+      status: job.status,
+      cost: payload.storyboard.scenes.find((scene) => scene.id === job.sceneId)?.cost ?? 0,
+      prompt: payload.storyboard.scenes.find((scene) => scene.id === job.sceneId)?.prompt ?? '',
+      error: job.error,
+      outputUrls: job.outputUrls,
+      insufficientCredits: isInsufficientCreditsError(job.error),
+    })));
+    setExportCodec(payload.exportSettings.codec);
+    setExportResolution(payload.exportSettings.resolution);
+  };
+
+  const approveScene = (sceneId: string) => {
+    setStoryboardScenes((current) => current.map((scene) =>
+      scene.id === sceneId ? { ...scene, approved: true } : scene,
+    ));
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadDraft = async () => {
+      try {
+        const draftsResponse = await fetch('/api/product-ad/drafts');
+        const draftsData = await draftsResponse.json();
+        if (!draftsResponse.ok) throw new Error(draftsData.error || 'Unable to load product ad drafts.');
+        let resolvedProjectId = draftsData.drafts?.[0]?.projectId as string | undefined;
+        if (!resolvedProjectId) {
+          const projectResponse = await fetch('/api/projects', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: `Product ad - ${productName || 'Untitled'}`, workspaceId: workspaceId || undefined }),
+          });
+          const projectData = await projectResponse.json();
+          if (!projectResponse.ok) throw new Error(projectData.error || 'Unable to create product ad project.');
+          resolvedProjectId = projectData.project.id;
+        }
+        if (cancelled || !resolvedProjectId) return;
+        setProjectId(resolvedProjectId);
+
+        const draftResponse = await fetch(`/api/product-ad/drafts?projectId=${encodeURIComponent(resolvedProjectId)}`);
+        const draftData = await draftResponse.json();
+        if (!draftResponse.ok) throw new Error(draftData.error || 'Unable to load product ad draft.');
+        if (draftData.draft) {
+          setDraftId(draftData.draft.id);
+          setDraftVersion(draftData.draft.version);
+          applyDraftPayload(draftData.draft.payload);
+        } else {
+          const createResponse = await fetch('/api/product-ad/drafts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: resolvedProjectId }),
+          });
+          const createdData = await createResponse.json();
+          if (!createResponse.ok) throw new Error(createdData.error || 'Unable to create product ad draft.');
+          setDraftId(createdData.draft.id);
+          setDraftVersion(createdData.draft.version);
+        }
+      } catch (error) {
+        if (!cancelled) setDraftError(error instanceof Error ? error.message : 'Unable to load product ad draft.');
+      } finally {
+        if (!cancelled) setDraftLoading(false);
+      }
+    };
+    void loadDraft();
+    return () => {
+      cancelled = true;
+      if (draftSaveTimerRef.current) clearTimeout(draftSaveTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (draftLoading || !projectId || draftVersion === null) return;
+    setDraftSaving(true);
+    if (draftSaveTimerRef.current) clearTimeout(draftSaveTimerRef.current);
+    draftSaveTimerRef.current = setTimeout(async () => {
+      try {
+        const response = await fetch('/api/product-ad/drafts', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ projectId, version: draftVersion, payload: toDraftPayload() }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Unable to save draft.');
+        setDraftVersion(data.draft.version);
+        setDraftId(data.draft.id);
+        setDraftError('');
+      } catch (error) {
+        setDraftError(error instanceof Error ? error.message : 'Unable to save draft.');
+      } finally {
+        setDraftSaving(false);
+      }
+    }, 700);
+    return () => {
+      if (draftSaveTimerRef.current) clearTimeout(draftSaveTimerRef.current);
+    };
+  }, [
+    draftLoading,
+    projectId,
+    step,
+    productName,
+    brand,
+    category,
+    price,
+    offer,
+    features,
+    websiteUrl,
+    productImage,
+    productImageAssetId,
+    campaignObjective,
+    targetAudience,
+    tone,
+    platform,
+    concepts,
+    selectedConcept,
+    storyboardScenes,
+    jobProgressList,
+    exportCodec,
+    exportResolution,
+  ]);
+
+  const uploadProductImage = async (file: File) => {
+    if (!projectId) {
+      setDraftError('Save the product ad draft before uploading a product image.');
+      return;
+    }
+    setProductImageUploading(true);
+    setDraftError('');
+    try {
+      const initResponse = await fetch('/api/assets/upload/init', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          projectId,
+          filename: file.name,
+          mimeType: file.type,
+          bytes: file.size,
+        }),
+      });
+      const initData = await initResponse.json();
+      if (!initResponse.ok) throw new Error(initData.error || 'Unable to initialize product image upload.');
+
+      const uploadResponse = await fetch(initData.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': file.type },
+        body: file,
+      });
+      if (!uploadResponse.ok) throw new Error('Product image upload failed.');
+
+      const completeResponse = await fetch('/api/assets/upload/complete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId: initData.sessionId }),
+      });
+      const completeData = await completeResponse.json();
+      if (!completeResponse.ok) throw new Error(completeData.error || 'Unable to finalize product image upload.');
+
+      setProductImageAssetId(completeData.asset.id);
+      setProductImage(`/api/assets/${completeData.asset.id}`);
+    } catch (error) {
+      setDraftError(error instanceof Error ? error.message : 'Unable to upload product image.');
+    } finally {
+      setProductImageUploading(false);
+    }
+  };
 
   // Calculate product completeness score
   const getProductCompleteness = () => {
@@ -164,7 +461,7 @@ export function ProductAdBuilder() {
         {
           title: 'Problem & Solution Hook',
           hook: 'Tired of manual waste or electric brushes that run out of charge in days?',
-          coreIdea: 'Frustrated traveler looking at a dead toothbrush, contrast with the 45-day battery charging longevity of SuperBrush.',
+          coreIdea: 'Frustrated traveler comparing a tired product to a long-lasting one — the everyday problem solved.',
           visualDirection: 'High dynamic range editing, fast cuts, side-by-side comparative frames.',
           cost: 31,
           musicMood: 'Cinematic Upbeat Orchestral',
@@ -184,91 +481,111 @@ export function ProductAdBuilder() {
 
   // Update storyboard scenes whenever concept selection or product values change
   useEffect(() => {
+    if (skipStoryboardSyncRef.current) {
+      skipStoryboardSyncRef.current = false;
+      return;
+    }
     if (selectedConcept !== null && concepts[selectedConcept]) {
       const conceptData = concepts[selectedConcept];
+      const videoModelName = pickModelForCapability('text_to_video');
+      const imageModelName = pickModelForCapability('text_to_image');
+      const textModelName = pickModelForCapability('text_generation');
+      const creditFor = (capability: string, fallback: number) => {
+        const m = availableModels.find((x) => x.capability === capability);
+        return m && 'creditCost' in m ? (m as { creditCost: number }).creditCost : fallback;
+      };
       setStoryboardScenes([
         {
           id: 'scene-1',
           title: '1. Hook Sequence',
-          prompt: `Text to Video: opening sequence showcasing AuraCare logo with the hook: "${conceptData.hook}". Cinematic slow pans.`,
+          prompt: `Text to Video: opening sequence showcasing ${brand ? `${brand} logo` : 'the product'} with the hook: "${conceptData.hook}". Cinematic slow pans.`,
           duration: '3s',
-          model: 'mock-video-model',
-          cost: 20,
+          model: videoModelName,
+          cost: creditFor('text_to_video', 20),
           capability: 'text_to_video',
         },
         {
           id: 'scene-2',
           title: '2. Product Showcase',
-          prompt: `Image to Video: high fidelity studio visual of circular brush bristles resolving close-up features like: "${features}".`,
+          prompt: `Image to Video: high fidelity studio visual of ${brand || 'the product'} resolving close-up features like: "${features}".`,
           duration: '5s',
-          model: 'mock-video-model',
-          cost: 20,
+          model: videoModelName,
+          cost: creditFor('text_to_video', 20),
           capability: 'text_to_video',
         },
         {
           id: 'scene-3',
           title: '3. Special Campaign Offer',
-          prompt: `Text to Image: promotional graphic scene showing price $${price} and promo: "${offer}".`,
+          prompt: `Text to Image: promotional graphic scene showing${price ? ` price $${price}` : ''} and promo: "${offer}".`,
           duration: '4s',
-          model: 'dall-e-3',
-          cost: 5,
+          model: imageModelName,
+          cost: creditFor('text_to_image', 5),
           capability: 'text_to_image',
         },
         {
           id: 'scene-4',
           title: '4. CTA Outro Card',
-          prompt: `Text generation: concluding outro details pointing users to target online store: "${websiteUrl}".`,
+          prompt: `Text generation: concluding outro details${websiteUrl ? ` pointing users to ${websiteUrl}` : ' with a clear call-to-action'}.`,
           duration: '3s',
-          model: 'gpt-4o-mini',
-          cost: 1,
+          model: textModelName,
+          cost: creditFor('text_generation', 1),
           capability: 'text_generation',
         },
       ]);
     }
-  }, [selectedConcept, concepts, productName, brand, price, offer, features, websiteUrl]);
+  }, [selectedConcept, concepts, productName, brand, price, offer, features, websiteUrl, availableModels]);
 
   // Post actual Campaign Generation Jobs
   const handleGenerateCampaign = async () => {
     setIsGeneratingCampaign(true);
     setErrorState('');
-    setJobProgressList([]);
     
     try {
-      // Create project
-      const projectRes = await fetch('/api/projects', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: `Campaign - ${productName || 'Smart Device'}`,
-          workspaceId: workspaceId || undefined,
-        }),
-      });
-      const projectData = await projectRes.json();
-      if (!projectRes.ok) throw new Error(projectData.error || 'Failed to create campaign project');
-      const projectId = projectData.project.id;
+      if (!projectId) throw new Error('Product ad project is still loading.');
+      const activeProjectId = projectId;
       
       // Enqueue job for each scene
-      const tempJobs: JobProgress[] = [];
-      for (const scene of storyboardScenes) {
+      const tempJobs: JobProgress[] = [...jobProgressList];
+      const pendingScenes = storyboardScenes.filter((scene) => !scene.jobId || !jobProgressList.some((job) => job.id === scene.jobId));
+      for (const scene of pendingScenes) {
         const jobRes = await fetch('/api/jobs', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            projectId,
+            projectId: activeProjectId,
             prompt: scene.prompt,
             modelId: scene.model,
+            inputAssetUrls: productImageAssetId ? [`/api/assets/${productImageAssetId}`] : [],
+            parameters: {
+              productName,
+              brand,
+              campaignObjective,
+              targetAudience,
+              platform,
+              duration: scene.duration,
+              capability: scene.capability,
+            },
+            idempotencyKey: `product-ad:${activeProjectId}:${scene.id}`,
           }),
         });
         const jobData = await jobRes.json();
-        if (!jobRes.ok) throw new Error(jobData.error || 'Could not queue storyboard scene generation');
+        if (!jobRes.ok) {
+          setJobProgressList(tempJobs);
+          if (tempJobs.length > 0) setPollActive(true);
+          throw new Error(jobData.error || 'Could not queue storyboard scene generation');
+        }
         
         tempJobs.push({
           id: jobData.job.id,
           title: scene.title,
           status: 'QUEUED',
-          cost: scene.cost,
+          cost: jobData.job.costCredits ?? scene.cost,
           prompt: scene.prompt,
         });
+        setStoryboardScenes((current) => current.map((candidate) =>
+          candidate.id === scene.id ? { ...candidate, jobId: jobData.job.id } : candidate,
+        ));
+        setJobProgressList([...tempJobs]);
       }
       
       setJobProgressList(tempJobs);
@@ -282,9 +599,88 @@ export function ProductAdBuilder() {
     }
   };
 
+  const cancelJob = async (jobId: string) => {
+    try {
+      const response = await fetch(`/api/jobs/${jobId}/cancel`, { method: 'POST' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to cancel job.');
+      setJobProgressList((current) => current.map((job) => job.id === jobId
+        ? { ...job, status: data.job.status }
+        : job));
+    } catch (error) {
+      setErrorState(error instanceof Error ? error.message : 'Unable to cancel job.');
+    }
+  };
+
+  const retryJob = async (job: JobProgress) => {
+    const scene = storyboardScenes.find((candidate) => candidate.title === job.title);
+    if (!scene || !projectId) return;
+    setErrorState('');
+    try {
+      const response = await fetch('/api/jobs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          projectId,
+          prompt: scene.prompt,
+          modelId: scene.model,
+          inputAssetUrls: productImageAssetId ? [`/api/assets/${productImageAssetId}`] : [],
+          parameters: { productName, brand, platform, duration: scene.duration, capability: scene.capability },
+          idempotencyKey: `product-ad:${projectId}:${scene.id}:retry:${Date.now()}`,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to retry scene.');
+      const nextJob: JobProgress = {
+        id: data.job.id,
+        title: scene.title,
+        status: data.job.status,
+        cost: data.job.costCredits ?? scene.cost,
+        prompt: scene.prompt,
+      };
+      setStoryboardScenes((current) => current.map((candidate) =>
+        candidate.id === scene.id ? { ...candidate, jobId: nextJob.id } : candidate,
+      ));
+      setJobProgressList((current) => [...current.filter((candidate) => candidate.id !== job.id), nextJob]);
+      setPollActive(true);
+    } catch (error) {
+      setErrorState(error instanceof Error ? error.message : 'Unable to retry scene.');
+    }
+  };
+
+  const handleExport = async () => {
+    if (!projectId) return;
+    const assetIds = storyboardScenes
+      .map((scene) => scene.outputAssetId)
+      .filter((assetId): assetId is string => Boolean(assetId));
+    if (assetIds.length === 0) {
+      setExportError('Generate at least one scene before exporting.');
+      return;
+    }
+    const preset = platform === 'instagram-reel' ? 'reels'
+      : platform === 'facebook-feed' ? 'landscape'
+        : 'reels';
+    setExportError('');
+    try {
+      const response = await fetch('/api/product-ad/export', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ projectId, assetIds, preset, codec: exportCodec, resolution: exportResolution }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to start export.');
+      setExportJobId(data.job.id);
+      setExportStatus(data.job.status);
+      setPollActive(true);
+      setStep('Generate');
+    } catch (error) {
+      setExportError(error instanceof Error ? error.message : 'Unable to start export.');
+    }
+  };
+
   // Setup job polling logic
   useEffect(() => {
-    if (!pollActive || jobProgressList.length === 0) return;
+    if (!pollActive || (jobProgressList.length === 0 && !exportJobId)) return;
 
     const pollFn = async () => {
       try {
@@ -292,6 +688,10 @@ export function ProductAdBuilder() {
         if (res.ok) {
           const data = await res.json();
           const currentJobs = data.jobs || [];
+          if (exportJobId) {
+            const exportJob = currentJobs.find((job: { id: string }) => job.id === exportJobId);
+            if (exportJob) setExportStatus(exportJob.status);
+          }
           
           let allFinished = true;
           const updatedProgress = jobProgressList.map((prog) => {
@@ -300,19 +700,28 @@ export function ProductAdBuilder() {
               if (match.status === 'QUEUED' || match.status === 'RUNNING') {
                 allFinished = false;
               }
-              return {
+              const nextProgress = {
                 ...prog,
                 status: match.status,
                 error: match.error,
                 outputUrls: match.output?.outputUrls || [],
+                insufficientCredits: isInsufficientCreditsError(match.error),
               };
+              const scene = storyboardScenes.find((candidate) => candidate.title === prog.title);
+              if (scene && match.assetId) {
+                setStoryboardScenes((current) => current.map((candidate) =>
+                  candidate.id === scene.id ? { ...candidate, outputAssetId: match.assetId } : candidate,
+                ));
+              }
+              return nextProgress;
             }
             return prog;
           });
 
           setJobProgressList(updatedProgress);
           
-          if (allFinished) {
+          const exportFinished = !exportJobId || ['SUCCEEDED', 'FAILED', 'CANCELLED', 'REFUNDED'].includes(exportStatus ?? '');
+          if (allFinished && exportFinished) {
             setPollActive(false);
             setIsGeneratingCampaign(false);
             loadCredits();
@@ -327,10 +736,14 @@ export function ProductAdBuilder() {
     return () => {
       if (pollTimerRef.current) clearInterval(pollTimerRef.current);
     };
-  }, [pollActive, jobProgressList]);
+  }, [pollActive, jobProgressList, storyboardScenes, exportJobId]);
 
   const totalCreditsCost = storyboardScenes.reduce((sum, s) => sum + s.cost, 0);
-  const balanceAfter = availableCredits - totalCreditsCost;
+  const balanceAfter =
+    availableCredits === null ? null : availableCredits - totalCreditsCost;
+  const creditsLoading = balanceAfter === null;
+  const insufficientCredits = balanceAfter !== null && balanceAfter < 0;
+  const generatedSceneCount = storyboardScenes.filter((scene) => scene.outputAssetId).length;
 
   return (
     <div className="productAd" data-analytics-id="component-product-ad" style={{ display: 'grid', gridTemplateColumns: inspectorOpen ? '1fr 320px' : '1fr', gap: '24px' }}>
@@ -341,6 +754,14 @@ export function ProductAdBuilder() {
             <h1 className="ui-display-md">Product advertisement builder</h1>
             <p className="ui-muted">Design, generate and export multi-scene video ads for premium social campaigns.</p>
           </div>
+          <div aria-live="polite" style={{ fontSize: '12px', color: draftError ? 'var(--bad)' : 'var(--muted)' }}>
+            {draftLoading ? 'Loading saved draft…' : draftSaving ? 'Saving draft…' : draftError || (draftId ? 'Draft saved' : '')}
+          </div>
+          {draftError && (
+            <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={() => window.location.reload()}>
+              <RefreshCcw size={12} /> Reload draft
+            </button>
+          )}
           <div style={{ display: 'flex', gap: '8px' }}>
             <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={() => setInspectorOpen(!inspectorOpen)}>
               {inspectorOpen ? 'Hide Inspector' : 'Show Inspector'}
@@ -404,8 +825,20 @@ export function ProductAdBuilder() {
                 <div style={{ width: '80px', height: '80px', border: '1px solid var(--hairline)', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifySelf: 'center', overflow: 'hidden', background: '#eceaff' }}>
                   <img src={productImage} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
-                <Field id="prod-img" label="Product Reference Image Path">
-                  <Input id="prod-img" value={productImage} onChange={(e) => setProductImage(e.target.value)} />
+                <Field id="prod-img" label="Product Reference Image">
+                  <Input
+                    id="prod-img"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    disabled={productImageUploading || draftLoading}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) void uploadProductImage(file);
+                    }}
+                  />
+                  <span className="ui-muted" style={{ fontSize: '12px' }}>
+                    {productImageUploading ? 'Uploading and validating image…' : productImageAssetId ? 'Stored in project assets.' : 'PNG, JPEG, or WebP.'}
+                  </span>
                 </Field>
               </div>
 
@@ -550,6 +983,14 @@ export function ProductAdBuilder() {
                             }
                           }}
                         />
+                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                          {scene.outputAssetId && !scene.approved && (
+                            <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={() => approveScene(scene.id)}>
+                              <Check size={12} /> Approve result
+                            </button>
+                          )}
+                          {scene.approved && <Badge tone="good"><Check size={11} /> Approved</Badge>}
+                        </div>
                       </div>
                       <Button variant="ghost" style={{ padding: '8px' }} onClick={() => {
                         const updated = storyboardScenes.filter((_, i) => i !== idx);
@@ -560,13 +1001,19 @@ export function ProductAdBuilder() {
                     </article>
                   ))}
                   <Button variant="secondary" onClick={() => {
+                    const imageModelName = pickModelForCapability('text_to_image');
                     const newScene: StoryboardScene = {
                       id: `scene-${Date.now()}`,
                       title: `Scene ${storyboardScenes.length + 1}`,
                       prompt: 'Describe custom visual transitions or text layers details.',
                       duration: '3s',
-                      model: 'dall-e-3',
-                      cost: 5,
+                      model: imageModelName,
+                      cost: (() => {
+                        const m = availableModels.find((x) => x.capability === 'text_to_image');
+                        return m && 'creditCost' in m
+                          ? (m as { creditCost: number }).creditCost
+                          : 5;
+                      })(),
                       capability: 'text_to_image',
                     };
                     setStoryboardScenes([...storyboardScenes, newScene]);
@@ -593,7 +1040,7 @@ export function ProductAdBuilder() {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '24px' }}>
                     <div style={{ padding: '8px 12px', border: '1px solid var(--hairline)', borderRadius: 'var(--radius-sm)' }}>
                       <span className="ui-muted" style={{ fontSize: '11px', textTransform: 'uppercase' }}>Available Balance</span>
-                      <div style={{ fontSize: '20px', fontWeight: 'bold', fontFeatureSettings: '"tnum"' }}>{availableCredits}</div>
+                      <div style={{ fontSize: '20px', fontWeight: 'bold', fontFeatureSettings: '"tnum"' }}>{availableCredits !== null ? availableCredits : '—'}</div>
                     </div>
                     <div style={{ padding: '8px 12px', border: '1px solid var(--hairline)', borderRadius: 'var(--radius-sm)' }}>
                       <span className="ui-muted" style={{ fontSize: '11px', textTransform: 'uppercase' }}>Reservation Cost</span>
@@ -601,20 +1048,20 @@ export function ProductAdBuilder() {
                     </div>
                     <div style={{ padding: '8px 12px', border: '1px solid var(--hairline)', borderRadius: 'var(--radius-sm)' }}>
                       <span className="ui-muted" style={{ fontSize: '11px', textTransform: 'uppercase' }}>Balance After</span>
-                      <div style={{ fontSize: '20px', fontWeight: 'bold', fontFeatureSettings: '"tnum"', color: balanceAfter >= 0 ? 'var(--good)' : 'var(--bad)' }}>
+                      <div style={{ fontSize: '20px', fontWeight: 'bold', fontFeatureSettings: '"tnum"', color: balanceAfter === null ? 'var(--color-bg-fg-muted)' : balanceAfter >= 0 ? 'var(--good)' : 'var(--bad)' }}>
                         {balanceAfter}
                       </div>
                     </div>
                   </div>
 
-                  {balanceAfter < 0 && (
+                  {(balanceAfter !== null && balanceAfter < 0) && (
                     <div style={{ color: 'var(--bad)', fontSize: '13px', display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '16px' }}>
                       <AlertCircle size={16} />
                       <span>Insufficient available token balance. Buy packages or modify models scope.</span>
                     </div>
                   )}
 
-                  <Button variant="primary" disabled={isGeneratingCampaign || balanceAfter < 0} onClick={handleGenerateCampaign} style={{ width: '100%' }}>
+                  <Button variant="primary" disabled={isGeneratingCampaign || creditsLoading || insufficientCredits} onClick={handleGenerateCampaign} style={{ width: '100%' }}>
                     {isGeneratingCampaign ? 'Spawning Jobs...' : 'Generate Campaign'}
                   </Button>
                 </Card>
@@ -628,7 +1075,9 @@ export function ProductAdBuilder() {
                         Polling active jobs...
                       </Badge>
                     ) : (
-                      <Badge tone="good">Completed</Badge>
+                      <Link href="/app/jobs" className="ui-btn ui-btn--secondary ui-btn--sm">
+                        View job history <ArrowRight size={12} style={{ marginLeft: '4px' }} />
+                      </Link>
                     )}
                   </header>
 
@@ -650,8 +1099,16 @@ export function ProductAdBuilder() {
                         </span>
                         <header>
                           <h4 className="ui-title" style={{ fontSize: '14px', margin: 0 }}>{job.title}</h4>
-                          <p className="ui-muted" style={{ fontSize: '12px' }}>ID: {job.id.slice(0, 8)} · Prompt: {job.prompt.slice(0, 45)}...</p>
+                          <p className="ui-muted" style={{ fontSize: '12px' }}>
+                            <Link href={`/app/jobs/${job.id}`} className="ui-link" style={{ fontFeatureSettings: '"tnum"' }}>{job.id.slice(0, 8)}</Link>
+                            {' · '}{job.prompt.slice(0, 45)}...
+                          </p>
                         </header>
+                        {job.insufficientCredits && (
+                          <p style={{ fontSize: '12px', color: 'var(--bad)', display: 'flex', gap: '6px', alignItems: 'center' }}>
+                            <AlertCircle size={12} /> Insufficient credits — top up to retry.
+                          </p>
+                        )}
                         <Badge tone={job.status === 'SUCCEEDED' ? 'good' : job.status === 'FAILED' ? 'bad' : job.status === 'RUNNING' ? 'info' : 'neutral'}>
                           {job.status}
                         </Badge>
@@ -660,6 +1117,18 @@ export function ProductAdBuilder() {
                             <a href={job.outputUrls[0]} target="_blank" rel="noreferrer" className="ui-btn ui-btn--secondary ui-btn--sm" style={{ display: 'inline-flex', alignItems: 'center' }}>
                               View output <ExternalLink size={12} style={{ marginLeft: '4px' }} />
                             </a>
+                          ) : job.status === 'FAILED' && job.insufficientCredits ? (
+                            <Link href="/app/billing" className="ui-btn ui-btn--primary ui-btn--sm" style={{ display: 'inline-flex', alignItems: 'center' }}>
+                              Top up credits <ArrowRight size={12} style={{ marginLeft: '4px' }} />
+                            </Link>
+                          ) : job.status === 'FAILED' ? (
+                            <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={() => void retryJob(job)}>
+                              <RefreshCcw size={12} /> Retry
+                            </button>
+                          ) : job.status === 'QUEUED' || job.status === 'RUNNING' ? (
+                            <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={() => void cancelJob(job.id)}>
+                              <Square size={12} /> Cancel
+                            </button>
                           ) : (
                             <span style={{ fontSize: '12px', color: 'var(--muted)' }}>
                               {job.status === 'FAILED' ? job.error || 'Check log' : 'In Progress'}
@@ -677,6 +1146,13 @@ export function ProductAdBuilder() {
           {step === 'Edit' && (
             <section style={{ display: 'grid', gap: '20px' }}>
               <h2 className="ui-title">6. Contextual Timeline Editor</h2>
+              {projectId && jobProgressList.some((job) => job.status === 'SUCCEEDED') ? (
+                <Link href={`/app/editor/${projectId}`} className="ui-btn ui-btn--primary ui-btn--sm" style={{ width: 'fit-content' }}>
+                  Open native editor <ExternalLink size={13} />
+                </Link>
+              ) : (
+                <p className="ui-muted">Complete at least one scene to open the native editor with durable project assets.</p>
+              )}
               
               {/* Video Player Box */}
               <div style={{ height: '240px', background: 'var(--brand-dark)', borderRadius: 'var(--radius-lg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#fff', position: 'relative' }}>
@@ -749,10 +1225,21 @@ export function ProductAdBuilder() {
                       </Select>
                     </Field>
 
-                    <Button variant="primary" style={{ width: '100%' }}>
+                    <Button
+                      variant="primary"
+                      style={{ width: '100%' }}
+                      disabled={!projectId || generatedSceneCount === 0}
+                      onClick={() => void handleExport()}
+                    >
                       <Download size={14} style={{ marginRight: '8px' }} />
                       Export Final Campaign
                     </Button>
+                    {exportJobId && (
+                      <p className="ui-muted" aria-live="polite" style={{ fontSize: '12px' }}>
+                        Export job {exportJobId.slice(0, 8)}: {exportStatus ?? 'QUEUED'}
+                      </p>
+                    )}
+                    {exportError && <p role="alert" style={{ color: 'var(--bad)', fontSize: '12px' }}>{exportError}</p>}
                   </div>
                 </Card>
 
@@ -828,11 +1315,11 @@ export function ProductAdBuilder() {
           
           <section style={{ display: 'grid', gap: '12px' }}>
             <div>
-              <span className="ui-muted" style={{ fontSize: '11px', textTransform: 'uppercase' }}>Recommended Models</span>
+              <span className="ui-muted" style={{ fontSize: '11px', textTransform: 'uppercase' }}>Available Models</span>
               <ul style={{ paddingLeft: '16px', margin: '4px 0 0', fontSize: '12px', display: 'grid', gap: '4px' }}>
-                <li>Video: <strong>mock-video-model</strong></li>
-                <li>Image: <strong>dall-e-3</strong></li>
-                <li>Text: <strong>gpt-4o-mini</strong></li>
+                <li>Video (text_to_video): <strong>{pickModelForCapability('text_to_video') || 'Not configured'}</strong></li>
+                <li>Image (text_to_image): <strong>{pickModelForCapability('text_to_image') || 'Not configured'}</strong></li>
+                <li>Text (text_generation): <strong>{pickModelForCapability('text_generation') || 'Not configured'}</strong></li>
               </ul>
             </div>
 

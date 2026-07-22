@@ -9,9 +9,13 @@
  * does not cause spend without a durable result.
  */
 
+import { mkdtemp, writeFile, rm, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import prisma from '@iss/db';
 import { putObject, deleteObject, sha256 } from '@iss/storage';
-import { imageMetadata, generateThumbnail } from '@iss/media';
+import { imageMetadata, generateThumbnail, probeMedia, generatePoster } from '@iss/media';
 import { settleCreditReservation } from '@iss/billing';
 import logger from '@iss/observability';
 
@@ -103,7 +107,12 @@ async function ingestText(text: string, index: number, opts: IngestOptions): Pro
   const checksum = sha256(buffer);
 
   const existing = await prisma.asset.findFirst({
-    where: { checksum, project: { id: opts.projectId }, deletedAt: null },
+    where: {
+      checksum,
+      project: { id: opts.projectId },
+      deletedAt: null,
+      metadata: { path: ['jobId'], equals: opts.jobId },
+    },
     select: { id: true },
   });
   if (existing) return existing.id;
@@ -149,7 +158,12 @@ async function ingestOne(url: string, index: number, opts: IngestOptions): Promi
 
     // Idempotency: same checksum linked to this job already?
     const existing = await prisma.asset.findFirst({
-      where: { checksum, project: { id: opts.projectId }, deletedAt: null },
+      where: {
+        checksum,
+        project: { id: opts.projectId },
+        deletedAt: null,
+        metadata: { path: ['jobId'], equals: opts.jobId },
+      },
       select: { id: true },
     });
     if (existing) return existing.id;
@@ -164,6 +178,7 @@ async function ingestOne(url: string, index: number, opts: IngestOptions): Promi
 
     let width: number | null = null;
     let height: number | null = null;
+    let durationMs: number | null = null;
     if (kind === 'IMAGE') {
       try {
         const meta = await imageMetadata(buffer);
@@ -174,6 +189,27 @@ async function ingestOne(url: string, index: number, opts: IngestOptions): Promi
         await putObject('thumbnails', thumbKey, thumb, 'image/jpeg');
       } catch (e) {
         logger.warn({ err: e, jobId: opts.jobId }, 'thumbnail generation failed (non-fatal)');
+      }
+    } else if (kind === 'VIDEO') {
+      try {
+        const dir = await mkdtemp(join(tmpdir(), 'iss-ingest-'));
+        const probePath = join(dir, `probe.${ext}`);
+        const posterPath = join(dir, 'poster.jpg');
+        try {
+          await writeFile(probePath, buffer);
+          const probe = await probeMedia(probePath);
+          width = probe.width ?? null;
+          height = probe.height ?? null;
+          durationMs = probe.durationMs ?? null;
+          await generatePoster(probePath, posterPath);
+          const posterBuffer = await readFile(posterPath);
+          thumbKey = `thumbnails/${opts.projectId}/${opts.jobId}-${index}.jpg`;
+          await putObject('thumbnails', thumbKey, posterBuffer, 'image/jpeg');
+        } finally {
+          await rm(dir, { recursive: true, force: true });
+        }
+      } catch (e) {
+        logger.warn({ err: e, jobId: opts.jobId }, 'video probe/thumbnail failed (non-fatal)');
       }
     }
 
@@ -188,6 +224,7 @@ async function ingestOne(url: string, index: number, opts: IngestOptions): Promi
           bytes: buffer.length,
           width,
           height,
+          durationMs,
           checksum,
           metadata: {
             generatedBy: 'provider',
@@ -247,12 +284,14 @@ export async function ingestJobOutputs(opts: IngestOptions): Promise<IngestResul
     data: { status: 'SUCCEEDED', assetId: primaryAssetId, finishedAt: new Date() },
   });
 
-  let settled = false;
-  try {
-    await settleCreditReservation(opts.userId, opts.costCredits, opts.reservationRef);
-    settled = true;
-  } catch (e) {
-    logger.error({ err: e, jobId: opts.jobId }, 'credit settlement failed after asset commit — reconciliation required');
+  let settled = opts.costCredits === 0;
+  if (opts.costCredits > 0) {
+    try {
+      await settleCreditReservation(opts.userId, opts.costCredits, opts.reservationRef);
+      settled = true;
+    } catch (e) {
+      logger.error({ err: e, jobId: opts.jobId }, 'credit settlement failed after asset commit — reconciliation required');
+    }
   }
 
   logger.info({ jobId: opts.jobId, assetIds, settled }, 'output ingestion complete');

@@ -4,10 +4,10 @@ export interface ContentSafetyRow {
 }
 
 const ROWS: ContentSafetyRow[] = [
-  { label: 'Provenance', detail: 'Every asset carries C2PA metadata and a tamper-evident audit trail.' },
+  { label: 'Provenance', detail: 'Asset lineage and important project actions are recorded so teams can review where an output came from.' },
   { label: 'Brand locks', detail: 'Logos, products, characters and approved copy are locked at generation time.' },
   { label: 'Moderation', detail: 'Pre-publish checks against policy, with human review for edge cases.' },
-  { label: 'Right to be forgotten', detail: 'One-click removal across assets, derivatives and analytics.' },
+  { label: 'Deletion workflow', detail: 'Removal requests can cover assets, derivatives and linked durable records according to workspace policy.' },
 ];
 
 export function ContentSafety() {

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const processor = vi.hoisted(() => ({ value: undefined as unknown }));
 const authorizeJob = vi.hoisted(() => vi.fn());
@@ -7,6 +7,7 @@ const enqueue = vi.hoisted(() => vi.fn());
 const prisma = vi.hoisted(() => ({
   paymentWebhookEvent: { findUnique: vi.fn(), updateMany: vi.fn(), update: vi.fn(), findMany: vi.fn() },
   payment: { create: vi.fn() }, creditLedger: { findFirst: vi.fn(), create: vi.fn() },
+  invoice: { update: vi.fn() },
   workspaceMember: { findFirst: vi.fn() }, queueOutbox: { findMany: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
   queueEvent: { create: vi.fn() },
   job: { updateMany: vi.fn() }, uploadSession: { updateMany: vi.fn() }, subscription: { findMany: vi.fn(), update: vi.fn() },
@@ -21,11 +22,15 @@ vi.mock('@iss/billing', () => ({ credit: vi.fn() }));
 vi.mock('@iss/observability', () => ({ default: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
 vi.mock('@iss/queue', () => ({ QueueName: { system: 'system', generation: 'generation' }, enqueue, makeWorker: vi.fn((_name, fn) => { processor.value = fn; }) }));
 
-import { recoverPendingWork, settlePaymentEvent } from '../../applications/worker-system/src/index';
+import { recoverPendingWork, settlePaymentEvent, startRecoveryLoop } from '../../applications/worker-system/src/index';
 
-const event = { id: 'event-db-1', gateway: 'stripe', gatewayEventId: 'evt-1', status: 'PENDING', payload: { data: { userId: 'user-1', workspaceId: 'workspace-1', gatewayPaymentId: 'pay-1', credits: 10, amountMinor: 999, currency: 'USD' } } };
+const event = { id: 'event-db-1', gateway: 'stripe', gatewayEventId: 'evt-1', status: 'PENDING', payload: { data: { userId: 'user-1', workspaceId: 'workspace-1', gatewayPaymentId: 'pay-1', invoiceId: 'invoice-1', credits: 10, amountMinor: 999, currency: 'USD' } } };
 
 describe('system authorization settlement and recovery', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     prisma.paymentWebhookEvent.findUnique.mockResolvedValue(event);
@@ -43,6 +48,10 @@ describe('system authorization settlement and recovery', () => {
     expect(prisma.payment.create).toHaveBeenCalledWith({ data: expect.objectContaining({ workspaceId: 'workspace-1', userId: 'user-1' }) });
     expect(prisma.creditLedger.findFirst).toHaveBeenCalledWith(expect.objectContaining({ where: { userId: 'user-1', workspaceId: 'workspace-1' } }));
     expect(prisma.creditLedger.create).toHaveBeenCalledWith({ data: expect.objectContaining({ workspaceId: 'workspace-1', balanceAfter: 15 }) });
+    expect(prisma.invoice.update).toHaveBeenCalledWith({
+      where: { id: 'invoice-1' },
+      data: { status: 'PAID', paidAt: expect.any(Date) },
+    });
   });
 
   it('is idempotent for succeeded events and persists settlement failure', async () => {
@@ -81,5 +90,21 @@ describe('system authorization settlement and recovery', () => {
     await recoverPendingWork();
     expect(prisma.paymentWebhookEvent.updateMany).toHaveBeenCalledWith(expect.objectContaining({ where: { id: 'event-1', status: 'FAILED', deliveryAttempt: 3 } }));
     expect(enqueue).toHaveBeenCalledWith('system', 'payment-settlement', { task: 'payment-settlement', referenceId: 'event-1' }, expect.objectContaining({ jobId: 'payment-event-1-attempt-4' }));
+  });
+
+  it('periodically recovers durable payment events after an initial publication failure', async () => {
+    vi.useFakeTimers();
+    prisma.paymentWebhookEvent.findMany.mockResolvedValueOnce([{ id: 'event-1', status: 'PENDING', deliveryAttempt: 0 }]);
+
+    const timer = startRecoveryLoop(1_000);
+    await vi.advanceTimersByTimeAsync(1_000);
+    clearInterval(timer);
+
+    expect(enqueue).toHaveBeenCalledWith(
+      'system',
+      'payment-settlement',
+      { task: 'payment-settlement', referenceId: 'event-1' },
+      expect.objectContaining({ jobId: 'payment-event-1-attempt-1' }),
+    );
   });
 });

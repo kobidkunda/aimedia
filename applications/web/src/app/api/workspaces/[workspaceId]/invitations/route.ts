@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import prisma from '@iss/db';
 import { apiError, resolveApiUser } from '../../../../../lib/api-auth';
 
-const VALID_ROLES = new Set(['ADMIN', 'MEMBER', 'VIEWER']);
+const VALID_ROLES = new Set(['ADMIN', 'EDITOR', 'REVIEWER', 'VIEWER', 'BILLING_MANAGER']);
 const INVITE_EXPIRY_DAYS = 7;
 
 function str(v: unknown): string | undefined {

@@ -1,41 +1,50 @@
 import React from 'react';
-import { EmptyState, ErrorState, PermissionDenied, Skeleton } from '@iss/ui';
+import { Button, Card, EmptyState, ErrorState, PermissionDenied, Skeleton } from '@iss/ui';
+import { BrandMark } from '@/components/brand/BrandMark';
+import { KalpivoCategoryIcon } from '@/components/brand/KalpivoCategoryIcon';
 
-export const metadata = { title: 'Design System Gallery · ISS' };
+export const metadata = { title: 'Kalpivo Design System Gallery' };
+
+const swatches = [
+  ['Ocean Blue', '#2D7FF9'], ['Violet', '#7B4DFF'], ['Magenta', '#FF2D8E'],
+  ['Coral', '#FF6A5C'], ['Orange', '#FF9D2E'], ['Sunshine', '#FFC93A'],
+] as const;
 
 export default function DesignSystemGalleryPage() {
   return (
     <div className="page-stack" style={{ padding: '2rem' }}>
       <header className="page-header">
-        <p className="eyebrow">Design System</p>
-        <h1>State Gallery</h1>
-        <p>A reference area for component states, empty views and loaders outside of operational paths.</p>
+        <p className="eyebrow">Kalpivo design system</p>
+        <h1>Brand and component state gallery</h1>
+        <p>Use this route as the first visual-regression target during the migration.</p>
       </header>
 
+      <section className="kalpivo-brand-preview" aria-labelledby="brand-preview-title">
+        <BrandMark size="lg" />
+        <div>
+          <p className="ui-eyebrow">Brand promise</p>
+          <h2 id="brand-preview-title" className="ui-display-md">Every Model. Every Creative. One Platform.</h2>
+          <p className="ui-muted">Kalpivo Navy provides authority; spectrum color communicates the journey from model input to finished media.</p>
+        </div>
+        <div className="kalpivo-brand-preview__palette">
+          {swatches.map(([name, color]) => <div key={name} className="kalpivo-brand-preview__swatch" style={{ background: color }}>{name}</div>)}
+        </div>
+        <div className="kalpivo-spectrum-rule" />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
+          {(['api','images','video','ads','voice','brand'] as const).map((category) => <KalpivoCategoryIcon key={category} category={category} size={42} />)}
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          <Button>Application primary</Button>
+          <button className="ui-btn ui-btn--lg kalpivo-cta-spectrum">Marketing spectrum CTA</button>
+          <Button variant="secondary">Secondary</Button>
+        </div>
+      </section>
+
       <div style={{ display: 'grid', gap: '3rem', gridTemplateColumns: '1fr', marginTop: '2rem' }}>
-        <section>
-          <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid var(--color-hairline)', paddingBottom: '0.5rem' }}>Empty States</h2>
-          <EmptyState title="Nothing here yet" description="Create the first item and this space turns into a working list." />
-        </section>
-
-        <section>
-          <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid var(--color-hairline)', paddingBottom: '0.5rem' }}>Loading States</h2>
-          <div className="state-surface" role="status" aria-label="Loading state" style={{ padding: '1.5rem', background: 'var(--color-bg-soft)', borderRadius: '8px', border: '1px solid var(--color-hairline)' }}>
-            <Skeleton width="40%" />
-            <Skeleton width="80%" />
-            <Skeleton variant="rect" height="40px" />
-          </div>
-        </section>
-
-        <section>
-          <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid var(--color-hairline)', paddingBottom: '0.5rem' }}>Error States</h2>
-          <ErrorState title="Unable to load this view" description="Refresh the page or try again after the current request finishes." />
-        </section>
-
-        <section>
-          <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid var(--color-hairline)', paddingBottom: '0.5rem' }}>Permission States</h2>
-          <PermissionDenied title="Permission required" description="Ask a workspace admin or owner for access to this area." />
-        </section>
+        <section><h2>Empty state</h2><EmptyState title="Your first campaign starts with one product image" description="Upload a product reference to create images, video scenes and advertisements." /></section>
+        <section><h2>Loading state</h2><Card><Skeleton width="40%" /><Skeleton width="80%" /><Skeleton variant="rect" height="40px" /></Card></section>
+        <section><h2>Error state</h2><ErrorState title="Generation did not complete" description="No credits were charged. Retry or use the recommended fallback model." /></section>
+        <section><h2>Permission state</h2><PermissionDenied title="Permission required" description="Ask a workspace admin for access to this brand or project." /></section>
       </div>
     </div>
   );

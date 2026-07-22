@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { ForgotPasswordForm } from './ForgotPasswordForm';
 
 export const metadata: Metadata = {
-  title: 'Reset your password · ISS',
-  description: 'ISS will email you a secure recovery link.',
+  title: 'Reset your password · Kalpivo',
+  description: 'Kalpivo will email you a secure recovery link.',
 };
 
 export default function ForgotPasswordPage() {
@@ -12,7 +12,7 @@ export default function ForgotPasswordPage() {
     <div className="authCard" data-analytics-id="page-forgot-password">
       <header>
         <h1 className="ui-headline">Reset your password</h1>
-        <p className="ui-muted">Enter the email tied to your ISS account. We will send you a secure recovery link.</p>
+        <p className="ui-muted">Enter the email tied to your Kalpivo account. We will send you a secure recovery link.</p>
       </header>
       <ForgotPasswordForm />
       <footer>

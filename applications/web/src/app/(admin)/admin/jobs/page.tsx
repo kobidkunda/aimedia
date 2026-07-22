@@ -5,7 +5,7 @@ import { getAdminJobs, type AdminJobRow } from '@/lib/route-data';
 import { Badge, Table } from '@iss/ui';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Jobs · ISS Admin' };
+export const metadata = { title: 'Jobs · Kalpivo Admin' };
 
 const STATUS_TONE: Record<string, 'good' | 'neutral' | 'warn' | 'accent'> = {
   QUEUED: 'neutral',

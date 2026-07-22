@@ -4,7 +4,7 @@ import { collectServiceStatus } from '@/lib/service-status';
 import { StatusClient } from './StatusClient';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Service status · ISS Admin' };
+export const metadata = { title: 'Service status · Kalpivo Admin' };
 
 function formatCheckedAt(checkedAt: string): string {
   const date = new Date(checkedAt);

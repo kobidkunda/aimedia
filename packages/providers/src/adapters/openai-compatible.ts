@@ -132,6 +132,7 @@ export class OpenAICompatibleAdapter implements ProviderAdapter {
         model: this.config.modelName ?? input.parameters?.model ?? 'mock-watermark-remove',
         attestation_accepted: input.parameters?.attestation_accepted ?? true,
         input_image: input.inputAssetUrls?.[0],
+        inputKind: input.parameters?.inputKind ?? 'image',
         mask: input.parameters?.mask,
         regions: input.parameters?.regions,
         ...(this.config.requestTemplate ?? {}),

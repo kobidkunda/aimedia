@@ -1,1 +1,33 @@
-{"name":"@iss/media","private":true,"type":"module","main":"dist/index.js","scripts":{"build":"tsc","typecheck":"tsc --noEmit","lint":"tsc --noEmit"}}
+{
+  "name": "@iss/media",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./watermark/engine-client": {
+      "types": "./dist/watermark/engine-client.d.ts",
+      "import": "./dist/watermark/engine-client.js",
+      "default": "./dist/watermark/engine-client.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "execa": "^9.5.2",
+    "sharp": "^0.34.5",
+    "file-type": "^21.0.0",
+    "mime-types": "^3.0.0",
+    "p-limit": "^7.1.0",
+    "tmp-promise": "^3.0.3",
+    "zod": "^3.24.1",
+    "@iss/watermark-engine": "workspace:*"
+  }
+}

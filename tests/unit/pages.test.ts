@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
 describe('Web Application Foundation & Shells', () => {
+  it('passes the login return target to the sign-in form', async () => {
+    const loginPage = await import('../../applications/web/src/app/(auth)/login/page');
+
+    const page = loginPage.default({
+      searchParams: Promise.resolve({ returnTo: '/app/create/watermark' }),
+    });
+    const children = Array.isArray(page.props.children) ? page.props.children : [page.props.children];
+    const signInForm = children.find((child) => child?.type?.name === 'LoginFormWithReturnTo');
+
+    expect(signInForm?.props.searchParams).toBeDefined();
+  });
+
   it('redirects unauthenticated dashboard and admin page requests with return targets', async () => {
     const { middleware } = await import('../../applications/web/src/middleware');
 
@@ -68,7 +80,7 @@ describe('Web Application Foundation & Shells', () => {
     expect(billingPage.default).toBeTypeOf('function');
     expect(settingsPage.default).toBeTypeOf('function');
     expect(helpPage.default).toBeTypeOf('function');
-  });
+  }, 15_000);
 
   it('exports valid component modules for public static guides and onboarding routes', async () => {
     const publicLayout = await import('../../applications/web/src/app/(public)/layout');

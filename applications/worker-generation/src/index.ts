@@ -48,6 +48,7 @@ makeWorker(QueueName.generation, async (job) => {
   const costCredits = Math.max(record.costCredits || 0, plan.estimatedCredits || plan.routed.creditCost || 1);
 
   const reservationRef = `reservation:${record.id}`;
+  let reserved = false;
   try {
     // Reserve funds exactly once. The reservation lowers the available balance
     // by costCredits; settle later converts it to a spend with no second debit.
@@ -55,10 +56,80 @@ makeWorker(QueueName.generation, async (job) => {
       jobId: record.id,
       workspaceId: record.project.workspaceId ?? null,
     });
+    reserved = true;
     await event(record.id, 'credits.reserved', 'Credits reserved', { costCredits });
 
-    const output = await plan.routed.adapter.generate({ ...request, modelName: plan.routed.modelName });
-    await applyProviderOutcome(plan.routed.providerId, Number((request.parameters ?? {}).providerCostMinor ?? 0));
+    if (record.routingMode === 'HUMAN_ONLY') {
+      await prisma.moderationCase.create({
+        data: {
+          kind: 'campaign_routing',
+          entityType: 'job',
+          entityId: record.id,
+          reason: 'Job routed directly to human queue',
+          notes: JSON.stringify([{ actorId: 'system', text: 'HUMAN_ONLY routing mode initiated.' }]) as any,
+        },
+      });
+      await prisma.job.update({
+        where: { id: record.id },
+        data: { routingStatus: 'AWAITING_HUMAN', status: 'RUNNING' },
+      });
+      await event(record.id, 'generation.awaiting_human', 'Job routed directly to human queue');
+      return;
+    }
+
+    let output;
+    try {
+      output = await plan.routed.adapter.generate({ ...request, modelName: plan.routed.modelName });
+      await applyProviderOutcome(plan.routed.providerId, Number((request.parameters ?? {}).providerCostMinor ?? 0));
+    } catch (e) {
+      if (record.routingMode === 'AI_FALLBACK_TO_HUMAN') {
+        await prisma.moderationCase.create({
+          data: {
+            kind: 'campaign_routing',
+            entityType: 'job',
+            entityId: record.id,
+            reason: `AI failed. Fallback to human: ${e instanceof Error ? e.message : String(e)}`,
+            notes: JSON.stringify([{ actorId: 'system', text: `AI failure: ${e instanceof Error ? e.message : String(e)}` }]) as any,
+          },
+        });
+        await prisma.job.update({
+          where: { id: record.id },
+          data: {
+            routingStatus: 'AWAITING_HUMAN',
+            status: 'RUNNING',
+            humanNotes: `AI failure fallback: ${e instanceof Error ? e.message : String(e)}`,
+          },
+        });
+        await event(record.id, 'generation.awaiting_human', `AI failed. Fallback to human queue: ${e instanceof Error ? e.message : String(e)}`);
+        return;
+      }
+      throw e;
+    }
+
+    if (record.routingMode === 'AI_WITH_HUMAN_REVIEW') {
+      await prisma.moderationCase.create({
+        data: {
+          kind: 'campaign_routing',
+          entityType: 'job',
+          entityId: record.id,
+          reason: 'AI generation complete. Awaiting human review.',
+          notes: JSON.stringify([{ actorId: 'system', text: 'AI generated draft. Awaiting verification.' }]) as any,
+        },
+      });
+      await prisma.job.update({
+        where: { id: record.id },
+        data: {
+          routingStatus: 'PENDING_HUMAN_REVIEW',
+          status: 'RUNNING',
+          providerId: plan.routed.providerId,
+          modelId: plan.routed.modelName,
+          costCredits,
+          output: output as object,
+        },
+      });
+      await event(record.id, 'generation.pending_review', 'AI finished. Routing to human review');
+      return;
+    }
 
     // Record provider metadata on job before ingestion (non-final state).
     await prisma.job.update({
@@ -90,9 +161,15 @@ makeWorker(QueueName.generation, async (job) => {
       settled,
     });
   } catch (error) {
-    await releaseCreditReservation(record.project.ownerId, costCredits, reservationRef).catch((refundError) => {
-      logger.error({ err: refundError, jobId: record.id }, 'credit release failed');
-    });
+    // Only release when a reservation was actually created. When reserveCredits
+    // fails (e.g. insufficient credits) no row exists, so attempting a release
+    // only produces a misleading "credit release failed" log and masks the
+    // real reason the job failed.
+    if (reserved) {
+      await releaseCreditReservation(record.project.ownerId, costCredits, reservationRef).catch((refundError) => {
+        logger.error({ err: refundError, jobId: record.id }, 'credit release failed');
+      });
+    }
 
     await prisma.job.update({
       where: { id: record.id },

@@ -35,7 +35,7 @@ export function VerificationForm() {
     return (
       <div className="ui-page-state ui-page-state--success" role="status">
         <h2 className="ui-title">New link on the way</h2>
-        <p className="ui-muted">If <strong>{email}</strong> matches an ISS account, a fresh verification link is in your inbox.</p>
+        <p className="ui-muted">If <strong>{email}</strong> matches an Kalpivo account, a fresh verification link is in your inbox.</p>
       </div>
     );
   }

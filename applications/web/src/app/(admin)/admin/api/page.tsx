@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminApi } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'API · ISS Admin' };
+export const metadata = { title: 'API · Kalpivo Admin' };
 
 export default async function ApiPage() {
   await requireAdminPageUser('/admin/api');

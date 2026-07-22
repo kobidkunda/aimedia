@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminSeo } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'SEO · ISS Admin' };
+export const metadata = { title: 'SEO · Kalpivo Admin' };
 
 export default async function SeoPage() {
   await requireAdminPageUser('/admin/seo');

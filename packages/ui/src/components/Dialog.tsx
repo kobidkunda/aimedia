@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import React, { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
 import { cx } from '../utils/cx';
@@ -15,20 +15,56 @@ export interface DialogProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ),
+  );
+}
+
 export function Dialog({ open, onClose, title, description, children, footer, size = 'md' }: DialogProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
-    const prev = document.activeElement as HTMLElement | null;
+    previouslyFocused.current = document.activeElement as HTMLElement | null;
     ref.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && ref.current) {
+        const focusable = getFocusableElements(ref.current);
+        if (focusable.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusable[0]!;
+        const last = focusable[focusable.length - 1]!;
+
+        if (e.shiftKey) {
+          if (document.activeElement === first || document.activeElement === ref.current) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.removeEventListener('keydown', onKey);
-      prev?.focus?.();
+      document.removeEventListener('keydown', handleKeyDown);
+      previouslyFocused.current?.focus?.();
     };
   }, [open, onClose]);
 
@@ -41,7 +77,7 @@ export function Dialog({ open, onClose, title, description, children, footer, si
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        tabIndex={-1}
+        tabIndex={0}
         className={cx('ui-dialog', `ui-dialog--${size}`)}
         onClick={(e) => e.stopPropagation()}
       >

@@ -142,7 +142,7 @@ export function capabilityLabel(capability: string): string {
 }
 
 type PrismaLike = typeof prismaDefault;
-type RedisLike = Pick<IORedis, 'ping' | 'quit'>;
+type RedisLike = Pick<IORedis, 'connect' | 'ping' | 'quit'>;
 
 const prisma: PrismaLike = prismaDefault;
 
@@ -162,6 +162,7 @@ function getRedisClient(): RedisLike {
 async function withRedis<T>(fn: (redis: RedisLike) => Promise<T>): Promise<T> {
   const client = getRedisClient();
   try {
+    await client.connect();
     return await fn(client);
   } finally {
     client.quit().catch(() => undefined);
@@ -216,9 +217,9 @@ async function probeObjectStorage(): Promise<ProbeOutcome> {
   }
 }
 
-async function probeWebApi(): Promise<ProbeOutcome> {
+async function probeWebApi(baseUrl?: string): Promise<ProbeOutcome> {
   const start = Date.now();
-  const base = process.env.APP_URL ?? 'http://127.0.0.1:3000';
+  const base = baseUrl ?? process.env.APP_BASE_URL ?? 'http://127.0.0.1:3000';
   try {
     const res = await fetch(`${base.replace(/\/$/, '')}/api/health?full=1`, {
       signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
@@ -369,7 +370,7 @@ async function loadProviders(): Promise<ProviderLite[]> {
   }
 }
 
-export async function collectServiceStatus(): Promise<ServiceStatusReport> {
+export async function collectServiceStatus(options: { webApiBaseUrl?: string } = {}): Promise<ServiceStatusReport> {
   const generatedAt = new Date().toISOString();
 
   const queueNames = Object.values(QueueName);
@@ -405,7 +406,13 @@ export async function collectServiceStatus(): Promise<ServiceStatusReport> {
       detail: 'One-shot Docker startup job; bucket access is verified by the MinIO/S3 probe',
       run: () => Promise.resolve({ ok: true, latencyMs: 0, message: 'disabled' }),
     },
-    { id: 'web_api', group: 'runtime', label: 'Web API', detail: 'Public Next.js health endpoint', run: probeWebApi },
+    {
+      id: 'web_api',
+      group: 'runtime',
+      label: 'Web API',
+      detail: 'Public Next.js health endpoint',
+      run: () => probeWebApi(options.webApiBaseUrl),
+    },
     ...queueNames.map((name) => ({
       id: `queue:${name}`,
       group: 'runtime' as const,

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import prisma from '@iss/db';
 import { apiError, resolveApiUser } from '../../../../../lib/api-auth';
 
-const VALID_ROLES = new Set(['OWNER', 'ADMIN', 'MEMBER', 'VIEWER']);
+const VALID_ROLES = new Set(['OWNER', 'ADMIN', 'EDITOR', 'REVIEWER', 'VIEWER', 'BILLING_MANAGER']);
 
 function str(v: unknown): string | undefined {
   return typeof v === 'string' && v.trim() ? v.trim() : undefined;
@@ -54,11 +54,11 @@ export async function PATCH(request: Request, context: { params: Promise<{ works
 
     await assertOwnerOrAdmin(user.id, workspaceId);
 
-    const targetUserId = str(body.userId);
+    const targetUserId = str(body.targetUserId);
     const newRole = str(body.role)?.toUpperCase();
 
     if (!targetUserId || !newRole || !VALID_ROLES.has(newRole)) {
-      return NextResponse.json({ error: 'userId and valid role are required.' }, { status: 400 });
+      return NextResponse.json({ error: 'targetUserId and valid role are required.' }, { status: 400 });
     }
 
     const updated = await prisma.$transaction(async (tx) => {
@@ -82,8 +82,8 @@ export async function DELETE(request: Request, context: { params: Promise<{ work
 
     await assertOwnerOrAdmin(user.id, workspaceId);
 
-    const targetUserId = str(body.userId);
-    if (!targetUserId) return NextResponse.json({ error: 'userId is required.' }, { status: 400 });
+    const targetUserId = str(body.targetUserId);
+    if (!targetUserId) return NextResponse.json({ error: 'targetUserId is required.' }, { status: 400 });
 
     await prisma.$transaction(async (tx) => {
       const m = await tx.workspaceMember.findFirst({ where: { workspaceId, userId: targetUserId, revokedAt: null } });

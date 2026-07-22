@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-
 import { completeUploadSession } from '@iss/storage';
 import { apiError, resolveApiUser } from '../../../../../lib/api-auth';
 
@@ -23,8 +22,7 @@ export async function POST(request: Request) {
     }
 
     const asset = await completeUploadSession(sessionId, user.id);
-
-    return NextResponse.json({ asset });
+    return NextResponse.json({ asset, normalizationJobId: null, pending: false });
   } catch (error) {
     return apiError(error, 'Unable to complete upload session.');
   }

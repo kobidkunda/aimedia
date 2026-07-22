@@ -55,6 +55,9 @@ vi.mock('@iss/media', async (importOriginal) => {
       height: 64,
       durationMs: 200,
       hasAudio: false,
+      formatName: 'mov,mp4,m4a,3gp,3g2,mj2',
+      frameRate: { numerator: 10, denominator: 1 },
+      bitRate: 1_200_000,
     }),
     extractFrameAt,
     validateMediaForWatermark: vi.fn().mockReturnValue({ ok: true }),
@@ -191,6 +194,10 @@ describe('watermark video worker lineage for @pilio/gemini-watermark-remover@1.0
       engineDurationMs: 8_421,
     });
     expect((actualEvent?.meta as { actualControls: { watermarkAnchor: string } }).actualControls.watermarkAnchor).toBe('right-bottom-192');
+    expect(runCancellableVideoEngine).toHaveBeenCalledWith(expect.objectContaining({
+      mimeType: 'video/mp4',
+      videoBitrate: 1_200_000,
+    }));
 
     expect(finalizeAsset).toHaveBeenCalledTimes(1);
     const finalizeArgs = finalizeAsset.mock.calls[0][0];

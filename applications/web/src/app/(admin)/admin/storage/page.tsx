@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminStorage } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Storage · ISS Admin' };
+export const metadata = { title: 'Storage · Kalpivo Admin' };
 
 export default async function StoragePage() {
   await requireAdminPageUser('/admin/storage');

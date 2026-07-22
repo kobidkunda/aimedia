@@ -4,7 +4,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminJobDetail } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Job detail · ISS Admin' };
+export const metadata = { title: 'Job detail · Kalpivo Admin' };
 
 export default async function AdminJobDetailPage({ params }: { params: Promise<{ jobId: string }> }) {
   await requireAdminPageUser('/admin/jobs');

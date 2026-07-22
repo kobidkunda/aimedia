@@ -1,0 +1,104 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "firecrawl": {
+      "command": [
+        "npx",
+        "-y",
+        "firecrawl-mcp"
+      ],
+      "enabled": true,
+      "environment": {
+        "FIRECRAWL_API_URL": "http://192.168.88.97:4565"
+      },
+      "type": "local"
+    },
+    "playwright": {
+      "command": [
+        "npx",
+        "@playwright/mcp@latest"
+      ],
+      "enabled": true,
+      "type": "local"
+    },
+    "stitch": {
+      "enabled": true,
+      "headers": {
+        "X-Goog-Api-Key": "${STITCH_GOOGLE_API_KEY}"
+      },
+      "type": "remote",
+      "url": "https://stitch.googleapis.com/mcp"
+    }
+  },
+"permission": {
+  "*": "allow",
+  "bash": "allow",
+  "edit": "allow",
+  "write": "allow",
+  "read": "allow",
+  "grep": "allow",
+  "glob": "allow",
+  "lsp": "allow",
+  "apply_patch": "allow",
+  "skill": "allow",
+  "todowrite": "allow",
+  "webfetch": "allow",
+  "websearch": "allow",
+  "question": "allow"
+},
+  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git", ".opencode/plugins/graphify.js"],
+  "provider": {
+    "9cloud": {
+      "models": {
+        "gpt-5.5": {
+          "name": "gpt-5.5",
+          "reasoning": true,
+          "tool_call": true,
+          "temperature": true,
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        },        
+        "pro_paid": {
+          "name": "pro_paid",
+          "reasoning": true,
+          "tool_call": true,
+          "temperature": true,
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        } ,
+             "glm-5.2": {
+          "name": "glm-5.2",
+          "reasoning": true,
+          "tool_call": true,
+          "temperature": true,
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        } 
+      },
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "apiKey": "sk-a25dd7439826e4a6-058e0c-86334b77",
+        "baseURL": "http://192.168.88.97:4300/v1",
+        "setCacheKey": true
+      }
+    }
+  },
+    "compaction": {
+    "auto": true,
+    "prune": true,
+    "tail_turns": 2,
+    "preserve_recent_tokens": 30000,
+    "reserved": 40000
+  },
+
+  "tool_output": {
+    "max_lines": 800,
+    "max_bytes": 30000
+  }
+}

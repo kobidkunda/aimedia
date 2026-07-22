@@ -1,13 +1,12 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import {
   ArrowRight,
   ShieldAlert,
   Sparkles,
   Upload,
   ArrowLeft,
-  RefreshCw,
   X,
   Eye,
   Download,
@@ -15,32 +14,14 @@ import {
   AlertTriangle,
   Check,
   SlidersHorizontal,
-  ChevronDown,
-  Server,
 } from 'lucide-react';
-import { Badge, Button, Field, Input, Progress, Select, StatusPill } from '@iss/ui';
-import { WatermarkWorkerRequest, WatermarkWorkerEvent } from '@iss/contracts/watermark-browser-protocol';
+import { Button, Field, Input, Progress, Select, StatusPill } from '@iss/ui';
+import type { WatermarkWorkerRequest, WatermarkWorkerEvent } from '@iss/contracts/watermark-browser-protocol';
+import { hashBrowserUserAgent, removeVideoWatermarkInBrowser } from '@iss/watermark-engine/browser';
 
-type Stage = 'upload' | 'preparing' | 'detect' | 'remove' | 'export';
-type UploadPhase = 'idle' | 'uploading' | 'finalizing' | 'preparing' | 'ready' | 'error';
+type Stage = 'upload' | 'detect' | 'remove' | 'export';
+type UploadPhase = 'idle' | 'uploading' | 'finalizing' | 'ready' | 'error';
 type MediaKind = 'image' | 'video';
-
-interface JobRow {
-  id: string;
-  projectId: string;
-  type: string;
-  status: string;
-  modelId: string | null;
-  prompt: string;
-  output: { outputUrls?: string[] } | null;
-  error?: string | null;
-  errorCode?: string | null;
-  stage?: string | null;
-  progress?: number;
-  costCredits: number;
-  assetId?: string | null;
-  createdAt: string;
-}
 
 const ACCEPTED_IMAGE = ['image/png', 'image/jpeg', 'image/webp'];
 const ACCEPTED_VIDEO = ['video/mp4', 'video/webm', 'video/quicktime'];
@@ -48,6 +29,82 @@ const ALL_ACCEPTED = [...ACCEPTED_IMAGE, ...ACCEPTED_VIDEO];
 
 function kindOf(mime: string): MediaKind {
   return mime.startsWith('video/') ? 'video' : 'image';
+}
+
+function copyToArrayBuffer(bytes: Uint8Array): ArrayBuffer {
+  const copy = new Uint8Array(bytes.byteLength);
+  copy.set(bytes);
+  return copy.buffer;
+}
+
+type BrowserRemovalResult = {
+  outputBytes: Uint8Array;
+  outputMimeType: string;
+  output: {
+    applied: boolean;
+    confidence: number;
+    width: number;
+    height: number;
+    durationMs: number | null;
+    outputMimeType: string;
+    outputChecksum: string;
+    outputBytes: number;
+    detection: {
+      rect: { x: number; y: number; w: number; h: number };
+      confidence: number;
+      engine: string;
+      engineVersion: string;
+    };
+    metrics: Record<string, boolean>;
+    capturedAt: string;
+    userAgentHash: string;
+  };
+};
+
+async function runImageRemovalInWorker({
+  jobId,
+  bytes,
+  mimeType,
+  outputFormat,
+  rect,
+  onProgress,
+}: {
+  jobId: string;
+  bytes: Uint8Array;
+  mimeType: string;
+  outputFormat: string;
+  rect: { x: number; y: number; w: number; h: number };
+  onProgress: (stage: string, progress: number) => void;
+}): Promise<BrowserRemovalResult> {
+  const worker = new Worker(new URL('./watermark/worker.ts', import.meta.url), { type: 'module' });
+  try {
+    const result = await new Promise<Extract<WatermarkWorkerEvent, { type: 'complete' }>>((resolve, reject) => {
+      worker.onmessage = (event: MessageEvent<WatermarkWorkerEvent>) => {
+        const payload = event.data;
+        if (payload.type === 'progress') {
+          onProgress(payload.stage, payload.progress);
+        } else if (payload.type === 'failed') {
+          reject(new Error(payload.message));
+        } else if (payload.type === 'complete') {
+          resolve(payload);
+        }
+      };
+      worker.onerror = () => reject(new Error('Browser image worker crashed.'));
+      const request: WatermarkWorkerRequest = {
+        type: 'processImage',
+        jobId,
+        inputBytes: bytes,
+        mimeType,
+        outputFormat,
+        rect,
+        qualityMode: 'high',
+      };
+      worker.postMessage(request, [bytes.buffer]);
+    });
+    return result;
+  } finally {
+    worker.terminate();
+  }
 }
 
 export function WatermarkWorkflow() {
@@ -59,57 +116,29 @@ export function WatermarkWorkflow() {
   const [projectId, setProjectId] = useState<string | null>(null);
   const [projectName, setProjectName] = useState('Watermark Removal');
   const [isEditingProjectName, setIsEditingProjectName] = useState(false);
-  const [availableCredits, setAvailableCredits] = useState<number | null>(null);
-  const [workspaceId, setWorkspaceId] = useState<string | null>(null);
 
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [sourceKind, setSourceKind] = useState<MediaKind>('image');
   const [localSourceUrl, setLocalSourceUrl] = useState<string>('');
   const [uploadProgress, setUploadProgress] = useState(0);
   const [sourceAssetId, setSourceAssetId] = useState<string | null>(null);
-  const [normalizedSourceUrl, setNormalizedSourceUrl] = useState<string | null>(null);
   const [uploadPhase, setUploadPhase] = useState<UploadPhase>('idle');
   const [uploadStatus, setUploadStatus] = useState<string>('');
-  const [normalizationJobId, setNormalizationJobId] = useState<string | null>(null);
-  const [normalizationError, setNormalizationError] = useState<string | null>(null);
-  const [normalizationStuck, setNormalizationStuck] = useState(false);
-  const [lastNormalizationStatus, setLastNormalizationStatus] = useState<string | null>(null);
 
   const [outputFormat, setOutputFormat] = useState('source');
 
-  const [jobId, setJobId] = useState<string | null>(null);
-  const [pollActive, setPollActive] = useState(false);
   const [statusText, setStatusText] = useState('');
   const [jobProgress, setJobProgress] = useState(0);
   const [cleanedUrl, setCleanedUrl] = useState<string>('');
   const [cleanedKind, setCleanedKind] = useState<MediaKind>('image');
   const [resultAssetId, setResultAssetId] = useState<string | null>(null);
   const [sliderPosition, setSliderPosition] = useState(50);
+  const [processingRun, setProcessingRun] = useState(0);
 
   const [inspectorOpen, setInspectorOpen] = useState(true);
-  const [jobTrayOpen, setJobTrayOpen] = useState(true);
-  const [history, setHistory] = useState<JobRow[]>([]);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const isDragging = useRef(false);
-
-  const WATERMARK_COST = 6;
-
-  const loadCredits = async () => {
-    try {
-      const wsRes = await fetch('/api/workspaces');
-      const wsData = await wsRes.json();
-      if (wsData.workspaces && wsData.workspaces.length > 0) {
-        const wsId = wsData.workspaces[0].id;
-        setWorkspaceId(wsId);
-        const balanceRes = await fetch(`/api/billing/credits?workspaceId=${wsId}`);
-        const balanceData = await balanceRes.json();
-        setAvailableCredits(balanceData.balance ?? null);
-      }
-    } catch {
-      /* offline fallback keeps the UI usable */
-    }
-  };
 
   const loadOrCreateProject = async (): Promise<string | null> => {
     try {
@@ -140,7 +169,6 @@ export function WatermarkWorkflow() {
   };
 
   useEffect(() => {
-    loadCredits();
     loadOrCreateProject();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -170,11 +198,6 @@ export function WatermarkWorkflow() {
     setUploadPhase('uploading');
     setUploadStatus('Uploading file');
     setInfo(null);
-    setNormalizationError(null);
-    setNormalizationJobId(null);
-    setNormalizedSourceUrl(null);
-    setNormalizationStuck(false);
-    setLastNormalizationStatus(null);
 
     try {
       let activeProjectId = projectId;
@@ -238,15 +261,6 @@ export function WatermarkWorkflow() {
 
       setUploadProgress(100);
       setSourceAssetId(completeData.asset.id);
-      if (completeData.pending && typeof completeData.normalizationJobId === 'string') {
-        setNormalizationJobId(completeData.normalizationJobId);
-        setUploadPhase('preparing');
-        setUploadStatus('Preparing browser-compatible video');
-        setStage('preparing');
-        const assetUrl = await waitForVideoNormalization(completeData.normalizationJobId, completeData.asset.id);
-        if (localSourceUrl) URL.revokeObjectURL(localSourceUrl);
-        setLocalSourceUrl(assetUrl);
-      }
       setUploadPhase('ready');
       setUploadStatus('');
       setUploadProgress(100);
@@ -256,59 +270,6 @@ export function WatermarkWorkflow() {
       setUploadProgress(0);
       setUploadPhase('error');
     }
-  };
-
-  const waitForVideoNormalization = async (normalizationJobId: string, assetId: string): Promise<string> => {
-    setNormalizationError(null);
-    setUploadPhase('preparing');
-    setNormalizationStuck(false);
-    let lastSeenProgress = -1;
-    let lastProgressAt = Date.now();
-    const deadline = Date.now() + 4 * 60 * 1000;
-    const stuckThresholdMs = 45_000;
-    while (Date.now() < deadline) {
-      const response = await fetch('/api/jobs');
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Unable to check video preparation status.');
-      const job: JobRow | undefined = (Array.isArray(data.jobs) ? data.jobs : []).find(
-        (candidate: JobRow) => candidate.id === normalizationJobId,
-      );
-      if (job?.status === 'SUCCEEDED') {
-        const assetResponse = await fetch(`/api/assets/${assetId}?download=1`);
-        const assetData = await assetResponse.json();
-        if (!assetResponse.ok || typeof assetData.url !== 'string') throw new Error(assetData.error || 'Prepared video is unavailable.');
-        setUploadProgress(100);
-        setUploadStatus('');
-        setUploadPhase('ready');
-        setNormalizationStuck(false);
-        setNormalizedSourceUrl(assetData.url);
-        return assetData.url;
-      }
-      if (job?.status === 'FAILED' || job?.status === 'CANCELLED') {
-        const message = job.error || 'This video could not be prepared for browser playback.';
-        setNormalizationError(message);
-        throw new Error(message);
-      }
-      const serverProgress = typeof job?.progress === 'number' ? job.progress : null;
-      if (serverProgress != null && serverProgress !== lastSeenProgress) {
-        lastSeenProgress = serverProgress;
-        lastProgressAt = Date.now();
-        setNormalizationStuck(false);
-      } else if (Date.now() - lastProgressAt > stuckThresholdMs) {
-        setNormalizationStuck(true);
-      }
-      if (serverProgress != null) {
-        setUploadProgress(Math.max(75, Math.min(99, serverProgress)));
-      }
-      if (typeof job?.stage === 'string' && job.stage) {
-        const label = job.stage.replaceAll('_', ' ');
-        setUploadStatus(label.charAt(0).toUpperCase() + label.slice(1));
-      }
-      if (job) setLastNormalizationStatus(job.status);
-      await new Promise((resolve) => window.setTimeout(resolve, 1_000));
-    }
-    setNormalizationStuck(true);
-    throw new Error('Video preparation is taking longer than expected. The media worker may be offline; please try again in a moment.');
   };
 
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -323,280 +284,138 @@ export function WatermarkWorkflow() {
     if (file) await uploadFile(file);
   };
 
-  const startProcessing = async () => {
+  const persistBrowserResult = useCallback(async (result: BrowserRemovalResult) => {
+    if (!sourceAssetId) throw new Error('Missing source asset. Re-upload your media.');
+    const blob = new Blob([copyToArrayBuffer(result.outputBytes)], { type: result.outputMimeType });
+    setStatusText('Uploading cleaned output…');
+    const initUploadRes = await fetch('/api/assets/clean-upload', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        assetId: sourceAssetId,
+        result: result.output,
+      }),
+    });
+    const initUploadData = await initUploadRes.json().catch(() => ({})) as {
+      error?: string;
+      uploadUrl?: string;
+      uploadMimeType?: string;
+      uploadReceipt?: string;
+    };
+    if (!initUploadRes.ok || !initUploadData.uploadUrl || !initUploadData.uploadReceipt) {
+      throw new Error(initUploadData.error ?? 'Failed to initialize cleaned asset upload.');
+    }
+    const uploadResponse = await fetch(initUploadData.uploadUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': initUploadData.uploadMimeType ?? result.outputMimeType },
+      body: blob,
+    });
+    if (!uploadResponse.ok) throw new Error('Direct upload of the cleaned output failed.');
+    setStatusText('Finalizing cleaned asset…');
+    const finalizeRes = await fetch('/api/assets/clean-upload', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ uploadReceipt: initUploadData.uploadReceipt }),
+    });
+    const finalizeData = await finalizeRes.json().catch(() => ({})) as { error?: string; assetId?: string };
+    if (!finalizeRes.ok || !finalizeData.assetId) {
+      throw new Error(finalizeData.error ?? 'Failed to finalize the cleaned asset.');
+    }
+    const signed = await fetch(`/api/assets/${finalizeData.assetId}?download=1`);
+    const signedData = await signed.json().catch(() => ({})) as { error?: string; url?: string };
+    if (!signed.ok || !signedData.url) {
+      throw new Error(signedData.error ?? 'The cleaned asset was not available after finalization.');
+    }
+    setCleanedUrl(signedData.url);
+    setCleanedKind(kindOf(result.outputMimeType));
+    setResultAssetId(finalizeData.assetId);
+    setStage('export');
+    setStatusText('Completed');
+    setJobProgress(100);
+  }, [sourceAssetId]);
+
+  const startProcessing = useCallback(async () => {
     if (!sourceAssetId || !projectId || !uploadedFile) {
       setError('Missing source asset. Re-upload your media.');
       return;
     }
     setError(null);
     setInfo(null);
-    setJobId(null);
-    setPollActive(false);
     setJobProgress(0);
     setStatusText('Starting in-browser pipeline…');
-
-    const worker = new Worker(new URL('./watermark/worker.ts', import.meta.url), { type: 'module' });
-    const jobId = `browser-${Date.now()}`;
-    setJobId(jobId);
     setStage('remove');
 
     try {
-      let inputBytes: Uint8Array;
-      let inputMimeType: string;
-      if (sourceKind === 'video' && normalizedSourceUrl) {
-        setStatusText('Fetching normalized video…');
-        const res = await fetch(normalizedSourceUrl);
-        if (!res.ok) throw new Error('Could not download the prepared video for processing.');
-        inputBytes = new Uint8Array(await res.arrayBuffer());
-        inputMimeType = 'video/webm';
-      } else if (sourceKind === 'video') {
-        throw new Error('This video still needs to be prepared for the browser. Please wait for the “Preparing browser-compatible video” step to finish, or re-upload the file.');
-      } else {
-        inputBytes = new Uint8Array(await uploadedFile.arrayBuffer());
-        inputMimeType = uploadedFile.type;
+      if (sourceKind === 'video') {
+        const bytes = new Uint8Array(await uploadedFile.arrayBuffer());
+        const videoResult = await removeVideoWatermarkInBrowser(
+          { bytes, mimeType: uploadedFile.type, preserveAudio: true },
+          (videoStage, progress) => {
+            setJobProgress(progress);
+            setStatusText(videoStage.charAt(0).toUpperCase() + videoStage.slice(1));
+          },
+        );
+        await persistBrowserResult({
+          outputBytes: videoResult.bytes,
+          outputMimeType: videoResult.mimeType,
+          output: {
+            applied: videoResult.applied,
+            confidence: videoResult.confidence,
+            width: videoResult.width,
+            height: videoResult.height,
+            durationMs: videoResult.durationMs,
+            outputMimeType: videoResult.mimeType,
+            outputChecksum: videoResult.checksum,
+            outputBytes: videoResult.bytes.byteLength,
+            detection: {
+              rect: videoResult.rect,
+              confidence: videoResult.confidence,
+              engine: 'iss-watermark-engine',
+              engineVersion: '1.0.31',
+            },
+            metrics: {
+              insideMaskChanged: videoResult.insideMaskChanged,
+              outputChecksumDiffers: videoResult.outputChecksumDiffers,
+              blank: videoResult.blank,
+              transparent: videoResult.transparent,
+              audioPreserved: videoResult.audioPreserved,
+            },
+            capturedAt: new Date().toISOString(),
+            userAgentHash: await hashBrowserUserAgent(navigator.userAgent),
+          },
+        } satisfies BrowserRemovalResult);
+        return;
       }
-      const bytes = inputBytes;
+
+      const jobId = `browser-${Date.now()}`;
       const rect = { x: 0, y: 0, w: 1, h: 1 };
-      const request: WatermarkWorkerRequest = sourceKind === 'image'
-        ? {
-            type: 'processImage',
-            jobId,
-            inputBytes: bytes,
-            mimeType: inputMimeType,
-            outputFormat: outputFormat === 'source' ? 'png' : outputFormat,
-            rect,
-            qualityMode: 'high',
-          }
-        : {
-            type: 'processVideo',
-            jobId,
-            inputBytes: bytes,
-            mimeType: inputMimeType,
-            preserveAudio: true,
-            qualityMode: 'high',
-            rect,
-          };
-
-      const result = await new Promise<Extract<WatermarkWorkerEvent, { type: 'complete' }>>((resolve, reject) => {
-        worker.onmessage = (event: MessageEvent<WatermarkWorkerEvent>) => {
-          const evt = event.data;
-          if (evt.type === 'progress') {
-            setJobProgress(evt.progress);
-            setStatusText(evt.stage.charAt(0).toUpperCase() + evt.stage.slice(1));
-          } else if (evt.type === 'failed') {
-            reject(new Error(evt.message));
-          } else if (evt.type === 'complete') {
-            resolve(evt);
-          }
-        };
-        worker.onerror = (err: ErrorEvent) => reject(err instanceof Error ? err : new Error("Browser worker crashed."));
-        worker.postMessage(request, [bytes.buffer]);
+      const bytes = new Uint8Array(await uploadedFile.arrayBuffer());
+      const result = await runImageRemovalInWorker({
+        jobId,
+        bytes,
+        mimeType: uploadedFile.type,
+        outputFormat: outputFormat === 'source' ? 'png' : outputFormat,
+        rect,
+        onProgress: (workerStage, progress) => {
+          setJobProgress(progress);
+          setStatusText(workerStage.charAt(0).toUpperCase() + workerStage.slice(1));
+        },
       });
 
-      const blob = new Blob([new Uint8Array(result.outputBytes)], { type: result.outputMimeType });
-      const cleanedUrl = URL.createObjectURL(blob);
-      setCleanedUrl(cleanedUrl);
-      setCleanedKind(result.inputKind);
-      setResultAssetId(sourceAssetId);
-
-      const uploadRes = await fetch('/api/assets/clean-upload', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          assetId: sourceAssetId,
-          projectId,
-          result: result.output,
-        }),
-      });
-      if (!uploadRes.ok) {
-        const err = await uploadRes.json().catch(() => ({}));
-        throw new Error((err as { error?: string }).error ?? 'Failed to record cleaned asset.');
+      if (!result.output.applied || !result.output.metrics.insideMaskChanged) {
+        throw new Error('No supported visible Gemini watermark was confidently removed. The original file is unchanged.');
       }
-
-      setStage('export');
-      setStatusText('Completed');
-      setJobProgress(100);
-      loadCredits();
+      await persistBrowserResult(result);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Browser watermark removal failed.');
       setStage('detect');
-    } finally {
-      worker.terminate();
     }
-  };
+  }, [owned, projectId, sourceAssetId, sourceKind, uploadedFile, outputFormat, persistBrowserResult]);
 
-  // Real status polling against the job API.
   useEffect(() => {
-    if (!pollActive || !jobId) return;
-    let cancelled = false;
-
-    const fetchSigned = async (assetId: string, kind: MediaKind) => {
-      const res = await fetch(`/api/assets/${assetId}?download=1`);
-      const data = await res.json();
-      if (data.url) {
-        setCleanedUrl(data.url);
-        setCleanedKind(kind);
-      }
-    };
-
-    const poll = async () => {
-      try {
-        const res = await fetch('/api/jobs');
-        if (!res.ok) return;
-        const data = await res.json();
-        const match: JobRow | undefined = (data.jobs ?? []).find(
-          (j: JobRow) => j.id === jobId,
-        );
-        if (!match || cancelled) return;
-
-        setHistory((h) => h.map((item) => (item.id === jobId ? {
-          ...item,
-          status: match.status,
-          stage: match.stage,
-          progress: match.progress,
-          error: match.error,
-          errorCode: match.errorCode,
-        } : item)));
-        setJobProgress(typeof match.progress === 'number' ? match.progress : 0);
-
-        if (match.status === 'SUCCEEDED') {
-          setPollActive(false);
-          setStatusText('Completed');
-          const outputUrls = match.output?.outputUrls ?? [];
-          const url = outputUrls[0];
-          const kind: MediaKind = url?.match(/\.(mp4|webm|mov)(\?|$)/i) ? 'video' : 'image';
-          setResultAssetId(match.assetId ?? null);
-          if (match.assetId) {
-            await fetchSigned(match.assetId, kind).catch(() => {
-              if (url) {
-                setCleanedUrl(url);
-                setCleanedKind(kind);
-              }
-            });
-          } else if (url) {
-            setCleanedUrl(url);
-            setCleanedKind(kind);
-          }
-          setStage('export');
-          loadCredits();
-        } else if (match.status === 'FAILED') {
-          setPollActive(false);
-          setError(['detection_below_threshold', 'watermark_not_detected'].includes(match.errorCode ?? '')
-            ? 'No supported Gemini visible watermark was confidently detected. Your original file was not modified, and no credits were charged.'
-            : match.error || 'Watermark removal failed.');
-          setStage('detect');
-          loadCredits();
-        } else {
-          setStatusText(match.stage ? match.stage.replaceAll('_', ' ') : match.status);
-        }
-      } catch {
-        /* transient network error; next tick retries */
-      }
-    };
-
-    const timer = setInterval(poll, 2000);
-    poll();
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pollActive, jobId]);
-
-  const cancelJob = async () => {
-    if (!jobId) return;
-    try {
-      const res = await fetch(`/api/jobs/${jobId}/cancel`, { method: 'POST' });
-      if (res.ok) {
-        setPollActive(false);
-        setJobId(null);
-        setError('Watermark removal cancelled. Reserved credits were released.');
-        setStage('detect');
-        loadCredits();
-      } else {
-        const data = await res.json();
-        setError(data.error || 'Cannot cancel job.');
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error cancelling job.');
-    }
-  };
-
-  const retryJob = async (): Promise<string | null> => {
-    if (!jobId) return null;
-    try {
-      const res = await fetch(`/api/jobs/${jobId}/retry`, { method: 'POST' });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setError(data.error || 'Cannot retry job.');
-        return null;
-      }
-      const data = (await res.json()) as { job: { id: string } };
-      setError(null);
-      setJobId(data.job.id);
-      setStage('remove');
-      setPollActive(true);
-      setStatusText('Queued…');
-      setJobProgress(0);
-      return data.job.id;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error retrying job.');
-      return null;
-    }
-  };
-
-  /**
-   * Server-side fallback: enqueue a watermark-removal job that the media
-   * worker (running @pilio/gemini-watermark-remover@1.0.31 in a child
-   * process) processes. Used when the browser pipeline cannot decode the
-   * source (e.g. HEVC MP4) or when the user prefers the more stable server
-   * path.
-   */
-  const processOnServer = async (): Promise<string | null> => {
-    if (!sourceAssetId || !projectId) {
-      setError('Upload a file first, then choose server-side processing.');
-      return null;
-    }
-    setError(null);
-    setInfo('Submitting to the server-side watermark engine…');
-    setJobProgress(0);
-    setStatusText('Queueing server-side job…');
-    try {
-      const res = await fetch('/api/jobs', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          projectId,
-          prompt: 'remove_visible_watermark',
-          modelId: 'watermark-engine',
-          parameters: {
-            operation: 'remove_visible_watermark',
-            inputAssetId: sourceAssetId,
-            inputKind: sourceKind,
-            maskMode: 'auto',
-            qualityMode: 'high',
-            preserveAudio: true,
-            attestation_accepted: owned,
-          },
-          attestation_accepted: owned,
-          routingMode: 'AI_ONLY',
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Could not enqueue the server-side job.');
-      setInfo(null);
-      setJobId(data.job.id);
-      setStage('remove');
-      setPollActive(true);
-      setStatusText('Queued on server…');
-      return data.job.id;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Server-side processing could not start.');
-      setStage('detect');
-      setInfo(null);
-      return null;
-    }
-  };
+    if (processingRun === 0) return;
+    void startProcessing();
+  }, [processingRun, startProcessing]);
 
   const handleSliderMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -656,7 +475,6 @@ export function WatermarkWorkflow() {
   };
 
   const resetFlow = () => {
-    setJobId(null);
     setSourceAssetId(null);
     setUploadedFile(null);
     if (localSourceUrl) URL.revokeObjectURL(localSourceUrl);
@@ -666,24 +484,19 @@ export function WatermarkWorkflow() {
     setUploadProgress(0);
     setUploadPhase('idle');
     setUploadStatus('');
-    setNormalizationJobId(null);
-    setNormalizationError(null);
+    setProcessingRun(0);
     setError(null);
     setStage('upload');
   };
 
-  const balanceAfter =
-    availableCredits !== null ? availableCredits - WATERMARK_COST : null;
-  type StepDescriptor = { id: Stage | 'preparing'; label: string };
+  type StepDescriptor = { id: Stage; label: string };
   const steps: StepDescriptor[] = [
     { id: 'upload', label: 'Source' },
-    ...(stage === 'preparing' ? [{ id: 'preparing' as const, label: 'Prepare' }] : []),
     { id: 'detect', label: 'Review' },
     { id: 'remove', label: 'Process' },
     { id: 'export', label: 'Export' },
   ];
-  const visibleSteps = stage === 'preparing' ? steps.filter((s) => s.id !== 'export') : steps;
-  const activeStep = Math.max(0, visibleSteps.findIndex((item) => item.id === stage));
+  const activeStep = Math.max(0, steps.findIndex((item) => item.id === stage));
 
   return (
     <div className="studio watermarkWorkspace" data-analytics-id="component-watermark-workflow">
@@ -722,18 +535,10 @@ export function WatermarkWorkflow() {
             )}
           </div>
         </div>
-        <div className="watermarkWorkspace__credits">
-          <Badge tone="neutral">
-            Cost: {WATERMARK_COST} credits
-          </Badge>
-          <Badge tone={availableCredits !== null && balanceAfter! < 0 ? 'bad' : 'accent'}>
-            Balance: {availableCredits !== null ? availableCredits : '—'}
-          </Badge>
-        </div>
       </header>
 
       <ol className="watermarkWorkspace__progress" aria-label="Watermark removal progress">
-        {visibleSteps.map((item, index) => {
+        {steps.map((item, index) => {
           const isCurrent = index === activeStep;
           const isComplete = index < activeStep;
           return (
@@ -792,7 +597,7 @@ export function WatermarkWorkflow() {
       <div className="watermarkWorkspace__layout">
         <section className="studio__panel studio__panel--center" aria-label="Workspace">
           {/* Inline error banner so any ingestion/processing error is visible immediately. */}
-          {error && (stage === 'upload' || stage === 'preparing' || stage === 'detect') ? (
+          {error && (stage === 'upload' || stage === 'detect') ? (
             <div
               role="alert"
               className="ui-page-state ui-page-state--error"
@@ -900,107 +705,6 @@ export function WatermarkWorkflow() {
             </div>
           )}
 
-          {stage === 'preparing' && (
-            <div
-              data-testid="watermark-preparing"
-              style={{
-                minHeight: '360px',
-                border: '1px solid var(--hairline)',
-                borderRadius: 'var(--radius-md)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '12px',
-                background: 'var(--canvas-soft)',
-                padding: 'var(--space-5)',
-              }}
-            >
-              <Loader2 size={36} className="animate-spin text-amber-500" aria-hidden="true" />
-              <strong style={{ fontSize: 'var(--font-size-sm)' }}>
-                {uploadStatus || 'Preparing browser-compatible video'}
-              </strong>
-              <div style={{ width: 'min(360px, calc(100% - 48px))', display: 'grid', gap: '6px' }}>
-                <Progress value={uploadProgress} label="Video preparation" />
-                <span className="ui-muted" style={{ fontSize: 'var(--font-size-xs)', textAlign: 'center' }}>
-                  {uploadProgress > 0 ? `${uploadProgress}% complete` : 'Waiting for a media worker'}
-                </span>
-              </div>
-              {localSourceUrl && (
-                <video
-                  src={localSourceUrl}
-                  controls
-                  muted
-                  className="block"
-                  style={{ maxWidth: '320px', maxHeight: '180px', borderRadius: 'var(--radius-sm)' }}
-                />
-              )}
-              {normalizationStuck && !normalizationError ? (
-                <div
-                  role="status"
-                  data-testid="watermark-normalization-stuck"
-                  className="ui-callout ui-callout--warn"
-                  style={{ display: 'grid', gap: '6px', fontSize: 'var(--font-size-xs)' }}
-                >
-                  <strong style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <AlertTriangle size={14} aria-hidden="true" /> Media worker may be offline
-                  </strong>
-                  <span>
-                    The video is queued ({lastNormalizationStatus ?? 'PENDING'}) but no progress has been
-                    reported. Start the media worker with{' '}
-                    <code style={{ fontFamily: 'monospace' }}>corepack pnpm worker:media</code> or retry
-                    in a moment.
-                  </span>
-                  <div style={{ display: 'flex', gap: '8px', marginTop: '4px', flexWrap: 'wrap' }}>
-                    <Button
-                      type="button"
-                      className="ui-btn ui-btn--secondary"
-                      data-testid="watermark-server-fallback"
-                      onClick={() => void processOnServer()}
-                    >
-                      <Server size={14} aria-hidden="true" /> Use server-side engine
-                    </Button>
-                  </div>
-                </div>
-              ) : null}
-              {normalizationError ? (
-                <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-                  <Button
-                    type="button"
-                    className="ui-btn ui-btn--primary"
-                    onClick={() => {
-                      if (normalizationJobId && sourceAssetId) {
-                        setNormalizationError(null);
-                        setUploadPhase('preparing');
-                        setUploadStatus('Retrying video preparation');
-                        waitForVideoNormalization(normalizationJobId, sourceAssetId)
-                          .then((assetUrl) => {
-                            if (localSourceUrl) URL.revokeObjectURL(localSourceUrl);
-                            setLocalSourceUrl(assetUrl);
-                            setUploadProgress(100);
-                            setStage('detect');
-                          })
-                          .catch((err) => {
-                            setNormalizationError(err instanceof Error ? err.message : 'Video preparation failed');
-                            setUploadPhase('error');
-                          });
-                      }
-                    }}
-                  >
-                    <RefreshCw size={14} /> Retry preparation
-                  </Button>
-                  <Button type="button" className="ui-btn ui-btn--secondary" onClick={resetFlow}>
-                    <X size={14} /> Choose another file
-                  </Button>
-                </div>
-              ) : (
-                <p className="ui-muted" style={{ fontSize: 'var(--font-size-xs)' }}>
-                  {uploadedFile ? `${uploadedFile.name} is being converted to a browser-safe WebM deliverable.` : ''}
-                </p>
-              )}
-            </div>
-          )}
-
           {/* Detect / mask */}
           {stage === 'detect' && localSourceUrl && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
@@ -1036,17 +740,9 @@ export function WatermarkWorkflow() {
             <Button
               type="button"
               className="ui-btn ui-btn--primary"
-              onClick={startProcessing}
+              onClick={() => setProcessingRun((run) => run + 1)}
             >
               <Sparkles size={16} /> Remove watermark
-            </Button>
-            <Button
-              type="button"
-              className="ui-btn ui-btn--secondary"
-              data-testid="watermark-server-fallback-detect"
-              onClick={() => void processOnServer()}
-            >
-              <Server size={16} aria-hidden="true" /> Use server-side engine instead
             </Button>
             </div>
           )}
@@ -1070,15 +766,12 @@ export function WatermarkWorkflow() {
               <div style={{ width: 'min(360px, calc(100% - 48px))', display: 'grid', gap: '6px' }}>
                 <Progress value={jobProgress} label="Watermark removal progress" />
                 <span className="ui-muted" style={{ fontSize: 'var(--font-size-xs)', textAlign: 'center' }}>
-                  {jobProgress > 0 ? `${jobProgress}% complete` : 'Waiting for a media worker'}
+                  {jobProgress > 0 ? `${jobProgress}% complete` : 'Preparing your media in this browser'}
                 </span>
               </div>
               <p className="ui-muted" style={{ fontSize: 'var(--font-size-xs)' }}>
-                Reserved {WATERMARK_COST} credits · validating a real cleaned output before settlement
+                Validating a real cleaned output before it is saved
               </p>
-              <Button type="button" className="ui-btn ui-btn--secondary" onClick={cancelJob}>
-                Cancel
-              </Button>
             </div>
           )}
 
@@ -1306,124 +999,11 @@ export function WatermarkWorkflow() {
         </button>
       )}
 
-      <section
-        style={{
-          marginTop: 'var(--space-5)',
-          borderTop: '1px solid var(--hairline)',
-          paddingTop: 'var(--space-3)',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            cursor: 'pointer',
-            padding: '10px',
-            background: 'var(--canvas-soft)',
-            borderRadius: 'var(--radius-md) var(--radius-md) 0 0',
-            border: '1px solid var(--hairline)',
-          }}
-          onClick={() => setJobTrayOpen(!jobTrayOpen)}
-        >
-          <span style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            Job tray:
-            {history.some((h) => h.status === 'QUEUED' || h.status === 'RUNNING' || h.status === 'PROCESSING' || h.status === 'VALIDATING') ? (
-              <Badge tone="accent">Running</Badge>
-            ) : (
-              <Badge tone="neutral">Idle</Badge>
-            )}
-          </span>
-          <span className="watermarkWorkspace__trayControl">
-            {jobTrayOpen ? 'Collapse' : 'Expand'} <ChevronDown size={14} className={jobTrayOpen ? undefined : 'watermarkWorkspace__chevron--up'} />
-          </span>
-        </div>
-        {jobTrayOpen && (
-          <div
-            style={{
-              padding: 'var(--space-4)',
-              background: 'var(--panel)',
-              border: '1px solid var(--hairline)',
-              borderTop: 'none',
-              borderRadius: '0 0 var(--radius-md) var(--radius-md)',
-            }}
-          >
-            {history.length === 0 ? (
-              <p className="ui-muted" style={{ margin: 0, fontStyle: 'italic', fontSize: 'var(--font-size-xs)' }}>
-                No active jobs in this session.
-              </p>
-            ) : (
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--font-size-xs)' }}>
-                <thead>
-                  <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--hairline)' }}>
-                    <th style={{ padding: '6px' }}>Job ID</th>
-                    <th style={{ padding: '6px' }}>Model</th>
-                    <th style={{ padding: '6px' }}>Status</th>
-                    <th style={{ padding: '6px' }}>Created</th>
-                    {stage === 'remove' && <th style={{ padding: '6px' }}>Action</th>}
-                  </tr>
-                </thead>
-                <tbody>
-                  {history.map((j) => (
-                    <tr key={j.id} style={{ borderBottom: '1px solid var(--canvas-soft)' }}>
-                      <td style={{ padding: '8px 6px', fontFamily: 'monospace' }}>{j.id.slice(0, 8)}</td>
-                      <td style={{ padding: '8px 6px' }}>{j.modelId ?? '—'}</td>
-                      <td style={{ padding: '8px 6px' }}>
-                        <StatusPill
-                          tone={
-                            j.status === 'SUCCEEDED'
-                              ? 'good'
-                              : j.status === 'FAILED'
-                                ? 'bad'
-                                : 'accent'
-                          }
-                        >
-                          {j.status}
-                        </StatusPill>
-                        {typeof j.progress === 'number' && j.status !== 'SUCCEEDED' && j.status !== 'FAILED' && (
-                          <div style={{ marginTop: '6px', minWidth: '100px' }}>
-                            <Progress value={j.progress} size="sm" label={`Job ${j.id.slice(0, 8)} progress`} />
-                          </div>
-                        )}
-                      </td>
-                      <td style={{ padding: '8px 6px' }}>{new Date(j.createdAt).toLocaleTimeString()}</td>
-                      {stage === 'remove' && j.id === jobId && (
-                        <td style={{ padding: '8px 6px' }}>
-                          <button
-                            type="button"
-                            onClick={cancelJob}
-                            style={{ border: 'none', background: 'transparent', color: 'var(--ruby)', cursor: 'pointer', fontWeight: 600 }}
-                          >
-                            <RefreshCw size={12} /> Cancel
-                          </button>
-                          {j.status === 'FAILED' && (
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                const newId = await retryJob();
-                                if (newId) setJobId(newId);
-                              }}
-                              style={{ border: 'none', background: 'transparent', color: 'var(--primary)', cursor: 'pointer', fontWeight: 600, marginLeft: 8 }}
-                            >
-                              Retry
-                            </button>
-                          )}
-                        </td>
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
-        )}
-      </section>
-
       <footer className="watermark__notice" style={{ marginTop: 'var(--space-4)' }}>
         <ShieldAlert size={14} className="text-amber-500" />
         <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--muted)' }}>
           Notice: This utility removes visible overlay signatures only. Original source files are
-          preserved unmodified in the audit log, with attestation, mask, and job linkage.
+          preserved unmodified with attestation, mask, and asset lineage.
           <br />
           Visible overlay removed. Invisible provenance or content credentials may remain.
         </span>

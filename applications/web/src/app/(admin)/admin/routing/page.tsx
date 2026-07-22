@@ -4,7 +4,7 @@ import { getAdminRouting, type AdminRouteRow } from '@/lib/route-data';
 import { Badge, Table } from '@iss/ui';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Routing rules · ISS Admin' };
+export const metadata = { title: 'Routing rules · Kalpivo Admin' };
 
 function routeTone(row: AdminRouteRow): 'good' | 'warn' | 'bad' | 'neutral' {
   if (!row.providerEnabled || !row.enabled) return 'neutral';

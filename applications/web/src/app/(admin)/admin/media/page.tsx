@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminMedia } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Media library · ISS Admin' };
+export const metadata = { title: 'Media library · Kalpivo Admin' };
 
 export default async function MediaPage() {
   await requireAdminPageUser('/admin/media');

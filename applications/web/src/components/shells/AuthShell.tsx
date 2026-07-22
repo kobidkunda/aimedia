@@ -23,8 +23,8 @@ export interface AuthShellProps {
 export function AuthShell({
   children,
   proof,
-  heading = 'A premium creative operating system for AI media teams.',
-  trustStatement = 'Trusted by ambitious ecommerce, agency and creator teams.',
+  heading = 'Turn leading AI models into market-ready creative work.',
+  trustStatement = 'AI model APIs and a connected creative studio in one Kalpivo workspace.',
 }: AuthShellProps) {
   const isHidden = !proof;
   return (

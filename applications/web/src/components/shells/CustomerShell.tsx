@@ -2,10 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import {
   BarChart3,
-  Bell,
   ChevronsLeft,
   Command,
   CreditCard,
@@ -14,6 +13,7 @@ import {
   Image as ImageIcon,
   LayoutGrid,
   Library,
+  Menu,
   Mic,
   PaintBucket,
   Plus,
@@ -28,15 +28,19 @@ import {
 
 import { BrandMark } from '@/components/brand/BrandMark';
 import { CreditDisplay } from '@/components/customer/CreditDisplay';
+import { AccountMenu } from './AccountMenu';
+import { GlobalCommandMenu } from './GlobalCommandMenu';
+import { GlobalJobTray } from './GlobalJobTray';
+import { NotificationCenter } from './NotificationCenter';
 
 interface NavItem {
   label: string;
   href: string;
-  icon: React.ComponentType<{ size?: number }>;
+  icon: ComponentType<{ size?: number }>;
   badge?: string;
 }
 
-const PRIMARY_NAV: NavItem[] = [
+const primaryNav: NavItem[] = [
   { label: 'Home', href: '/app', icon: LayoutGrid },
   { label: 'Create', href: '/app/create', icon: Sparkles, badge: 'New' },
   { label: 'Projects', href: '/app/projects', icon: Folder },
@@ -47,47 +51,75 @@ const PRIMARY_NAV: NavItem[] = [
   { label: 'Analytics', href: '/app/analytics', icon: BarChart3 },
 ];
 
-const SECONDARY_NAV: NavItem[] = [
-  { label: 'Jobs', href: '/app/jobs', icon: ChevronsLeft },
-  { label: 'Exports', href: '/app/exports', icon: Library },
+const libraryNav: NavItem[] = [
+  { label: 'Jobs', href: '/app/jobs', icon: Library },
+  { label: 'Exports', href: '/app/exports', icon: ShoppingBag },
   { label: 'Products', href: '/app/products', icon: ShoppingBag },
   { label: 'Characters', href: '/app/characters', icon: User },
   { label: 'Voices', href: '/app/voices', icon: Mic },
   { label: 'Team', href: '/app/team', icon: Users },
 ];
 
-const ACCOUNT_NAV: NavItem[] = [
+const accountNav: NavItem[] = [
   { label: 'Billing', href: '/app/billing', icon: CreditCard },
-  { label: 'Notifications', href: '/app/notifications', icon: Bell },
   { label: 'Settings', href: '/app/settings', icon: Settings },
   { label: 'Help', href: '/app/help', icon: HelpCircle },
 ];
 
-const MOBILE_NAV: NavItem[] = [
+const mobileNav: NavItem[] = [
   { label: 'Home', href: '/app', icon: LayoutGrid },
   { label: 'Create', href: '/app/create', icon: Sparkles },
   { label: 'Projects', href: '/app/projects', icon: Folder },
   { label: 'Assets', href: '/app/assets', icon: ImageIcon },
-  { label: 'More', href: '/app/jobs', icon: Library },
+  { label: 'Jobs', href: '/app/jobs', icon: Library },
 ];
 
 export interface CustomerShellProps {
   children: ReactNode;
-  /** Page heading rendered in the topbar. */
   title?: string;
-  /** Optional subtitle / breadcrumb context for the topbar. */
   subtitle?: string;
-  /** Topbar actions (right side). */
   actions?: ReactNode;
 }
 
 function isActive(pathname: string | null, href: string): boolean {
   if (!pathname) return false;
-  if (href === '/app') return pathname === '/app';
-  return pathname === href || pathname.startsWith(`${href}/`);
+  return href === '/app' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function CustomerShell({ children, title, subtitle, actions }: CustomerShellProps) {
+function NavigationGroup({
+  heading,
+  items,
+  pathname,
+}: {
+  heading: string;
+  items: NavItem[];
+  pathname: string | null;
+}) {
+  return (
+    <nav aria-label={heading} className="customerShell__nav">
+      <span className="customerShell__navHeading">{heading}</span>
+      {items.map((item) => {
+        const Icon = item.icon;
+        const active = isActive(pathname, item.href);
+
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`customerShell__navItem${active ? ' customerShell__navItem--active' : ''}`}
+            aria-current={active ? 'page' : undefined}
+          >
+            <Icon size={17} aria-hidden="true" />
+            <span>{item.label}</span>
+            {item.badge && <span className="ui-badge ui-badge--accent customerShell__navBadge">{item.badge}</span>}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function CustomerShell({ children, title = 'Workspace', subtitle, actions }: CustomerShellProps) {
   const pathname = usePathname();
 
   return (
@@ -101,9 +133,9 @@ export function CustomerShell({ children, title, subtitle, actions }: CustomerSh
           <Link href="/app" className="customerShell__brandLink">
             <BrandMark variant="auto" size="md" />
           </Link>
-          <button type="button" className="ui-icon-btn ui-icon-btn--ghost customerShell__collapse" aria-label="Collapse sidebar">
+          <span className="customerShell__collapse" aria-hidden="true">
             <ChevronsLeft size={16} />
-          </button>
+          </span>
         </div>
 
         <Link href="/app/create" className="ui-btn ui-btn--primary ui-btn--md ui-btn--block customerShell__create">
@@ -111,62 +143,11 @@ export function CustomerShell({ children, title, subtitle, actions }: CustomerSh
           Create
         </Link>
 
-        <nav aria-label="Primary workspace" className="customerShell__nav">
-          <span className="customerShell__navHeading">Workspace</span>
-          {PRIMARY_NAV.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`customerShell__navItem${active ? ' customerShell__navItem--active' : ''}`}
-                aria-current={active ? 'page' : undefined}
-              >
-                <Icon size={17} />
-                <span>{item.label}</span>
-                {item.badge && <span className="ui-badge ui-badge--accent customerShell__navBadge">{item.badge}</span>}
-              </Link>
-            );
-          })}
-
-          <span className="customerShell__navHeading">Libraries</span>
-          {SECONDARY_NAV.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`customerShell__navItem${active ? ' customerShell__navItem--active' : ''}`}
-                aria-current={active ? 'page' : undefined}
-              >
-                <Icon size={17} />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
+        <NavigationGroup heading="Workspace" items={primaryNav} pathname={pathname} />
+        <NavigationGroup heading="Libraries" items={libraryNav} pathname={pathname} />
 
         <div className="customerShell__sidebarFoot">
-          <nav aria-label="Account" className="customerShell__nav">
-            <span className="customerShell__navHeading">Account</span>
-            {ACCOUNT_NAV.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`customerShell__navItem${active ? ' customerShell__navItem--active' : ''}`}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  <Icon size={17} />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
+          <NavigationGroup heading="Account" items={accountNav} pathname={pathname} />
           <CreditDisplay />
         </div>
       </aside>
@@ -174,32 +155,35 @@ export function CustomerShell({ children, title, subtitle, actions }: CustomerSh
       <div className="customerShell__column">
         <header className="customerShell__topbar">
           <div className="customerShell__topbarHead">
-            {title && <h1 className="customerShell__title ui-title">{title}</h1>}
+            <span className="customerShell__mobileToggle" aria-hidden="true">
+              <Menu size={18} />
+            </span>
+            <h1 className="customerShell__title ui-title">{title}</h1>
             {subtitle && <span className="customerShell__subtitle ui-muted">{subtitle}</span>}
           </div>
           <div className="customerShell__topbarActions">
-            <button type="button" className="ui-icon-btn ui-icon-btn--ghost customerShell__command" aria-label="Open command menu">
+            <span className="customerShell__command" aria-hidden="true">
               <Command size={18} />
-            </button>
+            </span>
+            <GlobalJobTray />
             <CreditDisplay compact />
-            <Link href="/app/notifications" className="ui-icon-btn ui-icon-btn--ghost" aria-label="Notifications">
-              <Bell size={18} />
-            </Link>
-            <Link href="/app/settings" className="customerShell__avatar" aria-label="Account menu">
-              AM
-            </Link>
+            <NotificationCenter />
+            <AccountMenu />
             {actions}
           </div>
         </header>
+
+        <GlobalCommandMenu />
 
         <main id="content" className="customerShell__main">
           {children}
         </main>
 
         <nav className="customerShell__bottomNav" aria-label="Primary mobile navigation">
-          {MOBILE_NAV.map((item) => {
+          {mobileNav.map((item) => {
             const Icon = item.icon;
             const active = isActive(pathname, item.href);
+
             return (
               <Link
                 key={item.href}
@@ -207,7 +191,7 @@ export function CustomerShell({ children, title, subtitle, actions }: CustomerSh
                 className={`customerShell__bottomItem${active ? ' customerShell__bottomItem--active' : ''}`}
                 aria-current={active ? 'page' : undefined}
               >
-                <Icon size={20} />
+                <Icon size={20} aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
             );
@@ -217,3 +201,5 @@ export function CustomerShell({ children, title, subtitle, actions }: CustomerSh
     </div>
   );
 }
+
+export default CustomerShell;

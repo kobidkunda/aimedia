@@ -1,4 +1,4 @@
-import { Lock, ShieldCheck, Workflow } from 'lucide-react';
+import { Database, Lock, Workflow } from 'lucide-react';
 
 export function TrustPanel() {
   return (
@@ -9,19 +9,19 @@ export function TrustPanel() {
       </header>
       <div className="trustPanel__grid">
         <article className="ui-card ui-card--md">
-          <ShieldCheck size={22} aria-hidden="true" />
-          <h3 className="ui-title">SOC 2 Type II</h3>
-          <p className="ui-muted">Independent audit of our security, availability and confidentiality controls.</p>
+          <Database size={22} aria-hidden="true" />
+          <h3 className="ui-title">Private object storage</h3>
+          <p className="ui-muted">Permanent media lives in durable object storage with database-backed ownership records.</p>
         </article>
         <article className="ui-card ui-card--md">
           <Lock size={22} aria-hidden="true" />
-          <h3 className="ui-title">Encryption everywhere</h3>
-          <p className="ui-muted">TLS in transit. AES-256 at rest. Bring your own keys on Enterprise plans.</p>
+          <h3 className="ui-title">Encrypted transport</h3>
+          <p className="ui-muted">Supported application and storage traffic is protected in transit.</p>
         </article>
         <article className="ui-card ui-card--md">
           <Workflow size={22} aria-hidden="true" />
           <h3 className="ui-title">Granular access</h3>
-          <p className="ui-muted">Roles, audit logs, region pinning, and content provenance baked in.</p>
+          <p className="ui-muted">Roles, audit history and content provenance keep sensitive workflows accountable.</p>
         </article>
       </div>
     </section>

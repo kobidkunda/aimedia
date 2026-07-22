@@ -55,13 +55,14 @@ export async function POST(request: Request) {
     const reason = requiredString(body.reason)?.toUpperCase();
     const note = requiredString(body.note);
 
-    if (!userId || !delta || !reason || !ALLOWED_REASONS.has(reason)) {
-      return NextResponse.json({ error: 'actorId, userId, delta, and valid reason are required.' }, { status: 400 });
+    if (!userId || !delta || !reason || !note || note.length < 4 || !ALLOWED_REASONS.has(reason)) {
+      return NextResponse.json({ error: 'userId, a non-zero credit amount, a valid reason, and an audit note of at least 4 characters are required.' }, { status: 400 });
     }
 
     const resolvedActorId = actorIdFrom(admin, actorId);
 
     const adjustment = await prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`credit-adjustment:${userId}`}, 0))`;
       const latest = await tx.creditLedger.findMany({
         where: { userId },
         orderBy: { createdAt: 'desc' },

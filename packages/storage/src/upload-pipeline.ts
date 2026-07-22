@@ -8,6 +8,7 @@ const MAX_UPLOAD_BYTES = 5_000_000_000;
 export interface InitUploadOptions {
   userId: string;
   projectId: string;
+  workspaceId?: string | null;
   filename: string;
   mimeType: string;
   bytes: number;
@@ -27,7 +28,7 @@ export interface InitUploadResult {
 export async function initUploadSession(
   options: InitUploadOptions,
 ): Promise<InitUploadResult> {
-  const { userId, projectId, filename, mimeType, bytes, checksum } = options;
+  const { userId, projectId, workspaceId, filename, mimeType, bytes, checksum } = options;
 
   if (bytes > MAX_UPLOAD_BYTES) {
     throw Object.assign(new Error('File exceeds the maximum supported upload size'), { status: 413 });
@@ -35,7 +36,13 @@ export async function initUploadSession(
 
   // Check project existence and basic authorization.
   const project = await prisma.project.findFirst({
-    where: { id: projectId, ownerId: userId },
+    where: {
+      id: projectId,
+      OR: [
+        { ownerId: userId },
+        ...(workspaceId ? [{ workspaceId }] : []),
+      ],
+    },
   });
   if (!project) {
     throw Object.assign(new Error('Project not found or access denied'), { status: 404 });
@@ -90,6 +97,10 @@ export async function completeUploadSession(
     });
     return existing;
   }
+  const inFlightAsset = await prisma.asset.findFirst({
+    where: { uploadSessionId: sessionId, status: 'QUARANTINED' },
+  });
+  if (inFlightAsset) return inFlightAsset;
 
   // 1. Verify object exists in uploads bucket and double-check size.
   const exists = await objectExists('uploads', session.storageKey);
@@ -114,7 +125,6 @@ export async function completeUploadSession(
     throw Object.assign(new Error(`MIME type mismatch: declared ${session.mimeType}, detected ${actualMime}`), { status: 415 });
   }
 
-  // 4. Promote object to assets bucket.
   const assetKey = `projects/${session.projectId}/assets/${crypto.randomUUID()}-${session.filename}`;
   await putObject('assets', assetKey, buffer, session.mimeType);
 
@@ -150,6 +160,7 @@ export async function completeUploadSession(
         height,
         checksum: sha256(buffer),
         uploadSessionId: session.id,
+        metadata: {},
       },
     });
 
@@ -171,7 +182,6 @@ export async function completeUploadSession(
     return created;
   });
 
-  // 7. Cleanup uploads bucket file.
   await deleteObject('uploads', session.storageKey).catch((err: unknown) => {
     console.warn('failed_cleanup_upload_session_object', err as Error);
   });

@@ -2,8 +2,8 @@
 
 /* ============================================================
    Shared primitives — @iss/ui
-   Aligned with DESIGN.md (AI Media Platform Design System).
-   - Indigo primary, deep-navy dark surface, cream accent.
+   Aligned with DESIGN.md (Kalpivo Design System).
+   - Ocean Blue application actions and a restrained Kalpivo Spectrum.
    - 8px spacing rhythm.
    - Pill-shaped primary actions.
    - Tabular figures for credit/money/duration/count.
@@ -20,9 +20,9 @@
   letter-spacing: var(--letter-spacing-display);
   line-height: var(--line-height-tight);
 }
-.ui-display-xl { font-size: var(--font-size-display); font-weight: var(--font-weight-light); letter-spacing: -0.028em; }
-.ui-display-lg { font-size: var(--font-size-4xl); font-weight: var(--font-weight-light); }
-.ui-display-md { font-size: var(--font-size-3xl); font-weight: var(--font-weight-light); }
+.ui-display-xl { font-size: var(--font-size-display); font-weight: var(--font-weight-bold); }
+.ui-display-lg { font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); }
+.ui-display-md { font-size: var(--font-size-3xl); font-weight: var(--font-weight-semibold); }
 .ui-headline   { font-size: var(--font-size-2xl); line-height: var(--line-height-snug); letter-spacing: var(--letter-spacing-tight); font-weight: var(--font-weight-semibold); color: var(--ink); }
 .ui-title      { font-size: var(--font-size-xl); line-height: var(--line-height-snug); font-weight: var(--font-weight-semibold); color: var(--ink); }
 .ui-subtitle   { font-size: var(--font-size-lg); line-height: var(--line-height-normal); font-weight: var(--font-weight-medium); color: var(--ink); }
@@ -74,7 +74,7 @@
   color: #fff;
   border-color: var(--color-primary);
   font-weight: var(--font-weight-semibold);
-  box-shadow: 0 6px 16px rgba(83, 58, 253, 0.28);
+  box-shadow: 0 6px 16px rgb(45 127 249 / .28);
 }
 .ui-btn--primary:hover:not(:disabled) { background: var(--color-primary-deep); border-color: var(--color-primary-deep); }
 .ui-btn--primary:active:not(:disabled) { background: var(--color-primary-press); }
@@ -83,7 +83,7 @@
 .ui-btn--ghost { background: transparent; color: var(--ink); border-color: transparent; }
 .ui-btn--ghost:hover:not(:disabled) { background: var(--canvas-soft); }
 .ui-btn--quiet { background: var(--color-primary-subdued); color: var(--color-primary-deep); border-color: transparent; }
-.ui-btn--quiet:hover:not(:disabled) { background: #d9d4ff; }
+.ui-btn--quiet:hover:not(:disabled) { background: #D8E9FF; }
 .ui-btn--danger { background: var(--color-danger); color: #fff; border-color: var(--color-danger); }
 .ui-btn--danger:hover:not(:disabled) { filter: brightness(1.05); }
 .ui-btn--inverse { background: #fff; color: var(--color-brand-dark-900); border-color: transparent; }

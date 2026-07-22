@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminCms } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'CMS · ISS Admin' };
+export const metadata = { title: 'CMS · Kalpivo Admin' };
 
 export default async function CmsPage() {
   await requireAdminPageUser('/admin/cms');

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Welcome to ISS · Continue your campaign',
+  title: 'Welcome to Kalpivo · Continue your campaign',
   description: 'Your upgrade is live. Here is what unlocked.',
 };
 
@@ -14,7 +14,7 @@ export default function PurchaseSuccessPage() {
         <span className="purchaseSuccess__icon" aria-hidden="true">
           <CheckCircle2 size={36} />
         </span>
-        <h1 className="ui-headline">You are on ISS Growth</h1>
+        <h1 className="ui-headline">You are on Kalpivo Growth</h1>
         <p className="ui-muted">
           1,000 credits have been added to your workspace. Your receipt is on its way to your inbox.
         </p>

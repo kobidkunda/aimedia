@@ -14,7 +14,7 @@ export default async function AssetsPage() {
         <div>
           <span className="ui-eyebrow">Library</span>
           <h1 className="ui-display-md">Assets</h1>
-          <p className="ui-muted">Every image, video, audio and document ISS has produced or ingested for your workspace.</p>
+          <p className="ui-muted">Every image, video, audio and document Kalpivo has produced or ingested for your workspace.</p>
         </div>
         <Link href="/app/create" className="ui-btn ui-btn--primary ui-btn--md">
           Generate

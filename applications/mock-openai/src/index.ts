@@ -191,11 +191,17 @@ const server = http.createServer((req, res) => {
           },
         });
       }
+      // Respond with the same media kind as the source: video input -> MP4 fixture,
+      // image input -> transparent PNG fixture. The adapter passes the source kind.
+      const inputKind = (body.inputKind as string | undefined) ?? '';
+      const isVideo = inputKind === 'video' || (body.input_image as string | undefined)?.includes('video') === true;
+      const fixture = isVideo ? `${self}/static/product-video.mp4` : `${self}/static/mario_PNG125.png`;
       return jsonResponse(res, 200, {
         created: Math.floor(Date.now() / 1000),
         model: model || 'mock-watermark-remove',
         capability: 'remove_visible_watermark',
-        data: [{ url: `${self}/static/mario_PNG125.png` }],
+        kind: isVideo ? 'video' : 'image',
+        data: [{ url: fixture }],
       });
     }
 

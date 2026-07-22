@@ -31,7 +31,7 @@ interface JobItem {
 const MODES = [
   { id: 'text-to-video', title: 'Text to video', description: 'Describe a clip. Get a short, brand-safe render.' },
   { id: 'image-to-video', title: 'Image to video', description: 'Bring a still to life with subtle motion.' },
-  { id: 'first-last-frame', title: 'First / last frame', description: 'Set start and end frames; ISS interpolates the motion.' },
+  { id: 'first-last-frame', title: 'First / last frame', description: 'Set start and end frames; Kalpivo interpolates the motion.' },
   { id: 'reference-video', title: 'Reference video', description: 'Use a reference cut for style, pacing, and mood.' },
   { id: 'product-video', title: 'Product video', description: 'Hero shot, lifestyle cut, or ad bumpers.' },
 ];

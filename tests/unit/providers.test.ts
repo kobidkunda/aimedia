@@ -63,6 +63,33 @@ describe('OpenAICompatibleAdapter visible watermark', () => {
     expect(body.input_image).toBe('http://foo/watermark.png');
   });
 
+  it('forwards inputKind so the provider can branch image vs video output', async () => {
+    const adapter = new OpenAICompatibleAdapter({
+      name: 'test-openai',
+      kind: 'openai-compatible',
+      baseUrl: 'http://localhost/v1',
+      authType: 'bearer',
+      capability: 'remove_visible_watermark',
+    });
+
+    const mockFetch = vi.fn().mockImplementation(() =>
+      Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({ data: [{ url: 'http://foo/product.mp4' }] }),
+      }),
+    );
+    global.fetch = mockFetch as any;
+
+    await adapter.generate({
+      prompt: 'Clean watermark from video',
+      inputAssetUrls: ['http://foo/watermarked.mp4'],
+      parameters: { attestation_accepted: true, inputKind: 'video' },
+    });
+
+    const body = JSON.parse(mockFetch.mock.calls[0][1].body);
+    expect(body.inputKind).toBe('video');
+  });
+
   it('correctly maps background removal capability', async () => {
     const adapter = new OpenAICompatibleAdapter({
       name: 'test-openai',

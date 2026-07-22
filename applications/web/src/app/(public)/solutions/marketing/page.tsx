@@ -1,0 +1,6 @@
+import type { Metadata } from 'next';
+import { PageHero } from '@/components/marketing/PageHero';
+import { FeatureBand } from '@/components/marketing/FeatureBand';
+import { ConversionBand } from '@/components/marketing/ConversionBand';
+export const metadata: Metadata = { title: 'AI Media for Marketing Teams | Kalpivo', description: 'Keep brand assets, campaign production, approvals, analytics and channel exports connected.' };
+export default function MarketingTeamsPage() { return <><PageHero eyebrow="For marketing teams" title="Campaign production that stays connected to the brand." subtitle="Keep products, assets, prompts, approvals, exports and performance context in one workspace." primaryCta={{ label: 'Start creating', href: '/signup?intent=marketing' }} secondaryCta={{ label: 'See analytics', href: '/features/analytics' }} asset="ast7" /><FeatureBand eyebrow="From brief to measurement" title="Build, review, export and measure without losing context." body="Campaign assets and approvals stay tied to the project while analytics show output and credit efficiency." bullets={['Brand and product context', 'Review and approval workflow', 'Output and credit reporting']} asset="ast8" /><ConversionBand cream title="Give the campaign one shared workspace." primaryCta={{ label: 'Start creating', href: '/signup?intent=marketing' }} /></>; }

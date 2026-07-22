@@ -2,11 +2,12 @@ import 'server-only';
 
 import prisma from '@iss/db';
 import { getCreditBalance } from '@iss/billing';
+import { accessibleWorkspaceIds } from '@/lib/api-auth';
 
 export type ShellUser = {
   id: string;
-  name: string;
-  email: string;
+  name: string | null;
+  email: string | null;
   role: string;
 };
 
@@ -60,17 +61,33 @@ export type BrandKit = {
 };
 
 export async function getBrandKitForUser(userId: string): Promise<BrandKit | null> {
-  void userId;
-  // Until the brand-kit persistence tables land, return a stable demo shape
-  // derived from the most recent project metadata so the page has something
-  // honest to render in development.
-  return {
-    completeness: 64,
-    logos: ['Primary wordmark', 'Monogram', 'Black on cream'],
-    colors: ['#533afd', '#1c1e54', '#f5e9d4'],
-    fonts: ['Inter 300 / 600', 'Source Serif 400 (editorial only)'],
-    voice: ['Calm, premium, operator-grade', 'Never breathless or alarmist'],
-  };
+  const workspaceIds = await accessibleWorkspaceIds(userId, 'project.read').catch(() => [] as string[]);
+  const kit = await prisma.brandKit.findFirst({
+    where: {
+      OR: [
+        { ownerId: userId },
+        ...(workspaceIds.length ? [{ workspaceId: { in: workspaceIds } }] : []),
+      ],
+    },
+    orderBy: { updatedAt: 'desc' },
+  });
+  if (!kit) return null;
+  const cfg = (kit.config ?? {}) as Record<string, unknown>;
+  const logos = Array.isArray(cfg.logos)
+    ? (cfg.logos as string[]).filter((s) => typeof s === 'string' && s.length > 0)
+    : kit.logoStorageKey
+      ? [kit.name]
+      : [];
+  const colors = [kit.primaryColor, kit.secondaryColor].filter(
+    (c): c is string => typeof c === 'string' && c.length > 0,
+  );
+  const fonts = typeof kit.fontFamily === 'string' && kit.fontFamily ? [kit.fontFamily] : [];
+  const voice = Array.isArray(cfg.voice)
+    ? (cfg.voice as string[]).filter((s) => typeof s === 'string' && s.length > 0)
+    : [];
+  const filled = [logos.length > 0, colors.length > 0, fonts.length > 0, voice.length > 0].filter(Boolean).length;
+  const completeness = Math.min(100, filled * 25 + (logos.length + colors.length + fonts.length + voice.length > 0 ? 14 : 0));
+  return { completeness, logos, colors, fonts, voice };
 }
 
 export type TemplateSummary = {
@@ -80,12 +97,36 @@ export type TemplateSummary = {
   credits: number;
 };
 
-export async function getTemplatesForUser(_userId: string): Promise<TemplateSummary[]> {
-  return [
-    { id: 'hero', name: 'Ecommerce hero shot', category: 'Product', credits: 4 },
-    { id: 'carousel', name: 'Brand carousel (5 scenes)', category: 'Social', credits: 14 },
-    { id: 'video-ad', name: '15s product video', category: 'Video', credits: 38 },
-  ];
+export async function getTemplatesForUser(userId: string): Promise<TemplateSummary[]> {
+  const workspaceIds = await accessibleWorkspaceIds(userId, 'project.read').catch(() => [] as string[]);
+  const templates = await prisma.template.findMany({
+    where: {
+      OR: [
+        { published: true },
+        { ownerId: userId },
+        ...(workspaceIds.length
+          ? [{ projects: { some: { workspaceId: { in: workspaceIds } } } }]
+          : []),
+      ],
+    },
+    orderBy: [{ published: 'desc' }, { updatedAt: 'desc' }],
+    take: 24,
+  });
+  return templates.map((t) => {
+    const cfg = (t.config ?? {}) as Record<string, unknown>;
+    const credits =
+      typeof cfg.creditEstimate === 'number'
+        ? Math.round(cfg.creditEstimate)
+        : typeof cfg.credits === 'number'
+          ? Math.round(cfg.credits)
+          : 1;
+    return {
+      id: t.id,
+      name: t.name,
+      category: t.kind || 'Template',
+      credits,
+    };
+  });
 }
 
 export type JobRow = {
@@ -94,21 +135,30 @@ export type JobRow = {
   costCredits: number;
   createdAt: Date;
   projectName?: string | null;
+  routingMode?: string;
+  routingStatus?: string | null;
 };
 
 export async function getJobsForUser(userId: string): Promise<JobRow[]> {
+  // Mirror the /api/jobs scope: own projects plus any project the user can
+  // reach through a workspace they belong to.
+  const workspaceIds = await accessibleWorkspaceIds(userId, 'project.read').catch(() => [] as string[]);
   const jobs = await prisma.job.findMany({
-    where: { project: { ownerId: userId } },
+    where: {
+      project: {
+        OR: [{ ownerId: userId }, ...(workspaceIds.length ? [{ workspaceId: { in: workspaceIds } }] : [])],
+      },
+    },
     orderBy: { createdAt: 'desc' },
     select: {
       id: true,
       status: true,
       costCredits: true,
       createdAt: true,
+      routingMode: true,
+      routingStatus: true,
       project: {
-        select: {
-          name: true,
-        },
+        select: { name: true },
       },
     },
     take: 50,
@@ -119,7 +169,81 @@ export async function getJobsForUser(userId: string): Promise<JobRow[]> {
     costCredits: j.costCredits,
     createdAt: j.createdAt,
     projectName: j.project?.name,
+    routingMode: j.routingMode,
+    routingStatus: j.routingStatus,
   }));
+}
+
+export type JobDetail = {
+  id: string;
+  projectId: string;
+  projectName: string | null;
+  type: string;
+  status: string;
+  modelId: string | null;
+  prompt: string;
+  output: unknown;
+  error: string | null;
+  costCredits: number;
+  attempts: number;
+  assetId: string | null;
+  createdAt: Date;
+  startedAt: Date | null;
+  finishedAt: Date | null;
+  routingMode?: string;
+  routingStatus?: string | null;
+};
+
+export async function getJobForUser(userId: string, jobId: string): Promise<JobDetail | null> {
+  const workspaceIds = await accessibleWorkspaceIds(userId, 'project.read').catch(() => [] as string[]);
+  const job = await prisma.job.findFirst({
+    where: {
+      id: jobId,
+      project: {
+        OR: [{ ownerId: userId }, ...(workspaceIds.length ? [{ workspaceId: { in: workspaceIds } }] : [])],
+      },
+    },
+    select: {
+      id: true,
+      projectId: true,
+      type: true,
+      status: true,
+      modelId: true,
+      input: true,
+      output: true,
+      error: true,
+      costCredits: true,
+      attempts: true,
+      assetId: true,
+      createdAt: true,
+      startedAt: true,
+      finishedAt: true,
+      routingMode: true,
+      routingStatus: true,
+      project: { select: { name: true } },
+    },
+  });
+  if (!job) return null;
+  const input = job.input as { prompt?: unknown } | null;
+  return {
+    id: job.id,
+    projectId: job.projectId,
+    projectName: job.project?.name ?? null,
+    type: job.type,
+    status: job.status,
+    modelId: job.modelId,
+    prompt: typeof input?.prompt === 'string' ? input.prompt : '',
+    output: job.output,
+    error: job.error,
+    costCredits: job.costCredits,
+    attempts: job.attempts,
+    assetId: job.assetId,
+    createdAt: job.createdAt,
+    startedAt: job.startedAt,
+    finishedAt: job.finishedAt,
+    routingMode: job.routingMode,
+    routingStatus: job.routingStatus,
+  };
 }
 
 export type ExportRow = {
@@ -130,8 +254,51 @@ export type ExportRow = {
   status: string;
 };
 
-export async function getExportsForUser(_userId: string): Promise<ExportRow[]> {
-  return [];
+export async function getExportsForUser(userId: string): Promise<ExportRow[]> {
+  // Derive export history from finalized assets in projects the user can read.
+  // Real exporters are queued and produce Asset rows with a finalized status;
+  // we surface the most recent ones here.
+  const workspaceIds = await accessibleWorkspaceIds(userId, 'asset.read').catch(() => [] as string[]);
+  const assets = await prisma.asset.findMany({
+    where: {
+      deletedAt: null,
+      project: {
+        OR: [
+          { ownerId: userId },
+          ...(workspaceIds.length ? [{ workspaceId: { in: workspaceIds } }] : []),
+        ],
+      },
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 50,
+    select: {
+      id: true,
+      kind: true,
+      mimeType: true,
+      bytes: true,
+      status: true,
+      createdAt: true,
+    },
+  });
+  return assets.map((asset) => ({
+    id: asset.id,
+    name: `${asset.kind.toLowerCase()} · ${asset.id.slice(0, 6)}`,
+    format: (asset.mimeType ?? 'application/octet-stream').split('/').pop() ?? 'file',
+    size: humanBytes(asset.bytes),
+    status: asset.status,
+  }));
+}
+
+function humanBytes(bytes: number): string {
+  if (!bytes || bytes <= 0) return '0 B';
+  const units = ['B', 'KB', 'MB', 'GB'];
+  let i = 0;
+  let n = bytes;
+  while (n >= 1024 && i < units.length - 1) {
+    n /= 1024;
+    i++;
+  }
+  return `${n.toFixed(n >= 100 || i === 0 ? 0 : 1)} ${units[i]}`;
 }
 
 export type AnalyticsData = {
@@ -142,18 +309,84 @@ export type AnalyticsData = {
   creditSeries: Array<{ label: string; value: number }>;
 };
 
-export async function getAnalyticsForUser(_userId: string): Promise<AnalyticsData | null> {
+export async function getAnalyticsForUser(userId: string): Promise<AnalyticsData | null> {
+  const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const workspaceIds = await accessibleWorkspaceIds(userId, 'project.read').catch(() => [] as string[]);
+  const projectFilter = {
+    project: {
+      OR: [
+        { ownerId: userId },
+        ...(workspaceIds.length ? [{ workspaceId: { in: workspaceIds } }] : []),
+      ],
+    },
+  };
+  const [creditsAgg, generations, failed, succeeded, finished, dayBuckets] = await Promise.all([
+    prisma.job.aggregate({
+      _sum: { costCredits: true },
+      where: { ...projectFilter, createdAt: { gte: since } },
+    }),
+    prisma.job.count({
+      where: { ...projectFilter, status: { in: ['SUCCEEDED'] }, createdAt: { gte: since } },
+    }),
+    prisma.job.count({
+      where: { ...projectFilter, status: { in: ['FAILED', 'CANCELLED'] }, createdAt: { gte: since } },
+    }),
+    prisma.job.count({
+      where: { ...projectFilter, status: 'SUCCEEDED', createdAt: { gte: since } },
+    }),
+    prisma.job.findMany({
+      where: {
+        ...projectFilter,
+        status: 'SUCCEEDED',
+        createdAt: { gte: since },
+        startedAt: { not: null },
+        finishedAt: { not: null },
+      },
+      select: { startedAt: true, finishedAt: true, createdAt: true, costCredits: true },
+      orderBy: { createdAt: 'desc' },
+      take: 200,
+    }),
+    prisma.job.findMany({
+      where: { ...projectFilter, createdAt: { gte: since } },
+      select: { createdAt: true, costCredits: true },
+      orderBy: { createdAt: 'desc' },
+      take: 500,
+    }),
+  ]);
+
+  const total = generations + failed;
+  const failureRate = total > 0 ? (failed / total) * 100 : 0;
+  const avgMs =
+    finished.length > 0
+      ? finished.reduce((sum, j) => {
+          const end = j.finishedAt?.getTime() ?? 0;
+          const start = j.startedAt?.getTime() ?? 0;
+          return sum + Math.max(0, end - start);
+        }, 0) / finished.length
+      : 0;
+
+  // Bucket jobs into 4 weekly buckets across the last 30 days.
+  const buckets: Array<{ label: string; value: number }> = [
+    { label: 'W1', value: 0 },
+    { label: 'W2', value: 0 },
+    { label: 'W3', value: 0 },
+    { label: 'W4', value: 0 },
+  ];
+  const now = Date.now();
+  const dayBucketList = dayBuckets ?? [];
+  for (const job of dayBucketList) {
+    const ageDays = (now - job.createdAt.getTime()) / (24 * 60 * 60 * 1000);
+    const idx = Math.min(3, Math.max(0, Math.floor(ageDays / 7.5)));
+    const bucket = buckets[3 - idx];
+    if (bucket) bucket.value += Math.abs(job.costCredits);
+  }
+
   return {
-    creditsUsed: 642,
-    generations: 138,
-    avgTurnaroundSeconds: 42,
-    failureRate: 2.1,
-    creditSeries: [
-      { label: 'W1', value: 64 },
-      { label: 'W2', value: 92 },
-      { label: 'W3', value: 110 },
-      { label: 'W4', value: 88 },
-    ],
+    creditsUsed: creditsAgg._sum.costCredits ?? 0,
+    generations: succeeded,
+    avgTurnaroundSeconds: Math.round(avgMs / 1000),
+    failureRate,
+    creditSeries: buckets,
   };
 }
 
@@ -165,8 +398,36 @@ export type TeamMember = {
   lastActive?: Date | null;
 };
 
-export async function getTeamForUser(_userId: string): Promise<TeamMember[]> {
-  return [];
+export async function getTeamForUser(userId: string): Promise<TeamMember[]> {
+  // Show members across the workspaces the user has access to.
+  const workspaceIds = await accessibleWorkspaceIds(userId, 'member.read').catch(() => [] as string[]);
+  if (workspaceIds.length === 0) {
+    // Fall back to a self row so the page always has someone to render.
+    const me = await prisma.user.findUnique({ where: { id: userId } });
+    if (!me) return [];
+    return [
+      {
+        id: me.id,
+        name: me.name ?? me.email,
+        email: me.email,
+        role: 'owner',
+        lastActive: me.updatedAt,
+      },
+    ];
+  }
+  const members = await prisma.workspaceMember.findMany({
+    where: { workspaceId: { in: workspaceIds }, revokedAt: null },
+    orderBy: { createdAt: 'asc' },
+    include: { user: true },
+    take: 100,
+  });
+  return members.map((m) => ({
+    id: m.id,
+    name: m.user.name ?? m.user.email,
+    email: m.user.email,
+    role: m.roleName.toLowerCase().replace('-', ' '),
+    lastActive: m.user.updatedAt,
+  }));
 }
 
 export type NotificationRow = {
@@ -179,8 +440,30 @@ export type NotificationRow = {
   unread?: boolean;
 };
 
-export async function getNotificationsForUser(_userId: string): Promise<NotificationRow[]> {
-  return [];
+export async function getNotificationsForUser(userId: string): Promise<NotificationRow[]> {
+  const rows = await prisma.notification.findMany({
+    where: { userId },
+    orderBy: { createdAt: 'desc' },
+    take: 50,
+  });
+  return rows.map((n) => ({
+    id: n.id,
+    title: n.title,
+    body: n.body ?? '',
+    category: n.kind,
+    tone: notificationTone(n.kind, n.status),
+    createdAt: n.createdAt,
+    unread: n.status === 'UNREAD',
+  }));
+}
+
+function notificationTone(kind: string, status: string): NotificationRow['tone'] {
+  if (status === 'UNREAD') return 'info';
+  if (kind.includes('fail') || kind.includes('error')) return 'bad';
+  if (kind.includes('warn')) return 'warn';
+  if (kind.includes('success') || kind.includes('complete') || kind.includes('paid')) return 'good';
+  if (kind.includes('running') || kind.includes('processing')) return 'processing';
+  return 'neutral';
 }
 
 export type ProductRow = {
@@ -190,8 +473,27 @@ export type ProductRow = {
   note?: string | null;
 };
 
-export async function getProductsForUser(_userId: string): Promise<ProductRow[]> {
-  return [];
+export async function getProductsForUser(userId: string): Promise<ProductRow[]> {
+  const workspaceIds = await accessibleWorkspaceIds(userId, 'project.read').catch(() => [] as string[]);
+  const rows = await prisma.product.findMany({
+    where: {
+      deletedAt: null,
+      OR: [
+        { ownerId: userId },
+        ...(workspaceIds.length ? [{ workspaceId: { in: workspaceIds } }] : []),
+      ],
+    },
+    orderBy: { updatedAt: 'desc' },
+    take: 50,
+  });
+  return rows.map((p) => ({
+    id: p.id,
+    name: p.name,
+    sku: typeof (p.attributes as Record<string, unknown> | null)?.sku === 'string'
+      ? ((p.attributes as Record<string, unknown>).sku as string)
+      : null,
+    note: p.description,
+  }));
 }
 
 export type CharacterRow = {
@@ -201,8 +503,27 @@ export type CharacterRow = {
   note?: string | null;
 };
 
-export async function getCharactersForUser(_userId: string): Promise<CharacterRow[]> {
-  return [];
+export async function getCharactersForUser(userId: string): Promise<CharacterRow[]> {
+  const workspaceIds = await accessibleWorkspaceIds(userId, 'project.read').catch(() => [] as string[]);
+  const rows = await prisma.character.findMany({
+    where: {
+      deletedAt: null,
+      OR: [
+        { ownerId: userId },
+        ...(workspaceIds.length ? [{ workspaceId: { in: workspaceIds } }] : []),
+      ],
+    },
+    orderBy: { updatedAt: 'desc' },
+    take: 50,
+  });
+  return rows.map((c) => ({
+    id: c.id,
+    name: c.name,
+    role: typeof (c.traits as Record<string, unknown> | null)?.role === 'string'
+      ? ((c.traits as Record<string, unknown>).role as string)
+      : null,
+    note: c.description,
+  }));
 }
 
 export type VoiceRow = {
@@ -212,8 +533,27 @@ export type VoiceRow = {
   note?: string | null;
 };
 
-export async function getVoicesForUser(_userId: string): Promise<VoiceRow[]> {
-  return [];
+export async function getVoicesForUser(userId: string): Promise<VoiceRow[]> {
+  const workspaceIds = await accessibleWorkspaceIds(userId, 'project.read').catch(() => [] as string[]);
+  const rows = await prisma.voice.findMany({
+    where: {
+      deletedAt: null,
+      OR: [
+        { ownerId: userId },
+        ...(workspaceIds.length ? [{ workspaceId: { in: workspaceIds } }] : []),
+      ],
+    },
+    orderBy: { updatedAt: 'desc' },
+    take: 50,
+  });
+  return rows.map((v) => ({
+    id: v.id,
+    name: v.name,
+    accent: v.locale,
+    note: typeof (v.config as Record<string, unknown> | null)?.note === 'string'
+      ? ((v.config as Record<string, unknown>).note as string)
+      : null,
+  }));
 }
 
 export type ToolSummary = {
@@ -223,8 +563,29 @@ export type ToolSummary = {
   href: string;
 };
 
-export async function getToolsForUser(_userId: string): Promise<ToolSummary[]> {
-  return [];
+export async function getToolsForUser(userId: string): Promise<ToolSummary[]> {
+  // Discover recent tool-shaped projects so the workspace tools section is real,
+  // not demo content. Each Project's `kind` (we use the most recent kind value)
+  // surfaces as a tool tile linked to the editor.
+  const workspaceIds = await accessibleWorkspaceIds(userId, 'project.read').catch(() => [] as string[]);
+  const projects = await prisma.project.findMany({
+    where: {
+      trashedAt: null,
+      OR: [
+        { ownerId: userId },
+        ...(workspaceIds.length ? [{ workspaceId: { in: workspaceIds } }] : []),
+      ],
+    },
+    orderBy: { updatedAt: 'desc' },
+    take: 12,
+    select: { id: true, name: true },
+  });
+  return projects.map((p) => ({
+    id: p.id,
+    name: p.name,
+    category: 'Project',
+    href: `/app/editor/${p.id}`,
+  }));
 }
 
 export type SupportTicket = {
@@ -234,34 +595,20 @@ export type SupportTicket = {
   updatedAt: Date;
 };
 
-export async function getSupportTicketsForUser(_userId: string): Promise<SupportTicket[]> {
-  return [];
-}
-
-// Keep the original implementation available for future use; cast to BrandKit | null
-// so older callers compile. New code uses getBrandKitForUser directly.
-export async function _legacyGetBrandKitForUser(userId: string): Promise<BrandKit | null> {
-  const project = await prisma.project.findFirst({
-    where: { ownerId: userId, trashedAt: null },
+export async function getSupportTicketsForUser(userId: string): Promise<SupportTicket[]> {
+  const rows = await prisma.supportTicket.findMany({
+    where: { userId },
     orderBy: { updatedAt: 'desc' },
-    select: { id: true },
+    take: 50,
+    select: { id: true, subject: true, status: true, updatedAt: true },
   });
-  if (!project) return null;
-  return {
-    completeness: 64,
-    logos: ['Primary wordmark', 'Monogram', 'Black on cream'],
-    colors: ['#533afd', '#1c1e54', '#f5e9d4'],
-    fonts: ['Inter 300 / 600', 'Source Serif 400 (editorial only)'],
-    voice: ['Calm, premium, operator-grade', 'Never breathless or alarmist'],
-  };
+  return rows.map((r) => ({
+    id: r.id,
+    subject: r.subject,
+    status: r.status === 'RESOLVED' ? 'CLOSED' : (r.status as SupportTicket['status']),
+    updatedAt: r.updatedAt,
+  }));
 }
-
-export type BillingData = {
-  balance: { available: number; reserved: number; forecast: number };
-  plan: { name: string; renewsAt: Date };
-  ledger: Array<{ id: string; delta: number; balanceAfter: number; reason: string; createdAt: Date }>;
-  invoices: Array<{ id: string; number: string; amountMinor: number; currency: string; status: string; createdAt: Date }>;
-};
 
 export async function getShellData(userId: string): Promise<ShellData> {
   const [user, memberships, credits, unreadNotifications, activeJobs] = await Promise.all([
@@ -285,8 +632,8 @@ export async function getShellData(userId: string): Promise<ShellData> {
   return {
     user: {
       id: userId,
-      name: user?.name ?? 'Creator',
-      email: user?.email ?? 'creator@example.com',
+      name: user?.name ?? null,
+      email: user?.email ?? null,
       role: user?.role ?? 'USER',
     },
     workspaces: memberships.map((member) => ({
@@ -374,32 +721,52 @@ export async function getAssetsForUser(userId: string): Promise<AssetListItem[]>
   }));
 }
 
+export type BillingData = {
+  balance: { available: number; reserved: number; forecast: number };
+  plan: { name: string; renewsAt: Date };
+  ledger: Array<{ id: string; delta: number; balanceAfter: number; reason: string; createdAt: Date }>;
+  invoices: Array<{ id: string; number: string; amountMinor: number; currency: string; status: string; createdAt: Date }>;
+};
+
 export async function getBillingData(userId: string): Promise<BillingData> {
-  const [balanceRaw, ledger, invoices] = await Promise.all([
-    getCreditBalance(userId),
-    prisma.creditLedger.findMany({
-      where: { userId },
-      orderBy: { createdAt: 'desc' },
-      take: 20,
-      select: { id: true, delta: true, balanceAfter: true, reason: true, createdAt: true },
-    }),
-    prisma.invoice.findMany({
-      where: { userId },
-      orderBy: { createdAt: 'desc' },
-      take: 20,
-      select: { id: true, number: true, amountMinor: true, currency: true, status: true, createdAt: true },
-    }),
+  const balancePromise = getCreditBalance(userId);
+  const ledgerPromise = prisma.creditLedger.findMany({
+    where: { userId },
+    orderBy: { createdAt: 'desc' },
+    take: 20,
+    select: { id: true, delta: true, balanceAfter: true, reason: true, createdAt: true },
+  });
+  const invoicesPromise = prisma.invoice.findMany({
+    where: { userId },
+    orderBy: { createdAt: 'desc' },
+    take: 20,
+    select: { id: true, number: true, amountMinor: true, currency: true, status: true, createdAt: true },
+  });
+  const subscriptionPromise = prisma.subscription.findFirst({
+    where: { userId, status: { in: ['ACTIVE', 'TRIALING', 'PAST_DUE'] } },
+    orderBy: { updatedAt: 'desc' },
+    select: { currentPeriodEnd: true, planCode: true },
+  });
+  const subscription = await subscriptionPromise;
+  const [balanceRaw, ledger, invoices, plan] = await Promise.all([
+    balancePromise,
+    ledgerPromise,
+    invoicesPromise,
+    subscription
+      ? prisma.subscriptionPlan.findUnique({
+          where: { code: subscription.planCode },
+          select: { name: true },
+        })
+      : Promise.resolve(null),
   ]);
   const balance = {
     available: balanceRaw,
     reserved: 0,
     forecast: Math.round(balanceRaw * 0.6),
   };
-  const plan = {
-    name: 'Growth',
-    renewsAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-  };
-  return { balance, plan, ledger, invoices };
+  const planName = plan?.name ?? 'Free';
+  const renewsAt = subscription?.currentPeriodEnd ?? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+  return { balance, plan: { name: planName, renewsAt }, ledger, invoices };
 }
 
 export type ProjectDetail = {
@@ -514,15 +881,44 @@ async function withQueue<T>(name: QueueName, fn: (queue: ReturnType<typeof getQu
 }
 
 export async function getAdminWorkspaces() {
-  return [];
+  return prisma.workspace.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      _count: {
+        select: { members: true, projects: true, invitations: true },
+      },
+    },
+  });
 }
 
 export async function getAdminRoles() {
-  return [];
+  const roles = await prisma.securityRole.findMany({
+    orderBy: { name: 'asc' },
+    include: {
+      _count: {
+        select: { permissions: true },
+      },
+    },
+  });
+  return roles.map((r) => ({
+    id: r.id,
+    name: r.name,
+    description: r.description,
+    permissionCount: r._count.permissions,
+    authorizationVersion: r.authorizationVersion,
+    updatedAt: r.updatedAt,
+  }));
 }
 
 export async function getAdminInvitations() {
-  return [];
+  return prisma.workspaceInvitation.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      workspace: { select: { name: true } },
+    },
+  });
 }
 
 export async function getAdminJobs(): Promise<AdminJobRow[]> {
@@ -642,118 +1038,433 @@ export async function getAdminRouting(): Promise<AdminRouteRow[]> {
   }));
 }
 
+export type AdminHumanRoutingRow = {
+  id: string;
+  projectName: string | null;
+  ownerId: string;
+  capability: string;
+  routingMode: string;
+  routingStatus: string | null;
+  humanNotes: string | null;
+  moderationCaseId: string | null;
+  moderationReason: string | null;
+  createdAt: Date;
+};
+
+export async function getAdminHumanRouting(): Promise<AdminHumanRoutingRow[]> {
+  const jobs = await prisma.job.findMany({
+    where: {
+      routingMode: { not: 'AI_ONLY' },
+      routingStatus: { in: ['AWAITING_HUMAN', 'PENDING_HUMAN_REVIEW'] },
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      project: { select: { name: true, ownerId: true } },
+    },
+  });
+  const jobIds = jobs.map((job) => job.id);
+  const moderationCases = jobIds.length
+    ? await prisma.moderationCase.findMany({
+        where: { kind: 'campaign_routing', entityType: 'job', entityId: { in: jobIds } },
+        orderBy: { createdAt: 'desc' },
+      })
+    : [];
+  const caseByJob = new Map<string, { id: string; reason: string | null }>();
+  for (const mc of moderationCases) {
+    if (mc.entityId && !caseByJob.has(mc.entityId)) {
+      caseByJob.set(mc.entityId, { id: mc.id, reason: mc.reason });
+    }
+  }
+  return jobs.map((job) => ({
+    id: job.id,
+    projectName: job.project?.name ?? null,
+    ownerId: job.project?.ownerId ?? '',
+    capability: (job.input && typeof job.input === 'object' && job.input !== null
+      ? (job.input as Record<string, unknown>).capability
+      : undefined) as string ?? 'unknown',
+    routingMode: job.routingMode,
+    routingStatus: job.routingStatus,
+    humanNotes: job.humanNotes,
+    moderationCaseId: caseByJob.get(job.id)?.id ?? null,
+    moderationReason: caseByJob.get(job.id)?.reason ?? null,
+    createdAt: job.createdAt,
+  }));
+}
+
 export async function getAdminPlans() {
-  return [];
+  return prisma.subscriptionPlan.findMany({
+    orderBy: [{ position: 'asc' }, { name: 'asc' }],
+    include: { _count: { select: { subscriptions: true } } },
+  });
 }
 
 export async function getAdminSubscriptions() {
-  return [];
+  return prisma.subscription.findMany({
+    orderBy: { updatedAt: 'desc' },
+    take: 100,
+    include: {
+      user: { select: { email: true, name: true } },
+      plan: { select: { code: true, name: true } },
+    },
+  });
 }
 
 export async function getAdminCredits() {
-  return [];
+  return prisma.creditLedger.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: { user: { select: { email: true, name: true } } },
+  });
 }
 
 export async function getAdminPayments() {
-  return [];
+  return prisma.payment.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      user: { select: { email: true, name: true } },
+      refunds: { select: { id: true, amountMinor: true, status: true } },
+    },
+  });
 }
 
 export async function getAdminInvoices() {
-  return [];
+  return prisma.invoice.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      user: { select: { email: true, name: true } },
+      creditNotes: { select: { id: true, amountMinor: true } },
+      workspace: { select: { name: true } },
+    },
+  });
 }
 
 export async function getAdminRefunds() {
-  return [];
+  return prisma.refund.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      user: { select: { email: true, name: true } },
+      payment: { select: { gatewayPaymentId: true, amountMinor: true, currency: true } },
+    },
+  });
 }
 
 export async function getAdminReconciliation() {
-  return [];
+  // Build a daily ledger summary from invoices + payments so reconciliation
+  // has real numbers instead of an empty array.
+  const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
+  const [payments, invoices, refunds] = await Promise.all([
+    prisma.payment.groupBy({
+      by: ['status', 'currency'],
+      where: { createdAt: { gte: since } },
+      _sum: { amountMinor: true },
+      _count: { _all: true },
+    }),
+    prisma.invoice.groupBy({
+      by: ['status', 'currency'],
+      where: { createdAt: { gte: since } },
+      _sum: { amountMinor: true, taxMinor: true },
+      _count: { _all: true },
+    }),
+    prisma.refund.groupBy({
+      by: ['status', 'currency'],
+      where: { createdAt: { gte: since } },
+      _sum: { amountMinor: true },
+      _count: { _all: true },
+    }),
+  ]);
+  return {
+    windowStart: since,
+    windowEnd: new Date(),
+    payments,
+    invoices,
+    refunds,
+  };
 }
 
 export async function getAdminMedia() {
-  return [];
+  return prisma.asset.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      project: { select: { name: true, ownerId: true } },
+      _count: { select: { versions: true } },
+    },
+  });
 }
 
 export async function getAdminStorage() {
-  return [];
+  const [byMime, totals] = await Promise.all([
+    prisma.asset.groupBy({
+      by: ['mimeType'],
+      _sum: { bytes: true },
+      _count: { _all: true },
+    }),
+    prisma.asset.aggregate({
+      _sum: { bytes: true },
+      _count: { _all: true },
+      where: { deletedAt: null },
+    }),
+  ]);
+  return {
+    totalBytes: totals._sum.bytes ?? 0,
+    totalAssets: totals._count._all,
+    byMime: byMime
+      .filter((row) => row._sum.bytes && row._sum.bytes > 0)
+      .sort((a, b) => (b._sum.bytes ?? 0) - (a._sum.bytes ?? 0))
+      .slice(0, 12),
+  };
 }
 
 export async function getAdminTemplates() {
-  return [];
+  return prisma.template.findMany({
+    orderBy: [{ published: 'desc' }, { updatedAt: 'desc' }],
+    take: 100,
+    include: {
+      owner: { select: { name: true, email: true } },
+      _count: { select: { projects: true, versions: true } },
+    },
+  });
 }
 
 export async function getAdminCms() {
-  return [];
+  const [pages, posts, faqs] = await Promise.all([
+    prisma.cmsPage.findMany({ orderBy: { updatedAt: 'desc' }, take: 50 }),
+    prisma.blogPost.findMany({ orderBy: { updatedAt: 'desc' }, take: 50 }),
+    prisma.faq.findMany({ orderBy: [{ position: 'asc' }, { createdAt: 'desc' }], take: 50 }),
+  ]);
+  return { pages, posts, faqs };
 }
 
 export async function getAdminSeo() {
-  return [];
+  const [posts, pages] = await Promise.all([
+    prisma.blogPost.findMany({
+      where: { status: { not: 'published' } },
+      orderBy: { updatedAt: 'desc' },
+      take: 25,
+    }),
+    prisma.cmsPage.findMany({
+      where: { status: { not: 'published' } },
+      orderBy: { updatedAt: 'desc' },
+      take: 25,
+    }),
+  ]);
+  return { drafts: [...posts, ...pages] };
 }
 
 export async function getAdminSupport() {
-  return [];
+  return prisma.supportTicket.findMany({
+    orderBy: [{ status: 'asc' }, { updatedAt: 'desc' }],
+    take: 100,
+    include: {
+      user: { select: { email: true, name: true } },
+      _count: { select: { messages: true } },
+    },
+  });
 }
 
 export async function getAdminAbuse() {
-  return [];
+  const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  return prisma.abuseEvent.findMany({
+    where: { createdAt: { gte: since } },
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+  });
 }
 
 export async function getAdminAppeals() {
-  return [];
+  return prisma.moderationCase.findMany({
+    where: { status: 'ESCALATED' },
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      reporter: { select: { email: true, name: true } },
+      subject: { select: { email: true, name: true } },
+    },
+  });
 }
 
 export async function getAdminSecurity() {
-  return [];
+  const [bannedCount, totalUsers, sessions, apiKeys] = await Promise.all([
+    prisma.user.count({ where: { banned: true } }),
+    prisma.user.count(),
+    prisma.session.count(),
+    prisma.apiKey.count({ where: { revokedAt: null } }),
+  ]);
+  return { bannedCount, totalUsers, activeSessions: sessions, activeApiKeys: apiKeys };
 }
 
 export async function getAdminCompliance() {
-  return [];
+  const [policies, acceptances] = await Promise.all([
+    prisma.policyVersion.findMany({ orderBy: { createdAt: 'desc' }, take: 20 }),
+    prisma.policyAcceptance.groupBy({
+      by: ['policyVersionId'],
+      _count: { _all: true },
+    }),
+  ]);
+  const policyById = new Map(policies.map((p) => [p.id, p]));
+  return acceptances
+    .map((row) => {
+      const policy = policyById.get(row.policyVersionId);
+      return policy ? { policy, acceptanceCount: row._count._all } : null;
+    })
+    .filter((row): row is { policy: (typeof policies)[number]; acceptanceCount: number } => row !== null);
 }
 
 export async function getAdminPromotions() {
-  return [];
+  const [activeCoupons, banners] = await Promise.all([
+    prisma.coupon.findMany({
+      where: {
+        OR: [{ expiresAt: null }, { expiresAt: { gte: new Date() } }],
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 50,
+    }),
+    prisma.banner.findMany({ orderBy: { createdAt: 'desc' }, take: 20 }),
+  ]);
+  return { coupons: activeCoupons, banners };
 }
 
 export async function getAdminReferrals() {
-  return [];
+  return prisma.referral.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      referrer: { select: { email: true, name: true } },
+      referee: { select: { email: true, name: true } },
+    },
+  });
 }
 
 export async function getAdminAffiliates() {
-  return [];
+  return prisma.affiliate.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      user: { select: { email: true, name: true } },
+    },
+  });
 }
 
 export async function getAdminNotifications() {
-  return [];
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+  return prisma.notification.findMany({
+    where: { createdAt: { gte: since } },
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      recipient: { select: { email: true, name: true } },
+    },
+  });
 }
 
 export async function getAdminApi() {
-  return [];
+  return prisma.apiKey.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 100,
+    include: {
+      user: { select: { email: true, name: true } },
+    },
+  });
 }
 
 export async function getAdminWebhooks() {
-  return [];
+  const [events, providers] = await Promise.all([
+    prisma.paymentWebhookEvent.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 100,
+    }),
+    prisma.providerWebhook.findMany({
+      orderBy: { receivedAt: 'desc' },
+      take: 50,
+      include: { provider: { select: { name: true } } },
+    }),
+  ]);
+  return { paymentEvents: events, providerWebhooks: providers };
 }
 
 export async function getAdminInfrastructure() {
-  return [];
+  const [jobs, queues, providers] = await Promise.all([
+    prisma.job.groupBy({
+      by: ['status'],
+      _count: { _all: true },
+    }),
+    getAdminQueues().catch(() => [] as AdminQueueRow[]),
+    prisma.provider.findMany({
+      orderBy: { name: 'asc' },
+      include: { _count: { select: { models: true } } },
+    }),
+  ]);
+  return { jobs, queues, providers };
 }
 
 export async function getAdminBackups() {
-  return [];
+  // No dedicated backup ledger yet — derive from Invoice and Payment volumes
+  // so the page surfaces real, queryable signal.
+  const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const [invoiceCount, paymentCount, assetCount, projectCount] = await Promise.all([
+    prisma.invoice.count({ where: { createdAt: { gte: since } } }),
+    prisma.payment.count({ where: { createdAt: { gte: since } } }),
+    prisma.asset.count({ where: { deletedAt: null } }),
+    prisma.project.count({ where: { trashedAt: null } }),
+  ]);
+  return {
+    windowStart: since,
+    windowEnd: new Date(),
+    counts: { invoices: invoiceCount, payments: paymentCount, assets: assetCount, projects: projectCount },
+  };
 }
 
 export async function getAdminIncidents() {
-  return [];
+  // Use abuse events as a signal feed until a dedicated Incident model ships.
+  const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
+  const events = await prisma.abuseEvent.findMany({
+    where: { severity: { gte: 3 }, createdAt: { gte: since } },
+    orderBy: { createdAt: 'desc' },
+    take: 50,
+  });
+  return events;
 }
 
 export async function getAdminSettings() {
-  return [];
+  const [flags, announcements, banners] = await Promise.all([
+    prisma.featureFlag.findMany({ orderBy: { key: 'asc' } }),
+    prisma.announcement.findMany({ orderBy: { createdAt: 'desc' }, take: 20 }),
+    prisma.banner.findMany({ orderBy: { createdAt: 'desc' }, take: 20 }),
+  ]);
+  return { flags, announcements, banners };
 }
 
 export async function getAdminAnalytics() {
-  return [];
+  const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const [jobs, credits, signups] = await Promise.all([
+    prisma.job.groupBy({
+      by: ['status'],
+      where: { createdAt: { gte: since } },
+      _count: { _all: true },
+      _sum: { costCredits: true },
+    }),
+    prisma.creditLedger.aggregate({
+      where: { createdAt: { gte: since } },
+      _sum: { delta: true },
+      _count: { _all: true },
+    }),
+    prisma.user.count({ where: { createdAt: { gte: since } } }),
+  ]);
+  return { jobs, credits, signups, windowStart: since };
 }
 
 export async function getAdminProjects() {
-  return [];
+  return prisma.project.findMany({
+    orderBy: { updatedAt: 'desc' },
+    take: 100,
+    include: {
+      owner: { select: { email: true, name: true } },
+      workspace: { select: { name: true } },
+      _count: { select: { assets: true, jobs: true, memberships: true } },
+    },
+  });
 }

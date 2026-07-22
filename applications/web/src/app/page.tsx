@@ -18,7 +18,7 @@ import { BeforeAfter } from '@/components/marketing/BeforeAfter';
 import { EthicalUrgencyBanner } from '@/components/marketing/EthicalUrgencyBanner';
 
 export const metadata = {
-  title: 'ISS — One product. An entire campaign.',
+  title: 'Kalpivo — Every Model. Every Creative. One Platform.',
   description:
     'Generate, edit, organise, collaborate and export premium AI media. Trusted by ambitious ecommerce, agency and creator teams.',
 };
@@ -75,13 +75,13 @@ export default function HomePage() {
             oldCost={486}
             newCost={38}
             oldLabel="Agency-produced hero asset"
-            newLabel="ISS-generated hero asset"
+            newLabel="Kalpivo-generated hero asset"
             unit="asset"
           />
           <BeforeAfter
             before={<div className="ui-media-tile__placeholder">Before</div>}
             after={<div className="ui-media-tile__placeholder">After</div>}
-            caption="Drag the handle to see how ISS reframes the same brief."
+            caption="Drag the handle to see how Kalpivo reframes the same brief."
           />
         </div>
       </section>
@@ -94,7 +94,7 @@ export default function HomePage() {
             slug="northfield"
             customer="Northfield Goods"
             industry="Ecommerce"
-            quote="We replaced a five-day agency cycle with a same-day ISS workflow. Our hero campaign shipped before the deadline."
+            quote="We replaced a five-day agency cycle with a same-day Kalpivo workflow. Our hero campaign shipped before the deadline."
             metric={{ value: '94%', label: 'faster turnaround' }}
           />
           <CaseStudyCard
@@ -108,7 +108,7 @@ export default function HomePage() {
             slug="pioneer-co"
             customer="Pioneer Co"
             industry="FMCG"
-            quote="Brand locks and provenance made legal signoff painless. We trust every asset that comes out of ISS."
+            quote="Brand locks and provenance made legal signoff painless. We trust every asset that comes out of Kalpivo."
             metric={{ value: '0', label: 'legal escalations' }}
           />
         </div>
@@ -168,7 +168,7 @@ export default function HomePage() {
       </section>
 
       <FinalConversionBand
-        title={<>Ready to ship your next campaign with ISS?</>}
+        title={<>Ready to ship your next campaign with Kalpivo?</>}
         body="Start with 80 free credits. No credit card required. Upgrade only when you need more capacity."
         primaryCta={{ label: 'Start creating', href: '/signup' }}
         secondaryCta={{ label: 'Talk to sales', href: '/contact' }}

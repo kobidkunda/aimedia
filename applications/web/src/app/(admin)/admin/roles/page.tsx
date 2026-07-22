@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminRoles } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Roles & permissions · ISS Admin' };
+export const metadata = { title: 'Roles & permissions · Kalpivo Admin' };
 
 export default async function RolesPage() {
   await requireAdminPageUser('/admin/roles');

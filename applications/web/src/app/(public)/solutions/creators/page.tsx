@@ -1,0 +1,6 @@
+import type { Metadata } from 'next';
+import { PageHero } from '@/components/marketing/PageHero';
+import { FeatureBand } from '@/components/marketing/FeatureBand';
+import { ConversionBand } from '@/components/marketing/ConversionBand';
+export const metadata: Metadata = { title: 'AI Media for Creators | Kalpivo', description: 'Generate, edit and repurpose images and videos without a full production crew.' };
+export default function CreatorsPage() { return <><PageHero eyebrow="For creators" title="A small team can still ship a complete campaign." subtitle="Generate, edit, animate, add voiceover and export every platform format without moving between disconnected tools." primaryCta={{ label: 'Start creating', href: '/signup?intent=creator' }} secondaryCta={{ label: 'Browse templates', href: '/templates' }} asset="ast3" /><FeatureBand eyebrow="Create and repurpose" title="One idea, many finished formats." body="Start with a prompt or template, then create stills, videos, voiceovers and cutdowns from the same project." bullets={['Templates and saved brand settings', 'Image and video generation', 'Platform-ready exports']} asset="ast5" /><ConversionBand cream title="Make the first version today." primaryCta={{ label: 'Start creating', href: '/signup?intent=creator' }} /></>; }

@@ -1,0 +1,46 @@
+import Link from 'next/link';
+import type { DashboardData, ShellUser } from '@/lib/route-data';
+
+export function CustomerDashboardV2({ user, data, credits }: { user: ShellUser; data: DashboardData; credits: number }) {
+  const creditsUsed = data.creditSeries.reduce((sum, point) => sum + point.value, 0);
+  return (
+    <div className="dashboardHome dashboardHome--kalpivo-v2">
+      <header className="dashboardHome__hero">
+        <div>
+          <span className="ui-eyebrow">Workspace</span>
+          <h1>Create faster. Launch smarter.</h1>
+          <p>Welcome back, {(user.name || user.email).split(' ')[0]}. Continue working or start a new campaign.</p>
+          <Link href="/app/create" className="ui-btn kalpivo-cta-spectrum">Start creating</Link>
+        </div>
+        <img src="/kalpivo-v2/media/radiant-glow-serum-landscape.webp" alt="" />
+      </header>
+
+      <section className="dashboardHome__metrics" aria-label="Workspace summary">
+        <article className="ui-card"><span>Available credits</span><strong>{credits.toLocaleString()}</strong></article>
+        <article className="ui-card"><span>Active jobs</span><strong>{data.activeJobCount}</strong></article>
+        <article className="ui-card"><span>Projects</span><strong>{data.projectCount}</strong></article>
+        <article className="ui-card"><span>Assets</span><strong>{data.assetCount}</strong></article>
+        <article className="ui-card"><span>Credits used (30d)</span><strong>{creditsUsed.toLocaleString()}</strong></article>
+      </section>
+
+      <section className="dashboardHome__panels">
+        <article className="ui-card">
+          <header><h2>Recent projects</h2><Link href="/app/projects">View all</Link></header>
+          {data.recentProjects.length ? data.recentProjects.map((project) => (
+            <Link key={project.id} href={`/app/projects/${project.id}`} className="dashboardHome__projectRow">
+              <strong>{project.name}</strong><span>{project.updatedAt.toLocaleDateString()}</span>
+            </Link>
+          )) : <p>No projects yet.</p>}
+        </article>
+        <article className="ui-card">
+          <header><h2>Active jobs</h2><Link href="/app/jobs">View all</Link></header>
+          {data.recentJobs.length ? data.recentJobs.map((job) => (
+            <div key={job.id} className="dashboardHome__jobRow">
+              <strong>{job.status}</strong><span>{job.costCredits} credits</span><span>{job.createdAt.toLocaleString()}</span>
+            </div>
+          )) : <p>No jobs running.</p>}
+        </article>
+      </section>
+    </div>
+  );
+}

@@ -12,6 +12,12 @@ export {
   reserveSpend,
   releaseReservation,
   settleReservation,
+  reserveCredits,
+  settleCreditReservation,
+  releaseCreditReservation,
+  expireReservation,
+  expireStaleReservations,
+  availableBalance,
   type LedgerReason,
 } from '@iss/billing';
 

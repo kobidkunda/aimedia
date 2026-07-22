@@ -110,6 +110,26 @@ describe('buildSummary', () => {
 });
 
 describe('capability coverage', () => {
+  it('uses the request origin for an API-triggered web probe', async () => {
+    const previousBaseUrl = process.env.APP_BASE_URL;
+    const originalFetch = globalThis.fetch;
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    process.env.APP_BASE_URL = 'http://status-target.test:3111';
+    globalThis.fetch = fetchMock as typeof fetch;
+
+    try {
+      await collectServiceStatus({ webApiBaseUrl: 'http://request-origin.test:3001' });
+      expect(fetchMock).toHaveBeenCalledWith(
+        'http://request-origin.test:3001/api/health?full=1',
+        expect.any(Object),
+      );
+    } finally {
+      globalThis.fetch = originalFetch;
+      if (previousBaseUrl === undefined) delete process.env.APP_BASE_URL;
+      else process.env.APP_BASE_URL = previousBaseUrl;
+    }
+  });
+
   it('advertises every required capability including STT', () => {
     expect(REQUIRED_CAPABILITIES).toContain('speech_to_text');
     expect(REQUIRED_CAPABILITIES).toContain('text_to_audio');
@@ -123,25 +143,31 @@ describe('capability coverage', () => {
   });
 
   it('probes every required target and aggregates a summary', async () => {
-    const report = await collectServiceStatus();
-    const ids = report.rows.map((row) => row.id);
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn(async () => new Response(JSON.stringify({ ok: true, status: 'operational' }), { status: 200 })) as typeof fetch;
+    try {
+      const report = await collectServiceStatus();
+      const ids = report.rows.map((row) => row.id);
 
-    // Infrastructure probes.
-    expect(ids).toContain('postgres');
-    expect(ids).toContain('redis');
-    expect(ids).toContain('object_storage');
+      // Infrastructure probes.
+      expect(ids).toContain('postgres');
+      expect(ids).toContain('redis');
+      expect(ids).toContain('object_storage');
 
-    // Runtime probes.
-    expect(ids).toContain('web_api');
-    expect(ids).toContain('workers:generation');
-    expect(ids).toContain('workers:media');
-    expect(ids).toContain('workers:system');
-    for (const capability of REQUIRED_CAPABILITIES) {
-      expect(ids).toContain(`capability:${capability}`);
+      // Runtime probes.
+      expect(ids).toContain('web_api');
+      expect(ids).toContain('workers:generation');
+      expect(ids).toContain('workers:media');
+      expect(ids).toContain('workers:system');
+      for (const capability of REQUIRED_CAPABILITIES) {
+        expect(ids).toContain(`capability:${capability}`);
+      }
+
+      const totals = Object.values(report.summary).reduce((acc, n) => acc + n, 0);
+      expect(totals).toBe(report.rows.length);
+      expect(typeof report.generatedAt).toBe('string');
+    } finally {
+      globalThis.fetch = originalFetch;
     }
-
-    const totals = Object.values(report.summary).reduce((acc, n) => acc + n, 0);
-    expect(totals).toBe(report.rows.length);
-    expect(typeof report.generatedAt).toBe('string');
   });
 });

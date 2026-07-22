@@ -1,367 +1,489 @@
-# Graph Report - project  (2026-07-15)
+# Graph Report - project  (2026-07-22)
 
 ## Corpus Check
-- 651 files · ~1,982,736 words
+- 948 files · ~2,816,110 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4683 nodes · 6163 edges · 540 communities (390 shown, 150 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 21 edges (avg confidence: 0.6)
+- 6706 nodes · 8366 edges · 899 communities (577 shown, 322 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 28 edges (avg confidence: 0.6)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c415ee75`
+- Built from commit: `c822d4d5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Web & Background Jobs
-- Web API Assets & Billing Routes
-- Generic REST Integration Adapter
-- OpenCode System & Firecrawl API
-- Database Migrations & Prisma Schema
-- Web Admin APIs & Liveops Jobs
-- Public Web App Pages
-- Admin Documentation Pages
-- Web UI Documentation Pages
-- Dashboard Configuration & Analytics Pages
-- Web Admin Client Components
-- Workspace Development Tooling
-- Web Compiler & TSConfig Rules
-- Doc Site TSConfig Rules
-- AI Generation Worker Dependencies
-- Worker Media Package
-- Webui Data Types
-- Webui Package
-- Opencode 9cloud Npm
-- Ui Package
-- Auth Permissions
-- Worker System Package
-- Worker Media
-- Web Components Ui
-- Auth Package
-- Media
-- Ui
-- Tests Unit Auth Test
-- Ai Gateway Package
-- Db Prisma Migrations 20260712210000
-- Web Lib Route Data
-- Billing Package
-- Web Admin Admin Live
-- Package Scripts
-- Tests Unit Authorization Test
-- Ui Tsconfig
-- Mock Openai Package
-- Web Admin Admin Page
-- Web Lib Page Auth
-- Zod
-- Tsconfig Base
-- Web Admin Layout
-- Auth Resource Authorization
-- Credits Package
-- Db Prisma Migrations 20260712104100
-- Providers Package
-- Webui Components Brand
-- Ref Build
-- Tests Integration Stage3 Role
-- Web Components Brand
-- Billing Tsconfig
-- Config Tsconfig
-- Db Tsconfig
-- Media Tsconfig
-- Observability Tsconfig
-- Providers Tsconfig
-- Queue Tsconfig
-- Security Tsconfig
-- Shared Tsconfig
-- Storage Package
-- Storage
-- Storage Tsconfig
-- Ui Utils Cx Cx
-- Tests Unit Worker Authorization
-- Iss Credits
-- Web Data Types
-- Ai Gateway Tsconfig
-- Auth Tsconfig
-- Contracts Tsconfig
-- Credits Tsconfig
-- Invoices Tsconfig
-- Queue
-- Package
-- Config Package
-- Contracts Package
-- Db Package
-- Db Prisma Migrations 20260712123009
-- Db
-- Invoices Package
-- Media Package
-- Observability Package
-- Queue Package
-- Security Package
-- Shared Package
-- Ref React Dom
-- Ui Components Input
-- Worker Generation Tsconfig
-- Worker Media Tsconfig
-- Worker System Tsconfig
-- Tests Unit Config Test
-- Db Prisma Migrations 20260712213000
-- Invoices
-- Tests Unit Security Test
-- Mock Openai
-- Mock Openai Tsconfig
-- Web Dashboard Projects Page
-- Web Middleware
-- Db Prisma Migrations 20260712230000
-- Ui Components Toast
-- Tests Api Routes Test
-- Web Package Scripts
-- Web Admin Admin Providers
-- Web Dashboard Help Page
-- Infrastructure Scripts Common
-- Db Prisma Migrations 20260712221000
-- Web Package
-- Web Admin Admin Models
-- Contracts
-- Db Prisma Migrations 20260712122557
-- Web Dashboard Brand Kits
-- Db Prisma Migrations 20260712222000
-- Db Prisma Migrations 20260712223000
-- Db Prisma Migrations 20260712233000
-- Observability
-- Ui Components Table
-- Ui Components Tabs
-- Prettierrc
-- Webui Layout
-- Infrastructure Scripts Bootstrap
-- Infrastructure Scripts Health
-- Infrastructure Scripts Run Dev
-- Shared
-- Tests Integration Infrastructure Compose
-- Tests Unit Stage1 Governance
-- Tests Unit Web Routes
-- Web Next Env D
-- Web Package Json Iss
-- Web Package Json Iss
-- Web Package Json Iss
-- Web Package Json Iss
-- Web Package Json Iss
-- Iss Invoices
-- Web Package Json Iss
-- Web Package Json Iss
-- Web Package Json Iss
-- Iss Storage
-- Iss Ui
-- Web Package Json Lucide
-- Web Package Json Next
-- Web Package Json React
-- Web Package Json React
-- Web Api Health Route
-- Web Api Providers Route
-- Web Public Forgot Password
-- Web Public Onboarding Page
-- Web Public Reset Password
-- Web Public Verification Page
-- Aws Sdk Client S3
-- Bullmq
-- Webui Next Env D
-- Infrastructure Config Postgres Init
-- Infrastructure Scripts Backup Minio
-- Infrastructure Scripts Backup Postgres
-- Infrastructure Scripts Disaster Drill
-- Infrastructure Scripts Generate Env
-- Infrastructure Scripts Logs
-- Infrastructure Scripts Reset Development
-- Infrastructure Scripts Restart
-- Infrastructure Scripts Restore Minio
-- Infrastructure Scripts Restore Postgres
-- Infrastructure Scripts Run With
-- Infrastructure Scripts Start
-- Infrastructure Scripts Status
-- Infrastructure Scripts Stop
-- Infrastructure Scripts Sync Postgres
-- Nanoid
-- Package Json Better Auth
-- Pino
-- Package Json Prisma Client
-- Db Prisma Migrations 20260712215500
-- Scripts Check No Compose
-- Tests Setup Env
-- Tests Unit Billing Test
-- Vitest Config
-- Web Data Dashboard Configs
-- Db Prisma Migrations 20260712214500
-- Db Prisma Rollback 20260712
-- 12. Public Website Page Design
-- Stage 3 Review Evidence
-- AI Media Platform — Executable Production Implementation Plan
-- permission
-- Task 3 Report: Resource-Scoped Project, Asset, and Job Guards
-- route.ts
-- route.ts
-- UX Requirements Across Every Page
-- 4. Release gates
-- Stage 1 Todos: Foundation, Scope, Architecture and Delivery Governance
-- Stage 2 Todos: Infrastructure, Docker Compose and Development Environment
-- Stage 5 Todos: AI Provider Gateway, Model Registry, Routing and Generation Worker
-- Stage 6 Todos: Credits, Plans, Payments, Subscriptions and Invoices
-- Stage 10 Todos: Quality, Security, Observability, Deployment and Production Launch
-- page.tsx
-- DESIGN.md
-- 4. Phased execution plan
-- IMPLEMENTATION_PLAN.md
-- Stage 3 Todos: Database, Domain Model, Authentication and Authorization
-- Stage 4 Todos: Web Application Foundation, Design System and Core User Experience
-- Stage 7 Todos: Media Storage, Uploads, Processing, Watermark Tools and Export Pipeline
-- Stage 8 Todos: Complete User Product Workflows and Creator Experience
-- Stage 9 Todos: Admin Platform, Moderation, Support, CMS and Operational Control
-- Final Authorization Review Fix Wave
+- UI Navigation and Component System
+- UI-UX Upgrade Plan and Audit
+- Plan2 Release Scope and Roadmap
+- Plan2 Gap Audit and Specs
+- User App Feature Map
+- Web App Pages and Routes
+- Plan2 Target Architecture
+- Watermark Workflow and REST Adapter
+- Shared UI Primitives (Button/Card/Badge)
+- Admin API Routes and Validation
+- Marketing and CMS Pages
+- Admin Panel Capability Map
+- Affiliate and Billing Pages
+- Admin LiveOps and Audit Pages
+- Account and Purchase Flow Pages
+- Worker Media Processing
+- Billing and Credit System
+- Auth and Workspace Authorization
+- Infrastructure and Compose Config
+- Database Schema and Prisma Models
+- Testing and CI/CD Plan
+- Operations Runbooks and Release
+- Provider Licensing and Abuse Policy
+- OpenCut Editor Integration
+- Mock AI API Specification
+- Community 25
+- Community 26
+- Community 27
+- Community 28
+- Community 29
+- Community 30
+- Community 31
+- Community 32
+- Community 33
+- Community 34
+- Community 35
+- Community 36
+- Community 37
+- Community 38
+- Community 39
+- Community 40
+- Community 41
+- Community 42
+- Community 43
+- Community 44
+- Community 45
+- Community 46
+- Community 47
+- Community 48
+- Community 49
+- Community 50
+- Community 51
+- Community 52
+- Community 53
+- Community 54
+- Community 55
+- Community 56
+- Community 57
+- Community 58
+- Community 59
+- Community 60
+- Community 61
+- Community 62
+- Community 63
+- Community 64
+- Community 65
+- Community 66
+- Community 67
+- Community 68
+- Community 69
+- Community 70
+- Community 71
+- Community 72
+- Community 73
+- Community 74
+- Community 75
+- Community 76
+- Community 77
+- Community 78
+- Community 79
+- Community 80
+- Community 81
+- Community 82
+- Community 83
+- Community 84
+- Community 85
+- Community 86
+- Community 87
+- Community 88
+- Community 89
+- Community 90
+- Community 91
+- Community 92
+- Community 93
+- Community 94
+- Community 95
+- Community 96
+- Community 97
+- Community 98
+- Community 99
+- Community 100
+- Community 101
+- Community 102
+- Community 103
+- Community 104
+- Community 105
+- Community 106
+- Community 107
+- Community 108
+- Community 109
+- Community 110
+- Community 111
+- Community 112
+- Community 113
+- Community 114
+- Community 115
+- Community 116
+- Community 117
+- Community 118
+- Community 119
+- Community 120
+- Community 121
+- Community 122
+- Community 123
+- Community 124
+- Community 125
+- Community 126
+- Community 127
+- Community 128
+- Community 129
+- Community 130
+- Community 131
+- Community 132
+- Community 133
+- Community 134
+- Community 135
+- Community 136
+- Community 137
+- Community 138
+- Community 139
+- Community 140
+- Community 141
+- Community 142
+- Community 143
+- Community 144
+- Community 145
+- Community 146
+- Community 147
+- Community 148
+- Community 149
+- Community 150
+- Community 151
+- Community 152
+- Community 153
+- Community 154
+- Community 155
+- Community 156
+- Community 157
+- Community 158
+- Community 159
+- Community 160
+- Community 161
+- Community 162
+- Community 163
+- Community 164
+- Community 165
+- Community 166
+- Community 167
+- Community 168
+- Community 169
+- Community 170
+- Community 171
+- Community 172
+- Community 173
+- Community 174
+- Community 175
+- Community 176
+- Community 177
+- Community 178
+- Community 179
+- Community 180
+- Community 181
+- Community 182
+- Community 183
+- Community 184
+- Community 185
+- Community 186
+- Community 187
+- Community 188
+- Community 189
+- Community 190
+- Community 191
+- Community 192
+- Community 193
+- Community 194
+- Community 195
+- Community 196
+- Community 197
+- Community 198
+- Community 199
+- Community 200
+- Community 201
+- Community 202
+- Community 203
+- Community 204
+- Community 205
+- Community 206
+- Community 207
+- Community 208
+- Community 209
+- Community 210
+- Community 211
+- Community 212
+- Community 213
+- Community 214
+- Community 215
+- Community 216
+- Community 217
+- Community 218
+- Community 219
+- Community 220
+- Community 221
+- Community 222
+- Community 223
+- Community 224
+- Community 225
+- Community 226
+- Community 227
+- Community 228
+- Community 229
+- Community 230
+- Community 231
+- Community 232
+- Community 233
+- Community 234
+- Community 235
+- Community 236
+- Community 237
+- Community 238
+- Community 239
+- Community 240
+- Community 241
+- Community 242
+- Community 243
+- Community 244
+- Community 245
+- Community 246
+- Community 247
+- Community 248
+- Community 249
+- Community 250
+- Community 251
+- Community 252
+- Community 253
+- Community 254
+- Community 255
+- Community 256
+- Community 257
+- Community 258
+- Community 259
+- Community 260
+- Community 261
+- Community 262
+- Community 263
+- Community 264
+- Community 265
+- Community 266
+- Community 267
+- Community 268
+- Community 269
+- Community 270
+- Community 271
+- Community 272
+- Community 273
+- Community 274
+- Community 275
+- Community 276
+- Community 277
+- Community 278
+- Community 279
+- Community 280
+- Community 281
+- Community 282
+- Community 283
+- Community 284
+- Community 285
+- Community 286
+- Community 287
+- Community 288
+- Community 289
+- Community 290
+- Community 291
+- Community 292
+- Community 293
+- Community 294
+- Community 295
+- Community 296
+- Community 297
+- Community 298
+- Community 299
+- Community 300
+- Community 301
+- Community 308
+- Community 309
+- Community 310
+- Community 311
+- Community 312
+- Community 313
+- Community 314
+- Community 315
+- Community 316
+- Community 317
+- Community 318
+- Community 319
+- Community 320
+- Community 321
+- Community 322
+- Community 323
+- Community 324
+- Community 325
+- Community 326
+- Community 327
+- Community 328
+- Community 329
+- Community 330
+- Community 331
+- Community 332
+- Community 333
+- Community 334
+- Community 335
+- Community 336
+- Community 337
+- Community 338
+- Community 339
+- Community 340
+- Community 341
+- Community 342
+- Community 343
+- Community 346
+- Community 347
+- Community 348
+- Community 349
+- Community 350
+- Community 351
+- Community 352
+- Community 353
+- Community 354
+- Community 355
+- Community 356
+- Community 357
+- Community 358
+- Community 359
+- Community 360
+- Community 361
+- Community 362
+- Community 363
+- Community 364
+- Community 365
+- Community 366
+- Community 367
+- Community 368
+- Community 369
+- Community 370
+- Community 371
+- Community 372
+- Community 374
+- Community 375
+- Community 376
+- Community 377
+- Community 378
+- Community 379
+- Community 380
+- Community 381
+- Community 382
+- Community 383
+- Community 384
+- Community 385
+- Community 388
+- Community 389
+- Community 390
+- Community 391
+- Community 392
+- Community 398
+- Community 399
+- Community 400
+- Community 401
+- Community 402
+- Community 403
+- Community 404
+- Community 405
+- Community 406
+- Community 407
+- Community 408
 - 13. Authentication and Purchase Entry Pages
-- Stage 2 Review Evidence
 - Phase 7 — Creation studios and editor
-- Core entities
-- Feature-level definition
-- File Structure
-- Database-Configurable Workspace Authorization Design
+- engine-client.ts
 - Final Authorization Review Fix Wave 2
-- Runbooks
 - 2. Static audit of the current UI
 - Phase 3 — Public, authentication, customer and admin shells
 - Phase 6 — Customer dashboard, projects, assets and account surfaces
-- Release Scope and Roadmap
-- Mock AI API Specification
-- Current Route Inventory
 - pro_paid
 - Task 5 Report: Carry and Recheck Authorization in Queued Work
-- Stage 1 Review Evidence
 - Tasks
-- Target Production Architecture
+- opencode.json
 - Task 7: Authorization Gate Verification and Evidence
-- ProductAdBuilder.tsx
-- OnboardingWizard.tsx
+- page.tsx
+- finalize-asset.ts
 - 3. Architecture decisions before visual work
 - Phase 5 — Authentication, onboarding and purchase funnel
 - Phase 4 — Public website redesign
 - Tasks
 - Tasks
-- Plan 1 — Execution Checklist
-- AI Media Platform — Final Production Completion Pack
 - 6. Target API surface for Release 1
 - 6. Target API surface for Release 1
-- Current Component Inventory
 - defect.md
-- opencode.json
 - Task 1 Report: Authorization Schema and Default Capability Data
 - Task 6 report
-- AGENTS.md
-- ImageStudio.tsx
-- ClipJoiner.tsx
-- page.tsx
+- route.ts
 - Phase 10 — Accessibility, performance, analytics and release
 - Phase 9 — State design, copy, conversion and ethical urgency
 - Phase 2 — Shared component library consolidation
-- ISS AI Media Platform — Route and File Migration Matrix
 - Phase 1 — Repository and engineering foundation
 - Phase 5 — Configurable provider and model gateway
 - Phase 7 — Credits, payments, plans, and invoices
 - Phase 14 — Testing strategy
 - 9. Release gates
-- File-by-File Change Map
-- AGENTS.md — AI Media Production Completion
 - 9. Release gates
-- EXECUTION_INDEX.md
-- Test plan
-- Visual Baseline Procedure
 - production-change.md
 - provider-incident.md
 - security-finding.md
 - Final Authorization Fix Report
-- page.tsx
-- page.tsx
-- page.tsx
-- index.ts
 - 12.1 Homepage `/`
 - 16. Empty, Loading, Processing and Error States
 - 17. Responsive Behavior
 - 21. Design Review Checklist
-- Delivery Workflow
-- Final authorization hardening operations
-- Infrastructure Networking
-- Workspace authorization operations
 - Editor features
 - Unified generator layout
+- Campaign AI-Human Routing — Implementation Plan
 - Phase 8 — Complete admin redesign
 - Phase 1 — Design tokens, typography and global visual foundation
 - Phase 6 — Generation job lifecycle
 - Phase 9 — Media worker and free tools
 - Phase 13 — Observability and operations
 - Phase 16 — Launch readiness checklist
-- Stage 00: Release contract and baseline
-- Stage 01: Security and financial correctness
-- Stage 02: Account, workspace, and projects
-- Stage 03: Uploads and assets
-- Stage 04: Mock provider
-- Stage 05: Job orchestration and ingestion
-- Stage 06: Image and removal release
-- Stage 07: Local media tools
-- Stage 08: Billing, notifications, support, templates
-- Stage 09: Admin and operations
-- Stage 10: OpenCut editor spike
-- Stage 11: Extended product modules
-- Stage 12: Production hardening and launch
-- Lunexa — 30 Page Production UI Template
 - compaction
 - stitch
-- ISS Platform Scaffold
-- page.tsx
-- page.tsx
-- page.tsx
-- GlobalCommandMenu.tsx
-- NotificationCenter.tsx
-- WorkspaceSwitcher.tsx
+- validation.ts
+- HumanRoutingClient.tsx
+- useJobPolling.ts
+- package.json
+- index.ts
 - 10. Navigation Architecture
 - 3. Color System
-- ADR 0001: Platform Baseline
-- Environment Strategy
-- Database migration and rollback procedure
 - Plan 1 — ISS Platform Implementation Plan
 - Phase 10 — Product advertisement workflow
 - Phase 11 — System worker
 - Phase 15 — Deployment and environments
 - 7. Data-model corrections
 - 7. Data-model corrections
-- ISS AI Media Platform — 10-Stage Execution Plan
-- Page Map
-- MinIO Configuration
-- gpt-5.5
-- legacy-route-redirects.test.ts
-- web
+- glm-5.2
+- glm-5.2
+- output-analysis.ts
 - page.tsx
-- page.tsx
-- page.tsx
-- page.tsx
-- page.tsx
-- page.tsx
-- page.tsx
-- page.tsx
-- LiveOpsClient.tsx
-- page.tsx
-- page.tsx
-- page.tsx
-- page.tsx
-- page.tsx
-- page.tsx
-- 21. Design Review Checklist
-- page.tsx
+- ModerationClient.tsx
 - page.tsx
 - page.tsx
 - UsersClient.tsx
-- page.tsx
-- page.tsx
-- ModelsClient.tsx
 - index.ts
-- 4. Typography
-- Plan 1 implemented scope
+- page.tsx
 - Dashboard design
 - 4.1 Authentication, account, and onboarding
 - 4.2 Workspace, roles, and collaboration
@@ -374,17 +496,14 @@
 - Stage 8 — Deliver removal workflows
 - Stage 0 — Freeze the release contract
 - PULL_REQUEST_TEMPLATE.md
-- Web Application
-- page.tsx
-- MobileBottomNav.tsx
-- Requirements Register
-- Build and release
+- CancellationToken
+- watermark-image.ts
 - 15. Additional Free Media Tools
 - 23. Generation History and Job Tracking
 - 24. Export and Download Centre
 - 8. Product Advertisement Builder
+- Campaign AI-Human Routing — Reduced Scope Plan
 - 2. Exact meaning of “production with mock AI only”
-- 4.10 Notifications, support, and activity
 - 4.11 Templates and brand kits
 - 4.12 Admin panel
 - 4.3 Projects
@@ -392,6 +511,7 @@
 - 4.5 Generation and mock provider
 - 4.7 Background and visible-watermark removal—required complete flow
 - 4.8 Local tools and media finishing
+- watermark-detect.test.ts
 - Stage 1 — Repair security and financial correctness
 - Stage 2 — Complete auth, onboarding, and account lifecycle
 - Stage 3 — Make workspace and project foundations real
@@ -402,7 +522,6 @@
 - Stage 9 — Connect real local media tools
 - Stage 10 — Complete billing and entitlements with mock checkout
 - Stage 12 — Production hardening and release
-- MANIFEST.json
 - 2. Exact meaning of “production with mock AI only”
 - 4.10 Notifications, support, and activity
 - 4.11 Templates and brand kits
@@ -422,22 +541,25 @@
 - Stage 7 — Deliver image generation
 - Stage 10 — Complete billing and entitlements with mock checkout
 - Stage 12 — Production hardening and release
-- page.tsx
-- visual-and-a11y.test.ts
-- AGENTS.md
+- run-workers.sh
+- Phase 12 — Testing, accessibility and visual quality gates
+- react-dom
+- 8. Definition of done
+- NotificationCenter.tsx
+- @iss/billing
+- Phase 1 — Finalize and install brand assets
 - @iss/credits
+- @iss/db
+- @iss/media
+- @iss/observability
 - @iss/queue
-- AGENTS.md
-- README.md
-- AGENTS.md
-- README.md
-- AGENTS.md
-- README.md
-- CLAUDE.md
-- dependency-cruiser
-- financial-model.md
-- traceability.md
-- stage-3-requirement-test-matrix.md
+- @iss/security
+- @iss/storage
+- p-limit
+- @prisma/client
+- sharp
+- tmp-promise
+- zod
 - 10. Generation Job Management
 - 11. Queue and Worker Management
 - 12. Project and Media Management
@@ -467,38 +589,13 @@
 - 27. Reviews, Comments and Approvals
 - 28. Credits and Usage
 - 2. Authentication Pages
-- 33. Help and Support
+- Phase 8 — Customer workspace visual migration
 - 3. User Onboarding
 - 5. Create Hub
 - 9. AI Director and Long-Video Builder
-- README.md
-- 14-RISK-REGISTER.md
-- ADR-001-RELEASE-SCOPE.md
-- ADR-002-CREDIT-RESERVATION.md
-- ADR-003-ASSET-INGESTION.md
-- ADR-004-OPENCUT-BOUNDARY.md
-- previous-README.md
-- README.md
-- stage-00-todos.md
-- stage-01-todos.md
-- stage-02-todos.md
-- stage-03-todos.md
-- stage-04-todos.md
-- stage-05-todos.md
-- stage-06-todos.md
-- stage-07-todos.md
-- stage-08-todos.md
-- stage-09-todos.md
-- stage-10-todos.md
-- stage-11-todos.md
-- stage-12-todos.md
-- abuse-safety.md
-- provider-licensing.md
-- BUILD-VERIFIED.md
-- README.md
-- README.md
-- @playwright/test
-- @types/node
+- campaign-ai-human-routing-execution-checklist.md
+- 3. Migration boundaries
+- 4. Target frontend architecture
 - task-1-brief.md
 - task-2-brief.md
 - task-3-brief.md
@@ -506,1559 +603,2344 @@
 - task-5-brief.md
 - task-6-brief.md
 - task-7-brief.md
-- 4.9 Credits, plans, subscriptions, and invoices
-- layout.tsx
-- OutcomeSelector.tsx
-- LogoStrip.tsx
+- Passed 2026-07-12: 19 package builds, including Next.js production build
+- Passed 2026-07-12: 19 package type-check tasks
+- Passed 2026-07-12: 9 test files, 41 tests
+- PostgreSQL dump: infrastructure/backups/postgres/iss-20260712T120335Z.dump
+- Result: connected as iss_app to iss
+- Result: created ignored .env.application.local
+- Result: expected ISS buckets listed
+- Result: MinIO live endpoint and Mailpit API returned successfully
+- Result: passed
+- Result: PONG
+- PASS: 18/18 test files; 134/134 tests
+- PASS: 20/20 package tasks; 667 modules and 2,765 dependencies; no violations
+- PASS: 20-package scope; Next.js production build generated 42/42 pages
+- PASS: 30/30 Turbo tasks
+- Stage 10: Staging, Launch & Monitoring
+- Stage 1: Codebase Inventory & Architecture
+- Stage 2: Mock AI API Design & Implementation
+- Stage 3: Frontend – User Pages
+- Stage 4: Backend – Data Models & API Routes
+- Stage 5: Workers – Generation & Queue Integration
+- Stage 6: Media Processing & Watermark Tools
+- Stage 7: Credits, Payments & Invoices
+- Stage 9: Testing, CI/CD, Security
+- watermark-worker-reservations.test.ts
+- output-ingestion.test.ts
+- Phase 0 — Baseline, governance and safety
+- asset-route.test.ts
+- Phase 11 — User-visible brand configuration outside UI
+- storage-public-endpoint.test.ts
+- Phase 4 — Remove legacy CSS and uncompiled utility debt
+- Phase 7 — Authentication, checkout and purchase rebrand
+- @iss/db
+- file-type
+- GlobalJobTray.tsx
+- LiveOpsClient.tsx
+- AssetProof.tsx
+- CostComparison.tsx
+- EthicalUrgencyBanner.tsx
+- PricingPreview.tsx
 - 4.10 Notifications, support, and activity
-- job-history.test.ts
-- redis_tmp.mjs
+- @iss/contracts
+- public-navigation.ts
+- @iss/config
+- CreditDisplay.tsx
+- CreditCalculator.tsx
+- ProofStrip.tsx
+- Table.tsx
+- Tabs.tsx
+- AdminTable.tsx
+- StickyMobileCTA.tsx
+- @iss/billing
+- @iss/media
+- @iss/security
+- page.tsx
+- file-type
+- web-style-entrypoint.test.ts
 - page.tsx
 - page.tsx
 - page.tsx
+- 17. Responsive Behavior
 - page.tsx
 - page.tsx
+- audit-legacy-brand.mjs
+- 12.1 Homepage `/`
+- 14.5 Product advertisement builder
+- 17. Responsive Behavior
+- 21. Design Review Checklist
+- Phase 12 — Testing, accessibility and visual quality gates
+- 8. Definition of done
+- validation.ts
 - page.tsx
-- page.tsx
-- index.ts
-- Admin Service Status
-- route.ts
-- index.ts
 - 4. Typography
-- probe-product-ad.mjs
-- route.ts
-- 4.9 Credits, plans, subscriptions, and invoices
-- Stage 9 — Connect real local media tools
 - page.tsx
-- admin-status.test.ts
-- 10. Multi-Model Comparison
-- probe.mjs
-- admin-status-page.test.ts
+- page.tsx
+- page.tsx
+- page.tsx
+- PublicShell.tsx
+- WorkspaceSwitcher.tsx
+- dashboard-configs.ts
+- audit-uncompiled-utilities.mjs
+- Phase 1 — Finalize and install brand assets
+- Phase 8 — Customer workspace visual migration
+- Rollback Plan
+- Kalpivo Design and Branding Upgrade Kit
+- Validation Record
+- index.ts
+- page.tsx
+- index.ts
+- page.tsx
+- page.tsx
+- 14.1 Customer dashboard `/app`
+- Font Integration and Licensing
+- 3. Migration boundaries
+- 4. Target frontend architecture
+- Phase 0 — Baseline, governance and safety
+- Phase 11 — User-visible brand configuration outside UI
+- Phase 4 — Remove legacy CSS and uncompiled utility debt
+- Phase 7 — Authentication, checkout and purchase rebrand
+- KalpivoAdminEnvironmentHeader.tsx
+- KalpivoDashboardWelcome.tsx
+- KalpivoStudioHeader.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- CostComparison.tsx
+- brand-config.ts
+- verify-kalpivo-assets.mjs
+- 4.10 Notifications, support, and activity
+- @iss/invoices
+- @iss/media
+- @iss/security
+- WorkspaceSwitcher.tsx
+- @iss/config
+- page.tsx
+- README.md
+- kalpivo-theme.ts
+- tailwind-preset.example.ts
+- marketing-configs.ts
+- apply-kalpivo-overlay.sh
+- rollback-kalpivo-overlay.sh
+- kalpivo-visual.spec.ts
+- adminConfigs
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- LiveOpsClient.tsx
+- page.tsx
+- PlansClient.tsx
+- page.tsx
+- ProofStrip.tsx
+- page.tsx
+- 14.1 Customer dashboard `/app`
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- FinalConversionBand.tsx
+- GradientHero.tsx
+- route.ts
+- public-navigation.ts
+- CostComparison.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- page.tsx
+- CostComparison.tsx
+- @iss/credits
+- file-type
+- brand-config.ts
+- checkout.test.ts
+- ui-accessibility-primitives.test.ts
+- 4.10 Notifications, support, and activity
+- p-limit
+- 395.js
+- WatermarkWorkflow.tsx
+- dependencies
+- L
+- L
+- L
+- L
+- L
+- page.js
+- page.js
+- page.js
+- page.js
+- page.js
+- page.tsx
+- page.tsx
+- workspace-roles.test.ts
+- @iss/watermark-engine
+- job-state.test.ts
+- route-2c30746e6c3507a8.js
+- route-2c30746e6c3507a8.js
+- route-2c30746e6c3507a8.js
+- page-d58d4b269141dfcd.js
+- page-d58d4b269141dfcd.js
+- page-d58d4b269141dfcd.js
+- browser-video-normalization.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `requireAdminPageUser()` - 96 edges
-2. `.next/**` - 84 edges
-3. `react` - 83 edges
-4. `resolveApiUser()` - 67 edges
-5. `apiError()` - 50 edges
-6. `requirePageUser()` - 46 edges
+1. `react` - 121 edges
+2. `.next/**` - 105 edges
+3. `requireAdminPageUser()` - 98 edges
+4. `resolveApiUser()` - 74 edges
+5. `apiError()` - 57 edges
+6. `requirePageUser()` - 50 edges
 7. `AI Media Platform — Final Gap Audit` - 42 edges
 8. `AI Media Platform — Production Gap Audit and Implementation Plan` - 41 edges
-9. `AdminPage()` - 39 edges
-10. `cx()` - 32 edges
+9. `AdminPage()` - 40 edges
+10. `resolveAdminUser()` - 32 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `ToastProvider()` --indirect_call--> `tone()`  [INFERRED]
+  packages/ui/src/components/Toast.tsx → applications/web/src/components/customer/CreditDisplay.tsx
+- `CreditDisplay()` --indirect_call--> `workspaceId()`  [INFERRED]
+  applications/web/src/components/customer/CreditDisplay.tsx → packages/billing/src/payment-webhooks.ts
 - `accessibleWorkspaceIds()` --indirect_call--> `workspaceId()`  [INFERRED]
   applications/web/src/lib/api-auth.ts → packages/billing/src/payment-webhooks.ts
 - `collectServiceStatus()` --indirect_call--> `QueueName`  [INFERRED]
   applications/web/src/lib/service-status.ts → packages/queue/src/index.ts
 - `grantRecurringCredits()` --calls--> `credit()`  [EXTRACTED]
   applications/worker-system/src/index.ts → packages/billing/src/index.ts
-- `POST()` --calls--> `verifyAndNormalizePaymentWebhook()`  [EXTRACTED]
-  applications/web/src/app/api/billing/payments/route.ts → packages/billing/src/payment-webhooks.ts
-- `POST()` --calls--> `applyJobTransition()`  [EXTRACTED]
-  applications/web/src/app/api/jobs/[jobId]/cancel/route.ts → packages/auth/src/job-state.ts
 
 ## Import Cycles
 - 2-file cycle: `packages/storage/src/index.ts -> packages/storage/src/upload-pipeline.ts -> packages/storage/src/index.ts`
 
-## Communities (540 total, 150 thin omitted)
+## Communities (899 total, 322 thin omitted)
 
-### Community 0 - "Web & Background Jobs"
-Cohesion: 0.08
-Nodes (40): AdminStatusPage(), formatCheckedAt(), metadata, formatCheckedAt(), formatLatency(), groupRows(), Rows(), stateLabel() (+32 more)
-
-### Community 1 - "Web API Assets & Billing Routes"
-Cohesion: 0.14
-Nodes (16): GET(), POST(), POST(), GET(), GET(), POST(), PUT(), GET() (+8 more)
-
-### Community 2 - "Generic REST Integration Adapter"
-Cohesion: 0.08
-Nodes (31): metadata, JobProgress, Stage, WatermarkWorkflow(), authHeader(), fetchWithRetry(), GenericRestAdapter, getPath() (+23 more)
-
-### Community 3 - "OpenCode System & Firecrawl API"
-Cohesion: 0.14
-Nodes (15): FIRECRAWL_API_URL, command, enabled, environment, type, mcp, firecrawl, playwright (+7 more)
-
-### Community 4 - "Database Migrations & Prisma Schema"
-Cohesion: 0.08
-Nodes (21): metadata, ContentSafety(), ContentSafetyRow, ROWS, CostComparison(), CostComparisonProps, EthicalUrgencyBanner(), EthicalUrgencyBannerProps (+13 more)
-
-### Community 5 - "Web Admin APIs & Liveops Jobs"
-Cohesion: 0.08
-Nodes (47): ALLOWED_REASONS, GET(), POST(), requiredInt(), requiredString(), GET(), PUT(), requiredString() (+39 more)
-
-### Community 6 - "Public Web App Pages"
-Cohesion: 0.14
-Nodes (9): adminConfigsRaw, commonColumns, customers, userConfigs, DashboardConfig, Metric, TableColumn, TableRow (+1 more)
-
-### Community 7 - "Admin Documentation Pages"
-Cohesion: 0.09
-Nodes (14): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+6 more)
-
-### Community 8 - "Web UI Documentation Pages"
-Cohesion: 0.10
-Nodes (13): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+5 more)
-
-### Community 9 - "Dashboard Configuration & Analytics Pages"
-Cohesion: 0.08
-Nodes (9): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+1 more)
-
-### Community 10 - "Web Admin Client Components"
-Cohesion: 0.05
-Nodes (19): JobRow, LiveOpsClientProps, ModerationCaseListItem, ModerationClientProps, metadata, OtpInput(), metadata, TwoFactorForm() (+11 more)
-
-### Community 11 - "Workspace Development Tooling"
-Cohesion: 0.07
-Nodes (29): @axe-core/playwright, ngrok, devDependencies, @axe-core/playwright, next, ngrok, prettier, prisma (+21 more)
-
-### Community 12 - "Web Compiler & TSConfig Rules"
-Cohesion: 0.07
-Nodes (28): compilerOptions, allowJs, baseUrl, exactOptionalPropertyTypes, incremental, isolatedModules, jsx, lib (+20 more)
-
-### Community 13 - "Doc Site TSConfig Rules"
-Cohesion: 0.07
-Nodes (28): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+20 more)
-
-### Community 14 - "AI Generation Worker Dependencies"
-Cohesion: 0.07
-Nodes (26): dependencies, @iss/ai-gateway, @iss/auth, @iss/billing, @iss/config, @iss/db, @iss/observability, @iss/queue (+18 more)
-
-### Community 15 - "Worker Media Package"
-Cohesion: 0.07
-Nodes (28): dependencies, @iss/auth, @iss/billing, @iss/config, @iss/db, @iss/media, @iss/observability, @iss/queue (+20 more)
-
-### Community 16 - "Webui Data Types"
-Cohesion: 0.11
-Nodes (13): toneHex, ActivityList(), Badge(), Checklist(), FilterBar(), MetricCard(), MiniMenu(), Panel() (+5 more)
-
-### Community 17 - "Webui Package"
-Cohesion: 0.07
-Nodes (26): dependencies, lucide-react, next, react, react-dom, devDependencies, @types/node, @types/react (+18 more)
-
-### Community 18 - "Opencode 9cloud Npm"
-Cohesion: 0.17
-Nodes (12): models, npm, options, name, reasoning, temperature, tool_call, glm-5.2 (+4 more)
-
-### Community 19 - "Ui Package"
-Cohesion: 0.08
-Nodes (26): devDependencies, @types/react, @types/react-dom, typescript, exports, ./styles, ./tokens, import (+18 more)
-
-### Community 20 - "Auth Permissions"
-Cohesion: 0.08
-Nodes (18): AuthorizationCache, createRedisAuthorizationCache(), RedisCommands, cache, PermissionAdministrationError, redis, workspaceCapabilities, WorkspaceCapability (+10 more)
-
-### Community 21 - "Worker System Package"
-Cohesion: 0.08
-Nodes (24): dependencies, @iss/auth, @iss/billing, @iss/config, @iss/db, @iss/observability, @iss/queue, @prisma/client (+16 more)
-
-### Community 22 - "Worker Media"
-Cohesion: 0.22
-Nodes (15): assertContext(), canonical(), QueueAuthorizationContext, SignedQueueAuthorizationContext, signQueueAuthorizationContext(), validateSecret(), verifyQueueAuthorizationContext(), authorizeAndClaimQueuedJob() (+7 more)
-
-### Community 23 - "Web Components Ui"
-Cohesion: 0.06
-Nodes (34): ApiPage(), metadata, IncidentsPage(), metadata, InvoicesPage(), metadata, MediaPage(), metadata (+26 more)
-
-### Community 24 - "Auth Package"
-Cohesion: 0.09
-Nodes (21): default, dependencies, better-auth, ioredis, @iss/db, exports, import, default (+13 more)
-
-### Community 25 - "Media"
-Cohesion: 0.10
-Nodes (8): ExportPresetName, exportToPreset(), joinVideos(), MediaProbe, PRESETS, resizeVideo(), tempDir(), withTempDir()
-
-### Community 26 - "Ui"
-Cohesion: 0.08
-Nodes (45): Badge(), BadgeProps, BadgeTone, StatusPill(), Button(), ButtonProps, ButtonSize, ButtonVariant (+37 more)
-
-### Community 27 - "Tests Unit Auth Test"
-Cohesion: 0.15
-Nodes (18): aggregateOk(), GET(), { GET, POST }, Actor, ActorRole, auth, AuthError, getSession() (+10 more)
-
-### Community 28 - "Ai Gateway Package"
-Cohesion: 0.08
-Nodes (23): dependencies, @iss/billing, @iss/db, @iss/media, @iss/observability, @iss/providers, @iss/shared, @iss/storage (+15 more)
-
-### Community 29 - "Db Prisma Migrations 20260712210000"
-Cohesion: 0.05
-Nodes (36): Account/auth, AI Media Platform — Final Master Production To-Do Checklist, API/security, Assets, Audio studio, Background removal, Billing, Billing correctness (+28 more)
-
-### Community 30 - "Web Lib Route Data"
-Cohesion: 0.07
-Nodes (34): GET(), AnalyticsPage(), AssetsPage(), ExportsPage(), JobDetailPage(), metadata, outputUrls(), statusTone() (+26 more)
-
-### Community 31 - "Billing Package"
-Cohesion: 0.11
-Nodes (17): default, dependencies, @iss/db, exports, import, default, types, @iss/db (+9 more)
-
-### Community 32 - "Web Admin Admin Live"
-Cohesion: 0.09
-Nodes (25): AnalyticsPage(), metadata, AdminAuditLogPage(), AuditLogRow, columns, AdminJobDetailPage(), metadata, AdminLivePage() (+17 more)
-
-### Community 33 - "Package Scripts"
-Cohesion: 0.12
-Nodes (17): scripts, boundaries, build, db:generate, db:migrate, db:seed, db:studio, dev:web (+9 more)
-
-### Community 34 - "Tests Unit Authorization Test"
-Cohesion: 0.05
-Nodes (36): Border Radius Scale, Brand & Accent, Breakpoints, Buttons, Cards & Containers, Collapsing Strategy, Colors, Components (+28 more)
-
-### Community 35 - "Ui Tsconfig"
-Cohesion: 0.12
-Nodes (15): compilerOptions, jsx, module, moduleResolution, noEmit, outDir, paths, rootDir (+7 more)
-
-### Community 36 - "Mock Openai Package"
-Cohesion: 0.13
-Nodes (14): dependencies, tsx, typescript, tsx, typescript, main, name, private (+6 more)
-
-### Community 37 - "Web Admin Admin Page"
-Cohesion: 0.19
-Nodes (9): AppHome(), CustomerDashboard(), CustomerDashboardProps, firstName(), greetingFor(), NEW_USER_TIPS, DashboardData, getDashboardData() (+1 more)
-
-### Community 38 - "Web Lib Page Auth"
+### Community 0 - "UI Navigation and Component System"
 Cohesion: 0.06
 Nodes (31): 14.10 Projects, 14.11 Asset library, 14.12 Templates, 14.13 Brand kit, 14.14 Product library, 14.15 Character and voice library, 14.16 Jobs, 14.17 Export centre (+23 more)
 
-### Community 39 - "Zod"
-Cohesion: 0.07
-Nodes (27): @aws-sdk/client-s3, @aws-sdk/s3-request-presigner, @better-auth/cli, bullmq, execa, nanoid, dependencies, @aws-sdk/client-s3 (+19 more)
-
-### Community 40 - "Tsconfig Base"
-Cohesion: 0.13
-Nodes (14): compilerOptions, baseUrl, declaration, esModuleInterop, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, module, moduleResolution (+6 more)
-
-### Community 41 - "Web Admin Layout"
-Cohesion: 0.06
-Nodes (30): Account/auth, AI Media Platform — Detailed Production To-Do Checklist, API/security, Assets, Background removal, Billing, Billing correctness, Definition of done for every checklist item (+22 more)
-
-### Community 42 - "Auth Resource Authorization"
-Cohesion: 0.36
-Nodes (7): AssetCapability, authorizeAsset(), authorizeJob(), notFound(), ProjectCapability, requireProjectAccess(), ResourceNotFoundError
-
-### Community 43 - "Credits Package"
-Cohesion: 0.14
-Nodes (13): dependencies, @iss/billing, @iss/db, @iss/billing, @iss/db, main, name, private (+5 more)
-
-### Community 44 - "Db Prisma Migrations 20260712104100"
-Cohesion: 0.15
-Nodes (12): BrandMark(), BrandMarkProps, BrandSize, BrandVariant, sizeMap, AdminGroup, AdminShell(), AdminShellProps (+4 more)
-
-### Community 45 - "Providers Package"
-Cohesion: 0.14
-Nodes (13): dependencies, @iss/security, @iss/shared, @iss/security, @iss/shared, main, name, private (+5 more)
-
-### Community 46 - "Webui Components Brand"
-Cohesion: 0.22
-Nodes (9): Brand(), adminNav, DashboardShell(), userNav, iconMap, IconName, MarketingShell(), nav (+1 more)
-
-### Community 47 - "Ref Build"
-Cohesion: 0.17
-Nodes (12): ^build, dependsOn, outputs, dist/**, outputs, $schema, tasks, build (+4 more)
-
-### Community 48 - "Tests Integration Stage3 Role"
-Cohesion: 0.21
-Nodes (10): createMigrationFixture(), databaseUrl(), destroyFixture(), firstFour, insertLegacyRolePair(), insertLegacyRoles(), localEnv, migrationsRoot (+2 more)
-
-### Community 50 - "Billing Tsconfig"
-Cohesion: 0.17
-Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
-
-### Community 51 - "Config Tsconfig"
-Cohesion: 0.17
-Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
-
-### Community 52 - "Db Tsconfig"
-Cohesion: 0.17
-Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
-
-### Community 53 - "Media Tsconfig"
-Cohesion: 0.17
-Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
-
-### Community 54 - "Observability Tsconfig"
-Cohesion: 0.17
-Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
-
-### Community 55 - "Providers Tsconfig"
-Cohesion: 0.17
-Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
-
-### Community 56 - "Queue Tsconfig"
-Cohesion: 0.17
-Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
-
-### Community 57 - "Security Tsconfig"
-Cohesion: 0.17
-Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
-
-### Community 58 - "Shared Tsconfig"
-Cohesion: 0.17
-Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
-
-### Community 59 - "Storage Package"
-Cohesion: 0.17
-Nodes (11): dependencies, @iss/config, @iss/config, main, name, private, scripts, build (+3 more)
-
-### Community 60 - "Storage"
-Cohesion: 0.26
-Nodes (17): bucketFor(), BucketName, checkStorageAccess(), deleteObject(), getObject(), objectExists(), putObject(), s3() (+9 more)
-
-### Community 61 - "Storage Tsconfig"
-Cohesion: 0.17
-Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
-
-### Community 62 - "Ui Utils Cx Cx"
-Cohesion: 0.08
-Nodes (24): 10. Staging, Rollout & Documentation, 1. Codebase Inventory & Gap Analysis, 2. Mock AI API Design, 3. Frontend Implementation – Core Pages, 4. Backend – API Routes and Database, 5. Worker Generation & Mock Integration, 6. Media Processing & Watermark Tools, 7. Business Logic – Credits, Billing, Plans (+16 more)
-
-### Community 63 - "Tests Unit Worker Authorization"
-Cohesion: 0.17
-Nodes (9): ai, authorization, authorizeAndClaimQueuedJob, authorizeJob, billing, generate, media, prismaMock (+1 more)
-
-### Community 64 - "Iss Credits"
-Cohesion: 0.18
-Nodes (11): dependencies, @iss/ai-gateway, @iss/contracts, @iss/media, @iss/providers, react-dom, @iss/ai-gateway, @iss/media (+3 more)
-
-### Community 65 - "Web Data Types"
-Cohesion: 0.08
-Nodes (24): 15.10 Credits and pricing, 15.11 Plans, 15.12 Subscriptions, 15.13 Payments and invoices, 15.14 Projects and media, 15.15 Moderation, 15.16 Support, 15.17 CMS and SEO (+16 more)
-
-### Community 66 - "Ai Gateway Tsconfig"
-Cohesion: 0.18
-Nodes (10): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+2 more)
-
-### Community 67 - "Auth Tsconfig"
-Cohesion: 0.18
-Nodes (10): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+2 more)
-
-### Community 68 - "Contracts Tsconfig"
-Cohesion: 0.18
-Nodes (10): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+2 more)
-
-### Community 69 - "Credits Tsconfig"
-Cohesion: 0.18
-Nodes (10): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+2 more)
-
-### Community 70 - "Invoices Tsconfig"
-Cohesion: 0.18
-Nodes (10): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+2 more)
-
-### Community 71 - "Queue"
-Cohesion: 0.27
-Nodes (9): addJob(), GenerationJobData, getQueue(), getRedisConnection(), JobDataMap, makeWorker(), MediaJobData, SystemJobData (+1 more)
-
-### Community 72 - "Package"
-Cohesion: 0.22
-Nodes (8): engines, node, name, packageManager, private, workspaces, applications/*, packages/*
-
-### Community 73 - "Config Package"
-Cohesion: 0.22
-Nodes (8): main, name, private, scripts, build, lint, typecheck, type
-
-### Community 74 - "Contracts Package"
-Cohesion: 0.22
-Nodes (8): main, name, private, scripts, build, lint, typecheck, type
-
-### Community 75 - "Db Package"
-Cohesion: 0.22
-Nodes (8): main, name, private, scripts, build, lint, typecheck, type
-
-### Community 76 - "Db Prisma Migrations 20260712123009"
-Cohesion: 0.27
-Nodes (14): ALLOWED_KINDS, ALLOWED_MIME_PREFIXES, authorizeProjectAssets(), GET(), parseBytes(), POST(), requiredString(), serializeAsset() (+6 more)
-
-### Community 77 - "Db"
-Cohesion: 0.10
-Nodes (20): 16. Audio Studio, 19. Brand Kits, 20. Product Library, 21. Character and Identity Library, 25. Publishing and Content Calendar, 29. Plans, Billing and Invoices, 30. Referrals, Rewards and Affiliates, 31. Developer and API Pages (+12 more)
-
-### Community 78 - "Invoices Package"
-Cohesion: 0.22
-Nodes (8): main, name, private, scripts, build, lint, typecheck, type
-
-### Community 79 - "Media Package"
-Cohesion: 0.22
-Nodes (8): main, name, private, scripts, build, lint, typecheck, type
-
-### Community 80 - "Observability Package"
-Cohesion: 0.22
-Nodes (8): main, name, private, scripts, build, lint, typecheck, type
-
-### Community 81 - "Queue Package"
-Cohesion: 0.22
-Nodes (8): main, name, private, scripts, build, lint, typecheck, type
-
-### Community 82 - "Security Package"
-Cohesion: 0.22
-Nodes (8): main, name, private, scripts, build, lint, typecheck, type
-
-### Community 83 - "Shared Package"
-Cohesion: 0.22
-Nodes (8): main, name, private, scripts, build, lint, typecheck, type
-
-### Community 84 - "Ref React Dom"
-Cohesion: 0.10
-Nodes (20): Access from the Mac, Apple `container` versus Docker Compose, Check status, Docker Compose configuration, Environment configuration, Final recommendation, Follow logs, Important storage decision (+12 more)
-
-### Community 85 - "Ui Components Input"
-Cohesion: 0.10
-Nodes (19): 0. Baseline and governance, 10. Accessibility, performance and QA, 1. Tokens and typography, 2. Shared UI library, 3. Shells and routing, 4. Public website, 5. Authentication, onboarding and checkout, 6. Customer core (+11 more)
-
-### Community 86 - "Worker Generation Tsconfig"
-Cohesion: 0.25
-Nodes (7): compilerOptions, outDir, extends, include, src/**/*.ts, src/**/*.tsx, ../../tsconfig.base.json
-
-### Community 87 - "Worker Media Tsconfig"
-Cohesion: 0.25
-Nodes (7): compilerOptions, outDir, extends, include, src/**/*.ts, src/**/*.tsx, ../../tsconfig.base.json
-
-### Community 88 - "Worker System Tsconfig"
-Cohesion: 0.25
-Nodes (7): compilerOptions, outDir, extends, include, src/**/*.ts, src/**/*.tsx, ../../tsconfig.base.json
-
-### Community 89 - "Tests Unit Config Test"
-Cohesion: 0.32
-Nodes (5): AppEnvironment, Env, EnvSchema, loadEnv(), PaymentGateway
-
-### Community 90 - "Db Prisma Migrations 20260712213000"
-Cohesion: 0.10
-Nodes (19): Assets `/assets` and `/assets/[id]`, Background removal `/create/background-remove`, Billing `/billing`, Create hub `/create`, Dashboard `/dashboard`, Forbidden, Global shell, Help/support (+11 more)
-
-### Community 91 - "Invoices"
-Cohesion: 0.29
-Nodes (4): formatMinor(), InvoiceLine, InvoiceMeta, renderInvoicePdf()
-
-### Community 92 - "Tests Unit Security Test"
-Cohesion: 0.22
-Nodes (12): ALLOWED_PROTOCOLS, decryptSecret(), encryptSecret(), IpRange, isPrivateHostname(), isPrivateIpv4(), isUrlSafe(), moderatePrompt() (+4 more)
-
-### Community 93 - "Mock Openai"
-Cohesion: 0.20
-Nodes (5): __dirname, __filename, PORT, server, STATIC_DIR
-
-### Community 94 - "Mock Openai Tsconfig"
-Cohesion: 0.29
-Nodes (6): compilerOptions, outDir, extends, include, src/**/*.ts, ../../tsconfig.base.json
-
-### Community 95 - "Web Dashboard Projects Page"
-Cohesion: 0.10
-Nodes (19): 1. Existing schema strategy, 2. Required data corrections, 3. API standards, 4. Release 1 API surface, 5. Job state machine, 6. Upload finalization, 7. Output ingestion saga, Account (+11 more)
-
-### Community 96 - "Web Middleware"
-Cohesion: 0.32
-Nodes (7): config, hasSessionCookie(), isProtected(), legacyAppRedirects, middleware(), protectedPrefixes, publicAuthPages
-
-### Community 97 - "Db Prisma Migrations 20260712230000"
-Cohesion: 0.11
-Nodes (18): 10. Testing matrix, 11. Recommended implementation order, 12. Audit limitations, 1. Executive verdict, 4.10 Notifications, support, and activity, 4.13 Public site, 4.14 Security and privacy, 4.15 Deployment and operations (+10 more)
-
-### Community 98 - "Ui Components Toast"
-Cohesion: 0.12
-Nodes (17): CreditDisplay(), CreditDisplayProps, tone(), ACCOUNT_NAV, CustomerShell(), CustomerShellProps, isActive(), MOBILE_NAV (+9 more)
-
-### Community 99 - "Tests Api Routes Test"
-Cohesion: 0.29
-Nodes (5): authzMock, billingMock, prismaMock, providersMock, queueMock
-
-### Community 100 - "Web Package Scripts"
-Cohesion: 0.33
-Nodes (6): scripts, build, dev, lint, start, typecheck
-
-### Community 101 - "Web Admin Admin Providers"
-Cohesion: 0.11
-Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Scope freeze and requirement inventory, 4.2 Architecture baseline, 4.3 Repository and coding standards (+10 more)
-
-### Community 102 - "Web Dashboard Help Page"
-Cohesion: 0.11
-Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Docker Compose infrastructure, 4.2 Persistent storage and backup layout, 4.3 Service configuration (+10 more)
-
-### Community 103 - "Infrastructure Scripts Common"
-Cohesion: 0.40
-Nodes (3): load_env(), require_env(), _common.sh script
-
-### Community 104 - "Db Prisma Migrations 20260712221000"
-Cohesion: 0.11
-Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Domain model, 4.2 Schema quality and migrations, 4.3 Authentication (+10 more)
-
-### Community 105 - "Web Package"
-Cohesion: 0.40
-Nodes (4): main, name, private, type
-
-### Community 106 - "Web Admin Admin Models"
-Cohesion: 0.28
-Nodes (5): FOOTER_GROUPS, PRIMARY_NAV, PublicShell(), PublicShellProps, publicNavigation
-
-### Community 107 - "Contracts"
-Cohesion: 0.20
-Nodes (9): ApiError, ApiErrorCode, GenerationJobPayload, IdempotencyKey, parseProductAdDraftPayload(), ProductAdConcept, ProductAdDraftPayload, ProductAdScene (+1 more)
-
-### Community 108 - "Db Prisma Migrations 20260712122557"
-Cohesion: 0.11
-Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Next.js foundation, 4.2 Design system, 4.3 Core user shell (+10 more)
-
-### Community 109 - "Web Dashboard Brand Kits"
-Cohesion: 0.11
-Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Provider registry, 4.2 Model registry, 4.3 Adapter architecture (+10 more)
-
-### Community 110 - "Db Prisma Migrations 20260712222000"
-Cohesion: 0.11
-Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Credit ledger, 4.2 Plans and entitlements, 4.3 Payment gateways (+10 more)
-
-### Community 111 - "Db Prisma Migrations 20260712223000"
-Cohesion: 0.11
-Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Upload pipeline, 4.2 Asset metadata and lifecycle, 4.3 Media worker (+10 more)
-
-### Community 112 - "Db Prisma Migrations 20260712233000"
-Cohesion: 0.11
-Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Create hub and generators, 4.2 Projects and assets, 4.3 Product advertisement builder (+10 more)
-
-### Community 114 - "Ui Components Table"
-Cohesion: 0.11
-Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Admin shell and permissions, 4.2 Operations pages, 4.3 Financial administration (+10 more)
-
-### Community 115 - "Ui Components Tabs"
-Cohesion: 0.11
-Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Test completion and quality gates, 4.2 Security hardening, 4.3 Observability and operations (+10 more)
-
-### Community 116 - "Prettierrc"
-Cohesion: 0.50
-Nodes (3): printWidth, singleQuote, trailingComma
-
-### Community 126 - "Web Package Json Iss"
-Cohesion: 0.14
-Nodes (13): EditorPage(), metadata, ProjectDetailPage(), TABS, EditorInspector(), EditorMediaRail(), RAIL_TABS, EditorTimeline() (+5 more)
-
-### Community 127 - "Web Package Json Iss"
-Cohesion: 0.18
-Nodes (12): POST(), requiredString(), GET(), PATCH(), GET(), POST(), assertOwnerOrAdmin(), DELETE() (+4 more)
-
-### Community 140 - "Web Package Json React"
-Cohesion: 0.11
-Nodes (18): 1. Product Design North Star, 2.1 Brand personality, 2.2 Signature visual language, 2.3 Surface separation, 2. Brand Experience, 5.1 Spacing scale, 5.2 Marketing layout, 5.3 Application layout (+10 more)
-
-### Community 141 - "Web Api Health Route"
-Cohesion: 0.83
-Nodes (3): checkDb(), checkStorage(), GET()
-
-### Community 142 - "Web Api Providers Route"
-Cohesion: 0.11
-Nodes (18): 3. Critical launch blockers, P0-01 — Credits are charged twice on successful generation, P0-02 — Ledger balance is unsafe under concurrency, P0-03 — Generated outputs are not persisted, P0-04 — Upload API creates metadata but no upload, P0-05 — Removal features do not exist, P0-06 — Any signed-in user can edit the global AI provider, P0-07 — Provider inventory is publicly exposed (+10 more)
-
-### Community 149 - "Web Public Forgot Password"
-Cohesion: 0.11
-Nodes (17): Decision, Do not do, Editor data model, Editor release gates, Integration options, Later: official Editor API/plugin, OpenCut Editor Integration Plan, Phase E0 — architecture spike (+9 more)
-
-### Community 150 - "Web Public Onboarding Page"
-Cohesion: 0.13
-Nodes (14): 10. Testing matrix, 11. Recommended implementation order, 12. Audit limitations, 1. Executive verdict, 4.13 Public site, 4.14 Security and privacy, 4.15 Deployment and operations, 4.6 Image generation—required complete flow (+6 more)
-
-### Community 151 - "Web Public Reset Password"
-Cohesion: 0.11
-Nodes (18): 3. Critical launch blockers, P0-01 — Credits are charged twice on successful generation, P0-02 — Ledger balance is unsafe under concurrency, P0-03 — Generated outputs are not persisted, P0-04 — Upload API creates metadata but no upload, P0-05 — Removal features do not exist, P0-06 — Any signed-in user can edit the global AI provider, P0-07 — Provider inventory is publicly exposed (+10 more)
-
-### Community 152 - "Web Public Verification Page"
-Cohesion: 0.15
-Nodes (12): env, grantRecurringCredits(), recoverPendingWork(), settlePaymentEvent(), eventIds, suffix, authorizeJob, enqueue (+4 more)
-
-### Community 153 - "Aws Sdk Client S3"
-Cohesion: 0.12
-Nodes (17): 11.10 Drawers, 11.1 Primary button, 11.2 Secondary button, 11.3 Application action button, 11.4 Inputs, 11.5 Cards, 11.6 Status chip, 11.7 Global job tray (+9 more)
-
-### Community 154 - "Bullmq"
-Cohesion: 0.06
-Nodes (57): POST(), env, checkSpend(), GenerateRequest, planGeneration(), RoutedProvider, RouteOptions, selectProvider() (+49 more)
-
-### Community 173 - "Nanoid"
-Cohesion: 0.12
-Nodes (15): 14. Media Processing Configuration, 18. Support Management, 19. Abuse, Legal and Compliance, 21. Marketing and Promotions, 23. API and Developer Management, 24. Integration Management, 25. General Platform Settings, 26. Infrastructure Administration (+7 more)
-
-### Community 174 - "Package Json Better Auth"
-Cohesion: 0.12
-Nodes (15): Admin, Billing, Security, and Operations, Administration, Backups and recovery, Billing, Billing implementation, Billing owner, Invoice, Jobs (+7 more)
-
-### Community 175 - "Pino"
-Cohesion: 0.12
-Nodes (15): Behavior and coverage, Commit, Files, Final review cycle, Final validation, Final workspace-project opacity fix, Initial cycle (superseded by final validation), RED (+7 more)
-
-### Community 176 - "Package Json Prisma Client"
-Cohesion: 0.13
-Nodes (14): Correct flow, Current defect, FFmpeg container, Generation worker, Golden-file tests, Images, Media worker, Progress and cancellation (+6 more)
-
-### Community 177 - "Db Prisma Migrations 20260712215500"
-Cohesion: 0.24
-Nodes (13): GET(), PATCH(), GET(), getProjectId(), PATCH(), POST(), serializeDraft(), stringValue() (+5 more)
-
-### Community 182 - "Vitest Config"
-Cohesion: 0.40
-Nodes (3): APP, pageExists(), path()
-
-### Community 184 - "Db Prisma Migrations 20260712214500"
-Cohesion: 0.13
-Nodes (14): Concerns, Files, Final Validation, Findings Addressed, GREEN, RED, Remaining Concerns, Review-Fix GREEN Evidence (+6 more)
-
-### Community 185 - "Db Prisma Rollback 20260712"
-Cohesion: 0.14
-Nodes (13): 1. Problem, 2. Goals and non-goals, 3.1 New module: `applications/web/src/lib/service-status.ts`, 3.2 Probes, 3.3 New route: `/admin/status`, 3.4 New API: `GET /api/admin/status`, 3.5 Navigation link, 3. Architecture (+5 more)
-
-### Community 190 - "12. Public Website Page Design"
-Cohesion: 0.14
-Nodes (14): 12.10 Enterprise `/enterprise`, 12.11 Integrations `/integrations`, 12.12 Resources and Blog, 12.13 Trust `/trust`, 12.14 Contact `/contact`, 12.2 Features `/features`, 12.3 Product Advertisement Builder Landing `/product-ads`, 12.4 Solutions pages (+6 more)
-
-### Community 191 - "Stage 3 Review Evidence"
-Cohesion: 0.14
-Nodes (13): Affected Files, Authorization implementation evidence, Clean authorization database drill, Current authorization evidence, Historical Stage Gate (superseded), Important Decisions, Legacy implementation notes (historical), Open review gates (+5 more)
-
-### Community 192 - "AI Media Platform — Executable Production Implementation Plan"
-Cohesion: 0.14
-Nodes (13): AI Media Platform — Executable Production Implementation Plan, Milestone 10 — Complete billing UX, notifications, support, and admin, Milestone 11 — Release hardening, Milestone 1 — Establish a passing baseline, Milestone 2 — Secure configuration and administration, Milestone 3 — Correct billing and idempotency, Milestone 4 — Complete account/workspace/project lifecycle, Milestone 5 — Complete uploads and assets (+5 more)
-
-### Community 193 - "permission"
-Cohesion: 0.14
-Nodes (14): permission, apply_patch, bash, edit, glob, grep, lsp, question (+6 more)
-
-### Community 194 - "Task 3 Report: Resource-Scoped Project, Asset, and Job Guards"
-Cohesion: 0.14
-Nodes (13): Commit, Concerns, Files, GREEN, GREEN, Important-finding fixes, RED, RED (+5 more)
-
-### Community 195 - "route.ts"
-Cohesion: 0.35
-Nodes (11): GET(), financialYear(), GET(), invoiceYear(), nextInvoiceNumber(), POST(), requiredPositiveInt(), requiredString() (+3 more)
-
-### Community 196 - "route.ts"
-Cohesion: 0.29
-Nodes (11): GET(), getIdempotencyKey(), getString(), POST(), resolveModel(), serializeJob(), GET(), POST() (+3 more)
-
-### Community 197 - "UX Requirements Across Every Page"
-Cohesion: 0.15
-Nodes (13): 10. Empty states, 1. Task-first, not model-first, 2. Beginner and Professional modes, 3. Universal generation dock, 4. Never hide the cost, 5. Preserve every input, 6. Job tray, 7. Version history (+5 more)
-
-### Community 198 - "4. Release gates"
-Cohesion: 0.15
-Nodes (12): 1. CI stages, 2. Test layers, 3. Mandatory browser journeys, 4. Release gates, 5. Baseline limitation, Authorization, Feature truthfulness, Financial (+4 more)
-
-### Community 199 - "Stage 1 Todos: Foundation, Scope, Architecture and Delivery Governance"
-Cohesion: 0.15
-Nodes (12): A. Entry and planning, B.1 Scope freeze and requirement inventory, B.2 Architecture baseline, B.3 Repository and coding standards, B.4 Environment strategy, B.5 Delivery workflow, C. Security, reliability and operations, D. Required tests (+4 more)
-
-### Community 200 - "Stage 2 Todos: Infrastructure, Docker Compose and Development Environment"
-Cohesion: 0.17
-Nodes (12): A. Entry and planning, B.1 Docker Compose infrastructure, B.2 Persistent storage and backup layout, B.3 Service configuration, B.4 Developer access and VM networking, B.5 Infrastructure operations, C. Security, reliability and operations, D. Required tests (+4 more)
-
-### Community 201 - "Stage 5 Todos: AI Provider Gateway, Model Registry, Routing and Generation Worker"
-Cohesion: 0.17
-Nodes (12): A. Entry and planning, B.1 Provider registry, B.2 Model registry, B.3 Adapter architecture, B.4 Generation worker, B.5 Routing and resilience, C. Security, reliability and operations, D. Required tests (+4 more)
-
-### Community 202 - "Stage 6 Todos: Credits, Plans, Payments, Subscriptions and Invoices"
-Cohesion: 0.17
-Nodes (12): A. Entry and planning, B.1 Credit ledger, B.2 Plans and entitlements, B.3 Payment gateways, B.4 Refunds and disputes, B.5 Invoices, C. Security, reliability and operations, D. Required tests (+4 more)
-
-### Community 203 - "Stage 10 Todos: Quality, Security, Observability, Deployment and Production Launch"
-Cohesion: 0.15
-Nodes (12): A. Entry and planning, B.1 Test completion and quality gates, B.2 Security hardening, B.3 Observability and operations, B.4 Deployment, B.5 Launch and post-launch, C. Security, reliability and operations, D. Required tests (+4 more)
-
-### Community 204 - "page.tsx"
-Cohesion: 0.18
-Nodes (10): Admin Service Status — Implementation Plan, Global Constraints, Self-review, Task 1: Probe classifier helper, Task 2: `collectServiceStatus` orchestrator with parallel probes, Task 3: `/api/admin/status` route, Task 4: `/admin/status` server page, Task 5: Link in `AdminShell` (+2 more)
-
-### Community 205 - "DESIGN.md"
-Cohesion: 0.17
-Nodes (11): 18. Accessibility, 19.1 Voice, 19.2 Good examples, 19.3 Avoid, 19. Content and Microcopy, 20. Do and Don’t Rules, 22. Iteration Guide, 23. Design Change Log (+3 more)
-
-### Community 206 - "4. Phased execution plan"
+### Community 1 - "UI-UX Upgrade Plan and Audit"
 Cohesion: 0.17
 Nodes (11): 4. Phased execution plan, 5. File-level migration map, 6. Definition of done for every page, Existing files requiring major replacement, Exit criteria, Files to inspect or create, New component directories, New test directories (+3 more)
 
-### Community 207 - "IMPLEMENTATION_PLAN.md"
-Cohesion: 0.17
-Nodes (11): Acceptance criteria, Acceptance criteria, Controls, Definition of done for every feature, Final outcome, Objectives, Phase 12 — Security, privacy, and abuse resistance, Phase 8 — Upload and asset pipeline (+3 more)
+### Community 2 - "Plan2 Release Scope and Roadmap"
+Cohesion: 0.11
+Nodes (18): 3. Critical launch blockers, P0-01 — Credits are charged twice on successful generation, P0-02 — Ledger balance is unsafe under concurrency, P0-03 — Generated outputs are not persisted, P0-04 — Upload API creates metadata but no upload, P0-05 — Removal features do not exist, P0-06 — Any signed-in user can edit the global AI provider, P0-07 — Provider inventory is publicly exposed (+10 more)
 
-### Community 208 - "Stage 3 Todos: Database, Domain Model, Authentication and Authorization"
-Cohesion: 0.17
-Nodes (12): A. Entry and planning, B.1 Domain model, B.2 Schema quality and migrations, B.3 Authentication, B.4 Authorization and tenancy, B.5 Auditability and privacy, C. Security, reliability and operations, D. Required tests (+4 more)
+### Community 3 - "Plan2 Gap Audit and Specs"
+Cohesion: 0.11
+Nodes (18): 3. Critical launch blockers, P0-01 — Credits are charged twice on successful generation, P0-02 — Ledger balance is unsafe under concurrency, P0-03 — Generated outputs are not persisted, P0-04 — Upload API creates metadata but no upload, P0-05 — Removal features do not exist, P0-06 — Any signed-in user can edit the global AI provider, P0-07 — Provider inventory is publicly exposed (+10 more)
 
-### Community 209 - "Stage 4 Todos: Web Application Foundation, Design System and Core User Experience"
-Cohesion: 0.15
-Nodes (12): A. Entry and planning, B.1 Next.js foundation, B.2 Design system, B.3 Core user shell, B.4 Core pages, B.5 Accessibility and performance, C. Security, reliability and operations, D. Required tests (+4 more)
+### Community 4 - "User App Feature Map"
+Cohesion: 0.10
+Nodes (20): 10. Multi-Model Comparison, 16. Audio Studio, 19. Brand Kits, 20. Product Library, 21. Character and Identity Library, 25. Publishing and Content Calendar, 29. Plans, Billing and Invoices, 30. Referrals, Rewards and Affiliates (+12 more)
 
-### Community 210 - "Stage 7 Todos: Media Storage, Uploads, Processing, Watermark Tools and Export Pipeline"
-Cohesion: 0.15
-Nodes (12): A. Entry and planning, B.1 Upload pipeline, B.2 Asset metadata and lifecycle, B.3 Media worker, B.4 Watermark tools, B.5 Export and delivery, C. Security, reliability and operations, D. Required tests (+4 more)
+### Community 5 - "Web App Pages and Routes"
+Cohesion: 0.06
+Nodes (40): GET(), AssetsPage(), BillingPage(), CharactersPage(), HelpPage(), ProductsPage(), SECTIONS, SettingsPage() (+32 more)
 
-### Community 211 - "Stage 8 Todos: Complete User Product Workflows and Creator Experience"
-Cohesion: 0.17
-Nodes (12): A. Entry and planning, B.1 Create hub and generators, B.2 Projects and assets, B.3 Product advertisement builder, B.4 Smart joiner and editor, B.5 Collaboration and account experience, C. Security, reliability and operations, D. Required tests (+4 more)
-
-### Community 212 - "Stage 9 Todos: Admin Platform, Moderation, Support, CMS and Operational Control"
-Cohesion: 0.15
-Nodes (12): A. Entry and planning, B.1 Admin shell and permissions, B.2 Operations pages, B.3 Financial administration, B.4 Moderation and support, B.5 CMS, SEO and marketing operations, C. Security, reliability and operations, D. Required tests (+4 more)
-
-### Community 213 - "Final Authorization Review Fix Wave"
-Cohesion: 0.17
-Nodes (11): 1. Verified, queued payment ingestion (Critical), 2. Authoritative system-admin role, 3. Signed queued authorization context, 4. Atomic denial persistence, 5. Atomic worker claim and duplicate delivery, 6. Durable enqueue recovery, 7. Workspace-bound financial records, 8. Versioned mapping rollback (+3 more)
-
-### Community 214 - "13. Authentication and Purchase Entry Pages"
-Cohesion: 0.18
-Nodes (11): 13.10 Purchase success, 13.1 Shared authentication layout, 13.2 Sign in `/login`, 13.3 Sign up `/signup`, 13.4 Email verification, 13.5 Forgot and reset password, 13.6 Two-factor authentication, 13.7 Workspace invitation (+3 more)
-
-### Community 215 - "Stage 2 Review Evidence"
-Cohesion: 0.18
-Nodes (10): Affected Files, Important Decisions, Known Limitations and Deferred Work, Owner and Reviewers, Requirement Traceability, Risks and Mitigations, Rollback, Stage 2 Review Evidence (+2 more)
-
-### Community 216 - "Phase 7 — Creation studios and editor"
-Cohesion: 0.18
-Nodes (11): Create hub, Editor `/app/editor/[projectId]`, Image studio `/app/create/image`, Long-video director `/app/create/director`, Mock API behavior, Objective, Phase 7 — Creation studios and editor, Product ad builder `/app/create/product-ad` (+3 more)
-
-### Community 217 - "Core entities"
+### Community 6 - "Plan2 Target Architecture"
 Cohesion: 0.18
 Nodes (11): Acceptance criteria, Billing, Core entities, Identity and access, Integrity requirements, Jobs, Objectives, Operations (+3 more)
 
-### Community 218 - "Feature-level definition"
+### Community 7 - "Watermark Workflow and REST Adapter"
+Cohesion: 0.09
+Nodes (27): authHeader(), fetchWithRetry(), GenericRestAdapter, getPath(), resolveTemplate(), withTimeout(), authHeader(), buildChatPayload() (+19 more)
+
+### Community 8 - "Shared UI Primitives (Button/Card/Badge)"
+Cohesion: 0.07
+Nodes (55): Badge(), BadgeProps, BadgeTone, StatusPill(), Button(), ButtonProps, ButtonSize, ButtonVariant (+47 more)
+
+### Community 9 - "Admin API Routes and Validation"
+Cohesion: 0.12
+Nodes (16): 1. Executive decision, 5.1 Root layout and metadata, 5.2 Public shell, 5.3 Authentication shell, 5.4 Customer shell, 5.5 Admin shell, 5.6 Editor shell, 5. Phased implementation plan (+8 more)
+
+### Community 10 - "Marketing and CMS Pages"
+Cohesion: 0.06
+Nodes (28): metadata, metadata, examples, metadata, metadata, metadata, metadata, metadata (+20 more)
+
+### Community 11 - "Admin Panel Capability Map"
+Cohesion: 0.12
+Nodes (15): 14. Media Processing Configuration, 18. Support Management, 19. Abuse, Legal and Compliance, 21. Marketing and Promotions, 23. API and Developer Management, 24. Integration Management, 25. General Platform Settings, 26. Infrastructure Administration (+7 more)
+
+### Community 12 - "Affiliate and Billing Pages"
+Cohesion: 0.06
+Nodes (37): CmsPage(), metadata, InvoicesPage(), metadata, metadata, ProjectsPage(), metadata, metadata (+29 more)
+
+### Community 13 - "Admin LiveOps and Audit Pages"
+Cohesion: 0.08
+Nodes (27): AnalyticsPage(), metadata, ApiPage(), metadata, AdminAuditLogPage(), AuditLogRow, columns, AdminLivePage() (+19 more)
+
+### Community 14 - "Account and Purchase Flow Pages"
+Cohesion: 0.16
+Nodes (16): AssetCaption(), AssetCaptionProps, AssetGlow(), FeatureProductAsset(), FeatureProductAssetProps, HeroProductAsset(), HeroProductAssetProps, MarketingAsset() (+8 more)
+
+### Community 15 - "Worker Media Processing"
+Cohesion: 0.08
+Nodes (40): AdminStatusPage(), formatCheckedAt(), metadata, formatCheckedAt(), formatLatency(), groupRows(), Rows(), stateLabel() (+32 more)
+
+### Community 16 - "Billing and Credit System"
+Cohesion: 0.08
+Nodes (9): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+1 more)
+
+### Community 17 - "Auth and Workspace Authorization"
+Cohesion: 0.07
+Nodes (44): GET(), PATCH(), POST(), requiredString(), posInt(), POST(), GET(), POST() (+36 more)
+
+### Community 18 - "Infrastructure and Compose Config"
+Cohesion: 0.10
+Nodes (13): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+5 more)
+
+### Community 19 - "Database Schema and Prisma Models"
+Cohesion: 0.08
+Nodes (18): AuthorizationCache, createRedisAuthorizationCache(), RedisCommands, cache, PermissionAdministrationError, redis, workspaceCapabilities, WorkspaceCapability (+10 more)
+
+### Community 20 - "Testing and CI/CD Plan"
+Cohesion: 0.05
+Nodes (36): Account/auth, AI Media Platform — Final Master Production To-Do Checklist, API/security, Assets, Audio studio, Background removal, Billing, Billing correctness (+28 more)
+
+### Community 21 - "Operations Runbooks and Release"
+Cohesion: 0.05
+Nodes (36): Border Radius Scale, Brand & Accent, Breakpoints, Buttons, Cards & Containers, Collapsing Strategy, Colors, Components (+28 more)
+
+### Community 22 - "Provider Licensing and Abuse Policy"
+Cohesion: 0.09
+Nodes (14): metadata, metadata, metadata, metadata, metadata, metadata, metadata, metadata (+6 more)
+
+### Community 23 - "OpenCut Editor Integration"
+Cohesion: 0.08
+Nodes (24): 10. Staging, Rollout & Documentation, 1. Codebase Inventory & Gap Analysis, 2. Mock AI API Design, 3. Frontend Implementation – Core Pages, 4. Backend – API Routes and Database, 5. Worker Generation & Mock Integration, 6. Media Processing & Watermark Tools, 7. Business Logic – Credits, Billing, Plans (+16 more)
+
+### Community 24 - "Mock AI API Specification"
+Cohesion: 0.04
+Nodes (20): ModerationCaseListItem, ModerationClientProps, UserListItem, UsersClientProps, OtpInput(), metadata, TwoFactorForm(), AdminSensitiveActionDialogProps (+12 more)
+
+### Community 25 - "Community 25"
+Cohesion: 0.06
+Nodes (30): Account/auth, AI Media Platform — Detailed Production To-Do Checklist, API/security, Assets, Background removal, Billing, Billing correctness, Definition of done for every checklist item (+22 more)
+
+### Community 26 - "Community 26"
+Cohesion: 0.29
+Nodes (7): scripts, build, lint, smoke:watermark:image, start, test, typecheck
+
+### Community 27 - "Community 27"
+Cohesion: 0.06
+Nodes (31): @axe-core/playwright, dependency-cruiser, ngrok, devDependencies, @axe-core/playwright, dependency-cruiser, next, ngrok (+23 more)
+
+### Community 28 - "Community 28"
+Cohesion: 0.11
+Nodes (13): toneHex, ActivityList(), Badge(), Checklist(), FilterBar(), MetricCard(), MiniMenu(), Panel() (+5 more)
+
+### Community 29 - "Community 29"
+Cohesion: 0.13
+Nodes (9): metadata, metadata, integrations, metadata, metadata, FAQItem, FAQSection(), FAQSectionProps (+1 more)
+
+### Community 30 - "Community 30"
+Cohesion: 0.06
+Nodes (30): compilerOptions, allowJs, baseUrl, exactOptionalPropertyTypes, incremental, isolatedModules, jsx, lib (+22 more)
+
+### Community 31 - "Community 31"
+Cohesion: 0.07
+Nodes (26): dependencies, @iss/ai-gateway, @iss/auth, @iss/billing, @iss/config, @iss/db, @iss/observability, @iss/queue (+18 more)
+
+### Community 32 - "Community 32"
+Cohesion: 0.06
+Nodes (31): @better-auth/cli, bullmq, chromium-bidi, @img/sharp-linux-arm64, nanoid, dependencies, @aws-sdk/client-s3, @aws-sdk/s3-request-presigner (+23 more)
+
+### Community 33 - "Community 33"
+Cohesion: 0.07
+Nodes (26): dependencies, lucide-react, next, react, react-dom, devDependencies, @types/node, @types/react (+18 more)
+
+### Community 34 - "Community 34"
+Cohesion: 0.07
+Nodes (28): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+20 more)
+
+### Community 35 - "Community 35"
+Cohesion: 0.35
+Nodes (10): assetKindFor(), canonical(), canonicalOutputMimeType(), decodeReceipt(), encodeReceipt(), POST(), PUT(), signReceipt() (+2 more)
+
+### Community 36 - "Community 36"
+Cohesion: 0.08
+Nodes (26): CreditDisplay(), CreditDisplayProps, tone(), AccountMenu(), AccountMenuProps, accountNav, CustomerShell(), CustomerShellProps (+18 more)
+
+### Community 37 - "Community 37"
+Cohesion: 0.08
+Nodes (26): devDependencies, @types/react, @types/react-dom, typescript, exports, ./styles, ./tokens, import (+18 more)
+
+### Community 38 - "Community 38"
+Cohesion: 0.08
+Nodes (24): dependencies, @iss/auth, @iss/billing, @iss/config, @iss/db, @iss/observability, @iss/queue, @prisma/client (+16 more)
+
+### Community 39 - "Community 39"
+Cohesion: 0.05
+Nodes (61): ALLOWED_REASONS, GET(), POST(), requiredInt(), requiredString(), GET(), PUT(), requiredString() (+53 more)
+
+### Community 40 - "Community 40"
+Cohesion: 0.16
+Nodes (9): workflows, Badge(), BadgeProps, Button, ButtonProps, Card(), CardBody(), CardHeader() (+1 more)
+
+### Community 41 - "Community 41"
+Cohesion: 0.08
+Nodes (23): dependencies, @iss/billing, @iss/db, @iss/media, @iss/observability, @iss/providers, @iss/shared, @iss/storage (+15 more)
+
+### Community 42 - "Community 42"
+Cohesion: 0.14
+Nodes (25): createWatermarkJob(), GET(), getIdempotencyKey(), getString(), ipHash(), POST(), resolveModel(), serializeJob() (+17 more)
+
+### Community 43 - "Community 43"
+Cohesion: 0.07
+Nodes (20): assertPreservedVideoProperties(), BrowserVideoNormalization, ExportPresetName, exportToPreset(), hasSameFrameRate(), inspectVideoCompatibility(), joinVideos(), MediaProbe (+12 more)
+
+### Community 44 - "Community 44"
+Cohesion: 0.17
+Nodes (13): metadata, swatches, BrandMark(), BrandMarkProps, BrandSize, BrandVariant, heights, defaultLabels (+5 more)
+
+### Community 45 - "Community 45"
+Cohesion: 0.10
+Nodes (20): Access from the Mac, Apple `container` versus Docker Compose, Check status, Docker Compose configuration, Environment configuration, Final recommendation, Follow logs, Important storage decision (+12 more)
+
+### Community 46 - "Community 46"
+Cohesion: 0.28
+Nodes (13): ALLOWED_KINDS, ALLOWED_MIME_PREFIXES, authorizeProjectAssets(), GET(), parseBytes(), POST(), requiredString(), serializeAsset() (+5 more)
+
+### Community 48 - "Community 48"
+Cohesion: 0.10
+Nodes (19): 0. Baseline and governance, 10. Accessibility, performance and QA, 1. Tokens and typography, 2. Shared UI library, 3. Shells and routing, 4. Public website, 5. Authentication, onboarding and checkout, 6. Customer core (+11 more)
+
+### Community 49 - "Community 49"
+Cohesion: 0.10
+Nodes (19): Assets `/assets` and `/assets/[id]`, Background removal `/create/background-remove`, Billing `/billing`, Create hub `/create`, Dashboard `/dashboard`, Forbidden, Global shell, Help/support (+11 more)
+
+### Community 50 - "Community 50"
+Cohesion: 0.10
+Nodes (19): 1. Existing schema strategy, 2. Required data corrections, 3. API standards, 4. Release 1 API surface, 5. Job state machine, 6. Upload finalization, 7. Output ingestion saga, Account (+11 more)
+
+### Community 51 - "Community 51"
+Cohesion: 0.16
+Nodes (26): bucketFor(), BucketName, checkStorageAccess(), clients, copyObject(), deleteObject(), endpointClient(), getObject() (+18 more)
+
+### Community 52 - "Community 52"
+Cohesion: 0.16
+Nodes (11): EditorPage(), metadata, ProjectDetailPage(), TABS, EditorInspector(), EditorMediaRail(), RAIL_TABS, EditorTimeline() (+3 more)
+
+### Community 53 - "Community 53"
+Cohesion: 0.04
+Nodes (21): nextConfig, securityHeaders, metadata, metadata, metadata, metadata, PLANS, metadata (+13 more)
+
+### Community 54 - "Community 54"
+Cohesion: 0.21
+Nodes (15): env, assertAmount(), assertReference(), availableBalance(), expireReservation(), expireStaleReservations(), latestBalance(), releaseReservation() (+7 more)
+
+### Community 55 - "Community 55"
+Cohesion: 0.11
+Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Scope freeze and requirement inventory, 4.2 Architecture baseline, 4.3 Repository and coding standards (+10 more)
+
+### Community 56 - "Community 56"
+Cohesion: 0.11
+Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Docker Compose infrastructure, 4.2 Persistent storage and backup layout, 4.3 Service configuration (+10 more)
+
+### Community 57 - "Community 57"
+Cohesion: 0.11
+Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Domain model, 4.2 Schema quality and migrations, 4.3 Authentication (+10 more)
+
+### Community 58 - "Community 58"
+Cohesion: 0.11
+Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Next.js foundation, 4.2 Design system, 4.3 Core user shell (+10 more)
+
+### Community 59 - "Community 59"
+Cohesion: 0.11
+Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Provider registry, 4.2 Model registry, 4.3 Adapter architecture (+10 more)
+
+### Community 60 - "Community 60"
+Cohesion: 0.11
+Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Credit ledger, 4.2 Plans and entitlements, 4.3 Payment gateways (+10 more)
+
+### Community 61 - "Community 61"
+Cohesion: 0.11
+Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Upload pipeline, 4.2 Asset metadata and lifecycle, 4.3 Media worker (+10 more)
+
+### Community 62 - "Community 62"
+Cohesion: 0.11
+Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Create hub and generators, 4.2 Projects and assets, 4.3 Product advertisement builder (+10 more)
+
+### Community 63 - "Community 63"
+Cohesion: 0.11
+Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Admin shell and permissions, 4.2 Operations pages, 4.3 Financial administration (+10 more)
+
+### Community 64 - "Community 64"
+Cohesion: 0.11
+Nodes (18): 10. Risks and mitigations, 11. Exit gate, 1. Stage objective, 2. Entry criteria, 3. Scope and execution rules, 4.1 Test completion and quality gates, 4.2 Security hardening, 4.3 Observability and operations (+10 more)
+
+### Community 65 - "Community 65"
+Cohesion: 0.16
+Nodes (16): checkSpend(), GenerateRequest, planGeneration(), RoutedProvider, RouteOptions, selectProvider(), SpendCheck, downloadWithLimit() (+8 more)
+
+### Community 66 - "Community 66"
 Cohesion: 0.18
-Nodes (10): Backend, Definition of Done, Feature-level definition, Jobs and credits, Page-level definition, Product and UX, Production definition, Quality (+2 more)
+Nodes (10): Affected Files, Important Decisions, Known Limitations and Deferred Work, Owner and Reviewers, Requirement Traceability, Risks and Mitigations, Rollback, Stage 2 Review Evidence (+2 more)
 
-### Community 219 - "File Structure"
-Cohesion: 0.18
-Nodes (10): Database-Configurable Workspace Authorization Implementation Plan, File Structure, Global Constraints, Task 1: Authorization Schema and Default Capability Data, Task 2: Fail-Closed Permission Resolver and Versioned Cache, Task 3: Resource-Scoped Project, Asset, and Job Guards, Task 4: Enforce Capabilities Across HTTP Boundaries, Task 5: Carry and Recheck Authorization in Queued Work (+2 more)
+### Community 67 - "Community 67"
+Cohesion: 0.14
+Nodes (13): Affected Files, Authorization implementation evidence, Clean authorization database drill, Current authorization evidence, Historical Stage Gate (superseded), Important Decisions, Legacy implementation notes (historical), Open review gates (+5 more)
 
-### Community 220 - "Database-Configurable Workspace Authorization Design"
-Cohesion: 0.18
-Nodes (10): Administration and audit behavior, Authorization interface, Cache and invalidation, Capability vocabulary and defaults, Database-Configurable Workspace Authorization Design, Failure handling, Migration and rollback, Scope (+2 more)
+### Community 68 - "Community 68"
+Cohesion: 0.11
+Nodes (17): Decision, Do not do, Editor data model, Editor release gates, Integration options, Later: official Editor API/plugin, OpenCut Editor Integration Plan, Phase E0 — architecture spike (+9 more)
 
-### Community 221 - "Final Authorization Review Fix Wave 2"
-Cohesion: 0.18
-Nodes (10): Critical: real BullMQ payment recovery, Final Authorization Review Fix Wave 2, Important 1: native gateway verification, Important 2: concurrent balance serialization, Important 3: delayed queue context recovery, Important 4: transport-security failures, Important 5: system worker package integrity, Important 6: atomic provider/model audits (+2 more)
+### Community 69 - "Community 69"
+Cohesion: 0.09
+Nodes (21): default, dependencies, better-auth, ioredis, @iss/db, exports, import, default (+13 more)
 
-### Community 222 - "Runbooks"
-Cohesion: 0.20
-Nodes (9): Backup and Restore MinIO, Backup PostgreSQL, Common incidents, Database migrate, Disaster Drill, Restore PostgreSQL, Runbooks, Start local dependencies (+1 more)
+### Community 70 - "Community 70"
+Cohesion: 0.26
+Nodes (17): getShellData(), assertNonNegativeAmount(), credit(), currentBalance(), debit(), DEBIT_REASONS, existingLedgerEntry(), getCreditBalance() (+9 more)
 
-### Community 223 - "2. Static audit of the current UI"
-Cohesion: 0.20
-Nodes (10): 2.1 Product and content mismatch, 2.2 Competing component and token systems, 2.3 Shell duplication and inline styling, 2.4 Generic page generation instead of page-specific composition, 2.5 Demonstration states are rendered on production pages, 2.6 Customer creation experience is monolithic and engineering-led, 2.7 Asset, project and billing pages are operationally thin, 2.8 Admin coverage is incomplete (+2 more)
+### Community 71 - "Community 71"
+Cohesion: 0.13
+Nodes (8): metadata, metadata, metadata, metadata, metadata, LegalPage(), LegalPageProps, LegalSection
 
-### Community 224 - "Phase 3 — Public, authentication, customer and admin shells"
-Cohesion: 0.20
-Nodes (10): Admin shell, Auth shell, Create, Customer shell, Exit criteria, Objective, Phase 3 — Public, authentication, customer and admin shells, Public shell (+2 more)
+### Community 72 - "Community 72"
+Cohesion: 0.11
+Nodes (18): scripts, boundaries, build, db:generate, db:migrate, db:seed, db:studio, dev:web (+10 more)
 
-### Community 225 - "Phase 6 — Customer dashboard, projects, assets and account surfaces"
-Cohesion: 0.20
-Nodes (10): Assets, Billing, Brand kit, Create new customer routes, Dashboard, Objective, Phase 6 — Customer dashboard, projects, assets and account surfaces, Projects (+2 more)
+### Community 73 - "Community 73"
+Cohesion: 0.12
+Nodes (15): Admin, Billing, Security, and Operations, Administration, Backups and recovery, Billing, Billing implementation, Billing owner, Invoice, Jobs (+7 more)
 
-### Community 226 - "Release Scope and Roadmap"
-Cohesion: 0.20
-Nodes (9): 1. Release 1 — production core, 2. Release 1.1 — media workflow expansion, 3. Release 2 — editor, 4. Release 3 — audio, ads, and publishing, 5. Release 4 — ecosystem and advanced collaboration, 6. Scope enforcement, Administrator capabilities, Release Scope and Roadmap (+1 more)
+### Community 74 - "Community 74"
+Cohesion: 0.12
+Nodes (15): compilerOptions, jsx, module, moduleResolution, noEmit, outDir, paths, rootDir (+7 more)
 
-### Community 227 - "Mock AI API Specification"
-Cohesion: 0.20
-Nodes (9): 1. Purpose, 2. Integration rule, 3. Capabilities, 4. Recommended internal contract, 5. Determinism, 6. Failure simulation, 7. Security, 8. Contract tests (+1 more)
+### Community 75 - "Community 75"
+Cohesion: 0.13
+Nodes (14): dependencies, tsx, typescript, tsx, typescript, main, name, private (+6 more)
 
-### Community 228 - "Current Route Inventory"
-Cohesion: 0.20
-Nodes (9): Admin routes, API routes reused after redesign, Authentication routes, Conventions, Current Route Inventory, Customer routes, Operational routes, Public routes (+1 more)
+### Community 76 - "Community 76"
+Cohesion: 0.40
+Nodes (4): DEFAULT_TEMPLATES, TemplateCard, TemplateCarousel(), TemplateCarouselProps
 
-### Community 229 - "pro_paid"
+### Community 77 - "Community 77"
+Cohesion: 0.21
+Nodes (8): AppHome(), CustomerDashboard(), CustomerDashboardProps, firstName(), greetingFor(), DashboardData, getDashboardData(), ShellUser
+
+### Community 78 - "Community 78"
+Cohesion: 0.13
+Nodes (14): Correct flow, Current defect, FFmpeg container, Generation worker, Golden-file tests, Images, Media worker, Progress and cancellation (+6 more)
+
+### Community 79 - "Community 79"
+Cohesion: 0.14
+Nodes (15): FIRECRAWL_API_URL, command, enabled, environment, type, firecrawl-mcp, npx, @playwright/mcp@latest (+7 more)
+
+### Community 80 - "Community 80"
+Cohesion: 0.22
+Nodes (12): ALLOWED_PROTOCOLS, decryptSecret(), encryptSecret(), IpRange, isPrivateHostname(), isPrivateIpv4(), isUrlSafe(), moderatePrompt() (+4 more)
+
+### Community 81 - "Community 81"
+Cohesion: 0.13
+Nodes (14): compilerOptions, baseUrl, declaration, esModuleInterop, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, module, moduleResolution (+6 more)
+
+### Community 82 - "Community 82"
 Cohesion: 0.24
-Nodes (10): limit, limit, context, output, pro_paid, limit, name, reasoning (+2 more)
+Nodes (11): POST(), equalHex(), NormalizedPaymentWebhook, object(), positiveInteger(), string(), SupportedPaymentGateway, verifyAndNormalizePaymentWebhook() (+3 more)
 
-### Community 230 - "Task 5 Report: Carry and Recheck Authorization in Queued Work"
-Cohesion: 0.20
-Nodes (9): Behavior and self-review, Commit, Concerns, Files, GREEN, Manifest follow-up, RED, Status (+1 more)
+### Community 83 - "Community 83"
+Cohesion: 0.14
+Nodes (13): AI Media Platform — Executable Production Implementation Plan, Milestone 10 — Complete billing UX, notifications, support, and admin, Milestone 11 — Release hardening, Milestone 1 — Establish a passing baseline, Milestone 2 — Secure configuration and administration, Milestone 3 — Correct billing and idempotency, Milestone 4 — Complete account/workspace/project lifecycle, Milestone 5 — Complete uploads and assets (+5 more)
 
-### Community 231 - "Stage 1 Review Evidence"
-Cohesion: 0.22
-Nodes (8): Affected Files, Important Decisions, Owner and Reviewers, Review Status, Risks and Mitigations, Rollback, Stage 1 Review Evidence, Verification Commands
+### Community 84 - "Community 84"
+Cohesion: 0.14
+Nodes (13): 1. Problem, 2. Goals and non-goals, 3.1 New module: `applications/web/src/lib/service-status.ts`, 3.2 Probes, 3.3 New route: `/admin/status`, 3.4 New API: `GET /api/admin/status`, 3.5 Navigation link, 3. Architecture (+5 more)
 
-### Community 232 - "Tasks"
-Cohesion: 0.22
-Nodes (9): Acceptance criteria, Admin dashboard, API boundaries, Authentication and authorization, Objectives, Phase 4 — Web application foundation, Public site and SEO, Tasks (+1 more)
+### Community 85 - "Community 85"
+Cohesion: 0.14
+Nodes (14): permission, apply_patch, bash, edit, glob, grep, lsp, question (+6 more)
 
-### Community 233 - "Target Production Architecture"
-Cohesion: 0.22
-Nodes (8): 1. Trust boundary, 2. Runtime services, 3. Command flow, 4. Upload flow, 5. Credit invariant, 6. Asset invariant, 7. Job invariant, Target Production Architecture
+### Community 86 - "Community 86"
+Cohesion: 0.13
+Nodes (16): AssetCapability, authorizeAsset(), authorizeJob(), authorizeProject(), notFound(), ProjectCapability, requireProjectAccess(), ResourceNotFoundError (+8 more)
 
-### Community 234 - "Task 7: Authorization Gate Verification and Evidence"
-Cohesion: 0.22
-Nodes (8): Clean disposable PostgreSQL drill, Complete repository gates, Concerns and open gates, Evidence files, Evidence review correction, Integrated authorization commits, Status, Task 7: Authorization Gate Verification and Evidence
+### Community 87 - "Community 87"
+Cohesion: 0.11
+Nodes (17): default, dependencies, @iss/db, exports, import, default, types, @iss/db (+9 more)
 
-### Community 235 - "ProductAdBuilder.tsx"
-Cohesion: 0.22
-Nodes (8): metadata, Concept, isInsufficientCreditsError(), JobProgress, ProductAdBuilder(), Step, STEPS, StoryboardScene
+### Community 88 - "Community 88"
+Cohesion: 0.14
+Nodes (13): dependencies, @iss/billing, @iss/db, @iss/billing, @iss/db, main, name, private (+5 more)
 
-### Community 236 - "OnboardingWizard.tsx"
-Cohesion: 0.36
-Nodes (5): GOALS, OnboardingWizard(), Option, PLATFORMS, metadata
+### Community 89 - "Community 89"
+Cohesion: 0.14
+Nodes (13): dependencies, @iss/security, @iss/shared, @iss/security, @iss/shared, main, name, private (+5 more)
 
-### Community 237 - "3. Architecture decisions before visual work"
-Cohesion: 0.25
-Nodes (8): 1. Purpose, 3.1 Canonical design document, 3.2 Canonical component system, 3.3 Styling strategy, 3.4 Route separation, 3.5 Data and mock boundaries, 3. Architecture decisions before visual work, ISS AI Media Platform — UI/UX Upgrade Implementation Plan
-
-### Community 238 - "Phase 5 — Authentication, onboarding and purchase funnel"
-Cohesion: 0.25
-Nodes (8): Checkout requirements, Create, Objective, Phase 5 — Authentication, onboarding and purchase funnel, Purchase success, Refactor current routes, Signup sequence, Tests
-
-### Community 239 - "Phase 4 — Public website redesign"
-Cohesion: 0.25
-Nodes (8): Conversion requirements, Create section components, Homepage `applications/web/src/app/page.tsx`, Objective, Phase 4 — Public website redesign, Remove or replace, SEO and performance, Specialized public routes
-
-### Community 240 - "Tasks"
-Cohesion: 0.25
-Nodes (8): Abuse and safety policy, Acceptance criteria, Financial model, Objectives, Phase 0 — Product, policy, and commercial definition, Product scope, Provider and licensing review, Tasks
-
-### Community 241 - "Tasks"
-Cohesion: 0.25
-Nodes (8): Acceptance criteria, Application connectivity, Backup and recovery, Compose services, Objectives, Phase 2 — Infrastructure and local developer experience, Scripts, Tasks
-
-### Community 242 - "Plan 1 — Execution Checklist"
-Cohesion: 0.25
-Nodes (7): Foundation, Generation, Media, Plan 1 — Execution Checklist, Quality and launch, System, Web
-
-### Community 243 - "AI Media Platform — Final Production Completion Pack"
-Cohesion: 0.25
-Nodes (7): AI Media Platform — Final Production Completion Pack, Authority order, Final objective, Package map, Repository facts used by this plan, Required implementation order, What “100% complete” means
-
-### Community 244 - "6. Target API surface for Release 1"
-Cohesion: 0.25
-Nodes (8): 6. Target API surface for Release 1, Account, Billing, Models/jobs, Notifications/support, Projects, Uploads/assets, Workspaces
-
-### Community 245 - "6. Target API surface for Release 1"
-Cohesion: 0.25
-Nodes (8): 6. Target API surface for Release 1, Account, Billing, Models/jobs, Notifications/support, Projects, Uploads/assets, Workspaces
-
-### Community 246 - "Current Component Inventory"
-Cohesion: 0.25
-Nodes (7): Current Component Inventory, Layer 1 — `packages/ui` (shared design system), Layer 2 — `applications/web/src/components` (app-level), Layer 3 — Global CSS, New directories, Primitives to add, Replacement status
-
-### Community 247 - "defect.md"
-Cohesion: 0.25
-Nodes (7): Acceptance Criteria, Actual Behavior, Expected Behavior, Impact, Rollback or Mitigation, Severity, Steps to Reproduce
-
-### Community 248 - "opencode.json"
-Cohesion: 0.25
-Nodes (7): plugin, provider, $schema, tool_output, max_bytes, max_lines, superpowers@git+https://github.com/obra/superpowers.git
-
-### Community 249 - "Task 1 Report: Authorization Schema and Default Capability Data"
-Cohesion: 0.25
-Nodes (7): Commands and exact outcomes, Commit, Concerns, Files changed, Implementation, Self-review, Task 1 Report: Authorization Schema and Default Capability Data
-
-### Community 250 - "Task 6 report"
-Cohesion: 0.25
-Nodes (7): Commit, Concerns, Files, GREEN, RED, Status, Task 6 report
-
-### Community 251 - "AGENTS.md"
+### Community 90 - "Community 90"
 Cohesion: 0.29
-Nodes (5): Boundaries, graphify, Rules, Scope, Start here
+Nodes (12): GET(), getProjectId(), PATCH(), POST(), serializeDraft(), stringValue(), versionValue(), GET() (+4 more)
 
-### Community 252 - "ImageStudio.tsx"
-Cohesion: 0.22
-Nodes (7): metadata, ASPECTS, ImageStudio(), JobItem, ModelItem, PRESET_REFERENCES, TEMPLATES
+### Community 91 - "Community 91"
+Cohesion: 0.11
+Nodes (19): 10.1 Public website, 10.2 Customer application, 10.3 Mobile customer navigation, 10.4 Admin application, 10. Navigation Architecture, 1. Product Design North Star, 4.1 Font families, 4.2 Type hierarchy (+11 more)
 
-### Community 253 - "ClipJoiner.tsx"
-Cohesion: 0.33
-Nodes (4): metadata, Clip, ClipJoiner(), SAMPLE_CLIPS
-
-### Community 254 - "page.tsx"
-Cohesion: 0.33
-Nodes (4): CheckoutClient(), PlanInfo, metadata, PLANS
-
-### Community 255 - "Phase 10 — Accessibility, performance, analytics and release"
-Cohesion: 0.29
-Nodes (7): Accessibility, Analytics, Performance, Phase 10 — Accessibility, performance, analytics and release, Required E2E journeys, Rollout, Test stack
-
-### Community 256 - "Phase 9 — State design, copy, conversion and ethical urgency"
-Cohesion: 0.29
-Nodes (7): Copy system, Ethical FOMO components, Generation states, Objective, Phase 9 — State design, copy, conversion and ethical urgency, Replace `StateGrid`, Upgrade moments
-
-### Community 257 - "Phase 2 — Shared component library consolidation"
-Cohesion: 0.29
-Nodes (7): Create shared primitives, Migration, Modify, Objective, Phase 2 — Shared component library consolidation, Rules, Tests
-
-### Community 258 - "ISS AI Media Platform — Route and File Migration Matrix"
-Cohesion: 0.29
-Nodes (6): Admin routes, Authentication and purchase routes, Component ownership, Customer routes, ISS AI Media Platform — Route and File Migration Matrix, Public routes
-
-### Community 259 - "Phase 1 — Repository and engineering foundation"
-Cohesion: 0.29
-Nodes (7): Acceptance criteria, CI, Monorepo, Objectives, Phase 1 — Repository and engineering foundation, Shared packages, Tasks
-
-### Community 260 - "Phase 5 — Configurable provider and model gateway"
-Cohesion: 0.29
-Nodes (7): Acceptance criteria, Adapter contract, Adapter types, Admin configuration, Objectives, Phase 5 — Configurable provider and model gateway, Safety constraints
-
-### Community 261 - "Phase 7 — Credits, payments, plans, and invoices"
-Cohesion: 0.29
-Nodes (7): Acceptance criteria, Credit ledger, Invoices, Objectives, Payments, Phase 7 — Credits, payments, plans, and invoices, Plans
-
-### Community 262 - "Phase 14 — Testing strategy"
-Cohesion: 0.29
-Nodes (7): Contract tests, Coverage policy, End-to-end tests, Integration tests, Non-functional tests, Phase 14 — Testing strategy, Unit tests
-
-### Community 263 - "9. Release gates"
-Cohesion: 0.29
-Nodes (7): 9. Release gates, Gate A — Feature truthfulness, Gate B — Core user journey, Gate C — Financial invariants, Gate D — Storage invariants, Gate E — Authorization, Gate F — Operations
-
-### Community 264 - "File-by-File Change Map"
-Cohesion: 0.29
-Nodes (6): Critical existing files, Exact path correction from uploaded draft, Existing API inventory (21), Existing page inventory (37), File-by-File Change Map, New recommended files/packages
-
-### Community 265 - "AGENTS.md — AI Media Production Completion"
-Cohesion: 0.29
-Nodes (6): AGENTS.md — AI Media Production Completion, Execution pattern, Mission, Non-negotiable rules, Prohibited shortcuts, Read first
-
-### Community 266 - "9. Release gates"
-Cohesion: 0.29
-Nodes (7): 9. Release gates, Gate A — Feature truthfulness, Gate B — Core user journey, Gate C — Financial invariants, Gate D — Storage invariants, Gate E — Authorization, Gate F — Operations
-
-### Community 268 - "Test plan"
-Cohesion: 0.29
-Nodes (6): Contract, End-to-end, Integration, Stage 1 Commands, Test plan, Unit
-
-### Community 269 - "Visual Baseline Procedure"
-Cohesion: 0.29
-Nodes (6): Capture script, Captured issues, Phase 0 exit criterion, Prerequisites, Storage, Visual Baseline Procedure
-
-### Community 270 - "production-change.md"
-Cohesion: 0.29
-Nodes (6): Change, Owner and Approver, Reason, Rollback Plan, Rollout Plan, Verification
-
-### Community 271 - "provider-incident.md"
-Cohesion: 0.29
-Nodes (6): Affected Jobs or Users, Follow-up Actions, Mitigation, Provider, Refund or Credit Impact, Symptoms
-
-### Community 272 - "security-finding.md"
-Cohesion: 0.29
-Nodes (6): Affected Surface, Disclosure or Customer Impact, Finding, Required Fix, Risk, Verification
-
-### Community 273 - "Final Authorization Fix Report"
-Cohesion: 0.29
-Nodes (6): Commits and files, Exact gates, Final Authorization Fix Report, Migration, rollback, and drill, RED/GREEN evidence, Self-review and remaining concerns
-
-### Community 274 - "page.tsx"
-Cohesion: 0.47
-Nodes (3): metadata, LongVideoDirector(), STORY_BEATS
-
-### Community 275 - "page.tsx"
+### Community 92 - "Community 92"
 Cohesion: 0.18
 Nodes (10): metadata, EMOTIONS, JobItem, LANGUAGES, ModelItem, splitSentences(), STYLES, VoiceoverStudio() (+2 more)
 
-### Community 277 - "index.ts"
-Cohesion: 0.33
-Nodes (5): authCopy, emptyCopy, errorCopy, marketingCopy, upgradeCopy
-
-### Community 278 - "12.1 Homepage `/`"
-Cohesion: 0.33
-Nodes (6): 12.1 Homepage `/`, Conversion details, Goal, Hero interaction, Hero structure, Homepage section order
-
-### Community 279 - "16. Empty, Loading, Processing and Error States"
-Cohesion: 0.33
-Nodes (6): 16.1 Empty states, 16.2 Loading states, 16.3 Generation processing, 16.4 Failure states, 16.5 Insufficient credits, 16. Empty, Loading, Processing and Error States
-
-### Community 280 - "17. Responsive Behavior"
-Cohesion: 0.33
-Nodes (6): 17.1 Breakpoints, 17.2 Marketing mobile, 17.3 Customer mobile, 17.4 Editor mobile, 17.5 Touch targets, 17. Responsive Behavior
-
-### Community 281 - "21. Design Review Checklist"
-Cohesion: 0.38
-Nodes (5): assertOwnerOrAdmin(), DELETE(), GET(), PATCH(), VALID_ROLES
-
-### Community 282 - "Delivery Workflow"
-Cohesion: 0.33
-Nodes (5): Branches and Commits, Delivery Workflow, Pull Requests, Release Train and Hotfix Path, Stage Gates
-
-### Community 283 - "Final authorization hardening operations"
-Cohesion: 0.33
-Nodes (5): Durable enqueue recovery, Final authorization hardening operations, Financial ownership remediation, Role mapping rollback, Secrets
-
-### Community 284 - "Infrastructure Networking"
-Cohesion: 0.33
-Nodes (5): Default Binding, Firewall Rules, Infrastructure Networking, LAN Opt-in, SSH and Host Access
-
-### Community 285 - "Workspace authorization operations"
-Cohesion: 0.33
-Nodes (5): Cache and failure behavior, Default matrix, Replace permissions, Rollback and emergency revocation, Workspace authorization operations
-
-### Community 286 - "Editor features"
-Cohesion: 0.33
-Nodes (6): 12. Video Editor, AI actions, Editor features, Editor layout, Text and branding, Timeline
-
-### Community 287 - "Unified generator layout"
-Cohesion: 0.33
-Nodes (6): 6. AI Video Generation Pages, Bottom generation bar, Centre, Left panel, Right panel, Unified generator layout
-
-### Community 288 - "Phase 8 — Complete admin redesign"
-Cohesion: 0.33
-Nodes (6): Create routes, Existing admin page improvements, Interaction pattern, Objective, Phase 8 — Complete admin redesign, Refactor existing
-
-### Community 289 - "Phase 1 — Design tokens, typography and global visual foundation"
-Cohesion: 0.33
-Nodes (6): Exact changes, Exit criteria, Modify, Objective, Phase 1 — Design tokens, typography and global visual foundation, Testing
-
-### Community 290 - "Phase 6 — Generation job lifecycle"
-Cohesion: 0.33
-Nodes (6): Acceptance criteria, Canonical lifecycle, Failure handling, Objectives, Phase 6 — Generation job lifecycle, Routing
-
-### Community 291 - "Phase 9 — Media worker and free tools"
-Cohesion: 0.33
-Nodes (6): Acceptance criteria, Execution safety, Initial operations, Objectives, Phase 9 — Media worker and free tools, Smart joiner progression
-
-### Community 292 - "Phase 13 — Observability and operations"
-Cohesion: 0.33
-Nodes (6): Acceptance criteria, Alerts, Logging, Metrics, Phase 13 — Observability and operations, Runbooks
-
-### Community 293 - "Phase 16 — Launch readiness checklist"
-Cohesion: 0.33
-Nodes (6): Financial, Phase 16 — Launch readiness checklist, Product, Reliability, Security, Support
-
-### Community 294 - "Stage 00: Release contract and baseline"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 00: Release contract and baseline, Work packages
-
-### Community 295 - "Stage 01: Security and financial correctness"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 01: Security and financial correctness, Work packages
-
-### Community 296 - "Stage 02: Account, workspace, and projects"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 02: Account, workspace, and projects, Work packages
-
-### Community 297 - "Stage 03: Uploads and assets"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 03: Uploads and assets, Work packages
-
-### Community 298 - "Stage 04: Mock provider"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 04: Mock provider, Work packages
-
-### Community 299 - "Stage 05: Job orchestration and ingestion"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 05: Job orchestration and ingestion, Work packages
-
-### Community 300 - "Stage 06: Image and removal release"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 06: Image and removal release, Work packages
-
-### Community 301 - "Stage 07: Local media tools"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 07: Local media tools, Work packages
-
-### Community 302 - "Stage 08: Billing, notifications, support, templates"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 08: Billing, notifications, support, templates, Work packages
-
-### Community 303 - "Stage 09: Admin and operations"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 09: Admin and operations, Work packages
-
-### Community 304 - "Stage 10: OpenCut editor spike"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 10: OpenCut editor spike, Work packages
-
-### Community 305 - "Stage 11: Extended product modules"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 11: Extended product modules, Work packages
-
-### Community 306 - "Stage 12: Production hardening and launch"
-Cohesion: 0.33
-Nodes (5): Exit criterion, Objective, Required evidence, Stage 12: Production hardening and launch, Work packages
-
-### Community 307 - "Lunexa — 30 Page Production UI Template"
-Cohesion: 0.33
-Nodes (5): Customization, Design rules implemented, Lunexa — 30 Page Production UI Template, Main architecture, Run locally
-
-### Community 308 - "compaction"
-Cohesion: 0.33
-Nodes (6): compaction, auto, preserve_recent_tokens, prune, reserved, tail_turns
-
-### Community 309 - "stitch"
-Cohesion: 0.33
-Nodes (6): X-Goog-Api-Key, stitch, enabled, headers, type, url
-
-### Community 310 - "ISS Platform Scaffold"
-Cohesion: 0.33
-Nodes (5): ISS Platform Scaffold, Quick start, Repository layout, Validation, What Compose starts
-
-### Community 313 - "page.tsx"
-Cohesion: 0.29
-Nodes (6): accessibleWorkspaceIds, authorizeProjectAccess, draft, emptyPayload, prisma, resolveApiUser
-
-### Community 314 - "GlobalCommandMenu.tsx"
-Cohesion: 0.14
-Nodes (18): AssetCaption(), AssetCaptionProps, AssetGlow(), FeatureProductAsset(), FeatureProductAssetProps, HeroProductAsset(), HeroProductAssetProps, MarketingAsset() (+10 more)
-
-### Community 315 - "NotificationCenter.tsx"
-Cohesion: 0.08
-Nodes (22): metadata, examples, metadata, metadata, metadata, metadata, metadata, metadata (+14 more)
-
-### Community 316 - "WorkspaceSwitcher.tsx"
-Cohesion: 0.10
-Nodes (15): inter, metadata, metadata, categories, filters, metadata, metadata, tools (+7 more)
-
-### Community 317 - "10. Navigation Architecture"
-Cohesion: 0.10
-Nodes (15): metadata, metadata, metadata, integrations, metadata, metadata, BeforeAfter(), BeforeAfterProps (+7 more)
-
-### Community 319 - "ADR 0001: Platform Baseline"
-Cohesion: 0.40
-Nodes (4): ADR 0001: Platform Baseline, Consequences, Decision, Status
-
-### Community 320 - "Environment Strategy"
-Cohesion: 0.40
-Nodes (4): Environment Strategy, Environments, Host Architectures, Naming and Validation
-
-### Community 321 - "Database migration and rollback procedure"
-Cohesion: 0.40
-Nodes (4): Clean-database verification, Database migration and rollback procedure, Deletion and retention policy, Rollback
-
-### Community 322 - "Plan 1 — ISS Platform Implementation Plan"
-Cohesion: 0.40
-Nodes (5): 1. Goal, 2. Non-negotiable architecture decisions, 3. Target repository architecture, 4. Delivery principles, Plan 1 — ISS Platform Implementation Plan
-
-### Community 323 - "Phase 10 — Product advertisement workflow"
-Cohesion: 0.40
-Nodes (5): Acceptance criteria, Controls, Objectives, Phase 10 — Product advertisement workflow, Workflow
-
-### Community 324 - "Phase 11 — System worker"
-Cohesion: 0.40
-Nodes (5): Acceptance criteria, Objectives, Phase 11 — System worker, Rules, Tasks
-
-### Community 325 - "Phase 15 — Deployment and environments"
-Cohesion: 0.40
-Nodes (5): Acceptance criteria, Build and release, Environments, Phase 15 — Deployment and environments, Production infrastructure additions
-
-### Community 326 - "7. Data-model corrections"
-Cohesion: 0.40
-Nodes (5): 7. Data-model corrections, Asset/upload, Credit account/reservation, Job, Workspace/account
-
-### Community 327 - "7. Data-model corrections"
-Cohesion: 0.40
-Nodes (5): 7. Data-model corrections, Asset/upload, Credit account/reservation, Job, Workspace/account
-
-### Community 328 - "ISS AI Media Platform — 10-Stage Execution Plan"
-Cohesion: 0.40
-Nodes (4): Coverage model, Execution order, ISS AI Media Platform — 10-Stage Execution Plan, Mandatory rule
-
-### Community 329 - "Page Map"
-Cohesion: 0.40
-Nodes (4): Admin dashboard — 10 pages, Customer dashboard — 10 pages, Page Map, Public frontend — 10 pages
-
-### Community 330 - "MinIO Configuration"
-Cohesion: 0.40
-Nodes (4): Backup and Restore, Buckets, MinIO Configuration, Policies
-
-### Community 331 - "gpt-5.5"
-Cohesion: 0.40
-Nodes (5): name, reasoning, temperature, tool_call, gpt-5.5
-
-### Community 332 - "legacy-route-redirects.test.ts"
-Cohesion: 0.40
-Nodes (3): CookieRecord, REDIRECT_CASES, SIGNED_IN_COOKIES
-
-### Community 333 - "web"
-Cohesion: 0.50
-Nodes (3): Commands, Features, web
-
-### Community 334 - "page.tsx"
-Cohesion: 0.08
-Nodes (31): AbusePage(), metadata, BillingPage(), BrandPage(), CharactersPage(), HelpPage(), JobsPage(), TeamPage() (+23 more)
-
-### Community 335 - "page.tsx"
-Cohesion: 0.40
-Nodes (3): ASPECTS, JobItem, MODES
-
-### Community 336 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): CmsPage(), metadata, getAdminCms()
-
-### Community 337 - "page.tsx"
-Cohesion: 0.40
-Nodes (3): DEFAULT_JOBS, GlobalJobTrayProps, JobTrayItem
-
-### Community 338 - "page.tsx"
-Cohesion: 0.22
-Nodes (7): metadata, Activity, ACTIVITY_COST, CreditCalculator(), plans, PricingPlanData, PricingPlans()
-
-### Community 339 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): InfrastructurePage(), metadata, getAdminInfrastructure()
-
-### Community 340 - "page.tsx"
-Cohesion: 0.20
-Nodes (9): applyProviderOutcome, authorizeAndClaimQueuedJob, ingestJobOutputs, logger, planGeneration, prisma, processorState, releaseCreditReservation (+1 more)
-
-### Community 341 - "page.tsx"
-Cohesion: 0.33
-Nodes (5): JobsPage(), metadata, STATUS_TONE, AdminJobRow, getAdminJobs()
-
-### Community 342 - "LiveOpsClient.tsx"
-Cohesion: 0.32
-Nodes (4): metadata, ProductAdCalculator(), ProductWorkflowDemo(), STEPS
-
-### Community 343 - "page.tsx"
-Cohesion: 0.40
-Nodes (3): CommandEntry, COMMANDS, GlobalCommandMenuProps
-
-### Community 344 - "page.tsx"
+### Community 93 - "Community 93"
 Cohesion: 0.23
 Nodes (7): BlogPostPage(), generateMetadata(), BlogPost, blogPosts, getBlogPost(), PublicPageRecord, publicPages
 
-### Community 345 - "page.tsx"
+### Community 94 - "Community 94"
+Cohesion: 0.15
+Nodes (12): 1. CI stages, 2. Test layers, 3. Mandatory browser journeys, 4. Release gates, 5. Baseline limitation, Authorization, Feature truthfulness, Financial (+4 more)
+
+### Community 95 - "Community 95"
+Cohesion: 0.17
+Nodes (12): A. Entry and planning, B.1 Scope freeze and requirement inventory, B.2 Architecture baseline, B.3 Repository and coding standards, B.4 Environment strategy, B.5 Delivery workflow, C. Security, reliability and operations, D. Required tests (+4 more)
+
+### Community 96 - "Community 96"
+Cohesion: 0.15
+Nodes (12): A. Entry and planning, B.1 Docker Compose infrastructure, B.2 Persistent storage and backup layout, B.3 Service configuration, B.4 Developer access and VM networking, B.5 Infrastructure operations, C. Security, reliability and operations, D. Required tests (+4 more)
+
+### Community 97 - "Community 97"
+Cohesion: 0.15
+Nodes (12): A. Entry and planning, B.1 Domain model, B.2 Schema quality and migrations, B.3 Authentication, B.4 Authorization and tenancy, B.5 Auditability and privacy, C. Security, reliability and operations, D. Required tests (+4 more)
+
+### Community 98 - "Community 98"
+Cohesion: 0.17
+Nodes (12): A. Entry and planning, B.1 Credit ledger, B.2 Plans and entitlements, B.3 Payment gateways, B.4 Refunds and disputes, B.5 Invoices, C. Security, reliability and operations, D. Required tests (+4 more)
+
+### Community 99 - "Community 99"
+Cohesion: 0.15
+Nodes (12): A. Entry and planning, B.1 Create hub and generators, B.2 Projects and assets, B.3 Product advertisement builder, B.4 Smart joiner and editor, B.5 Collaboration and account experience, C. Security, reliability and operations, D. Required tests (+4 more)
+
+### Community 100 - "Community 100"
+Cohesion: 0.15
+Nodes (12): A. Entry and planning, B.1 Admin shell and permissions, B.2 Operations pages, B.3 Financial administration, B.4 Moderation and support, B.5 CMS, SEO and marketing operations, C. Security, reliability and operations, D. Required tests (+4 more)
+
+### Community 101 - "Community 101"
+Cohesion: 0.27
+Nodes (9): addJob(), GenerationJobData, getQueue(), getRedisConnection(), JobDataMap, makeWorker(), MediaJobData, SystemJobData (+1 more)
+
+### Community 102 - "Community 102"
+Cohesion: 0.13
+Nodes (15): ^build, DATABASE_URL, NEXT_DIST_DIR, dependsOn, outputs, globalPassThroughEnv, dist/**, outputs (+7 more)
+
+### Community 103 - "Community 103"
+Cohesion: 0.21
+Nodes (10): createMigrationFixture(), databaseUrl(), destroyFixture(), firstFour, insertLegacyRolePair(), insertLegacyRoles(), localEnv, migrationsRoot (+2 more)
+
+### Community 104 - "Community 104"
+Cohesion: 0.22
+Nodes (9): Brand(), adminNav, DashboardShell(), userNav, iconMap, IconName, MarketingShell(), nav (+1 more)
+
+### Community 105 - "Community 105"
+Cohesion: 0.22
+Nodes (8): Affected Files, Important Decisions, Owner and Reviewers, Review Status, Risks and Mitigations, Rollback, Stage 1 Review Evidence, Verification Commands
+
+### Community 106 - "Community 106"
+Cohesion: 0.15
+Nodes (12): A. Entry and planning, B.1 Next.js foundation, B.2 Design system, B.3 Core user shell, B.4 Core pages, B.5 Accessibility and performance, C. Security, reliability and operations, D. Required tests (+4 more)
+
+### Community 107 - "Community 107"
+Cohesion: 0.17
+Nodes (12): A. Entry and planning, B.1 Provider registry, B.2 Model registry, B.3 Adapter architecture, B.4 Generation worker, B.5 Routing and resilience, C. Security, reliability and operations, D. Required tests (+4 more)
+
+### Community 108 - "Community 108"
+Cohesion: 0.17
+Nodes (12): A. Entry and planning, B.1 Upload pipeline, B.2 Asset metadata and lifecycle, B.3 Media worker, B.4 Watermark tools, B.5 Export and delivery, C. Security, reliability and operations, D. Required tests (+4 more)
+
+### Community 109 - "Community 109"
+Cohesion: 0.15
+Nodes (12): A. Entry and planning, B.1 Test completion and quality gates, B.2 Security hardening, B.3 Observability and operations, B.4 Deployment, B.5 Launch and post-launch, C. Security, reliability and operations, D. Required tests (+4 more)
+
+### Community 110 - "Community 110"
+Cohesion: 0.17
+Nodes (12): models, npm, options, name, reasoning, temperature, tool_call, gpt-5.5 (+4 more)
+
+### Community 111 - "Community 111"
+Cohesion: 0.17
+Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
+
+### Community 112 - "Community 112"
+Cohesion: 0.17
+Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
+
+### Community 113 - "Community 113"
+Cohesion: 0.17
+Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
+
+### Community 114 - "Community 114"
+Cohesion: 0.17
+Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
+
+### Community 115 - "Community 115"
+Cohesion: 0.17
+Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
+
+### Community 116 - "Community 116"
+Cohesion: 0.17
+Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
+
+### Community 117 - "Community 117"
+Cohesion: 0.17
+Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
+
+### Community 118 - "Community 118"
+Cohesion: 0.17
+Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
+
+### Community 119 - "Community 119"
+Cohesion: 0.17
+Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
+
+### Community 120 - "Community 120"
+Cohesion: 0.11
+Nodes (17): @aws-sdk/lib-storage, dependencies, @aws-sdk/client-s3, @aws-sdk/lib-storage, @aws-sdk/s3-request-presigner, @iss/config, @aws-sdk/client-s3, @aws-sdk/s3-request-presigner (+9 more)
+
+### Community 121 - "Community 121"
+Cohesion: 0.17
+Nodes (11): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+3 more)
+
+### Community 122 - "Community 122"
+Cohesion: 0.17
+Nodes (9): ai, authorization, authorizeAndClaimQueuedJob, authorizeJob, billing, generate, media, prismaMock (+1 more)
+
+### Community 123 - "Community 123"
 Cohesion: 0.18
-Nodes (9): metadata, ReconciliationPage(), metadata, RefundsPage(), metadata, RolesPage(), getAdminReconciliation(), getAdminRefunds() (+1 more)
+Nodes (11): dependencies, @iss/ai-gateway, @iss/auth, @iss/media, @iss/security, react, @iss/ai-gateway, @iss/auth (+3 more)
 
-### Community 346 - "page.tsx"
-Cohesion: 0.33
-Nodes (5): TrustPage(), ComplianceRecord, complianceRegistry, ComplianceStatus, displayableCompliance()
+### Community 124 - "Community 124"
+Cohesion: 0.22
+Nodes (8): metadata, Concept, isInsufficientCreditsError(), JobProgress, ProductAdBuilder(), Step, STEPS, StoryboardScene
 
-### Community 347 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): metadata, PaymentsPage(), getAdminPayments()
+### Community 125 - "Community 125"
+Cohesion: 0.08
+Nodes (24): 15.10 Credits and pricing, 15.11 Plans, 15.12 Subscriptions, 15.13 Payments and invoices, 15.14 Projects and media, 15.15 Moderation, 15.16 Support, 15.17 CMS and SEO (+16 more)
 
-### Community 348 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): BackupsPage(), metadata, getAdminBackups()
+### Community 126 - "Community 126"
+Cohesion: 0.18
+Nodes (10): Backend, Definition of Done, Feature-level definition, Jobs and credits, Page-level definition, Product and UX, Production definition, Quality (+2 more)
 
-### Community 349 - "21. Design Review Checklist"
-Cohesion: 0.33
-Nodes (6): 21. Design Review Checklist, Accessibility, Conversion, Responsive, User experience, Visual system
+### Community 127 - "Community 127"
+Cohesion: 0.18
+Nodes (10): Database-Configurable Workspace Authorization Implementation Plan, File Structure, Global Constraints, Task 1: Authorization Schema and Default Capability Data, Task 2: Fail-Closed Permission Resolver and Versioned Cache, Task 3: Resource-Scoped Project, Asset, and Job Guards, Task 4: Enforce Capabilities Across HTTP Boundaries, Task 5: Carry and Recheck Authorization in Queued Work (+2 more)
 
-### Community 350 - "page.tsx"
-Cohesion: 0.19
-Nodes (8): plans, seedDatabase(), workspaceRolePermissions, prisma, expected, ids, suffix, suffix
+### Community 128 - "Community 128"
+Cohesion: 0.18
+Nodes (10): Admin Service Status — Implementation Plan, Global Constraints, Self-review, Task 1: Probe classifier helper, Task 2: `collectServiceStatus` orchestrator with parallel probes, Task 3: `/api/admin/status` route, Task 4: `/admin/status` server page, Task 5: Link in `AdminShell` (+2 more)
 
-### Community 351 - "page.tsx"
+### Community 129 - "Community 129"
+Cohesion: 0.18
+Nodes (10): Administration and audit behavior, Authorization interface, Cache and invalidation, Capability vocabulary and defaults, Database-Configurable Workspace Authorization Design, Failure handling, Migration and rollback, Scope (+2 more)
+
+### Community 130 - "Community 130"
+Cohesion: 0.18
+Nodes (10): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+2 more)
+
+### Community 131 - "Community 131"
+Cohesion: 0.18
+Nodes (10): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+2 more)
+
+### Community 132 - "Community 132"
+Cohesion: 0.25
+Nodes (7): authorizeProjectAccess, prisma, promoteObject, resolveApiUser, result, signedUploadUrl, verifyObject
+
+### Community 133 - "Community 133"
+Cohesion: 0.18
+Nodes (10): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+2 more)
+
+### Community 134 - "Community 134"
+Cohesion: 0.18
+Nodes (10): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+2 more)
+
+### Community 135 - "Community 135"
+Cohesion: 0.18
+Nodes (10): compilerOptions, outDir, paths, rootDir, exclude, extends, include, dist (+2 more)
+
+### Community 136 - "Community 136"
+Cohesion: 0.20
+Nodes (5): __dirname, __filename, PORT, server, STATIC_DIR
+
+### Community 137 - "Community 137"
+Cohesion: 0.18
+Nodes (11): InfrastructurePage(), metadata, QueuesPage(), metadata, WorkersPage(), AdminWorkerRow, getAdminInfrastructure(), getAdminQueues() (+3 more)
+
+### Community 138 - "Community 138"
+Cohesion: 0.22
+Nodes (7): metadata, ASPECTS, ImageStudio(), JobItem, ModelItem, PRESET_REFERENCES, TEMPLATES
+
+### Community 139 - "Community 139"
+Cohesion: 0.20
+Nodes (9): Backup and Restore MinIO, Backup PostgreSQL, Common incidents, Database migrate, Disaster Drill, Restore PostgreSQL, Runbooks, Start local dependencies (+1 more)
+
+### Community 140 - "Community 140"
+Cohesion: 0.20
+Nodes (9): 1. Release 1 — production core, 2. Release 1.1 — media workflow expansion, 3. Release 2 — editor, 4. Release 3 — audio, ads, and publishing, 5. Release 4 — ecosystem and advanced collaboration, 6. Scope enforcement, Administrator capabilities, Release Scope and Roadmap (+1 more)
+
+### Community 141 - "Community 141"
+Cohesion: 0.20
+Nodes (9): 1. Purpose, 2. Integration rule, 3. Capabilities, 4. Recommended internal contract, 5. Determinism, 6. Failure simulation, 7. Security, 8. Contract tests (+1 more)
+
+### Community 142 - "Community 142"
+Cohesion: 0.20
+Nodes (9): Admin routes, API routes reused after redesign, Authentication routes, Conventions, Current Route Inventory, Customer routes, Operational routes, Public routes (+1 more)
+
+### Community 143 - "Community 143"
+Cohesion: 0.24
+Nodes (10): limit, limit, context, output, pro_paid, limit, name, reasoning (+2 more)
+
+### Community 144 - "Community 144"
+Cohesion: 0.25
+Nodes (8): 2.1 Brand promise and positioning, 2.2 Brand personality, 2.3 Logo system, 2.4 Signature visual language, 2.5 Icon language, 2.6 Surface separation, 2.7 Brand architecture, 2. Brand Experience
+
+### Community 145 - "Community 145"
+Cohesion: 0.20
+Nodes (9): applyProviderOutcome, authorizeAndClaimQueuedJob, ingestJobOutputs, logger, planGeneration, prisma, processorState, releaseCreditReservation (+1 more)
+
+### Community 146 - "Community 146"
+Cohesion: 0.09
+Nodes (21): inter, jetbrainsMono, manrope, metadata, viewport, manifest(), metadata, categories (+13 more)
+
+### Community 147 - "Community 147"
+Cohesion: 0.22
+Nodes (8): 1. Trust boundary, 2. Runtime services, 3. Command flow, 4. Upload flow, 5. Credit invariant, 6. Asset invariant, 7. Job invariant, Target Production Architecture
+
+### Community 148 - "Community 148"
+Cohesion: 0.22
+Nodes (8): engines, node, name, packageManager, private, workspaces, applications/*, packages/*
+
+### Community 149 - "Community 149"
+Cohesion: 0.22
+Nodes (8): main, name, private, scripts, build, lint, typecheck, type
+
+### Community 150 - "Community 150"
+Cohesion: 0.10
+Nodes (20): exports, ./watermark, ./watermark-browser-protocol, ./watermark-normalization, import, main, name, private (+12 more)
+
+### Community 151 - "Community 151"
+Cohesion: 0.22
+Nodes (8): main, name, private, scripts, build, lint, typecheck, type
+
+### Community 152 - "Community 152"
+Cohesion: 0.10
+Nodes (40): WatermarkEngineError, WatermarkEngineErrorCode, asBuffer(), DecodedImage, ImageDataLike, inspectImageWatermark(), removeImageWatermark(), runImageSdk() (+32 more)
+
+### Community 153 - "Community 153"
+Cohesion: 0.22
+Nodes (8): main, name, private, scripts, build, lint, typecheck, type
+
+### Community 154 - "Community 154"
+Cohesion: 0.06
+Nodes (33): default, dependencies, execa, file-type, @iss/watermark-engine, mime-types, p-limit, sharp (+25 more)
+
+### Community 155 - "Community 155"
+Cohesion: 0.22
+Nodes (8): main, name, private, scripts, build, lint, typecheck, type
+
+### Community 156 - "Community 156"
+Cohesion: 0.22
+Nodes (8): main, name, private, scripts, build, lint, typecheck, type
+
+### Community 157 - "Community 157"
+Cohesion: 0.22
+Nodes (8): main, name, private, scripts, build, lint, typecheck, type
+
+### Community 158 - "Community 158"
+Cohesion: 0.22
+Nodes (8): main, name, private, scripts, build, lint, typecheck, type
+
+### Community 159 - "Community 159"
+Cohesion: 0.07
+Nodes (26): 10. Persist Package Metadata, 11. Retry and Cancellation, 12. API Contract, 13. UI Changes, 14. Test Matrix, 15. CI Verification, 1. Install Exact Dependencies, 2. Add an Internal Wrapper Package (+18 more)
+
+### Community 160 - "Community 160"
 Cohesion: 0.36
 Nodes (7): metadata, routeLabel(), RouteTable(), routeTone(), RoutingPage(), AdminRouteRow, getAdminRouting()
 
-### Community 353 - "UsersClient.tsx"
-Cohesion: 0.67
-Nodes (3): metadata, WebhooksPage(), getAdminWebhooks()
-
-### Community 354 - "page.tsx"
-Cohesion: 0.24
-Nodes (8): QueuesPage(), metadata, WorkersPage(), AdminWorkerRow, getAdminQueues(), getAdminWorkers(), withQueue(), QueueName
-
-### Community 355 - "page.tsx"
-Cohesion: 0.05
-Nodes (19): nextConfig, securityHeaders, metadata, metadata, metadata, metadata, metadata, posts (+11 more)
-
-### Community 356 - "ModelsClient.tsx"
-Cohesion: 0.40
-Nodes (3): ModelListItem, ModelsClientProps, ProviderOption
-
-### Community 357 - "index.ts"
-Cohesion: 0.29
-Nodes (6): AppealsPage(), metadata, metadata, ProjectsPage(), getAdminAppeals(), getAdminProjects()
-
-### Community 358 - "4. Typography"
-Cohesion: 0.40
-Nodes (3): DEFAULT_ITEMS, NotificationCenterProps, NotificationItem
-
-### Community 359 - "Plan 1 implemented scope"
-Cohesion: 0.50
-Nodes (3): Architecture, Plan 1 implemented scope, Product scope
-
-### Community 360 - "Dashboard design"
-Cohesion: 0.50
-Nodes (4): 4. User Dashboard, Dashboard design, New user, Returning user
-
-### Community 361 - "4.1 Authentication, account, and onboarding"
-Cohesion: 0.50
-Nodes (4): 4.1 Authentication, account, and onboarding, Missing or incomplete, Present, Required result
-
-### Community 362 - "4.2 Workspace, roles, and collaboration"
-Cohesion: 0.50
-Nodes (4): 4.2 Workspace, roles, and collaboration, Missing or incomplete, Present, Required result
-
-### Community 363 - "Stage 11 — Finish notifications, support, templates, brand kits, and admin"
-Cohesion: 0.50
-Nodes (4): Admin tasks, Exit criteria, Stage 11 — Finish notifications, support, templates, brand kits, and admin, User tasks
-
-### Community 364 - "Stage 8 — Deliver removal workflows"
-Cohesion: 0.50
-Nodes (4): Background removal tasks, Exit criteria, Stage 8 — Deliver removal workflows, Visible-watermark removal tasks
-
-### Community 365 - "Stage 0 — Freeze the release contract"
-Cohesion: 0.50
-Nodes (4): Exit criteria, Objective, Stage 0 — Freeze the release contract, Tasks
-
-### Community 366 - "4.1 Authentication, account, and onboarding"
-Cohesion: 0.50
-Nodes (4): 4.1 Authentication, account, and onboarding, Missing or incomplete, Present, Required result
-
-### Community 367 - "4.2 Workspace, roles, and collaboration"
-Cohesion: 0.50
-Nodes (4): 4.2 Workspace, roles, and collaboration, Missing or incomplete, Present, Required result
-
-### Community 368 - "Stage 11 — Finish notifications, support, templates, brand kits, and admin"
-Cohesion: 0.50
-Nodes (4): Admin tasks, Exit criteria, Stage 11 — Finish notifications, support, templates, brand kits, and admin, User tasks
-
-### Community 369 - "Stage 8 — Deliver removal workflows"
-Cohesion: 0.50
-Nodes (4): Background removal tasks, Exit criteria, Stage 8 — Deliver removal workflows, Visible-watermark removal tasks
-
-### Community 370 - "Stage 0 — Freeze the release contract"
-Cohesion: 0.50
-Nodes (4): Exit criteria, Objective, Stage 0 — Freeze the release contract, Tasks
-
-### Community 371 - "PULL_REQUEST_TEMPLATE.md"
-Cohesion: 0.50
-Nodes (3): Required Checks, Stage Evidence, Summary
-
-### Community 377 - "15. Additional Free Media Tools"
-Cohesion: 0.67
-Nodes (3): 15. Additional Free Media Tools, Image tools, Video tools
-
-### Community 378 - "23. Generation History and Job Tracking"
-Cohesion: 0.67
-Nodes (3): 23. Generation History and Job Tracking, Failed job experience, Job card
-
-### Community 379 - "24. Export and Download Centre"
-Cohesion: 0.67
-Nodes (3): 24. Export and Download Centre, Export presets, Export quality report
-
-### Community 380 - "8. Product Advertisement Builder"
-Cohesion: 0.67
-Nodes (3): 8. Product Advertisement Builder, Essential advertisement controls, Product-ad workflow
-
-### Community 381 - "2. Exact meaning of “production with mock AI only”"
-Cohesion: 0.67
-Nodes (3): 2. Exact meaning of “production with mock AI only”, Mocked, Real and production-grade
-
-### Community 382 - "4.10 Notifications, support, and activity"
-Cohesion: 0.67
-Nodes (3): metadata, SupportPage(), getAdminSupport()
-
-### Community 383 - "4.11 Templates and brand kits"
-Cohesion: 0.67
-Nodes (3): 4.11 Templates and brand kits, Missing or incomplete, Present
-
-### Community 384 - "4.12 Admin panel"
-Cohesion: 0.67
-Nodes (3): 4.12 Admin panel, Missing or incomplete, Present
-
-### Community 385 - "4.3 Projects"
-Cohesion: 0.67
-Nodes (3): 4.3 Projects, Missing or incomplete, Present
-
-### Community 386 - "4.4 Uploads, assets, and storage"
-Cohesion: 0.67
-Nodes (3): 4.4 Uploads, assets, and storage, Missing or incomplete, Present
-
-### Community 387 - "4.5 Generation and mock provider"
-Cohesion: 0.67
-Nodes (3): 4.5 Generation and mock provider, Missing or incomplete, Present
-
-### Community 388 - "4.7 Background and visible-watermark removal—required complete flow"
-Cohesion: 0.67
-Nodes (3): 4.7 Background and visible-watermark removal—required complete flow, Background removal, Visible-watermark removal
-
-### Community 389 - "4.8 Local tools and media finishing"
-Cohesion: 0.67
-Nodes (3): 4.8 Local tools and media finishing, Required worker correction, Tools that can be real without AI
-
-### Community 390 - "Stage 1 — Repair security and financial correctness"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 1 — Repair security and financial correctness, Tasks
-
-### Community 391 - "Stage 2 — Complete auth, onboarding, and account lifecycle"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 2 — Complete auth, onboarding, and account lifecycle, Tasks
-
-### Community 392 - "Stage 3 — Make workspace and project foundations real"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 3 — Make workspace and project foundations real, Tasks
-
-### Community 393 - "Stage 4 — Build the real upload and asset pipeline"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 4 — Build the real upload and asset pipeline, Tasks
-
-### Community 394 - "Stage 5 — Expand and containerize the mock AI contract"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 5 — Expand and containerize the mock AI contract, Tasks
-
-### Community 395 - "Stage 6 — Complete job orchestration and output ingestion"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 6 — Complete job orchestration and output ingestion, Tasks
-
-### Community 396 - "Stage 7 — Deliver image generation"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 7 — Deliver image generation, Tasks
-
-### Community 397 - "Stage 9 — Connect real local media tools"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 9 — Connect real local media tools, Tasks
-
-### Community 398 - "Stage 10 — Complete billing and entitlements with mock checkout"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 10 — Complete billing and entitlements with mock checkout, Tasks
-
-### Community 399 - "Stage 12 — Production hardening and release"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 12 — Production hardening and release, Tasks
-
-### Community 401 - "2. Exact meaning of “production with mock AI only”"
-Cohesion: 0.67
-Nodes (3): 2. Exact meaning of “production with mock AI only”, Mocked, Real and production-grade
-
-### Community 402 - "4.10 Notifications, support, and activity"
-Cohesion: 0.67
-Nodes (3): 4.10 Notifications, support, and activity, Missing or incomplete, Present
-
-### Community 403 - "4.11 Templates and brand kits"
-Cohesion: 0.67
-Nodes (3): 4.11 Templates and brand kits, Missing or incomplete, Present
-
-### Community 404 - "4.12 Admin panel"
-Cohesion: 0.67
-Nodes (3): 4.12 Admin panel, Missing or incomplete, Present
-
-### Community 405 - "4.3 Projects"
-Cohesion: 0.67
-Nodes (3): 4.3 Projects, Missing or incomplete, Present
-
-### Community 406 - "4.4 Uploads, assets, and storage"
-Cohesion: 0.67
-Nodes (3): 4.4 Uploads, assets, and storage, Missing or incomplete, Present
-
-### Community 407 - "4.5 Generation and mock provider"
-Cohesion: 0.67
-Nodes (3): 4.5 Generation and mock provider, Missing or incomplete, Present
-
-### Community 408 - "4.7 Background and visible-watermark removal—required complete flow"
-Cohesion: 0.67
-Nodes (3): 4.7 Background and visible-watermark removal—required complete flow, Background removal, Visible-watermark removal
-
-### Community 409 - "4.8 Local tools and media finishing"
-Cohesion: 0.67
-Nodes (3): 4.8 Local tools and media finishing, Required worker correction, Tools that can be real without AI
-
-### Community 410 - "4.9 Credits, plans, subscriptions, and invoices"
-Cohesion: 0.67
-Nodes (3): 4.9 Credits, plans, subscriptions, and invoices, Missing or incomplete, Present
-
-### Community 411 - "Stage 1 — Repair security and financial correctness"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 1 — Repair security and financial correctness, Tasks
-
-### Community 412 - "Stage 2 — Complete auth, onboarding, and account lifecycle"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 2 — Complete auth, onboarding, and account lifecycle, Tasks
-
-### Community 413 - "Stage 3 — Make workspace and project foundations real"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 3 — Make workspace and project foundations real, Tasks
-
-### Community 414 - "Stage 4 — Build the real upload and asset pipeline"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 4 — Build the real upload and asset pipeline, Tasks
-
-### Community 415 - "Stage 5 — Expand and containerize the mock AI contract"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 5 — Expand and containerize the mock AI contract, Tasks
-
-### Community 416 - "Stage 6 — Complete job orchestration and output ingestion"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 6 — Complete job orchestration and output ingestion, Tasks
-
-### Community 417 - "Stage 7 — Deliver image generation"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 7 — Deliver image generation, Tasks
-
-### Community 418 - "Stage 10 — Complete billing and entitlements with mock checkout"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 10 — Complete billing and entitlements with mock checkout, Tasks
-
-### Community 419 - "Stage 12 — Production hardening and release"
-Cohesion: 0.67
-Nodes (3): Exit criteria, Stage 12 — Production hardening and release, Tasks
-
-### Community 465 - "33. Help and Support"
-Cohesion: 0.40
-Nodes (3): DEFAULT_WORKSPACES, Workspace, WorkspaceSwitcherProps
-
-### Community 508 - "4.9 Credits, plans, subscriptions, and invoices"
-Cohesion: 0.67
-Nodes (3): AffiliatesPage(), metadata, getAdminAffiliates()
-
-### Community 511 - "OutcomeSelector.tsx"
-Cohesion: 0.67
-Nodes (3): CompliancePage(), metadata, getAdminCompliance()
-
-### Community 513 - "4.10 Notifications, support, and activity"
-Cohesion: 0.40
-Nodes (5): 10.1 Public website, 10.2 Customer application, 10.3 Mobile customer navigation, 10.4 Admin application, 10. Navigation Architecture
-
-### Community 518 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): CreditsPage(), metadata, getAdminCredits()
-
-### Community 519 - "page.tsx"
+### Community 161 - "Community 161"
+Cohesion: 0.36
+Nodes (5): GOALS, OnboardingWizard(), Option, PLATFORMS, metadata
+
+### Community 162 - "Community 162"
 Cohesion: 0.67
 Nodes (3): InvitationsPage(), metadata, getAdminInvitations()
 
-### Community 520 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): metadata, PromotionsPage(), getAdminPromotions()
+### Community 163 - "Community 163"
+Cohesion: 0.32
+Nodes (7): config, hasSessionCookie(), isProtected(), legacyAppRedirects, middleware(), protectedPrefixes, publicAuthPages
 
-### Community 521 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): metadata, ReferralsPage(), getAdminReferrals()
+### Community 164 - "Community 164"
+Cohesion: 0.25
+Nodes (7): compilerOptions, outDir, extends, include, src/**/*.ts, src/**/*.tsx, ../../tsconfig.base.json
 
-### Community 522 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): metadata, SeoPage(), getAdminSeo()
+### Community 165 - "Community 165"
+Cohesion: 0.25
+Nodes (7): compilerOptions, outDir, extends, include, src/**/*.ts, src/**/*.tsx, ../../tsconfig.base.json
 
-### Community 523 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): metadata, SubscriptionsPage(), getAdminSubscriptions()
+### Community 166 - "Community 166"
+Cohesion: 0.25
+Nodes (7): compilerOptions, outDir, extends, include, src/**/*.ts, src/**/*.tsx, ../../tsconfig.base.json
 
-### Community 524 - "page.tsx"
-Cohesion: 0.67
-Nodes (3): metadata, WorkspacesPage(), getAdminWorkspaces()
+### Community 167 - "Community 167"
+Cohesion: 0.25
+Nodes (7): Foundation, Generation, Media, Plan 1 — Execution Checklist, Quality and launch, System, Web
 
-### Community 525 - "index.ts"
+### Community 168 - "Community 168"
+Cohesion: 0.25
+Nodes (7): AI Media Platform — Final Production Completion Pack, Authority order, Final objective, Package map, Repository facts used by this plan, Required implementation order, What “100% complete” means
+
+### Community 169 - "Community 169"
+Cohesion: 0.25
+Nodes (7): Current Component Inventory, Layer 1 — `packages/ui` (shared design system), Layer 2 — `applications/web/src/components` (app-level), Layer 3 — Global CSS, New directories, Primitives to add, Replacement status
+
+### Community 170 - "Community 170"
+Cohesion: 0.22
+Nodes (8): .opencode/plugins/graphify.js, superpowers@git+https://github.com/obra/superpowers.git, plugin, provider, $schema, tool_output, max_bytes, max_lines
+
+### Community 171 - "Community 171"
+Cohesion: 0.32
+Nodes (5): AppEnvironment, Env, EnvSchema, loadEnv(), PaymentGateway
+
+### Community 172 - "Community 172"
+Cohesion: 0.29
+Nodes (4): formatMinor(), InvoiceLine, InvoiceMeta, renderInvoicePdf()
+
+### Community 173 - "Community 173"
+Cohesion: 0.05
+Nodes (37): mediabunny, default, import, types, default, dependencies, mediabunny, @pilio/gemini-watermark-remover (+29 more)
+
+### Community 174 - "Community 174"
+Cohesion: 0.16
+Nodes (21): isJobCancelled(), markCancelled(), cleanupTemp(), deletePartialOutput(), quarantineOutput(), audit(), downloadToTemp(), ENGINE_CLIENT (+13 more)
+
+### Community 175 - "Community 175"
+Cohesion: 0.08
+Nodes (24): 15.10 Credits and pricing, 15.11 Plans, 15.12 Subscriptions, 15.13 Payments and invoices, 15.14 Projects and media, 15.15 Moderation, 15.16 Support, 15.17 CMS and SEO (+16 more)
+
+### Community 176 - "Community 176"
+Cohesion: 0.29
+Nodes (5): Boundaries, graphify, Rules, Scope, Start here
+
+### Community 177 - "Community 177"
+Cohesion: 0.29
+Nodes (6): compilerOptions, outDir, extends, include, src/**/*.ts, ../../tsconfig.base.json
+
+### Community 178 - "Community 178"
+Cohesion: 0.15
+Nodes (18): aggregateOk(), GET(), { GET, POST }, resolveIdentity(), Actor, auth, AuthError, getSession() (+10 more)
+
+### Community 179 - "Community 179"
+Cohesion: 0.11
+Nodes (18): 10. Testing matrix, 11. Recommended implementation order, 12. Audit limitations, 1. Executive verdict, 4.13 Public site, 4.14 Security and privacy, 4.15 Deployment and operations, 4.6 Image generation—required complete flow (+10 more)
+
+### Community 180 - "Community 180"
+Cohesion: 0.33
+Nodes (4): metadata, Clip, ClipJoiner(), SAMPLE_CLIPS
+
+### Community 181 - "Community 181"
+Cohesion: 0.08
+Nodes (25): 14.10 Projects, 14.11 Asset library, 14.12 Templates, 14.13 Brand kit, 14.14 Product library, 14.15 Character and voice library, 14.16 Jobs, 14.17 Export centre (+17 more)
+
+### Community 182 - "Community 182"
+Cohesion: 0.29
+Nodes (6): Admin routes, Authentication and purchase routes, Component ownership, Customer routes, ISS AI Media Platform — Route and File Migration Matrix, Public routes
+
+### Community 183 - "Community 183"
+Cohesion: 0.29
+Nodes (6): Critical existing files, Exact path correction from uploaded draft, Existing API inventory (21), Existing page inventory (37), File-by-File Change Map, New recommended files/packages
+
+### Community 184 - "Community 184"
+Cohesion: 0.29
+Nodes (6): AGENTS.md — AI Media Production Completion, Execution pattern, Mission, Non-negotiable rules, Prohibited shortcuts, Read first
+
+### Community 185 - "Community 185"
+Cohesion: 0.29
+Nodes (6): Contract, End-to-end, Integration, Stage 1 Commands, Test plan, Unit
+
+### Community 186 - "Community 186"
+Cohesion: 0.29
+Nodes (6): Capture script, Captured issues, Phase 0 exit criterion, Prerequisites, Storage, Visual Baseline Procedure
+
+### Community 187 - "Community 187"
+Cohesion: 0.29
+Nodes (6): accessibleWorkspaceIds, authorizeProjectAccess, draft, emptyPayload, prisma, resolveApiUser
+
+### Community 188 - "Community 188"
+Cohesion: 0.29
+Nodes (5): authzMock, billingMock, prismaMock, providersMock, queueMock
+
+### Community 189 - "Community 189"
+Cohesion: 0.33
+Nodes (6): scripts, build, dev, lint, start, typecheck
+
+### Community 190 - "Community 190"
+Cohesion: 0.47
+Nodes (3): metadata, LongVideoDirector(), STORY_BEATS
+
+### Community 191 - "Community 191"
+Cohesion: 0.22
+Nodes (10): AdminHumanRoutingPage(), metadata, JobDetailPage(), metadata, outputUrls(), routingBanner(), statusTone(), getAdminHumanRouting() (+2 more)
+
+### Community 192 - "Community 192"
+Cohesion: 0.25
+Nodes (8): 2.1 Brand promise and positioning, 2.2 Brand personality, 2.3 Logo system, 2.4 Signature visual language, 2.5 Icon language, 2.6 Surface separation, 2.7 Brand architecture, 2. Brand Experience
+
+### Community 193 - "Community 193"
+Cohesion: 0.18
+Nodes (10): Chosen Architecture, Client-Side Watermark Video Removal Design, Code Changes, Compatibility and Failure Handling, Current Problem, Goal, Non-goals, Quality Contract (+2 more)
+
+### Community 194 - "Community 194"
+Cohesion: 0.33
+Nodes (5): authCopy, emptyCopy, errorCopy, marketingCopy, upgradeCopy
+
+### Community 195 - "Community 195"
+Cohesion: 0.33
+Nodes (5): Branches and Commits, Delivery Workflow, Pull Requests, Release Train and Hotfix Path, Stage Gates
+
+### Community 196 - "Community 196"
+Cohesion: 0.33
+Nodes (5): Durable enqueue recovery, Final authorization hardening operations, Financial ownership remediation, Role mapping rollback, Secrets
+
+### Community 197 - "Community 197"
+Cohesion: 0.33
+Nodes (5): Default Binding, Firewall Rules, Infrastructure Networking, LAN Opt-in, SSH and Host Access
+
+### Community 198 - "Community 198"
+Cohesion: 0.33
+Nodes (5): Cache and failure behavior, Default matrix, Replace permissions, Rollback and emergency revocation, Workspace authorization operations
+
+### Community 199 - "Community 199"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 00: Release contract and baseline, Work packages
+
+### Community 200 - "Community 200"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 01: Security and financial correctness, Work packages
+
+### Community 201 - "Community 201"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 02: Account, workspace, and projects, Work packages
+
+### Community 202 - "Community 202"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 03: Uploads and assets, Work packages
+
+### Community 203 - "Community 203"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 04: Mock provider, Work packages
+
+### Community 204 - "Community 204"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 05: Job orchestration and ingestion, Work packages
+
+### Community 205 - "Community 205"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 06: Image and removal release, Work packages
+
+### Community 206 - "Community 206"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 07: Local media tools, Work packages
+
+### Community 207 - "Community 207"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 08: Billing, notifications, support, templates, Work packages
+
+### Community 208 - "Community 208"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 09: Admin and operations, Work packages
+
+### Community 209 - "Community 209"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 10: OpenCut editor spike, Work packages
+
+### Community 210 - "Community 210"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 11: Extended product modules, Work packages
+
+### Community 211 - "Community 211"
+Cohesion: 0.33
+Nodes (5): Exit criterion, Objective, Required evidence, Stage 12: Production hardening and launch, Work packages
+
+### Community 212 - "Community 212"
+Cohesion: 0.13
+Nodes (15): 2.1 Current frontend scale, 2.2 What is already structurally useful, 2.3 Critical audit findings, 2. Repository audit snapshot, A. The repository design specification is still the old brand, B. Three visual systems overlap, C. Public pages communicate the wrong product, D. Public shell ownership is inconsistent (+7 more)
+
+### Community 213 - "Community 213"
+Cohesion: 0.33
+Nodes (5): Customization, Design rules implemented, Lunexa — 30 Page Production UI Template, Main architecture, Run locally
+
+### Community 214 - "Community 214"
 Cohesion: 0.40
-Nodes (5): 3.1 Brand and accent tokens, 3.2 Surface tokens, 3.3 Text tokens, 3.4 Semantic colors, 3. Color System
+Nodes (3): load_env(), require_env(), _common.sh script
 
-### Community 526 - "Admin Service Status"
+### Community 215 - "Community 215"
+Cohesion: 0.33
+Nodes (6): compaction, auto, preserve_recent_tokens, prune, reserved, tail_turns
+
+### Community 216 - "Community 216"
+Cohesion: 0.33
+Nodes (6): X-Goog-Api-Key, stitch, enabled, headers, type, url
+
+### Community 217 - "Community 217"
+Cohesion: 0.33
+Nodes (5): ISS Platform Scaffold, Quick start, Repository layout, Validation, What Compose starts
+
+### Community 218 - "Community 218"
+Cohesion: 0.40
+Nodes (4): main, name, private, type
+
+### Community 219 - "Community 219"
+Cohesion: 0.15
+Nodes (11): BrandMark(), BrandMarkProps, BrandSize, BrandVariant, heights, defaultLabels, KalpivoCategory, KalpivoCategoryIcon() (+3 more)
+
+### Community 220 - "Community 220"
+Cohesion: 0.11
+Nodes (17): 16.1 Empty states, 16.2 Loading states, 16.3 Generation processing, 16.4 Failure states, 16.5 Insufficient credits, 16. Empty, Loading, Processing and Error States, 18. Accessibility, 19.1 Voice (+9 more)
+
+### Community 221 - "Community 221"
+Cohesion: 0.12
+Nodes (17): 1. Product Design North Star, 3.1 Core brand tokens, 3.2 Kalpivo Spectrum gradients, 3.3 Surface tokens, 3.4 Text tokens, 3.5 Semantic colors, 3.6 Data visualization, 3.7 CSS token reference (+9 more)
+
+### Community 222 - "Community 222"
+Cohesion: 0.25
+Nodes (8): 3.1 Core brand tokens, 3.2 Kalpivo Spectrum gradients, 3.3 Surface tokens, 3.4 Text tokens, 3.5 Semantic colors, 3.6 Data visualization, 3.7 CSS token reference, 3. Color System
+
+### Community 223 - "Community 223"
+Cohesion: 0.12
+Nodes (16): 1. Executive decision, 5.1 Root layout and metadata, 5.2 Public shell, 5.3 Authentication shell, 5.4 Customer shell, 5.5 Admin shell, 5.6 Editor shell, 5. Phased implementation plan (+8 more)
+
+### Community 224 - "Community 224"
+Cohesion: 0.13
+Nodes (15): 2.1 Current frontend scale, 2.2 What is already structurally useful, 2.3 Critical audit findings, 2. Repository audit snapshot, A. The repository design specification is still the old brand, B. Three visual systems overlap, C. Public pages communicate the wrong product, D. Public shell ownership is inconsistent (+7 more)
+
+### Community 225 - "Community 225"
+Cohesion: 0.18
+Nodes (9): CompliancePage(), metadata, IncidentsPage(), metadata, metadata, NotificationsPage(), getAdminCompliance(), getAdminIncidents() (+1 more)
+
+### Community 226 - "Community 226"
+Cohesion: 0.25
+Nodes (7): applyJobTransition, authorizeProjectAccess, getQueue, postCancel(), prisma, releaseCreditReservation, resolveApiUser
+
+### Community 227 - "Community 227"
+Cohesion: 0.67
+Nodes (3): metadata, RolesPage(), getAdminRoles()
+
+### Community 228 - "Community 228"
+Cohesion: 0.11
+Nodes (17): 10. Testing matrix, 11. Recommended implementation order, 12. Audit limitations, 1. Executive verdict, 4.13 Public site, 4.14 Security and privacy, 4.15 Deployment and operations, 4.6 Image generation—required complete flow (+9 more)
+
+### Community 229 - "Community 229"
+Cohesion: 0.40
+Nodes (4): ADR 0001: Platform Baseline, Consequences, Decision, Status
+
+### Community 230 - "Community 230"
+Cohesion: 0.40
+Nodes (4): Environment Strategy, Environments, Host Architectures, Naming and Validation
+
+### Community 231 - "Community 231"
+Cohesion: 0.40
+Nodes (4): Clean-database verification, Database migration and rollback procedure, Deletion and retention policy, Rollback
+
+### Community 232 - "Community 232"
 Cohesion: 0.40
 Nodes (4): Adding a probe, Admin Service Status, Status meanings, What is checked
 
-### Community 529 - "4. Typography"
-Cohesion: 0.50
-Nodes (4): 4.1 Font family, 4.2 Type hierarchy, 4.3 Typography rules, 4. Typography
+### Community 233 - "Community 233"
+Cohesion: 0.40
+Nodes (4): Coverage model, Execution order, ISS AI Media Platform — 10-Stage Execution Plan, Mandatory rule
 
-### Community 530 - "probe-product-ad.mjs"
+### Community 234 - "Community 234"
+Cohesion: 0.40
+Nodes (4): Admin dashboard — 10 pages, Customer dashboard — 10 pages, Page Map, Public frontend — 10 pages
+
+### Community 235 - "Community 235"
+Cohesion: 0.40
+Nodes (4): Backup and Restore, Buckets, MinIO Configuration, Policies
+
+### Community 236 - "Community 236"
+Cohesion: 0.11
+Nodes (17): compilerOptions, declaration, esModuleInterop, forceConsistentCasingInFileNames, lib, module, moduleResolution, outDir (+9 more)
+
+### Community 237 - "Community 237"
+Cohesion: 0.40
+Nodes (3): CookieRecord, REDIRECT_CASES, SIGNED_IN_COOKIES
+
+### Community 238 - "Community 238"
+Cohesion: 0.40
+Nodes (3): APP, pageExists(), path()
+
+### Community 239 - "Community 239"
+Cohesion: 0.15
+Nodes (13): 11.10 Drawers, 11.11 Brand icon and creation spark, 11.1 Primary buttons, 11.2 Secondary button, 11.3 Application action button, 11.4 Inputs, 11.6 Status chip, 11.7 Global job tray (+5 more)
+
+### Community 240 - "Community 240"
+Cohesion: 0.50
+Nodes (3): Commands, Features, web
+
+### Community 241 - "Community 241"
+Cohesion: 0.25
+Nodes (4): companyLinks, productLinks, PublicShellProps, resourceLinks
+
+### Community 242 - "Community 242"
+Cohesion: 0.07
+Nodes (35): ApiError, ApiErrorCode, GenerationJobPayload, IdempotencyKey, JobRoutingMode, parseProductAdDraftPayload(), ProductAdConcept, ProductAdDraftPayload (+27 more)
+
+### Community 243 - "Community 243"
+Cohesion: 0.12
+Nodes (15): Behavior and coverage, Commit, Files, Final review cycle, Final validation, Final workspace-project opacity fix, Initial cycle (superseded by final validation), RED (+7 more)
+
+### Community 244 - "Community 244"
+Cohesion: 0.29
+Nodes (5): AssetVariant, KalpivoLogoProps, markAssets, sizeMap, wordmarkAssets
+
+### Community 245 - "Community 245"
+Cohesion: 0.33
+Nodes (5): AdminGroup, AdminShell(), AdminShellProps, isActive(), NAV_GROUPS
+
+### Community 246 - "Community 246"
+Cohesion: 0.14
+Nodes (15): FIRECRAWL_API_URL, command, enabled, environment, type, firecrawl-mcp, npx, @playwright/mcp@latest (+7 more)
+
+### Community 247 - "Community 247"
+Cohesion: 0.13
+Nodes (14): Concerns, Files, Final Validation, Findings Addressed, GREEN, RED, Remaining Concerns, Review-Fix GREEN Evidence (+6 more)
+
+### Community 248 - "Community 248"
+Cohesion: 0.38
+Nodes (6): buildPlan(), CURRENCY_SYMBOL, formatPrice(), PlanFeature, PricingPlanData, PricingPlans()
+
+### Community 249 - "Community 249"
+Cohesion: 0.14
+Nodes (14): 7. Recommended implementation order by pull request, PR 10–13 — Creation studio migrations, PR 14 — Admin operational pages, PR 15 — Remaining admin and external outputs, PR 16 — Remove migration compatibility, PR 1 — Governance and audit protection, PR 2 — Brand assets and configuration, PR 3 — Tokens and fonts (+6 more)
+
+### Community 250 - "Community 250"
+Cohesion: 0.40
+Nodes (3): PlanOption, statusTone, SubscriptionRow
+
+### Community 251 - "Community 251"
+Cohesion: 0.14
+Nodes (14): 12.10 Enterprise `/enterprise`, 12.11 Integrations `/integrations`, 12.12 Resources and Blog, 12.13 Trust `/trust`, 12.14 Contact `/contact`, 12.2 Features `/features`, 12.3 Product Advertisement Builder Landing `/product-ads`, 12.4 Solutions pages (+6 more)
+
+### Community 252 - "Community 252"
+Cohesion: 0.14
+Nodes (14): permission, apply_patch, bash, edit, glob, grep, lsp, question (+6 more)
+
+### Community 253 - "Community 253"
+Cohesion: 0.14
+Nodes (13): Commit, Concerns, Files, GREEN, GREEN, Important-finding fixes, RED, RED (+5 more)
+
+### Community 254 - "Community 254"
+Cohesion: 0.29
+Nodes (3): columns, metadata, Row
+
+### Community 255 - "Community 255"
+Cohesion: 0.15
+Nodes (13): 10. Empty states, 1. Task-first, not model-first, 2. Beginner and Professional modes, 3. Universal generation dock, 4. Never hide the cost, 5. Preserve every input, 6. Job tray, 7. Version history (+5 more)
+
+### Community 256 - "Community 256"
+Cohesion: 0.29
+Nodes (3): columns, metadata, Row
+
+### Community 257 - "Community 257"
+Cohesion: 0.83
+Nodes (3): checkDb(), checkStorage(), GET()
+
+### Community 258 - "Community 258"
+Cohesion: 0.39
+Nodes (6): CancellableVideoProcessInput, ChildMessage, childModulePath(), runCancellableVideoEngine(), stopChild(), VideoResult
+
+### Community 259 - "Community 259"
+Cohesion: 0.50
+Nodes (3): https://curl.se/docs/http-cookies.html, Netscape HTTP Cookie File, This file was generated by libcurl! Edit at your own risk
+
+### Community 260 - "Community 260"
+Cohesion: 0.50
+Nodes (3): https://curl.se/docs/http-cookies.html, Netscape HTTP Cookie File, This file was generated by libcurl! Edit at your own risk
+
+### Community 261 - "Community 261"
+Cohesion: 0.50
+Nodes (3): https://curl.se/docs/http-cookies.html, Netscape HTTP Cookie File, This file was generated by libcurl! Edit at your own risk
+
+### Community 262 - "Community 262"
+Cohesion: 0.50
+Nodes (3): Architecture, Plan 1 implemented scope, Product scope
+
+### Community 264 - "Community 264"
+Cohesion: 0.50
+Nodes (3): printWidth, singleQuote, trailingComma
+
+### Community 265 - "Community 265"
 Cohesion: 0.67
 Nodes (3): list, req(), storeCookies()
 
-### Community 532 - "4.9 Credits, plans, subscriptions, and invoices"
-Cohesion: 0.67
-Nodes (3): 4.9 Credits, plans, subscriptions, and invoices, Missing or incomplete, Present
+### Community 266 - "Community 266"
+Cohesion: 0.50
+Nodes (3): UI/UX upgrade, Visible-watermark removal, Web Application
 
-### Community 533 - "Stage 9 — Connect real local media tools"
+### Community 287 - "Community 287"
+Cohesion: 0.10
+Nodes (17): metadata, BeforeAfter(), BeforeAfterProps, CreationPromptDemo(), SAMPLE_PROMPTS, EthicalUrgencyBanner(), EthicalUrgencyBannerProps, GradientHero() (+9 more)
+
+### Community 290 - "Community 290"
+Cohesion: 0.06
+Nodes (28): analyzeLocalizedPixelChange(), averageDifference(), PixelChangeAnalysis, clamp(), DEFAULT_PRICING, estimateWatermarkCost(), loadPricingConfig(), maskAreaFraction() (+20 more)
+
+### Community 292 - "Community 292"
+Cohesion: 0.10
+Nodes (20): 12.10 Enterprise `/enterprise`, 12.11 Integrations `/integrations`, 12.12 Resources and Blog, 12.13 Trust `/trust`, 12.14 Contact `/contact`, 12.1 Homepage `/`, 12.2 Features `/features`, 12.3 Product Advertisement Builder Landing `/product-ads` (+12 more)
+
+### Community 293 - "Community 293"
+Cohesion: 0.14
+Nodes (14): 7. Recommended implementation order by pull request, PR 10–13 — Creation studio migrations, PR 14 — Admin operational pages, PR 15 — Remaining admin and external outputs, PR 16 — Remove migration compatibility, PR 1 — Governance and audit protection, PR 2 — Brand assets and configuration, PR 3 — Tokens and fonts (+6 more)
+
+### Community 294 - "Community 294"
+Cohesion: 0.29
+Nodes (3): columns, metadata, Row
+
+### Community 295 - "Community 295"
+Cohesion: 0.22
+Nodes (9): 3.1 Buttons, 3.2 Cards, 3.3 Badges and status, 3.4 Form controls, 3.5 Missing brand primitives, 3.6 Component gallery, Acceptance criteria, Phase 3 — Upgrade shared UI primitives (+1 more)
+
+### Community 299 - "Community 299"
+Cohesion: 0.10
+Nodes (20): 11.10 Drawers, 11.11 Brand icon and creation spark, 11.1 Primary buttons, 11.2 Secondary button, 11.3 Application action button, 11.4 Inputs, 11.5 Cards, 11.6 Status chip (+12 more)
+
+### Community 301 - "Community 301"
+Cohesion: 0.11
+Nodes (17): 16.1 Empty states, 16.2 Loading states, 16.3 Generation processing, 16.4 Failure states, 16.5 Insufficient credits, 16. Empty, Loading, Processing and Error States, 18. Accessibility, 19.1 Voice (+9 more)
+
+### Community 308 - "Community 308"
+Cohesion: 0.29
+Nodes (3): columns, metadata, Row
+
+### Community 316 - "Community 316"
+Cohesion: 0.17
+Nodes (11): Acceptance criteria, Acceptance criteria, Controls, Definition of done for every feature, Final outcome, Objectives, Phase 12 — Security, privacy, and abuse resistance, Phase 8 — Upload and asset pipeline (+3 more)
+
+### Community 341 - "Community 341"
+Cohesion: 0.22
+Nodes (9): 9.1 Image Studio, 9.2 Video Studio, 9.3 Product Ad Builder, 9.4 Voiceover Studio, 9.5 Watermark workflow, 9.6 Editor and director, Acceptance criteria, Phase 9 — Refactor and brand the creation studios (+1 more)
+
+### Community 365 - "Community 365"
+Cohesion: 0.17
+Nodes (12): models, npm, options, name, reasoning, temperature, tool_call, gpt-5.5 (+4 more)
+
+### Community 366 - "Community 366"
+Cohesion: 0.17
+Nodes (11): 1. Verified, queued payment ingestion (Critical), 2. Authoritative system-admin role, 3. Signed queued authorization context, 4. Atomic denial persistence, 5. Atomic worker claim and duplicate delivery, 6. Durable enqueue recovery, 7. Workspace-bound financial records, 8. Versioned mapping rollback (+3 more)
+
+### Community 385 - "Community 385"
+Cohesion: 0.40
+Nodes (3): ASPECTS, JobItem, MODES
+
+### Community 398 - "Community 398"
+Cohesion: 0.18
+Nodes (11): dependencies, execa, file-type, @iss/auth, @iss/media, mime-types, execa, file-type (+3 more)
+
+### Community 417 - "13. Authentication and Purchase Entry Pages"
+Cohesion: 0.18
+Nodes (11): 13.10 Purchase success, 13.1 Shared authentication layout, 13.2 Sign in `/login`, 13.3 Sign up `/signup`, 13.4 Email verification, 13.5 Forgot and reset password, 13.6 Two-factor authentication, 13.7 Workspace invitation (+3 more)
+
+### Community 418 - "Phase 7 — Creation studios and editor"
+Cohesion: 0.18
+Nodes (11): Create hub, Editor `/app/editor/[projectId]`, Image studio `/app/create/image`, Long-video director `/app/create/director`, Mock API behavior, Objective, Phase 7 — Creation studios and editor, Product ad builder `/app/create/product-ad` (+3 more)
+
+### Community 419 - "engine-client.ts"
+Cohesion: 0.24
+Nodes (7): EngineDetectRequest, EngineProcessRequest, extFor(), loadEngine(), MIME_EXT, WatermarkEngineClient, WatermarkEngineProcessResult
+
+### Community 420 - "Final Authorization Review Fix Wave 2"
+Cohesion: 0.18
+Nodes (10): Critical: real BullMQ payment recovery, Final Authorization Review Fix Wave 2, Important 1: native gateway verification, Important 2: concurrent balance serialization, Important 3: delayed queue context recovery, Important 4: transport-security failures, Important 5: system worker package integrity, Important 6: atomic provider/model audits (+2 more)
+
+### Community 421 - "2. Static audit of the current UI"
+Cohesion: 0.20
+Nodes (10): 2.1 Product and content mismatch, 2.2 Competing component and token systems, 2.3 Shell duplication and inline styling, 2.4 Generic page generation instead of page-specific composition, 2.5 Demonstration states are rendered on production pages, 2.6 Customer creation experience is monolithic and engineering-led, 2.7 Asset, project and billing pages are operationally thin, 2.8 Admin coverage is incomplete (+2 more)
+
+### Community 422 - "Phase 3 — Public, authentication, customer and admin shells"
+Cohesion: 0.20
+Nodes (10): Admin shell, Auth shell, Create, Customer shell, Exit criteria, Objective, Phase 3 — Public, authentication, customer and admin shells, Public shell (+2 more)
+
+### Community 423 - "Phase 6 — Customer dashboard, projects, assets and account surfaces"
+Cohesion: 0.20
+Nodes (10): Assets, Billing, Brand kit, Create new customer routes, Dashboard, Objective, Phase 6 — Customer dashboard, projects, assets and account surfaces, Projects (+2 more)
+
+### Community 424 - "pro_paid"
+Cohesion: 0.24
+Nodes (10): limit, limit, context, output, pro_paid, limit, name, reasoning (+2 more)
+
+### Community 425 - "Task 5 Report: Carry and Recheck Authorization in Queued Work"
+Cohesion: 0.20
+Nodes (9): Behavior and self-review, Commit, Concerns, Files, GREEN, Manifest follow-up, RED, Status (+1 more)
+
+### Community 426 - "Tasks"
+Cohesion: 0.22
+Nodes (9): Acceptance criteria, Admin dashboard, API boundaries, Authentication and authorization, Objectives, Phase 4 — Web application foundation, Public site and SEO, Tasks (+1 more)
+
+### Community 427 - "opencode.json"
+Cohesion: 0.22
+Nodes (8): .opencode/plugins/graphify.js, superpowers@git+https://github.com/obra/superpowers.git, plugin, provider, $schema, tool_output, max_bytes, max_lines
+
+### Community 428 - "Task 7: Authorization Gate Verification and Evidence"
+Cohesion: 0.22
+Nodes (8): Clean disposable PostgreSQL drill, Complete repository gates, Concerns and open gates, Evidence files, Evidence review correction, Integrated authorization commits, Status, Task 7: Authorization Gate Verification and Evidence
+
+### Community 430 - "finalize-asset.ts"
+Cohesion: 0.27
+Nodes (6): checksumBuffer(), finalizeAsset(), FinalizeInput, finalOutputKey(), prisma, promoteObject
+
+### Community 431 - "3. Architecture decisions before visual work"
+Cohesion: 0.25
+Nodes (8): 1. Purpose, 3.1 Canonical design document, 3.2 Canonical component system, 3.3 Styling strategy, 3.4 Route separation, 3.5 Data and mock boundaries, 3. Architecture decisions before visual work, ISS AI Media Platform — UI/UX Upgrade Implementation Plan
+
+### Community 432 - "Phase 5 — Authentication, onboarding and purchase funnel"
+Cohesion: 0.25
+Nodes (8): Checkout requirements, Create, Objective, Phase 5 — Authentication, onboarding and purchase funnel, Purchase success, Refactor current routes, Signup sequence, Tests
+
+### Community 433 - "Phase 4 — Public website redesign"
+Cohesion: 0.25
+Nodes (8): Conversion requirements, Create section components, Homepage `applications/web/src/app/page.tsx`, Objective, Phase 4 — Public website redesign, Remove or replace, SEO and performance, Specialized public routes
+
+### Community 434 - "Tasks"
+Cohesion: 0.25
+Nodes (8): Abuse and safety policy, Acceptance criteria, Financial model, Objectives, Phase 0 — Product, policy, and commercial definition, Product scope, Provider and licensing review, Tasks
+
+### Community 435 - "Tasks"
+Cohesion: 0.25
+Nodes (8): Acceptance criteria, Application connectivity, Backup and recovery, Compose services, Objectives, Phase 2 — Infrastructure and local developer experience, Scripts, Tasks
+
+### Community 436 - "6. Target API surface for Release 1"
+Cohesion: 0.25
+Nodes (8): 6. Target API surface for Release 1, Account, Billing, Models/jobs, Notifications/support, Projects, Uploads/assets, Workspaces
+
+### Community 437 - "6. Target API surface for Release 1"
+Cohesion: 0.25
+Nodes (8): 6. Target API surface for Release 1, Account, Billing, Models/jobs, Notifications/support, Projects, Uploads/assets, Workspaces
+
+### Community 438 - "defect.md"
+Cohesion: 0.25
+Nodes (7): Acceptance Criteria, Actual Behavior, Expected Behavior, Impact, Rollback or Mitigation, Severity, Steps to Reproduce
+
+### Community 439 - "Task 1 Report: Authorization Schema and Default Capability Data"
+Cohesion: 0.25
+Nodes (7): Commands and exact outcomes, Commit, Concerns, Files changed, Implementation, Self-review, Task 1 Report: Authorization Schema and Default Capability Data
+
+### Community 440 - "Task 6 report"
+Cohesion: 0.25
+Nodes (7): Commit, Concerns, Files, GREEN, RED, Status, Task 6 report
+
+### Community 441 - "route.ts"
+Cohesion: 0.32
+Nodes (6): metadata, TrustPage(), ComplianceRecord, complianceRegistry, ComplianceStatus, displayableCompliance()
+
+### Community 442 - "Phase 10 — Accessibility, performance, analytics and release"
+Cohesion: 0.29
+Nodes (7): Accessibility, Analytics, Performance, Phase 10 — Accessibility, performance, analytics and release, Required E2E journeys, Rollout, Test stack
+
+### Community 443 - "Phase 9 — State design, copy, conversion and ethical urgency"
+Cohesion: 0.29
+Nodes (7): Copy system, Ethical FOMO components, Generation states, Objective, Phase 9 — State design, copy, conversion and ethical urgency, Replace `StateGrid`, Upgrade moments
+
+### Community 444 - "Phase 2 — Shared component library consolidation"
+Cohesion: 0.29
+Nodes (7): Create shared primitives, Migration, Modify, Objective, Phase 2 — Shared component library consolidation, Rules, Tests
+
+### Community 445 - "Phase 1 — Repository and engineering foundation"
+Cohesion: 0.29
+Nodes (7): Acceptance criteria, CI, Monorepo, Objectives, Phase 1 — Repository and engineering foundation, Shared packages, Tasks
+
+### Community 446 - "Phase 5 — Configurable provider and model gateway"
+Cohesion: 0.29
+Nodes (7): Acceptance criteria, Adapter contract, Adapter types, Admin configuration, Objectives, Phase 5 — Configurable provider and model gateway, Safety constraints
+
+### Community 447 - "Phase 7 — Credits, payments, plans, and invoices"
+Cohesion: 0.29
+Nodes (7): Acceptance criteria, Credit ledger, Invoices, Objectives, Payments, Phase 7 — Credits, payments, plans, and invoices, Plans
+
+### Community 448 - "Phase 14 — Testing strategy"
+Cohesion: 0.29
+Nodes (7): Contract tests, Coverage policy, End-to-end tests, Integration tests, Non-functional tests, Phase 14 — Testing strategy, Unit tests
+
+### Community 449 - "9. Release gates"
+Cohesion: 0.29
+Nodes (7): 9. Release gates, Gate A — Feature truthfulness, Gate B — Core user journey, Gate C — Financial invariants, Gate D — Storage invariants, Gate E — Authorization, Gate F — Operations
+
+### Community 450 - "9. Release gates"
+Cohesion: 0.29
+Nodes (7): 9. Release gates, Gate A — Feature truthfulness, Gate B — Core user journey, Gate C — Financial invariants, Gate D — Storage invariants, Gate E — Authorization, Gate F — Operations
+
+### Community 451 - "production-change.md"
+Cohesion: 0.29
+Nodes (6): Change, Owner and Approver, Reason, Rollback Plan, Rollout Plan, Verification
+
+### Community 452 - "provider-incident.md"
+Cohesion: 0.29
+Nodes (6): Affected Jobs or Users, Follow-up Actions, Mitigation, Provider, Refund or Credit Impact, Symptoms
+
+### Community 453 - "security-finding.md"
+Cohesion: 0.29
+Nodes (6): Affected Surface, Disclosure or Customer Impact, Finding, Required Fix, Risk, Verification
+
+### Community 454 - "Final Authorization Fix Report"
+Cohesion: 0.29
+Nodes (6): Commits and files, Exact gates, Final Authorization Fix Report, Migration, rollback, and drill, RED/GREEN evidence, Self-review and remaining concerns
+
+### Community 455 - "12.1 Homepage `/`"
+Cohesion: 0.67
+Nodes (3): metadata, PaymentsPage(), getAdminPayments()
+
+### Community 456 - "16. Empty, Loading, Processing and Error States"
+Cohesion: 0.17
+Nodes (11): Accessibility checks, Admin, Authentication and purchase, Brand-specific checks, Creation, Customer, Public, Runtime limitation in this kit (+3 more)
+
+### Community 457 - "17. Responsive Behavior"
+Cohesion: 0.40
+Nodes (3): JobStatus, TERMINAL, UseJobPollingOptions
+
+### Community 458 - "21. Design Review Checklist"
+Cohesion: 0.18
+Nodes (11): 13.10 Purchase success, 13.1 Shared authentication layout, 13.2 Sign in `/login`, 13.3 Sign up `/signup`, 13.4 Email verification, 13.5 Forgot and reset password, 13.6 Two-factor authentication, 13.7 Workspace invitation (+3 more)
+
+### Community 459 - "Editor features"
+Cohesion: 0.33
+Nodes (6): 12. Video Editor, AI actions, Editor features, Editor layout, Text and branding, Timeline
+
+### Community 460 - "Unified generator layout"
+Cohesion: 0.33
+Nodes (6): 6. AI Video Generation Pages, Bottom generation bar, Centre, Left panel, Right panel, Unified generator layout
+
+### Community 461 - "Campaign AI-Human Routing — Implementation Plan"
+Cohesion: 0.33
+Nodes (5): 1. Core Concept, 2. Database Schema Extensions, 3. Provider/Model Gateway & Worker Lifecycle, 4. UI / UX, Campaign AI-Human Routing — Implementation Plan
+
+### Community 462 - "Phase 8 — Complete admin redesign"
+Cohesion: 0.33
+Nodes (6): Create routes, Existing admin page improvements, Interaction pattern, Objective, Phase 8 — Complete admin redesign, Refactor existing
+
+### Community 463 - "Phase 1 — Design tokens, typography and global visual foundation"
+Cohesion: 0.33
+Nodes (6): Exact changes, Exit criteria, Modify, Objective, Phase 1 — Design tokens, typography and global visual foundation, Testing
+
+### Community 464 - "Phase 6 — Generation job lifecycle"
+Cohesion: 0.33
+Nodes (6): Acceptance criteria, Canonical lifecycle, Failure handling, Objectives, Phase 6 — Generation job lifecycle, Routing
+
+### Community 465 - "Phase 9 — Media worker and free tools"
+Cohesion: 0.33
+Nodes (6): Acceptance criteria, Execution safety, Initial operations, Objectives, Phase 9 — Media worker and free tools, Smart joiner progression
+
+### Community 466 - "Phase 13 — Observability and operations"
+Cohesion: 0.33
+Nodes (6): Acceptance criteria, Alerts, Logging, Metrics, Phase 13 — Observability and operations, Runbooks
+
+### Community 467 - "Phase 16 — Launch readiness checklist"
+Cohesion: 0.33
+Nodes (6): Financial, Phase 16 — Launch readiness checklist, Product, Reliability, Security, Support
+
+### Community 468 - "compaction"
+Cohesion: 0.33
+Nodes (6): compaction, auto, preserve_recent_tokens, prune, reserved, tail_turns
+
+### Community 469 - "stitch"
+Cohesion: 0.33
+Nodes (6): X-Goog-Api-Key, stitch, enabled, headers, type, url
+
+### Community 470 - "validation.ts"
+Cohesion: 0.20
+Nodes (9): Admin PRs, Authentication and purchase PR, Before coding, Customer workspace PR, Final cleanup, Foundation PR, Migration Checklist, Public website PR (+1 more)
+
+### Community 471 - "HumanRoutingClient.tsx"
+Cohesion: 0.29
+Nodes (7): 6.1 Homepage `/`, 6.2 Purpose-specific public routes, 6.3 Public component strategy, 6.4 SEO and structured content, Acceptance criteria, Critical decision, Phase 6 — Rebuild the public website around Kalpivo
+
+### Community 472 - "useJobPolling.ts"
+Cohesion: 0.22
+Nodes (8): Important safety boundary, Objective, Recommended adoption path, Stage 1 — Foundation overlay, Stage 2 — Shared design system, Stage 3 — Surface migration, Stage 4 — Debt removal, Start Here
+
+### Community 473 - "package.json"
+Cohesion: 0.40
+Nodes (4): main, name, private, type
+
+### Community 474 - "index.ts"
+Cohesion: 0.22
+Nodes (8): Category icons, Color system, Core identity, Kalpivo Brand Guidelines, Logo rules, Logo system, Spectrum order, Typography
+
+### Community 475 - "10. Navigation Architecture"
+Cohesion: 0.07
+Nodes (34): BackupsPage(), metadata, CreditsPage(), metadata, metadata, ReferralsPage(), AnalyticsPage(), BrandPage() (+26 more)
+
+### Community 476 - "3. Color System"
+Cohesion: 0.29
+Nodes (7): Acceptance criteria, Current state, Design rules, Phase 10 — Admin application migration, Priority 1: operational pages, Priority 2: business and trust, Priority 3: content and growth
+
+### Community 477 - "Plan 1 — ISS Platform Implementation Plan"
+Cohesion: 0.40
+Nodes (5): 1. Goal, 2. Non-negotiable architecture decisions, 3. Target repository architecture, 4. Delivery principles, Plan 1 — ISS Platform Implementation Plan
+
+### Community 478 - "Phase 10 — Product advertisement workflow"
+Cohesion: 0.40
+Nodes (5): Acceptance criteria, Controls, Objectives, Phase 10 — Product advertisement workflow, Workflow
+
+### Community 479 - "Phase 11 — System worker"
+Cohesion: 0.40
+Nodes (5): Acceptance criteria, Objectives, Phase 11 — System worker, Rules, Tasks
+
+### Community 480 - "Phase 15 — Deployment and environments"
+Cohesion: 0.40
+Nodes (5): Acceptance criteria, Build and release, Environments, Phase 15 — Deployment and environments, Production infrastructure additions
+
+### Community 481 - "7. Data-model corrections"
+Cohesion: 0.40
+Nodes (5): 7. Data-model corrections, Asset/upload, Credit account/reservation, Job, Workspace/account
+
+### Community 482 - "7. Data-model corrections"
+Cohesion: 0.40
+Nodes (5): 7. Data-model corrections, Asset/upload, Credit account/reservation, Job, Workspace/account
+
+### Community 483 - "glm-5.2"
+Cohesion: 0.40
+Nodes (5): name, reasoning, temperature, tool_call, glm-5.2
+
+### Community 484 - "glm-5.2"
+Cohesion: 0.40
+Nodes (5): name, reasoning, temperature, tool_call, glm-5.2
+
+### Community 486 - "output-analysis.ts"
+Cohesion: 0.22
+Nodes (9): 3.1 Buttons, 3.2 Cards, 3.3 Badges and status, 3.4 Form controls, 3.5 Missing brand primitives, 3.6 Component gallery, Acceptance criteria, Phase 3 — Upgrade shared UI primitives (+1 more)
+
+### Community 488 - "page.tsx"
+Cohesion: 0.29
+Nodes (7): Acceptance criteria, Compatibility aliases, Phase 2 — Replace the token and typography foundation, Primary files, Token lint rules, Token migration, Typography implementation
+
+### Community 490 - "page.tsx"
+Cohesion: 0.29
+Nodes (5): inter, jetbrainsMono, manrope, metadata, viewport
+
+### Community 492 - "page.tsx"
+Cohesion: 0.22
+Nodes (9): 9.1 Image Studio, 9.2 Video Studio, 9.3 Product Ad Builder, 9.4 Voiceover Studio, 9.5 Watermark workflow, 9.6 Editor and director, Acceptance criteria, Phase 9 — Refactor and brand the creation studios (+1 more)
+
+### Community 495 - "page.tsx"
+Cohesion: 0.22
+Nodes (8): Audited source, Highest-risk UI files, Repository Audit — Verified Findings, Repository shape, Testing limitation, Verified branding problems, Verified scale, Verified styling problems
+
+### Community 496 - "Dashboard design"
+Cohesion: 0.50
+Nodes (4): 4. User Dashboard, Dashboard design, New user, Returning user
+
+### Community 497 - "4.1 Authentication, account, and onboarding"
+Cohesion: 0.50
+Nodes (4): 4.1 Authentication, account, and onboarding, Missing or incomplete, Present, Required result
+
+### Community 498 - "4.2 Workspace, roles, and collaboration"
+Cohesion: 0.50
+Nodes (4): 4.2 Workspace, roles, and collaboration, Missing or incomplete, Present, Required result
+
+### Community 499 - "Stage 11 — Finish notifications, support, templates, brand kits, and admin"
+Cohesion: 0.50
+Nodes (4): Admin tasks, Exit criteria, Stage 11 — Finish notifications, support, templates, brand kits, and admin, User tasks
+
+### Community 500 - "Stage 8 — Deliver removal workflows"
+Cohesion: 0.50
+Nodes (4): Background removal tasks, Exit criteria, Stage 8 — Deliver removal workflows, Visible-watermark removal tasks
+
+### Community 501 - "Stage 0 — Freeze the release contract"
+Cohesion: 0.50
+Nodes (4): Exit criteria, Objective, Stage 0 — Freeze the release contract, Tasks
+
+### Community 502 - "4.1 Authentication, account, and onboarding"
+Cohesion: 0.50
+Nodes (4): 4.1 Authentication, account, and onboarding, Missing or incomplete, Present, Required result
+
+### Community 503 - "4.2 Workspace, roles, and collaboration"
+Cohesion: 0.50
+Nodes (4): 4.2 Workspace, roles, and collaboration, Missing or incomplete, Present, Required result
+
+### Community 504 - "Stage 11 — Finish notifications, support, templates, brand kits, and admin"
+Cohesion: 0.50
+Nodes (4): Admin tasks, Exit criteria, Stage 11 — Finish notifications, support, templates, brand kits, and admin, User tasks
+
+### Community 505 - "Stage 8 — Deliver removal workflows"
+Cohesion: 0.50
+Nodes (4): Background removal tasks, Exit criteria, Stage 8 — Deliver removal workflows, Visible-watermark removal tasks
+
+### Community 506 - "Stage 0 — Freeze the release contract"
+Cohesion: 0.50
+Nodes (4): Exit criteria, Objective, Stage 0 — Freeze the release contract, Tasks
+
+### Community 507 - "PULL_REQUEST_TEMPLATE.md"
+Cohesion: 0.50
+Nodes (3): Required Checks, Stage Evidence, Summary
+
+### Community 508 - "CancellationToken"
+Cohesion: 0.10
+Nodes (32): Input, InputProps, BrowserCapabilities, detectBrowserCapabilities(), supportsConfig(), bufferToHex(), bytesToArrayBuffer(), hashBrowserUserAgent() (+24 more)
+
+### Community 510 - "15. Additional Free Media Tools"
+Cohesion: 0.67
+Nodes (3): 15. Additional Free Media Tools, Image tools, Video tools
+
+### Community 511 - "23. Generation History and Job Tracking"
+Cohesion: 0.67
+Nodes (3): 23. Generation History and Job Tracking, Failed job experience, Job card
+
+### Community 512 - "24. Export and Download Centre"
+Cohesion: 0.67
+Nodes (3): 24. Export and Download Centre, Export presets, Export quality report
+
+### Community 513 - "8. Product Advertisement Builder"
+Cohesion: 0.67
+Nodes (3): 8. Product Advertisement Builder, Essential advertisement controls, Product-ad workflow
+
+### Community 515 - "2. Exact meaning of “production with mock AI only”"
+Cohesion: 0.67
+Nodes (3): 2. Exact meaning of “production with mock AI only”, Mocked, Real and production-grade
+
+### Community 516 - "4.11 Templates and brand kits"
+Cohesion: 0.67
+Nodes (3): 4.11 Templates and brand kits, Missing or incomplete, Present
+
+### Community 517 - "4.12 Admin panel"
+Cohesion: 0.67
+Nodes (3): 4.12 Admin panel, Missing or incomplete, Present
+
+### Community 518 - "4.3 Projects"
+Cohesion: 0.67
+Nodes (3): 4.3 Projects, Missing or incomplete, Present
+
+### Community 519 - "4.4 Uploads, assets, and storage"
+Cohesion: 0.67
+Nodes (3): 4.4 Uploads, assets, and storage, Missing or incomplete, Present
+
+### Community 520 - "4.5 Generation and mock provider"
+Cohesion: 0.67
+Nodes (3): 4.5 Generation and mock provider, Missing or incomplete, Present
+
+### Community 521 - "4.7 Background and visible-watermark removal—required complete flow"
+Cohesion: 0.67
+Nodes (3): 4.7 Background and visible-watermark removal—required complete flow, Background removal, Visible-watermark removal
+
+### Community 522 - "4.8 Local tools and media finishing"
+Cohesion: 0.67
+Nodes (3): 4.8 Local tools and media finishing, Required worker correction, Tools that can be real without AI
+
+### Community 523 - "watermark-detect.test.ts"
+Cohesion: 0.33
+Nodes (5): authorizeProjectAccess, getObject, inspectImageWatermark, prisma, resolveApiUser
+
+### Community 524 - "Stage 1 — Repair security and financial correctness"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 1 — Repair security and financial correctness, Tasks
+
+### Community 525 - "Stage 2 — Complete auth, onboarding, and account lifecycle"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 2 — Complete auth, onboarding, and account lifecycle, Tasks
+
+### Community 526 - "Stage 3 — Make workspace and project foundations real"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 3 — Make workspace and project foundations real, Tasks
+
+### Community 527 - "Stage 4 — Build the real upload and asset pipeline"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 4 — Build the real upload and asset pipeline, Tasks
+
+### Community 528 - "Stage 5 — Expand and containerize the mock AI contract"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 5 — Expand and containerize the mock AI contract, Tasks
+
+### Community 529 - "Stage 6 — Complete job orchestration and output ingestion"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 6 — Complete job orchestration and output ingestion, Tasks
+
+### Community 530 - "Stage 7 — Deliver image generation"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 7 — Deliver image generation, Tasks
+
+### Community 531 - "Stage 9 — Connect real local media tools"
 Cohesion: 0.67
 Nodes (3): Exit criteria, Stage 9 — Connect real local media tools, Tasks
 
+### Community 532 - "Stage 10 — Complete billing and entitlements with mock checkout"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 10 — Complete billing and entitlements with mock checkout, Tasks
+
+### Community 533 - "Stage 12 — Production hardening and release"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 12 — Production hardening and release, Tasks
+
+### Community 534 - "2. Exact meaning of “production with mock AI only”"
+Cohesion: 0.67
+Nodes (3): 2. Exact meaning of “production with mock AI only”, Mocked, Real and production-grade
+
+### Community 535 - "4.10 Notifications, support, and activity"
+Cohesion: 0.67
+Nodes (3): 4.10 Notifications, support, and activity, Missing or incomplete, Present
+
+### Community 536 - "4.11 Templates and brand kits"
+Cohesion: 0.67
+Nodes (3): 4.11 Templates and brand kits, Missing or incomplete, Present
+
+### Community 537 - "4.12 Admin panel"
+Cohesion: 0.67
+Nodes (3): 4.12 Admin panel, Missing or incomplete, Present
+
+### Community 538 - "4.3 Projects"
+Cohesion: 0.67
+Nodes (3): 4.3 Projects, Missing or incomplete, Present
+
+### Community 539 - "4.4 Uploads, assets, and storage"
+Cohesion: 0.67
+Nodes (3): 4.4 Uploads, assets, and storage, Missing or incomplete, Present
+
+### Community 540 - "4.5 Generation and mock provider"
+Cohesion: 0.67
+Nodes (3): 4.5 Generation and mock provider, Missing or incomplete, Present
+
+### Community 541 - "4.7 Background and visible-watermark removal—required complete flow"
+Cohesion: 0.67
+Nodes (3): 4.7 Background and visible-watermark removal—required complete flow, Background removal, Visible-watermark removal
+
+### Community 542 - "4.8 Local tools and media finishing"
+Cohesion: 0.67
+Nodes (3): 4.8 Local tools and media finishing, Required worker correction, Tools that can be real without AI
+
+### Community 543 - "4.9 Credits, plans, subscriptions, and invoices"
+Cohesion: 0.67
+Nodes (3): 4.9 Credits, plans, subscriptions, and invoices, Missing or incomplete, Present
+
+### Community 544 - "Stage 1 — Repair security and financial correctness"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 1 — Repair security and financial correctness, Tasks
+
+### Community 545 - "Stage 2 — Complete auth, onboarding, and account lifecycle"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 2 — Complete auth, onboarding, and account lifecycle, Tasks
+
+### Community 546 - "Stage 3 — Make workspace and project foundations real"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 3 — Make workspace and project foundations real, Tasks
+
+### Community 547 - "Stage 4 — Build the real upload and asset pipeline"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 4 — Build the real upload and asset pipeline, Tasks
+
+### Community 548 - "Stage 5 — Expand and containerize the mock AI contract"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 5 — Expand and containerize the mock AI contract, Tasks
+
+### Community 549 - "Stage 6 — Complete job orchestration and output ingestion"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 6 — Complete job orchestration and output ingestion, Tasks
+
+### Community 550 - "Stage 7 — Deliver image generation"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 7 — Deliver image generation, Tasks
+
+### Community 551 - "Stage 10 — Complete billing and entitlements with mock checkout"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 10 — Complete billing and entitlements with mock checkout, Tasks
+
+### Community 552 - "Stage 12 — Production hardening and release"
+Cohesion: 0.67
+Nodes (3): Exit criteria, Stage 12 — Production hardening and release, Tasks
+
+### Community 555 - "Phase 12 — Testing, accessibility and visual quality gates"
+Cohesion: 0.33
+Nodes (6): 12.1 Component tests, 12.2 Visual regression, 12.3 Accessibility, 12.4 Performance, 12.5 Automated migration guards, Phase 12 — Testing, accessibility and visual quality gates
+
+### Community 557 - "8. Definition of done"
+Cohesion: 0.33
+Nodes (6): 8. Definition of done, Brand, Code quality, Design system, QA, UX
+
+### Community 558 - "NotificationCenter.tsx"
+Cohesion: 0.29
+Nodes (7): 11.5 Cards, `card-dashboard`, `card-feature-light`, `card-job`, `card-pricing`, `card-pricing-featured`, `card-warm-band`
+
+### Community 559 - "@iss/billing"
+Cohesion: 0.48
+Nodes (5): BrandMark(), BrandMarkProps, BrandSize, BrandVariant, sizeMap
+
+### Community 560 - "Phase 1 — Finalize and install brand assets"
+Cohesion: 0.40
+Nodes (5): Acceptance criteria, Goal, Important constraint, Phase 1 — Finalize and install brand assets, Tasks
+
+### Community 562 - "@iss/db"
+Cohesion: 0.67
+Nodes (3): MediaPage(), metadata, getAdminMedia()
+
+### Community 563 - "@iss/media"
+Cohesion: 0.15
+Nodes (13): env, grantRecurringCredits(), recoverPendingWork(), startRecoveryLoop(), settlePaymentEvent(), eventIds, suffix, authorizeJob (+5 more)
+
+### Community 565 - "@iss/queue"
+Cohesion: 0.40
+Nodes (3): ModelListItem, ModelsClientProps, ProviderOption
+
+### Community 568 - "p-limit"
+Cohesion: 0.33
+Nodes (6): 12.1 Homepage `/`, Conversion details, Goal, Hero interaction, Hero structure, Homepage section order
+
+### Community 602 - "Phase 8 — Customer workspace visual migration"
+Cohesion: 0.40
+Nodes (5): Acceptance criteria, Dashboard-specific changes, Phase 8 — Customer workspace visual migration, Priority order, Tasks
+
+### Community 607 - "3. Migration boundaries"
+Cohesion: 0.50
+Nodes (4): 3.1 In scope, 3.2 Explicitly out of scope for this migration, 3.3 Legal versus product brand, 3. Migration boundaries
+
+### Community 608 - "4. Target frontend architecture"
+Cohesion: 0.50
+Nodes (4): 4.1 Ownership model, 4.2 Recommended CSS organization, 4.3 Brand component architecture, 4. Target frontend architecture
+
+### Community 665 - "watermark-worker-reservations.test.ts"
+Cohesion: 0.33
+Nodes (5): engineProcess, getObject, prisma, releaseCreditReservation, reserveCredits
+
+### Community 666 - "output-ingestion.test.ts"
+Cohesion: 0.33
+Nodes (5): media, prisma, putObject, readFile, settleCreditReservation
+
+### Community 667 - "Phase 0 — Baseline, governance and safety"
+Cohesion: 0.50
+Nodes (4): Acceptance criteria, Files and tasks, Goal, Phase 0 — Baseline, governance and safety
+
+### Community 668 - "asset-route.test.ts"
+Cohesion: 0.50
+Nodes (3): authorizeProjectAccess, prisma, resolveApiUser
+
+### Community 669 - "Phase 11 — User-visible brand configuration outside UI"
+Cohesion: 0.50
+Nodes (4): Acceptance criteria, Files likely affected, Phase 11 — User-visible brand configuration outside UI, Tasks
+
+### Community 672 - "Phase 4 — Remove legacy CSS and uncompiled utility debt"
+Cohesion: 0.50
+Nodes (4): Acceptance criteria, Goal, Phase 4 — Remove legacy CSS and uncompiled utility debt, Tasks
+
+### Community 673 - "Phase 7 — Authentication, checkout and purchase rebrand"
+Cohesion: 0.50
+Nodes (4): Acceptance criteria, Files, Phase 7 — Authentication, checkout and purchase rebrand, Tasks
+
+### Community 674 - "@iss/db"
+Cohesion: 0.25
+Nodes (6): allowedFiles, counts, hits, repo, root, strict
+
+### Community 675 - "file-type"
+Cohesion: 0.25
+Nodes (7): Installation Guide, Method A — Safe overlay script, Method B — Manual copy, Method C — Unified patch, Prerequisites, Required manual review after applying, Verification sequence
+
+### Community 676 - "GlobalJobTray.tsx"
+Cohesion: 0.33
+Nodes (6): 17.1 Breakpoints, 17.2 Marketing mobile, 17.3 Customer mobile, 17.4 Editor mobile, 17.5 Touch targets, 17. Responsive Behavior
+
+### Community 677 - "LiveOpsClient.tsx"
+Cohesion: 0.25
+Nodes (7): Authentication, customer and admin metadata, Brand components, Design-system preview, Foundation, Overlay File Map, Public experience, Target-state package token file
+
+### Community 678 - "AssetProof.tsx"
+Cohesion: 0.40
+Nodes (3): FOOTER_GROUPS, PRIMARY_NAV, PublicShellProps
+
+### Community 679 - "CostComparison.tsx"
+Cohesion: 0.33
+Nodes (6): 17.1 Breakpoints, 17.2 Marketing mobile, 17.3 Customer mobile, 17.4 Editor mobile, 17.5 Touch targets, 17. Responsive Behavior
+
+### Community 680 - "EthicalUrgencyBanner.tsx"
+Cohesion: 0.33
+Nodes (6): 14.5 Product advertisement builder, Campaign step, Concept step, Export step, Product step, Storyboard step
+
+### Community 681 - "PricingPreview.tsx"
+Cohesion: 0.40
+Nodes (5): 5.1 Spacing scale, 5.2 Marketing layout, 5.3 Application layout, 5.4 Grid rules, 5. Layout and Spacing
+
+### Community 682 - "4.10 Notifications, support, and activity"
+Cohesion: 0.33
+Nodes (3): columns, metadata, Row
+
+### Community 684 - "public-navigation.ts"
+Cohesion: 0.33
+Nodes (4): Faq, metadata, Page, Post
+
+### Community 685 - "@iss/config"
+Cohesion: 0.33
+Nodes (3): columns, metadata, Row
+
+### Community 686 - "CreditDisplay.tsx"
+Cohesion: 0.29
+Nodes (6): metadata, SecurityPage(), metadata, WorkspacesPage(), getAdminSecurity(), getAdminWorkspaces()
+
+### Community 688 - "ProofStrip.tsx"
+Cohesion: 0.29
+Nodes (5): inter, jetbrainsMono, manrope, metadata, viewport
+
+### Community 689 - "Table.tsx"
+Cohesion: 0.67
+Nodes (3): AbusePage(), metadata, getAdminAbuse()
+
+### Community 690 - "Tabs.tsx"
+Cohesion: 0.29
+Nodes (7): 6.1 Homepage `/`, 6.2 Purpose-specific public routes, 6.3 Public component strategy, 6.4 SEO and structured content, Acceptance criteria, Critical decision, Phase 6 — Rebuild the public website around Kalpivo
+
+### Community 691 - "AdminTable.tsx"
+Cohesion: 0.29
+Nodes (7): Acceptance criteria, Current state, Design rules, Phase 10 — Admin application migration, Priority 1: operational pages, Priority 2: business and trust, Priority 3: content and growth
+
+### Community 692 - "StickyMobileCTA.tsx"
+Cohesion: 0.29
+Nodes (7): Acceptance criteria, Compatibility aliases, Phase 2 — Replace the token and typography foundation, Primary files, Token lint rules, Token migration, Typography implementation
+
+### Community 693 - "@iss/billing"
+Cohesion: 0.33
+Nodes (3): columns, metadata, Row
+
+### Community 694 - "@iss/media"
+Cohesion: 0.40
+Nodes (5): 10.1 Public website, 10.2 Customer application, 10.3 Mobile customer navigation, 10.4 Admin application, 10. Navigation Architecture
+
+### Community 696 - "page.tsx"
+Cohesion: 0.33
+Nodes (3): columns, GroupRow, metadata
+
+### Community 699 - "page.tsx"
+Cohesion: 0.67
+Nodes (3): metadata, PromotionsPage(), getAdminPromotions()
+
+### Community 700 - "page.tsx"
+Cohesion: 0.47
+Nodes (4): metadata, routeLabel(), RouteTable(), routeTone()
+
+### Community 702 - "17. Responsive Behavior"
+Cohesion: 0.33
+Nodes (3): columns, Draft, metadata
+
+### Community 703 - "page.tsx"
+Cohesion: 0.47
+Nodes (4): metadata, routeLabel(), RouteTable(), routeTone()
+
+### Community 705 - "audit-legacy-brand.mjs"
+Cohesion: 0.33
+Nodes (4): excluded, matches, repo, root
+
+### Community 707 - "14.5 Product advertisement builder"
+Cohesion: 0.40
+Nodes (5): 4.1 Font families, 4.2 Type hierarchy, 4.3 Typography rules, 4.4 Copy hierarchy and emphasis, 4. Typography
+
+### Community 708 - "17. Responsive Behavior"
+Cohesion: 0.33
+Nodes (4): Announcement, Banner, Flag, metadata
+
+### Community 709 - "21. Design Review Checklist"
+Cohesion: 0.33
+Nodes (6): 21. Design Review Checklist, Accessibility, Conversion, Responsive, User experience, Visual system
+
+### Community 710 - "Phase 12 — Testing, accessibility and visual quality gates"
+Cohesion: 0.33
+Nodes (6): 12.1 Component tests, 12.2 Visual regression, 12.3 Accessibility, 12.4 Performance, 12.5 Automated migration guards, Phase 12 — Testing, accessibility and visual quality gates
+
+### Community 711 - "8. Definition of done"
+Cohesion: 0.33
+Nodes (6): 8. Definition of done, Brand, Code quality, Design system, QA, UX
+
+### Community 716 - "page.tsx"
+Cohesion: 0.40
+Nodes (5): 5.1 Spacing scale, 5.2 Marketing layout, 5.3 Application layout, 5.4 Grid rules, 5. Layout and Spacing
+
+### Community 719 - "PublicShell.tsx"
+Cohesion: 0.40
+Nodes (3): ASPECTS, JobItem, MODES
+
+### Community 721 - "dashboard-configs.ts"
+Cohesion: 0.40
+Nodes (4): adminConfigsRaw, commonColumns, customers, userConfigs
+
+### Community 722 - "audit-uncompiled-utilities.mjs"
+Cohesion: 0.40
+Nodes (3): hits, repo, root
+
+### Community 723 - "Phase 1 — Finalize and install brand assets"
+Cohesion: 0.40
+Nodes (5): Acceptance criteria, Goal, Important constraint, Phase 1 — Finalize and install brand assets, Tasks
+
+### Community 724 - "Phase 8 — Customer workspace visual migration"
+Cohesion: 0.40
+Nodes (5): Acceptance criteria, Dashboard-specific changes, Phase 8 — Customer workspace visual migration, Priority order, Tasks
+
+### Community 725 - "Rollback Plan"
+Cohesion: 0.40
+Nodes (4): Data safety, Overlay rollback, Production release rollback, Rollback Plan
+
+### Community 726 - "Kalpivo Design and Branding Upgrade Kit"
+Cohesion: 0.40
+Nodes (4): Kalpivo Design and Branding Upgrade Kit, Start here, What it deliberately does not do automatically, What the default overlay changes
+
+### Community 727 - "Validation Record"
+Cohesion: 0.40
+Nodes (4): Passed static and packaging checks, Runtime limitation, Safety boundary, Validation Record
+
+### Community 728 - "index.ts"
+Cohesion: 0.67
+Nodes (3): AffiliatesPage(), metadata, getAdminAffiliates()
+
+### Community 734 - "Font Integration and Licensing"
+Cohesion: 0.50
+Nodes (3): Adding licensed Satoshi later, Font Integration and Licensing, Safe default included in code
+
+### Community 735 - "3. Migration boundaries"
+Cohesion: 0.50
+Nodes (4): 3.1 In scope, 3.2 Explicitly out of scope for this migration, 3.3 Legal versus product brand, 3. Migration boundaries
+
+### Community 736 - "4. Target frontend architecture"
+Cohesion: 0.50
+Nodes (4): 4.1 Ownership model, 4.2 Recommended CSS organization, 4.3 Brand component architecture, 4. Target frontend architecture
+
+### Community 737 - "Phase 0 — Baseline, governance and safety"
+Cohesion: 0.50
+Nodes (4): Acceptance criteria, Files and tasks, Goal, Phase 0 — Baseline, governance and safety
+
+### Community 738 - "Phase 11 — User-visible brand configuration outside UI"
+Cohesion: 0.50
+Nodes (4): Acceptance criteria, Files likely affected, Phase 11 — User-visible brand configuration outside UI, Tasks
+
+### Community 739 - "Phase 4 — Remove legacy CSS and uncompiled utility debt"
+Cohesion: 0.50
+Nodes (4): Acceptance criteria, Goal, Phase 4 — Remove legacy CSS and uncompiled utility debt, Tasks
+
+### Community 740 - "Phase 7 — Authentication, checkout and purchase rebrand"
+Cohesion: 0.50
+Nodes (4): Acceptance criteria, Files, Phase 7 — Authentication, checkout and purchase rebrand, Tasks
+
+### Community 794 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): ASPECTS, JobItem, MODES
+
+### Community 809 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): columns, metadata, Row
+
+### Community 810 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): columns, metadata, Row
+
+### Community 811 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): columns, metadata, Row
+
+### Community 812 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): columns, metadata, Row
+
+### Community 813 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): columns, metadata, Row
+
+### Community 815 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): columns, metadata, Row
+
+### Community 816 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): columns, metadata, Row
+
+### Community 817 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): Banner, Coupon, metadata
+
+### Community 818 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): columns, metadata, Row
+
+### Community 819 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): columns, metadata, Row
+
+### Community 820 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): columns, metadata, Row
+
+### Community 821 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): metadata, PaymentEvent, ProviderHook
+
+### Community 822 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): columns, metadata, Row
+
+### Community 826 - "page.tsx"
+Cohesion: 0.50
+Nodes (3): ContentSafety(), ContentSafetyRow, ROWS
+
+### Community 827 - "page.tsx"
+Cohesion: 0.67
+Nodes (3): AppealsPage(), metadata, getAdminAppeals()
+
+### Community 828 - "page.tsx"
+Cohesion: 0.67
+Nodes (3): AdminJobDetailPage(), metadata, getAdminJobDetail()
+
+### Community 830 - "page.tsx"
+Cohesion: 0.67
+Nodes (3): metadata, PlansPage(), getAdminPlans()
+
+### Community 832 - "page.tsx"
+Cohesion: 0.50
+Nodes (3): Activity, ACTIVITY_COST, CreditCalculator()
+
+### Community 837 - "page.tsx"
+Cohesion: 0.67
+Nodes (3): formatBytes(), metadata, StoragePage()
+
+### Community 839 - "page.tsx"
+Cohesion: 0.67
+Nodes (3): CheckoutPage(), loadPlans(), metadata
+
+### Community 842 - "route.ts"
+Cohesion: 0.35
+Nodes (11): GET(), financialYear(), GET(), invoiceYear(), nextInvoiceNumber(), POST(), requiredPositiveInt(), requiredString() (+3 more)
+
+### Community 843 - "public-navigation.ts"
+Cohesion: 0.32
+Nodes (5): FOOTER_GROUPS, PublicShell(), PublicShellProps, publicNavigation, PublicNavigationItem
+
+### Community 869 - "4.10 Notifications, support, and activity"
+Cohesion: 0.67
+Nodes (3): 4.10 Notifications, support, and activity, Missing or incomplete, Present
+
+### Community 878 - "395.js"
+Cohesion: 0.15
+Nodes (13): extractFrameAt, finalizeAsset, getObject, headObject, loadSampleFrame(), loadSampleVideo(), prisma, putObject (+5 more)
+
+### Community 1042 - "WatermarkWorkflow.tsx"
+Cohesion: 0.13
+Nodes (16): metadata, emit(), handleImage(), progress(), ACCEPTED_IMAGE, ACCEPTED_VIDEO, ALL_ACCEPTED, BrowserRemovalResult (+8 more)
+
+### Community 1046 - "dependencies"
+Cohesion: 0.27
+Nodes (8): env, event(), MediaInput, runWatermarkJob(), NormalizationInvalidInputError, normalizeSourceMime(), normalizeUploadedVideo(), NormalizeUploadInput
+
+### Community 1079 - "L"
+Cohesion: 0.29
+Nodes (6): deleteObject, getObject, normalizeVideoForBrowser, prisma, putObject, sha256
+
+### Community 1089 - "L"
+Cohesion: 0.23
+Nodes (9): POST(), isRecord(), isWatermarkRemoval(), jobQueueRouting, authorizeProjectAccess, enqueue, prisma, resolveApiUser (+1 more)
+
+### Community 1090 - "L"
+Cohesion: 0.33
+Nodes (6): 21. Design Review Checklist, Accessibility, Conversion, Responsive, User experience, Visual system
+
+### Community 1091 - "L"
+Cohesion: 0.40
+Nodes (4): Admin Billing Operations, Credits, Plans, Subscriptions
+
+### Community 1149 - "page.js"
+Cohesion: 0.33
+Nodes (5): JobsPage(), metadata, STATUS_TONE, AdminJobRow, getAdminJobs()
+
+### Community 1155 - "page.js"
+Cohesion: 0.38
+Nodes (6): AssetDetail, AssetDetailPage(), AssetDetailView(), bytesToHuman(), KIND_ICON, loadAssetDetail()
+
+### Community 1157 - "page.js"
+Cohesion: 0.23
+Nodes (10): ApiPlan, apiToPlan(), CheckoutClient(), CheckoutClientProps, CURRENCY_SYMBOL, formatMinor(), PlanInfo, CheckoutPage() (+2 more)
+
+### Community 1254 - "page.tsx"
+Cohesion: 0.40
+Nodes (3): CreditRow, reasonTone, UserOption
+
+### Community 1709 - "route-2c30746e6c3507a8.js"
+Cohesion: 0.60
+Nodes (4): HumanRoutingClient(), HumanRoutingRow, routingTone(), statusLabel()
+
+### Community 1718 - "route-2c30746e6c3507a8.js"
+Cohesion: 0.50
+Nodes (3): access, readFile, removeVideoWatermarkFromFile
+
+### Community 1719 - "route-2c30746e6c3507a8.js"
+Cohesion: 0.50
+Nodes (3): access, readFile, removeVideoWatermarkFromFile
+
 ## Knowledge Gaps
-- **2561 isolated node(s):** `singleQuote`, `trailingComma`, `printWidth`, `name`, `private` (+2556 more)
+- **3632 isolated node(s):** `metadata`, `Row`, `columns`, `metadata`, `Row` (+3627 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **150 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **322 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `Web Admin Client Components` to `Web & Background Jobs`, `layout.tsx`, `Generic REST Integration Adapter`, `Database Migrations & Prisma Schema`, `Public Web App Pages`, `Webui Data Types`, `page.tsx`, `page.tsx`, `page.tsx`, `Web Components Ui`, `Ui`, `Web Lib Route Data`, `Web Admin Admin Live`, `page.tsx`, `Db Prisma Migrations 20260712104100`, `Webui Components Brand`, `page.tsx`, `page.tsx`, `GlobalCommandMenu.tsx`, `NotificationCenter.tsx`, `WorkspaceSwitcher.tsx`, `10. Navigation Architecture`, `page.tsx`, `page.tsx`, `page.tsx`, `33. Help and Support`, `LiveOpsClient.tsx`, `page.tsx`, `Ui Components Toast`, `page.tsx`, `ModelsClient.tsx`, `4. Typography`, `Web Admin Admin Models`, `ProductAdBuilder.tsx`, `OnboardingWizard.tsx`, `Webui Layout`, `Web Package Json Iss`, `ImageStudio.tsx`, `ClipJoiner.tsx`, `page.tsx`?**
-  _High betweenness centrality (0.085) - this node is a cross-community bridge._
-- **Why does `.next/**` connect `page.tsx` to `Database Migrations & Prisma Schema`, `Admin Documentation Pages`, `Web UI Documentation Pages`, `Dashboard Configuration & Analytics Pages`, `Web Admin Client Components`, `page.tsx`, `page.tsx`, `Ref Build`, `page.tsx`, `page.tsx`, `NotificationCenter.tsx`, `WorkspaceSwitcher.tsx`, `10. Navigation Architecture`, `page.tsx`, `LiveOpsClient.tsx`, `page.tsx`, `page.tsx`, `OnboardingWizard.tsx`, `Webui Layout`, `page.tsx`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **What connects `singleQuote`, `trailingComma`, `printWidth` to the rest of the system?**
-  _2563 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Web & Background Jobs` be split into smaller, more focused modules?**
-  _Cohesion score 0.08350951374207188 - nodes in this community are weakly interconnected._
-- **Should `Web API Assets & Billing Routes` be split into smaller, more focused modules?**
-  _Cohesion score 0.14333333333333334 - nodes in this community are weakly interconnected._
-- **Should `Generic REST Integration Adapter` be split into smaller, more focused modules?**
-  _Cohesion score 0.07834101382488479 - nodes in this community are weakly interconnected._
-- **Should `OpenCode System & Firecrawl API` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `Mock AI API Specification` to `Community 385`, `Web App Pages and Routes`, `page.js`, `Shared UI Primitives (Button/Card/Badge)`, `Community 138`, `Marketing and CMS Pages`, `page.js`, `Admin LiveOps and Audit Pages`, `Affiliate and Billing Pages`, `Worker Media Processing`, `Account and Purchase Flow Pages`, `Community 146`, `WatermarkWorkflow.tsx`, `WorkspaceSwitcher.tsx`, `page.tsx`, `Community 28`, `Community 29`, `Community 287`, `Community 161`, `Community 36`, `AssetProof.tsx`, `Community 40`, `page.tsx`, `Community 44`, `route-2c30746e6c3507a8.js`, `page.tsx`, `Community 47`, `ProofStrip.tsx`, `@iss/credits`, `@iss/billing`, `Community 180`, `@iss/queue`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `LiveOpsClient.tsx`, `PlansClient.tsx`, `Community 190`, `page.tsx`, `ProofStrip.tsx`, `14.1 Customer dashboard `/app``, `page.tsx`, `Community 71`, `FinalConversionBand.tsx`, `page.tsx`, `17. Responsive Behavior`, `public-navigation.ts`, `Community 76`, `page.tsx`, `page.tsx`, `PublicShell.tsx`, `WorkspaceSwitcher.tsx`, `Community 219`, `Community 92`, `file-type`, `page.tsx`, `page.tsx`, `Community 104`, `CancellationToken`, `Community 241`, `Community 244`, `Community 245`, `Community 248`, `Community 250`, `Community 124`?**
+  _High betweenness centrality (0.069) - this node is a cross-community bridge._
+- **Why does `.next/**` connect `Community 53` to `page.js`, `Marketing and CMS Pages`, `page.js`, `Billing and Credit System`, `Community 146`, `Infrastructure and Compose Config`, `@iss/media`, `Provider Licensing and Abuse Policy`, `Mock AI API Specification`, `Community 29`, `Community 161`, `Community 291`, `page.tsx`, `page.tsx`, `ProofStrip.tsx`, `page.tsx`, `page.tsx`, `route.ts`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `Community 71`, `page.tsx`, `page.tsx`, `page.tsx`, `page.tsx`, `WorkspaceSwitcher.tsx`, `index.ts`, `Community 93`, `page.tsx`, `Community 102`, `page.tsx`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Why does `runRemoveVisibleWatermark()` connect `Community 174` to `Community 258`, `Community 290`, `finalize-asset.ts`, `395.js`, `Community 242`, `dependencies`, `watermark-worker-reservations.test.ts`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **What connects `metadata`, `Row`, `columns` to the rest of the system?**
+  _3635 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `UI Navigation and Component System` be split into smaller, more focused modules?**
+  _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
+- **Should `Plan2 Release Scope and Roadmap` be split into smaller, more focused modules?**
+  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
+- **Should `Plan2 Gap Audit and Specs` be split into smaller, more focused modules?**
+  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._

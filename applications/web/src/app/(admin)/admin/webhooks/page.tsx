@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminWebhooks } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Webhooks · ISS Admin' };
+export const metadata = { title: 'Webhooks · Kalpivo Admin' };
 
 export default async function WebhooksPage() {
   await requireAdminPageUser('/admin/webhooks');

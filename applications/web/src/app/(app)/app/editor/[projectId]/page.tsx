@@ -5,7 +5,7 @@ import { getProjectDetail } from '@/lib/route-data';
 import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Editor · ISS' };
+export const metadata = { title: 'Editor · Kalpivo' };
 
 export default async function EditorPage({ params }: { params: Promise<{ projectId: string }> }) {
   const user = await requirePageUser('/app');

@@ -180,6 +180,7 @@ export {
   settleReservation as settleCreditReservation,
   releaseReservation as releaseCreditReservation,
   expireReservation,
+  expireStaleReservations,
   availableBalance,
 } from './reservations.js';
 export type { ReservationState } from './reservations.js';

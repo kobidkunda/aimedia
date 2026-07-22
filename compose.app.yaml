@@ -30,6 +30,12 @@ services:
       - postgres
       - redis
       - minio
+    shm_size: "2gb"
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 8G
 
   worker-system:
     build:

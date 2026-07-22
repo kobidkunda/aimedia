@@ -3,6 +3,8 @@ import { Queue, Worker, type JobsOptions, type Processor, type WorkerOptions } f
 export enum QueueName {
   generation = 'generation',
   media = 'media',
+  watermarkImage = 'watermark-image',
+  watermarkVideo = 'watermark-video',
   system = 'system',
 }
 
@@ -45,9 +47,11 @@ export type SystemJobData = {
 };
 
 export type JobDataMap = {
-  generation: GenerationJobData;
-  media: MediaJobData;
-  system: SystemJobData;
+  [QueueName.generation]: GenerationJobData;
+  [QueueName.media]: MediaJobData;
+  [QueueName.watermarkImage]: MediaJobData;
+  [QueueName.watermarkVideo]: MediaJobData;
+  [QueueName.system]: SystemJobData;
 };
 
 export function getRedisConnection() {
@@ -61,7 +65,7 @@ export function getRedisConnection() {
   };
 }
 
-export function getQueue<T = unknown>(name: QueueName) {
+export function getQueue<T = unknown>(name: QueueName | keyof JobDataMap) {
   return new Queue<T, unknown, string>(name, { connection: getRedisConnection() });
 }
 
@@ -69,7 +73,7 @@ export function getQueue<T = unknown>(name: QueueName) {
  * Enqueues a job with a stable deduplication key so retries and webhook
  * replays never create duplicate work.
  */
-export async function addJob<K extends QueueName>(
+export async function addJob<K extends keyof JobDataMap>(
   name: K,
   jobName: string,
   data: JobDataMap[K],
@@ -82,7 +86,7 @@ export async function addJob<K extends QueueName>(
   });
 }
 
-export function makeWorker<K extends QueueName>(
+export function makeWorker<K extends keyof JobDataMap>(
   name: K,
   processor: Processor<JobDataMap[K], void, string>,
   concurrency = 1,

@@ -125,7 +125,7 @@ export function apiError(error: unknown, message: string): NextResponse {
     (error.status === 403 || error.status === 404) ? error.status : 500;
   if (status === 403) return NextResponse.json({ error: 'Forbidden.' }, { status });
   if (status === 404) return NextResponse.json({ error: 'Resource not found.' }, { status });
-  console.error(message);
+  console.error(message, error);
   return NextResponse.json({ error: message }, { status: 500 });
 }
 
@@ -134,4 +134,55 @@ export function apiScopedError(error: unknown, message: string): NextResponse {
     return NextResponse.json({ error: 'Resource not found.' }, { status: 404 });
   }
   return apiError(error, message);
+}
+
+/** Best-effort client IP extraction for abuse controls. */
+export function clientIp(request: Request): string {
+  const xff = request.headers.get('x-forwarded-for');
+  if (xff) return xff.split(',')[0]!.trim();
+  const real = request.headers.get('x-real-ip');
+  if (real) return real.trim();
+  try {
+    const url = new URL(request.url);
+    return url.hostname || 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
+/**
+ * Fixed-window abuse limiter backed by Redis. Returns true when the caller is
+ * under the limit and the counter was incremented; false when the limit is hit.
+ * Fails open (returns true) if Redis is unreachable so a storage outage never
+ * blocks legitimate work, but logs the failure.
+ */
+export async function checkAbuseLimit(
+  key: string,
+  windowSec: number,
+  max: number,
+  request: Request,
+): Promise<boolean> {
+  const ip = clientIp(request);
+  const redisKey = `abuse:${key}:${ip}`;
+  try {
+    const { default: Redis } = await import('ioredis');
+    const client = new Redis(process.env.REDIS_URL ?? 'redis://localhost:6379', {
+      lazyConnect: true,
+      maxRetriesPerRequest: 1,
+      enableOfflineQueue: false,
+      retryStrategy: () => null,
+    });
+    try {
+      await client.connect();
+      const count = await client.incr(redisKey);
+      if (count === 1) await client.expire(redisKey, windowSec);
+      await client.quit();
+      return count <= max;
+    } finally {
+      await client.quit().catch(() => undefined);
+    }
+  } catch (err) {
+    console.warn('abuse limit check failed open:', err);
+    return true;
+  }
 }

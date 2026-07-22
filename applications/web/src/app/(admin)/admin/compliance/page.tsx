@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminCompliance } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Compliance · ISS Admin' };
+export const metadata = { title: 'Compliance · Kalpivo Admin' };
 
 export default async function CompliancePage() {
   await requireAdminPageUser('/admin/compliance');

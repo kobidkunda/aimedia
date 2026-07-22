@@ -1,7 +1,7 @@
 import { ProductAdBuilder } from '@/components/creation/ProductAdBuilder';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Product advertisement builder · ISS' };
+export const metadata = { title: 'Product advertisement builder · Kalpivo' };
 
 export default function ProductAdPage() {
   return (

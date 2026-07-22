@@ -1,14 +1,16 @@
-# AI Media Platform Design System
+# Kalpivo Design System
 
-> **Document type:** Product design specification and UX source of truth  
-> **Scope:** Public website, acquisition funnels, authentication, customer workspace, AI creation tools, editor, billing, support, administration and responsive behavior  
-> **Purpose:** Define what every page must look like, feel like and help the user accomplish. This document is a design specification, not an engineering implementation plan.
+> **Brand:** Kalpivo  
+> **Tagline:** Every model. Every creative. One platform.  
+> **Document type:** Product design specification, brand system and UX source of truth  
+> **Scope:** Public website, acquisition funnels, authentication, customer workspace, AI model APIs, AI creation tools, editor, billing, support, administration and responsive behavior  
+> **Purpose:** Define how every Kalpivo surface must look, feel and help the user accomplish meaningful work. This is a design specification, not an engineering implementation plan.
 
 ---
 
 ## 1. Product Design North Star
 
-The platform must feel like a **premium AI creative operating system** rather than a collection of unrelated generators.
+Kalpivo must feel like a **premium AI model and creative operating system** rather than a collection of unrelated generators, provider integrations and editing tools. The product must visibly connect model access, product imagery, video creation and advertising into one coherent workflow.
 
 The central customer journey is:
 
@@ -35,154 +37,342 @@ Purchase persuasion must come from visible value, progress, proof and transparen
 
 ## 2. Brand Experience
 
-### 2.1 Brand personality
+### 2.1 Brand promise and positioning
 
-The product should communicate:
+Kalpivo connects AI models to commercially useful creative output.
 
-- Creative ambition
-- Premium craftsmanship
-- Technical reliability
-- Speed without chaos
-- Commercial usefulness
-- Transparent value
-- Safe control
+The permanent brand line is:
 
-The design must avoid looking like a generic neon AI dashboard. The visual identity should remain editorial, spacious and confident on marketing pages, while becoming focused and operational inside the application.
+> **Every model. Every creative. One platform.**
 
-### 2.2 Signature visual language
+The supporting descriptor is:
 
-The existing visual system remains the foundation:
+> **AI Model APIs, Product Images, Videos and Ad Generation**
 
-- Organic gradient-mesh backdrop on marketing heroes
-- Pastel cream, sherbet orange, lavender, indigo, ruby and magenta
-- White and cool off-white content surfaces
-- Deep navy product mockups, editor chrome and featured pricing surfaces
-- A single indigo primary CTA in each marketing band
-- Thin editorial display typography with negative tracking
-- Pill-shaped actions
-- Cream interlude sections
-- Subtle shadows and hairline borders
-- Tabular figures for money, credits, durations, counts and analytics
+The brand promise must be evident in product structure, not only in marketing copy. A user should be able to move from choosing a model to creating, refining, organizing and exporting media without feeling that they have entered unrelated tools.
 
-### 2.3 Surface separation
+### 2.2 Brand personality
+
+Kalpivo should communicate:
+
+- Intelligent without feeling cold
+- Creative without feeling chaotic
+- Premium without feeling exclusive or ornamental
+- Fast without feeling disposable
+- Technically credible without forcing jargon on non-technical users
+- Commercially useful rather than experimental for its own sake
+- Transparent about model cost, credits, processing and limitations
+- Reliable enough for developers, brands, agencies and marketing teams
+
+The design must avoid the appearance of a generic neon AI dashboard. Spectrum color is a brand signature, not permission to make every surface glow. Marketing may feel expressive and cinematic; creation and administrative surfaces must remain focused, calm and operational.
+
+### 2.3 Logo system
+
+The Kalpivo logo is a bold navy wordmark with a four-point creation spark positioned at the upper-right of the final letter. The spark represents the moment a model becomes a useful creative result.
+
+Required brand assets:
+
+- **Primary wordmark:** Navy `Kalpivo` wordmark with violet-to-magenta spark.
+- **Reversed wordmark:** White wordmark and white or spectrum spark on dark navy.
+- **Single-color wordmark:** Entire mark in navy, white or black only when production requires one color.
+- **Horizontal lockup:** Wordmark with the tagline aligned to its right.
+- **Stacked lockup:** Wordmark above the tagline.
+- **App mark:** Bold `K` with the spark at the upper-right.
+- **Favicon:** Simplified `K` and spark with no wordmark.
+
+Logo rules:
+
+- The wordmark spelling is always **Kalpivo** with a capital `K` and lowercase remaining letters.
+- Preserve the spark position, proportion and four-point geometry.
+- Clear space around the logo must be at least the height of the spark on every side.
+- Minimum digital width: 112px for the wordmark, 28px for the app mark and 16px for the favicon.
+- Use the full-color mark primarily on white, soft white or deep navy.
+- Do not stretch, rotate, outline, add shadows, place inside an arbitrary badge or recolor individual letters.
+- Do not use the spectrum gradient inside the complete wordmark; the wordmark remains navy or white and the spark carries the expressive accent.
+- Do not place the tagline below the logo when it would render below 11px.
+
+### 2.4 Signature visual language
+
+The visual identity is built from five recognizable elements:
+
+1. **Deep navy authority** — navy wordmarks, headings, premium panels and focused editor surfaces.
+2. **Kalpivo Spectrum** — a controlled blue-to-yellow gradient representing the journey from model input to final creative output.
+3. **Creation spark** — the four-point spark used as a logo detail, generation-complete cue and restrained decorative motif.
+4. **Bold rounded typography** — confident Satoshi headings paired with highly readable Inter body text.
+5. **Clean outline iconography** — rounded, consistent icons for APIs, images, video, voice and campaigns.
+
+The Kalpivo Spectrum follows this order and must not be randomly rearranged:
+
+```text
+Ocean Blue → Violet → Magenta → Coral → Orange → Sunshine
+```
+
+Use the spectrum for:
+
+- Primary marketing CTA backgrounds
+- Hero mesh lighting
+- Thin section rules and progress lines
+- Active generation moments
+- Premium upgrade accents
+- Charts that represent a continuous sequence
+- Branded social and launch material
+
+Do not use the complete spectrum for:
+
+- Long text backgrounds
+- Dense tables
+- Every card border
+- Destructive actions
+- Semantic status colors
+- Form validation
+- More than one dominant element in the same viewport
+
+### 2.5 Icon language
+
+Icons use a clean outline system with rounded corners and a consistent 2px optical stroke at 24px. Filled icons are reserved for selected navigation, compact mobile controls and app-store imagery.
+
+Core product-category mapping:
+
+| Product area | Signature color | Default icon metaphor |
+|---|---|---|
+| Kalpivo API and Models | Ocean Blue | Cube, nodes or model layers |
+| Product Images and Studio | Violet | Image frame or creation spark |
+| Video and Editor | Magenta | Video frame or play shape |
+| Ads and Campaigns | Orange | Megaphone or campaign ray |
+| Voice and Audio | Coral | Waveform or microphone |
+| Brand and Assets | Sunshine with navy | Diamond, library or shield |
+
+Category color helps orientation but never replaces a text label.
+
+### 2.6 Surface separation
 
 Use visual styles according to context:
 
 | Surface | Design treatment |
 |---|---|
-| Marketing and acquisition | White canvas, gradient mesh, editorial typography, large product previews |
-| Authentication | Calm split layout, restrained mesh, strong trust messaging |
-| Customer dashboard | Light workspace, indigo selection, compact information density |
-| AI studio | Light controls with deep-navy preview or generation surface |
-| Video editor | Deep navy workspace with low-glare panels |
-| Billing | White and cream surfaces, tabular numerics, clear comparison |
-| Admin | Dense operational surfaces, minimal decorative effects, explicit status and risk |
+| Marketing and acquisition | White canvas, spectrum mesh, bold Satoshi typography, large product previews and one dominant gradient CTA |
+| Authentication | Calm split layout, restrained blue-violet light, strong trust messaging and minimal decoration |
+| Customer dashboard | Light workspace, ocean-blue primary actions, violet selection accents and compact information density |
+| AI studio | Light controls with deep-navy preview or generation surface; spectrum appears mainly in progress and creation moments |
+| Video editor | Deep navy workspace with low-glare panels, ocean-blue focus and magenta timeline media accents |
+| Billing | White and warm-soft surfaces, tabular numerics, clear comparison and restrained spectrum savings cues |
+| Admin | Dense operational surfaces, minimal decorative color, explicit status, risk and audit context |
+
+### 2.7 Brand architecture
+
+Use the Kalpivo master brand consistently across the product family:
+
+- **Kalpivo API** — unified model access and developer infrastructure
+- **Kalpivo Models** — model catalogue, comparison and playground
+- **Kalpivo Studio** — image, video, voice and creative generation
+- **Kalpivo Ads** — product advertisements and campaign workflows
+- **Kalpivo Video** — video generation, editing and export
+- **Kalpivo Brands** — brand kits, products, characters, voices and assets
+
+Sub-products use the same wordmark. Do not create unrelated logos for each module. Differentiate modules through label, icon and assigned category color.
 
 ---
 
 ## 3. Color System
 
-### 3.1 Brand and accent tokens
+### 3.1 Core brand tokens
 
-- **Indigo** (`{colors.primary}` — `#533afd`): Primary conversion action, selected state and important links.
-- **Indigo Deep** (`{colors.primary-deep}` — `#4434d4`): Hover and deeper gradient stop.
-- **Indigo Press** (`{colors.primary-press}` — `#2e2b8c`): Pressed state.
-- **Indigo Soft** (`{colors.primary-soft}` — `#665efd`): Product UI accents and chart emphasis.
-- **Indigo Subdued** (`{colors.primary-bg-subdued-hover}` — `#b9b9f9`): Soft chip and selected-background color.
-- **Brand Dark 900** (`{colors.brand-dark-900}` — `#1c1e54`): Featured pricing, dark application chrome and premium surfaces.
-- **Ink Navy** (`{colors.ink}` — `#0d253d`): Default text and deep product surface.
-- **Ruby** (`{colors.ruby}` — `#ea2261`): Gradient accent and limited data visualization emphasis; never a primary button.
-- **Magenta** (`{colors.magenta}` — `#f96bee`): Gradient highlight.
-- **Sherbet** (`{colors.sherbet}` — `#f3a36c`): Warm mesh stop.
-- **Cream Gold** (`{colors.lemon}` — `#9b6829`): Warm text/accent on cream surfaces.
+- **Kalpivo Navy** (`{colors.brand-navy}` — `#0B1B4D`): Primary wordmark, headings, premium text and high-authority surfaces.
+- **Ocean Blue** (`{colors.primary}` — `#2D7FF9`): Application primary action, links, selected controls and API category color.
+- **Ocean Blue Hover** (`{colors.primary-hover}` — `#176BE6`): Hover state for solid primary actions.
+- **Ocean Blue Press** (`{colors.primary-press}` — `#0E55BF`): Pressed state for solid primary actions.
+- **Ocean Blue Soft** (`{colors.primary-soft}` — `#EAF3FF`): Selected rows, chips and quiet blue surfaces.
+- **Violet** (`{colors.violet}` — `#7B4DFF`): Creative selection, focus emphasis, image category and cool gradient stop.
+- **Violet Soft** (`{colors.violet-soft}` — `#F0EBFF`): Selected creative controls and empty-state accents.
+- **Magenta** (`{colors.magenta}` — `#FF2D8E`): Video category and energetic spectrum accent.
+- **Coral** (`{colors.coral}` — `#FF6A5C`): Voice, human warmth and warm spectrum transition.
+- **Orange** (`{colors.orange}` — `#FF9D2E`): Ads, campaigns and action-oriented spectrum accent.
+- **Sunshine** (`{colors.sunshine}` — `#FFC93A`): Brand-assets category, highlight and final spectrum stop.
 
-### 3.2 Surface tokens
+### 3.2 Kalpivo Spectrum gradients
 
-- **Canvas** (`{colors.canvas}` — `#ffffff`): Main page background.
-- **Canvas Soft** (`{colors.canvas-soft}` — `#f6f9fc`): Dashboard sections and alternating marketing bands.
-- **Canvas Cream** (`{colors.canvas-cream}` — `#f5e9d4`): Warm conversion and storytelling sections.
-- **Dark Canvas** (`{colors.canvas-dark}` — `#081426`): Editor and high-focus operational environments.
-- **Dark Panel** (`{colors.panel-dark}` — `#101e33`): Editor side panels and dark admin modules.
-- **Hairline** (`{colors.hairline}` — `#e3e8ee`): Borders and dividers.
-- **Hairline Input** (`{colors.hairline-input}` — `#a8c3de`): Default input border.
-- **Overlay** (`{colors.overlay}` — `rgba(4, 12, 28, 0.64)`): Modal and preview overlays.
+Primary signature gradient:
 
-### 3.3 Text tokens
+```css
+--gradient-kalpivo: linear-gradient(
+  90deg,
+  #2D7FF9 0%,
+  #7B4DFF 24%,
+  #FF2D8E 49%,
+  #FF6A5C 67%,
+  #FF9D2E 84%,
+  #FFC93A 100%
+);
+```
 
-- **Ink** (`{colors.ink}` — `#0d253d`): Primary text.
-- **Ink Secondary** (`{colors.ink-secondary}` — `#273951`): Supporting headings and labels.
-- **Ink Mute** (`{colors.ink-mute}` — `#64748d`): Helper text and metadata.
-- **Ink Mute 2** (`{colors.ink-mute-2}` — `#61718a`): Navigation and secondary labels.
-- **On Primary** (`{colors.on-primary}` — `#ffffff`): Text on indigo or dark surfaces.
-- **On Dark Secondary** (`{colors.on-dark-secondary}` — `#b7c3d7`): Supporting text on navy surfaces.
+Supporting gradients:
 
-### 3.4 Semantic colors
+```css
+--gradient-kalpivo-cool: linear-gradient(135deg, #2D7FF9 0%, #7B4DFF 54%, #FF2D8E 100%);
+--gradient-kalpivo-warm: linear-gradient(135deg, #FF2D8E 0%, #FF6A5C 42%, #FF9D2E 72%, #FFC93A 100%);
+--gradient-kalpivo-dark: radial-gradient(circle at 24% 12%, rgba(123,77,255,.28), transparent 38%),
+                         radial-gradient(circle at 78% 70%, rgba(255,45,142,.20), transparent 42%),
+                         #07142E;
+```
 
-Semantic colors are required inside customer and admin applications.
+Gradient rules:
 
-- **Success** (`{colors.success}` — `#16a36a`)
-- **Success Soft** (`{colors.success-soft}` — `#e9f8f1`)
-- **Warning** (`{colors.warning}` — `#e59b24`)
-- **Warning Soft** (`{colors.warning-soft}` — `#fff5df`)
-- **Error** (`{colors.error}` — `#dc4c64`)
-- **Error Soft** (`{colors.error-soft}` — `#fdecef`)
-- **Processing** (`{colors.processing}` — `#3478f6`)
-- **Processing Soft** (`{colors.processing-soft}` — `#eaf2ff`)
-- **Neutral** (`{colors.neutral}` — `#7b8798`)
+- The complete spectrum is a brand signature and should remain recognizable across launches, hero sections and high-value conversion moments.
+- Solid Ocean Blue is the default application action because it is faster to scan and easier to validate for accessibility.
+- Gradient buttons are reserved for primary marketing actions and premium creation moments.
+- Never place small white text over the yellow portion without a navy backing or contrast-safe treatment.
+- Never use gradient fills to communicate error, warning or success.
+
+### 3.3 Surface tokens
+
+- **Canvas** (`{colors.canvas}` — `#FFFFFF`): Main page background.
+- **Canvas Soft** (`{colors.canvas-soft}` — `#F7F9FF`): Dashboard sections and alternating marketing bands.
+- **Canvas Violet** (`{colors.canvas-violet}` — `#F7F4FF`): Creative onboarding, templates and selected editorial bands.
+- **Canvas Warm** (`{colors.canvas-warm}` — `#FFF7EF`): Storytelling, annual savings and campaign sections.
+- **Dark Canvas** (`{colors.canvas-dark}` — `#07142E`): Editor and high-focus operational environments.
+- **Dark Panel** (`{colors.panel-dark}` — `#0D1B3D`): Editor side panels and premium modules.
+- **Dark Panel Raised** (`{colors.panel-dark-raised}` — `#13244A`): Selected and floating dark controls.
+- **Hairline** (`{colors.hairline}` — `#E3E8F2`): Borders and dividers.
+- **Hairline Strong** (`{colors.hairline-strong}` — `#CAD4E5`): Inputs and stronger separation.
+- **Overlay** (`{colors.overlay}` — `rgba(3, 10, 31, 0.68)`): Modal and preview overlays.
+
+### 3.4 Text tokens
+
+- **Ink** (`{colors.ink}` — `#0B1B4D`): Primary text and headings.
+- **Ink Secondary** (`{colors.ink-secondary}` — `#26365F`): Supporting headings and labels.
+- **Ink Mute** (`{colors.ink-mute}` — `#64708A`): Helper text and metadata.
+- **Ink Mute 2** (`{colors.ink-mute-2}` — `#7B8499`): Secondary navigation and disabled metadata.
+- **On Primary** (`{colors.on-primary}` — `#FFFFFF`): Text on blue, violet and dark surfaces.
+- **On Dark Secondary** (`{colors.on-dark-secondary}` — `#B9C5DC`): Supporting text on navy surfaces.
+- **On Warm** (`{colors.on-warm}` — `#5B3511`): Text over pale orange or yellow surfaces.
+
+### 3.5 Semantic colors
+
+Semantic colors are independent from the brand spectrum and are required inside customer and admin applications.
+
+- **Success** (`{colors.success}` — `#168A5B`)
+- **Success Soft** (`{colors.success-soft}` — `#E9F8F1`)
+- **Warning** (`{colors.warning}` — `#D78212`)
+- **Warning Soft** (`{colors.warning-soft}` — `#FFF4DC`)
+- **Error** (`{colors.error}` — `#D8425B`)
+- **Error Soft** (`{colors.error-soft}` — `#FDECEF`)
+- **Processing** (`{colors.processing}` — `#2D7FF9`)
+- **Processing Soft** (`{colors.processing-soft}` — `#EAF3FF`)
+- **Neutral** (`{colors.neutral}` — `#7B8499`)
 
 Never rely on color alone. Every state must include an icon and readable label.
+
+### 3.6 Data visualization
+
+Use color according to meaning, not decoration:
+
+- Single-series operational charts use Ocean Blue.
+- Comparison series use Ocean Blue, Violet, Magenta, Orange and a neutral gray in that order.
+- Continuous creation funnels may use the Kalpivo Spectrum in sequence.
+- Revenue and cost charts must not use success and error colors unless the values truly represent positive and negative state.
+- Charts require labels, legends, textual summaries and contrast-safe hover states.
+
+### 3.7 CSS token reference
+
+```css
+:root {
+  --color-brand-navy: #0B1B4D;
+  --color-primary: #2D7FF9;
+  --color-primary-hover: #176BE6;
+  --color-primary-press: #0E55BF;
+  --color-primary-soft: #EAF3FF;
+  --color-violet: #7B4DFF;
+  --color-magenta: #FF2D8E;
+  --color-coral: #FF6A5C;
+  --color-orange: #FF9D2E;
+  --color-sunshine: #FFC93A;
+  --color-canvas: #FFFFFF;
+  --color-canvas-soft: #F7F9FF;
+  --color-canvas-warm: #FFF7EF;
+  --color-canvas-dark: #07142E;
+  --color-panel-dark: #0D1B3D;
+  --color-hairline: #E3E8F2;
+  --color-ink: #0B1B4D;
+  --gradient-kalpivo: linear-gradient(90deg, #2D7FF9 0%, #7B4DFF 24%, #FF2D8E 49%, #FF6A5C 67%, #FF9D2E 84%, #FFC93A 100%);
+}
+```
 
 ---
 
 ## 4. Typography
 
-### 4.1 Font family
+### 4.1 Font families
 
-Preferred display and UI font:
+Kalpivo uses a two-family system:
 
-- **Sohne**, weights 300 and 400, when legally licensed.
-- **Inter**, weights 300, 400, 500 and 600, as the production-safe open-source substitute.
+- **Satoshi** — display, marketing headlines, product page titles, major card headings and the visual tone surrounding the wordmark. Use weights 500, 600 and 700.
+- **Inter** — body copy, controls, tables, forms, metadata, code-adjacent content and dense operational interfaces. Use weights 400, 500 and 600.
+
+Fallback stacks:
+
+```css
+--font-display: "Satoshi", "Manrope", "Inter", system-ui, sans-serif;
+--font-ui: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+--font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+```
+
+Self-host approved font files where licensing permits. Do not load font files from unknown CDNs. If Satoshi is unavailable, use Manrope as the approved display fallback and preserve the defined weights and tracking.
 
 Global settings:
 
 ```css
-font-feature-settings: "ss01";
+font-feature-settings: "ss01", "cv02", "cv03";
+text-rendering: optimizeLegibility;
 ```
 
 Numeric settings:
 
 ```css
-font-feature-settings: "ss01", "tnum";
+font-variant-numeric: tabular-nums lining-nums;
+font-feature-settings: "ss01", "tnum", "lnum";
 ```
 
 ### 4.2 Type hierarchy
 
-| Token | Desktop | Mobile | Weight | Tracking | Use |
-|---|---:|---:|---:|---:|---|
-| `{typography.display-xxl}` | 64px | 40px | 300 | -1.5px | Homepage hero |
-| `{typography.display-xl}` | 52px | 36px | 300 | -1.1px | Marketing section opener |
-| `{typography.display-lg}` | 36px | 30px | 300 | -0.72px | Page hero and pricing title |
-| `{typography.display-md}` | 28px | 24px | 300 | -0.32px | Application page title |
-| `{typography.heading-lg}` | 22px | 20px | 400 | -0.22px | Major cards and drawers |
-| `{typography.heading-md}` | 18px | 18px | 400 | -0.12px | Panel heading |
-| `{typography.heading-sm}` | 16px | 16px | 500 | 0 | Compact section heading |
-| `{typography.body-lg}` | 17px | 16px | 300 | 0 | Marketing lead |
-| `{typography.body-md}` | 15px | 15px | 400 | 0 | Default application body |
-| `{typography.body-sm}` | 14px | 14px | 400 | 0 | Supporting UI |
-| `{typography.body-tabular}` | 14px | 14px | 400 | -0.3px | Credits, money, time and counts |
-| `{typography.caption}` | 13px | 13px | 400 | -0.1px | Metadata and helper text |
-| `{typography.micro}` | 11px | 11px | 400 | 0 | Fine print |
-| `{typography.micro-cap}` | 10px | 10px | 500 | 0.1px | Eyebrow and labels |
+| Token | Family | Desktop | Mobile | Weight | Tracking | Use |
+|---|---|---:|---:|---:|---:|---|
+| `{typography.display-xxl}` | Satoshi | 72px | 44px | 700 | -2.4px | Homepage hero and major launch statement |
+| `{typography.display-xl}` | Satoshi | 56px | 38px | 700 | -1.8px | Marketing section opener |
+| `{typography.display-lg}` | Satoshi | 40px | 32px | 700 | -1.1px | Page hero and pricing title |
+| `{typography.display-md}` | Satoshi | 30px | 26px | 600 | -0.6px | Application page title |
+| `{typography.heading-lg}` | Satoshi | 24px | 22px | 600 | -0.35px | Major cards and drawers |
+| `{typography.heading-md}` | Satoshi | 20px | 19px | 600 | -0.2px | Panel heading |
+| `{typography.heading-sm}` | Satoshi | 16px | 16px | 600 | -0.05px | Compact section heading |
+| `{typography.body-lg}` | Inter | 18px | 17px | 400 | 0 | Marketing lead and onboarding explanation |
+| `{typography.body-md}` | Inter | 15px | 15px | 400 | 0 | Default application body |
+| `{typography.body-sm}` | Inter | 14px | 14px | 400 | 0 | Supporting UI |
+| `{typography.body-tabular}` | Inter | 14px | 14px | 500 | -0.15px | Credits, money, time, metrics and counts |
+| `{typography.caption}` | Inter | 13px | 13px | 400 | 0 | Metadata and helper text |
+| `{typography.micro}` | Inter | 11px | 11px | 500 | 0 | Fine print |
+| `{typography.micro-cap}` | Inter | 10px | 10px | 600 | 0.6px | Eyebrows, environment labels and compact badges |
+| `{typography.code}` | JetBrains Mono | 13px | 13px | 400 | 0 | API examples, IDs, payloads and logs |
 
 ### 4.3 Typography rules
 
-- Marketing display type remains thin and editorial.
-- Application page titles may use weight 400 for clarity.
-- Buttons use weight 500, not bold uppercase text.
-- Prices, credits, percentages and counts always use tabular figures.
+- Satoshi creates the recognizable Kalpivo brand voice. Use it for hierarchy, not for dense tables or long body copy.
+- Marketing headlines are bold and confident, with short line lengths and deliberate negative tracking.
+- Application page titles use Satoshi 600; operational density must not be reduced merely to appear editorial.
+- Inter is the default for controls, body copy, tables and administration.
+- Buttons use weight 600 and sentence case; never use bold uppercase labels.
+- Prices, credits, percentages, latency, durations and counts always use tabular figures.
+- API payloads, model identifiers and logs use the mono family, never the display family.
 - Long-form text should remain under approximately 65 characters per line.
-- Avoid all-caps except tiny micro-labels.
-- Never use pure black text.
+- Avoid all-caps except tiny micro-labels and environment indicators.
+- Never use pure black text; use Kalpivo Navy or the defined ink tokens.
+- Do not recreate the custom Kalpivo wordmark by typing the name in Satoshi. Always use the approved logo asset.
+
+### 4.4 Copy hierarchy and emphasis
+
+- Use navy for primary headlines.
+- Use one spectrum-highlighted phrase at most in a marketing headline.
+- Gradient text is allowed only at display sizes of 32px or larger and must have an accessible non-gradient fallback.
+- Do not apply gradient text to body copy, prices, form labels or status messages.
+- Links use Ocean Blue and receive an underline on hover or when embedded inside paragraphs.
 
 ---
 
@@ -377,6 +567,8 @@ Start creating
 
 The navigation may be transparent over the hero mesh and becomes white after scrolling.
 
+The header uses the primary Kalpivo wordmark. The footer uses the stacked lockup with the tagline and a thin Kalpivo Spectrum rule. Product-family names appear as text labels, never as independent logos.
+
 ### 10.2 Customer application
 
 ```text
@@ -460,26 +652,37 @@ Admin navigation must display the active environment: Development, Staging or Pr
 
 # 11. Global Components
 
-## 11.1 Primary button
+## 11.1 Primary buttons
 
-**`button-primary-pill`**
+### `button-primary-marketing`
+
+- Background: `{gradients.kalpivo}`
+- Text: `{colors.on-primary}`
+- Padding: 11px 20px desktop, minimum 44px height mobile
+- Radius: `{rounded.pill}`
+- Optional icon: right-aligned arrow or creation spark
+- Hover: translate upward by no more than 1px and increase saturation slightly; never add a large glow
+- Pressed: remove translation and apply a subtle navy overlay
+- Focus: 2px Ocean Blue ring with a 2px white separation
+- Disabled: use neutral fill rather than a faded rainbow
+
+### `button-primary-application`
 
 - Background: `{colors.primary}`
 - Text: `{colors.on-primary}`
-- Padding: 10px 18px desktop, minimum 44px height mobile
-- Radius: `{rounded.pill}`
-- Hover: `{colors.primary-deep}`
+- Hover: `{colors.primary-hover}`
 - Pressed: `{colors.primary-press}`
-- Disabled: 45% opacity with explicit disabled cursor and helper text when necessary
+- Radius: 8–10px in dense tools or `{rounded.pill}` in onboarding and account surfaces
+- Height: 36–40px desktop, minimum 44px touch
 
-Marketing surfaces should have only one dominant filled CTA per section.
+Marketing surfaces have only one dominant gradient CTA per section. Application surfaces use solid Ocean Blue for the highest-frequency action.
 
 ## 11.2 Secondary button
 
 **`button-secondary-pill`**
 
 - White or transparent background
-- Indigo text and border
+- Ocean Blue text and border
 - Same pill geometry
 - Used for lower-priority actions such as preview, compare or watch demo
 
@@ -489,7 +692,7 @@ Marketing surfaces should have only one dominant filled CTA per section.
 
 - Radius: 8–10px
 - Height: 36–40px desktop, 44px touch
-- May use neutral, indigo, success or danger treatment according to action
+- May use neutral, Ocean Blue, success or danger treatment according to action
 
 ## 11.4 Inputs
 
@@ -522,11 +725,11 @@ White surface, structured feature list, fixed CTA position and numeric price tre
 
 ### `card-pricing-featured`
 
-Deep navy surface, white text, indigo highlight and “Recommended” proof.
+Deep navy surface, white text, spectrum highlight and “Recommended” proof.
 
-### `card-cream-band`
+### `card-warm-band`
 
-Warm cream surface used for storytelling, annual savings and final CTA.
+Warm-soft surface used for storytelling, annual savings and the final CTA. Add a thin Kalpivo Spectrum rule rather than filling the entire card with the gradient.
 
 ### `card-dashboard`
 
@@ -606,6 +809,22 @@ Use drawers for:
 
 Use full pages for long workflows, editing and complex configuration.
 
+## 11.11 Brand icon and creation spark
+
+**`icon-category`**
+
+- Default size: 24px with a 2px rounded outline.
+- Category colors follow the mapping in Section 2.5.
+- Selected state may use a soft category-color background with navy label text.
+- Do not mix outline, filled, 3D and emoji icon styles in the same navigation family.
+
+**`spark-kalpivo`**
+
+- Four-point geometry derived from the logo spark.
+- Used for completed generation, AI-assisted action, premium creation and small brand punctuation.
+- Not used for ordinary settings, destructive actions, warnings or every AI-labelled feature.
+- Decorative use is limited to three visible sparks in one viewport unless the surface is an intentionally branded launch asset.
+
 ---
 
 # 12. Public Website Page Design
@@ -614,14 +833,15 @@ Use full pages for long workflows, editing and complex configuration.
 
 ### Goal
 
-Communicate the primary commercial outcome within five seconds and move the visitor into a useful creation flow.
+Communicate within five seconds that Kalpivo connects leading AI models to market-ready creative output, then move the visitor into a useful creation flow.
 
 ### Hero structure
 
-- Organic gradient mesh occupies the upper third.
-- Left side: thin editorial headline.
+- A small brand eyebrow may read `Every model. Every creative. One platform.`
+- Kalpivo Spectrum mesh occupies the upper third without reducing headline contrast.
+- Left side: bold Satoshi headline.
 - Right side: composited product workflow showing product image, storyboard, generated scenes and export.
-- One dominant CTA.
+- One dominant Kalpivo Spectrum CTA.
 
 Recommended headline:
 
@@ -668,7 +888,7 @@ The hero product preview changes according to the selected outcome.
 8. Customer results
 9. Pricing preview
 10. Trust and security
-11. Cream final CTA band
+11. Warm-soft final CTA band with a restrained spectrum rule
 
 ### Conversion details
 
@@ -697,7 +917,7 @@ Each feature band includes:
 - Result example
 - Relevant CTA
 
-Alternate white, soft and cream surfaces.
+Alternate white, soft-violet and warm-soft surfaces.
 
 ## 12.3 Product Advertisement Builder Landing `/product-ads`
 
@@ -1388,7 +1608,7 @@ Sections:
 - Product references
 - Restrictions
 
-Show brand completeness and accuracy guidance.
+Show brand completeness and accuracy guidance. Kalpivo itself is the default example: navy wordmark, spectrum spark, category icon mapping, Satoshi headings and Inter body typography.
 
 ## 14.14 Product library
 
@@ -2045,7 +2265,7 @@ Do not compress the entire desktop editor into the mobile viewport.
 
 - WCAG AA contrast minimum across all surfaces.
 - Keyboard access for all interactive components.
-- Visible focus ring using indigo with adequate contrast.
+- Visible 2px focus ring using Ocean Blue with a violet outer halo and adequate contrast.
 - Semantic page landmarks.
 - Form labels remain visible.
 - Error summaries link to invalid fields.
@@ -2108,7 +2328,7 @@ Result ready:
 ## Do
 
 - Use the gradient mesh on marketing heroes.
-- Preserve one dominant indigo CTA per marketing band.
+- Preserve one dominant Kalpivo Spectrum CTA per marketing band; use Ocean Blue for primary actions inside the application.
 - Use product interfaces and real outputs as primary visual proof.
 - Keep display typography thin and editorial.
 - Use `tnum` for numeric values.
@@ -2123,7 +2343,7 @@ Result ready:
 
 - Do not turn every section into a card grid.
 - Do not add multiple competing filled CTAs.
-- Do not use ruby or magenta as primary button colors.
+- Do not use Magenta, Coral, Orange or Sunshine as standalone primary button colors; use Ocean Blue or the approved Kalpivo Spectrum gradient.
 - Do not hide plan limits until export.
 - Do not use fake FOMO.
 - Do not show generic failure messages.
@@ -2206,8 +2426,14 @@ npx @google/design.md lint design.md
 
 ## Current revision
 
-- Reframed the visual system for the AI Media Platform.
-- Preserved the uploaded gradient mesh, indigo CTA, deep navy, typography, pill and tabular-number system.
+- Renamed the design system and product identity to **Kalpivo**.
+- Added the approved tagline: **Every model. Every creative. One platform.**
+- Added primary, reversed, monochrome, app-mark and favicon logo rules.
+- Added the six-stop Kalpivo Spectrum and category color mapping.
+- Added Satoshi display typography, Inter UI typography and JetBrains Mono for developer surfaces.
+- Added gradient accessibility, iconography, spark usage and brand architecture rules.
+- Reframed the complete visual system under the Kalpivo master brand.
+- Replaced the previous indigo-led identity with the approved Kalpivo Navy, Ocean Blue and six-stop Kalpivo Spectrum system; adopted Satoshi for display typography and Inter for UI/body text.
 - Added complete website page specifications.
 - Added authentication and checkout specifications.
 - Added complete customer workspace specifications.

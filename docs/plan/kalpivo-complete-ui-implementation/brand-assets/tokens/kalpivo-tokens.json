@@ -1,0 +1,45 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "brand": {
+    "name": { "$type": "string", "$value": "Kalpivo" },
+    "tagline": { "$type": "string", "$value": "Every Model. Every Creative. One Platform." }
+  },
+  "color": {
+    "brand": {
+      "navy": { "$type": "color", "$value": "#0B1B4D" },
+      "navy950": { "$type": "color", "$value": "#07122F" },
+      "ocean": { "$type": "color", "$value": "#2D7FF9" },
+      "oceanHover": { "$type": "color", "$value": "#176BE6" },
+      "oceanPress": { "$type": "color", "$value": "#0E55BF" },
+      "violet": { "$type": "color", "$value": "#7B4DFF" },
+      "magenta": { "$type": "color", "$value": "#FF2D8E" },
+      "coral": { "$type": "color", "$value": "#FF6A5C" },
+      "orange": { "$type": "color", "$value": "#FF9D2E" },
+      "sunshine": { "$type": "color", "$value": "#FFC93A" }
+    },
+    "surface": {
+      "canvas": { "$type": "color", "$value": "#FFFFFF" },
+      "soft": { "$type": "color", "$value": "#F7F9FE" },
+      "warm": { "$type": "color", "$value": "#FFF8EB" },
+      "dark": { "$type": "color", "$value": "#07122F" },
+      "darkPanel": { "$type": "color", "$value": "#101D42" }
+    },
+    "text": {
+      "primary": { "$type": "color", "$value": "#0B1B4D" },
+      "secondary": { "$type": "color", "$value": "#26385F" },
+      "muted": { "$type": "color", "$value": "#62708D" },
+      "inverse": { "$type": "color", "$value": "#FFFFFF" }
+    },
+    "semantic": {
+      "success": { "$type": "color", "$value": "#168765" },
+      "warning": { "$type": "color", "$value": "#B56A13" },
+      "error": { "$type": "color", "$value": "#C53B52" },
+      "processing": { "$type": "color", "$value": "#7B4DFF" }
+    }
+  },
+  "font": {
+    "display": { "$type": "fontFamily", "$value": ["Satoshi", "Manrope", "Inter", "system-ui", "sans-serif"] },
+    "body": { "$type": "fontFamily", "$value": ["Inter", "system-ui", "sans-serif"] },
+    "mono": { "$type": "fontFamily", "$value": ["JetBrains Mono", "ui-monospace", "monospace"] }
+  }
+}

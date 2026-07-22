@@ -97,6 +97,16 @@ export async function recoverPendingWork() {
   return { outbox: outbox.length, payments: payments.length };
 }
 
+export function startRecoveryLoop(intervalMs = 60_000): ReturnType<typeof setInterval> {
+  const timer = setInterval(() => {
+    void recoverPendingWork().catch((error) => {
+      logger.error({ error }, 'durable enqueue recovery failed');
+    });
+  }, intervalMs);
+  timer.unref();
+  return timer;
+}
+
 makeWorker(QueueName.system, async (job) => {
   logger.info({ task: job.data.task, referenceId: job.data.referenceId }, 'system task received');
   switch (job.data.task) {
@@ -122,4 +132,5 @@ makeWorker(QueueName.system, async (job) => {
   }
 }, env.JOB_CONCURRENCY_SYSTEM);
 
+startRecoveryLoop();
 logger.info({ concurrency: env.JOB_CONCURRENCY_SYSTEM }, 'system worker started');

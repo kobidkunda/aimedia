@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { SignupForm } from './SignupForm';
 
 export const metadata: Metadata = {
-  title: 'Create your ISS account',
+  title: 'Create your Kalpivo account',
   description: 'Start with 80 free credits. No credit card required.',
 };
 
@@ -11,7 +11,7 @@ export default function SignupPage() {
   return (
     <div className="authCard" data-analytics-id="page-signup">
       <header>
-        <h1 className="ui-headline">Create your ISS account</h1>
+        <h1 className="ui-headline">Create your Kalpivo account</h1>
         <p className="ui-muted">Start with 80 free credits. No credit card required. Cancel anytime.</p>
       </header>
       <SignupForm />

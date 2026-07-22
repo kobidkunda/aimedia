@@ -7,6 +7,19 @@ import { describe, expect, it } from 'vitest';
 const scriptsDir = 'infrastructure/scripts';
 
 describe('Stage 2 infrastructure scripts and docs', () => {
+  it('provides a confirmed root launcher for infrastructure and local application logs', () => {
+    const restartDev = readFileSync('restart-dev.sh', 'utf8');
+
+    expect(restartDev).toContain("Restart this project's Docker infrastructure? [y/N]");
+    expect(restartDev).toContain('./infrastructure/scripts/restart.sh');
+    expect(restartDev).toContain('corepack pnpm dev:web');
+    expect(restartDev).toContain('corepack pnpm worker:all');
+    expect(restartDev).toContain('web.pid');
+    expect(restartDev).toContain('workers.pid');
+    expect(restartDev).toContain('tail -n 200 -F');
+    expect(restartDev).toContain('case "${answer,,}" in');
+  });
+
   it('passes bash syntax validation for every infrastructure script', () => {
     const scripts = readdirSync(scriptsDir)
       .filter((file) => file.endsWith('.sh'))
@@ -31,7 +44,38 @@ describe('Stage 2 infrastructure scripts and docs', () => {
     const appEnvRunner = readFileSync('infrastructure/scripts/run-with-app-env.sh', 'utf8');
     expect(appEnvRunner).toContain('export DATABASE_URL="${MIGRATION_DATABASE_URL}"');
     expect(appEnvRunner).toContain('exec "$@"');
+    const rootPackage = readFileSync('package.json', 'utf8');
+    expect(rootPackage).toContain(
+      '"build": "./infrastructure/scripts/run-with-app-env.sh env NODE_ENV=production NEXT_DIST_DIR=.next-build turbo run build"',
+    );
+    expect(readFileSync('turbo.json', 'utf8')).toContain(
+      '"globalPassThroughEnv": ["DATABASE_URL", "NEXT_DIST_DIR"]',
+    );
+    expect(readFileSync('applications/web/next.config.ts', 'utf8')).toContain(
+      "distDir: process.env.NEXT_DIST_DIR ?? '.next'",
+    );
+    expect(readFileSync('applications/web/next.config.ts', 'utf8')).toContain('if (isServer) {');
     expect(readFileSync('.gitignore', 'utf8')).toContain('.env.*');
+  });
+
+  it('gives externalized media modules a Node ESM default export', () => {
+    const mediaPackage = JSON.parse(readFileSync('packages/media/package.json', 'utf8')) as {
+      exports: Record<string, Record<string, string>>;
+    };
+
+    expect(mediaPackage.exports['.'].default).toBe('./dist/index.js');
+    expect(mediaPackage.exports['./watermark/engine-client'].default)
+      .toBe('./dist/watermark/engine-client.js');
+  });
+
+  it('externalizes every watermark-engine import used by web routes', () => {
+    const config = readFileSync('applications/web/next.config.ts', 'utf8');
+    const watermarkPackage = JSON.parse(readFileSync('packages/watermark-engine/package.json', 'utf8')) as {
+      exports: Record<string, Record<string, string>>;
+    };
+
+    expect(config).toContain("'@iss/watermark-engine/image'");
+    expect(watermarkPackage.exports['./image'].default).toBe('./dist/image.js');
   });
 
   it('guards destructive reset and uses least-privilege backup credentials', () => {

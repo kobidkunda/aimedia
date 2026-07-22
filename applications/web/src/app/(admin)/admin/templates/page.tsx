@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminTemplates } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Templates · ISS Admin' };
+export const metadata = { title: 'Templates · Kalpivo Admin' };
 
 export default async function TemplatesPage() {
   await requireAdminPageUser('/admin/templates');

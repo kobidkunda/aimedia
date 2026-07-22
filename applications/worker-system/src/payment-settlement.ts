@@ -10,7 +10,7 @@ export async function settlePaymentEvent(eventId: string) {
   });
   if (claimed.count !== 1) return { settled: false };
   try {
-    const payload = event.payload as unknown as { data: { userId: string; workspaceId: string | null; gatewayPaymentId: string; credits: number; amountMinor: number; currency: string } };
+    const payload = event.payload as unknown as { data: { userId: string; workspaceId: string | null; gatewayPaymentId: string; invoiceId?: string; credits: number; amountMinor: number; currency: string } };
     const data = payload.data;
     await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       const balanceScope = `${data.userId}:${data.workspaceId ?? 'personal'}`;
@@ -30,6 +30,12 @@ export async function settlePaymentEvent(eventId: string) {
         balanceAfter: (latest?.balanceAfter ?? 0) + data.credits, reason: 'PURCHASE',
         reference: `${event.gateway}:${event.gatewayEventId}`, metadata: { paymentWebhookEventId: event.id },
       } });
+      if (data.invoiceId) {
+        await tx.invoice.update({
+          where: { id: data.invoiceId },
+          data: { status: 'PAID', paidAt: new Date() },
+        });
+      }
       await tx.paymentWebhookEvent.update({ where: { id: event.id }, data: { status: 'SUCCEEDED', processedAt: new Date() } });
     });
     return { settled: true };

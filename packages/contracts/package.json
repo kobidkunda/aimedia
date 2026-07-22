@@ -3,6 +3,25 @@
   "private": true,
   "type": "module",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./watermark": {
+      "types": "./dist/watermark.d.ts",
+      "import": "./dist/watermark.js"
+    },
+    "./watermark-normalization": {
+      "types": "./dist/watermark-normalization.d.ts",
+      "import": "./dist/watermark-normalization.js"
+    },
+    "./watermark-browser-protocol": {
+      "types": "./dist/watermark-browser-protocol.d.ts",
+      "import": "./dist/watermark-browser-protocol.js"
+    }
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",

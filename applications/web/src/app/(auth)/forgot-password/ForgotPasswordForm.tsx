@@ -36,7 +36,7 @@ export function ForgotPasswordForm() {
       <div className="ui-page-state ui-page-state--success" role="status">
         <h2 className="ui-title">Check your inbox</h2>
         <p className="ui-muted">
-          If <strong>{email}</strong> matches an ISS account, a recovery link is on its way. The link expires in 30 minutes.
+          If <strong>{email}</strong> matches an Kalpivo account, a recovery link is on its way. The link expires in 30 minutes.
         </p>
       </div>
     );

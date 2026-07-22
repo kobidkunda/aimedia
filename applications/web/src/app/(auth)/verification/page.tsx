@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { VerificationForm } from './VerificationForm';
 
 export const metadata: Metadata = {
-  title: 'Verify your email · ISS',
-  description: 'Confirm your email address to unlock your ISS workspace.',
+  title: 'Verify your email · Kalpivo',
+  description: 'Confirm your email address to unlock your Kalpivo workspace.',
 };
 
 export default function VerificationPage() {

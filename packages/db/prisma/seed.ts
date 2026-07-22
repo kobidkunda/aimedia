@@ -97,6 +97,10 @@ export const workspaceRolePermissions = {
 
 export async function seedDatabase(client = prisma) {
   await client.$transaction(async (tx) => {
+    // Concurrent integration workers reconcile the same canonical join rows.
+    // Serialize that work to prevent role-permission lock-order deadlocks.
+    await tx.$executeRawUnsafe('SELECT pg_advisory_xact_lock(735_102_401)');
+
     for (const plan of plans) {
       await tx.subscriptionPlan.upsert({
         where: { code: plan.code },

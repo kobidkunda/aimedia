@@ -98,6 +98,7 @@ services:
       MINIO_BUCKET_INVOICES: ${MINIO_BUCKET_INVOICES:-iss-invoices}
       MINIO_BUCKET_TEMP: ${MINIO_BUCKET_TEMP:-iss-temp}
       MINIO_BUCKET_EXPORTS: ${MINIO_BUCKET_EXPORTS:-iss-exports}
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
     entrypoint:
       - /bin/sh
       - -ec
@@ -107,20 +108,8 @@ services:
           mc mb --ignore-existing "iss/$${bucket}"
           mc anonymous set none "iss/$${bucket}"
         done
-        cat >/tmp/cors.json <<'JSON'
-        [
-          {
-            "AllowedOrigins": ["http://localhost:3000", "http://127.0.0.1:3000"],
-            "AllowedMethods": ["GET", "PUT", "POST", "HEAD"],
-            "AllowedHeaders": ["*"],
-            "ExposeHeaders": ["ETag", "Content-Length"],
-            "MaxAgeSeconds": 300
-          }
-        ]
-        JSON
-        for bucket in "$${MINIO_BUCKET_UPLOADS}" "$${MINIO_BUCKET_GENERATED}" "$${MINIO_BUCKET_THUMBNAILS}" "$${MINIO_BUCKET_INVOICES}" "$${MINIO_BUCKET_TEMP}" "$${MINIO_BUCKET_EXPORTS}"; do
-          mc cors set "iss/$${bucket}" /tmp/cors.json || true
-        done
+        # Current MinIO releases apply CORS at the server level and reject the
+        # S3 bucket-CORS API. Browser preflight is verified by health checks.
         mc ilm rule add --expire-days 7 "iss/$${MINIO_BUCKET_TEMP}" || true
         mc ilm rule add --expire-days 30 "iss/$${MINIO_BUCKET_UPLOADS}" --prefix quarantine/ || true
     networks:

@@ -1,0 +1,149 @@
+/*
+ * Kalpivo migration layer.
+ * Import this AFTER the existing global stylesheet during the staged migration.
+ * It intentionally preserves compatibility aliases while establishing the new
+ * token values. Remove the legacy aliases only after all routes use canonical
+ * `--color-*` variables.
+ */
+:root {
+  --kalpivo-navy: #0b1b4d;
+  --kalpivo-navy-950: #07122f;
+  --kalpivo-navy-800: #152b68;
+  --kalpivo-ocean: #2d7ff9;
+  --kalpivo-ocean-hover: #176be6;
+  --kalpivo-ocean-press: #0e55bf;
+  --kalpivo-ocean-soft: #eaf3ff;
+  --kalpivo-violet: #7b4dff;
+  --kalpivo-violet-soft: #f1ecff;
+  --kalpivo-magenta: #ff2d8e;
+  --kalpivo-coral: #ff6a5c;
+  --kalpivo-orange: #ff9d2e;
+  --kalpivo-sunshine: #ffc93a;
+  --kalpivo-spectrum: linear-gradient(90deg, #2d7ff9 0%, #7b4dff 20%, #ff2d8e 42%, #ff6a5c 62%, #ff9d2e 82%, #ffc93a 100%);
+  --kalpivo-spectrum-diagonal: linear-gradient(135deg, #2d7ff9 0%, #7b4dff 24%, #ff2d8e 49%, #ff6a5c 68%, #ff9d2e 85%, #ffc93a 100%);
+
+  --font-display: "Satoshi", var(--font-manrope), var(--font-inter), Inter, system-ui, sans-serif;
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Canonical shared UI tokens. */
+  --color-primary: var(--kalpivo-ocean);
+  --color-primary-deep: var(--kalpivo-ocean-hover);
+  --color-primary-press: var(--kalpivo-ocean-press);
+  --color-primary-soft: #5c9cff;
+  --color-primary-subdued: var(--kalpivo-ocean-soft);
+  --color-brand-dark-900: var(--kalpivo-navy);
+  --color-brand-dark-800: var(--kalpivo-navy-800);
+  --color-brand-dark-700: #24418c;
+  --color-ruby: var(--kalpivo-magenta);
+  --color-magenta: var(--kalpivo-magenta);
+  --color-orange: var(--kalpivo-orange);
+  --color-cream: #fff7e8;
+  --color-cyan: var(--kalpivo-ocean);
+  --color-processing: var(--kalpivo-violet);
+  --color-processing-soft: var(--kalpivo-violet-soft);
+
+  --canvas: #ffffff;
+  --canvas-soft: #f7f9fe;
+  --canvas-cream: #fff8eb;
+  --canvas-dark: var(--kalpivo-navy-950);
+  --panel-dark: #101d42;
+  --surface-raised: #ffffff;
+  --ink: var(--kalpivo-navy);
+  --ink-secondary: #26385f;
+  --muted: #62708d;
+  --hairline: #e1e7f1;
+  --hairline-input: #b8c5da;
+  --line-strong: rgba(11, 27, 77, 0.24);
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--kalpivo-ocean), 0 0 0 7px rgba(123, 77, 255, 0.2);
+
+  /* Existing web stylesheet aliases. */
+  --primary: var(--kalpivo-ocean);
+  --primary-deep: var(--kalpivo-ocean-hover);
+  --primary-press: var(--kalpivo-ocean-press);
+  --primary-soft: #5c9cff;
+  --primary-subdued: var(--kalpivo-ocean-soft);
+  --dark: var(--kalpivo-navy);
+  --dark-2: var(--kalpivo-navy-950);
+  --brand-dark: var(--kalpivo-navy);
+  --ruby: var(--kalpivo-magenta);
+  --magenta: var(--kalpivo-magenta);
+  --orange: var(--kalpivo-orange);
+  --cyan: var(--kalpivo-ocean);
+  --accent: var(--kalpivo-ocean);
+  --accent-2: var(--kalpivo-violet);
+  --text: var(--kalpivo-navy);
+}
+
+html { background: var(--canvas); }
+body { color: var(--ink); background: var(--canvas); font-family: var(--font-sans); }
+::selection { color: #ffffff; background: var(--kalpivo-violet); }
+
+h1, h2, h3, .ui-display-xl, .ui-display-lg, .ui-display-md, .ui-display, .ui-title, .ui-headline {
+  font-family: var(--font-display);
+}
+.ui-display-xl, .ui-display-lg { font-weight: 700; }
+.ui-display-md, .ui-title, .ui-headline { font-weight: 600; }
+code, pre, kbd, .ui-code { font-family: var(--font-mono); }
+
+*:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.kalpivo-brand { line-height: 0; flex: 0 0 auto; }
+.kalpivo-brand__asset { display: block; width: auto; max-width: none; object-fit: contain; }
+
+.ui-btn--primary, .ui-link-btn--primary, .buttonPrimary {
+  background: var(--kalpivo-ocean);
+  border-color: var(--kalpivo-ocean);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(45, 127, 249, 0.22);
+}
+.ui-btn--primary:hover:not(:disabled), .ui-link-btn--primary:hover, .buttonPrimary:hover {
+  background: var(--kalpivo-ocean-hover);
+  border-color: var(--kalpivo-ocean-hover);
+}
+
+.kalpivo-cta-spectrum {
+  color: #ffffff;
+  background: var(--kalpivo-spectrum-diagonal);
+  border: 0;
+  box-shadow: 0 12px 32px rgba(123, 77, 255, 0.24);
+}
+.kalpivo-cta-spectrum:hover { filter: saturate(1.08) brightness(0.98); }
+.kalpivo-spectrum-rule { height: 6px; border-radius: 999px; background: var(--kalpivo-spectrum); }
+.kalpivo-spectrum-text {
+  color: var(--kalpivo-violet);
+  background: var(--kalpivo-spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.kalpivo-dark-surface { color: #ffffff; background: var(--kalpivo-navy); }
+
+.kalpivo-category--api { --category-color: var(--kalpivo-ocean); }
+.kalpivo-category--images { --category-color: var(--kalpivo-violet); }
+.kalpivo-category--video { --category-color: var(--kalpivo-magenta); }
+.kalpivo-category--ads { --category-color: var(--kalpivo-orange); }
+.kalpivo-category--voice { --category-color: var(--kalpivo-coral); }
+.kalpivo-category--brand { --category-color: var(--kalpivo-sunshine); }
+
+.kalpivo-brand-preview {
+  display: grid;
+  gap: 24px;
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid var(--hairline);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 82% 5%, rgba(123, 77, 255, .18), transparent 30%),
+    radial-gradient(circle at 98% 40%, rgba(255, 45, 142, .12), transparent 27%),
+    #ffffff;
+}
+.kalpivo-brand-preview__palette { display: grid; grid-template-columns: repeat(6, minmax(72px, 1fr)); gap: 10px; }
+.kalpivo-brand-preview__swatch { min-height: 86px; border-radius: 14px; padding: 12px; color: #fff; display: flex; align-items: flex-end; font-size: 12px; font-weight: 600; }
+
+@media (max-width: 720px) {
+  .kalpivo-brand-preview__palette { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kalpivo-cta-spectrum { transition: none; }
+}

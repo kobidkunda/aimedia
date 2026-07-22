@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminAbuse } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Abuse · ISS Admin' };
+export const metadata = { title: 'Abuse · Kalpivo Admin' };
 
 export default async function AbusePage() {
   await requireAdminPageUser('/admin/abuse');

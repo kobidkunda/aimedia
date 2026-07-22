@@ -28,7 +28,11 @@ import {
   CancellationError,
   validateWatermarkOutput,
   analyzeLocalizedPixelChange,
+  assertPreservedVideoProperties,
   probeMedia,
+  videoBitrateForSource,
+  videoOutputForSource,
+  type MediaProbe,
 } from '@iss/media';
 import { WatermarkEngineClient } from '@iss/media/watermark/engine-client';
 import { reserveCredits, settleCreditReservation, releaseCreditReservation } from '@iss/credits';
@@ -59,6 +63,7 @@ type SourceProbe = {
   height: number;
   durationMs: number | null;
   hasAudio: boolean;
+  media?: MediaProbe;
 };
 
 type NormalizedMask = { x: number; y: number; w: number; h: number };
@@ -100,11 +105,18 @@ function extensionForMimeType(mimeType: string): string {
 }
 
 function outputFor(inputKind: 'image' | 'video', sourceMimeType: string, requestedFormat?: string) {
-  if (inputKind === 'video') return { contentType: 'video/mp4', extension: 'mp4' };
+  if (inputKind === 'video') return videoOutputForSource(sourceMimeType);
   const format = requestedFormat ?? sourceMimeType.split('/')[1] ?? 'png';
   if (format === 'jpeg' || format === 'jpg') return { contentType: 'image/jpeg', extension: 'jpg' };
   if (format === 'webp') return { contentType: 'image/webp', extension: 'webp' };
   return { contentType: 'image/png', extension: 'png' };
+}
+
+function matchesVideoContainer(probe: MediaProbe, contentType: string): boolean {
+  const formats = probe.formatName?.split(',').map((name) => name.trim()) ?? [];
+  if (contentType === 'video/webm') return formats.includes('webm');
+  if (contentType === 'video/quicktime') return formats.includes('mov');
+  return formats.includes('mp4') || formats.includes('mov');
 }
 
 async function downloadToTemp(bucket: BucketName, key: string, path: string): Promise<Buffer> {
@@ -152,6 +164,7 @@ async function probeSource(path: string, bytes: Buffer, expectedKind: 'image' | 
     height: media.height,
     durationMs: media.durationMs,
     hasAudio: media.hasAudio,
+    media,
   };
 }
 
@@ -189,11 +202,23 @@ async function validateOutput(
 
   const media = await probeMedia(output.path);
   const hasVideo = media.streams.some((stream) => stream.codec_type === 'video');
+  if (!matchesVideoContainer(media, output.contentType)) {
+    throw Object.assign(new Error(`Video output container does not match ${output.contentType}.`), { code: 'output_validation_failed' });
+  }
   const durationToleranceMs = 1_500;
   const durationMatches = media.durationMs !== null && input.probe.durationMs !== null
     && Math.abs(media.durationMs - input.probe.durationMs) <= durationToleranceMs;
   const outputHasAudio = media.hasAudio;
-  const valid = hasVideo && media.width === input.probe.width && media.height === input.probe.height && durationMatches;
+  try {
+    if (!input.probe.media) throw new Error('Source video metadata is unavailable.');
+    assertPreservedVideoProperties(input.probe.media, media);
+  } catch (error) {
+    throw Object.assign(
+      new Error(error instanceof Error ? error.message : 'Video output did not preserve source properties.'),
+      { code: 'output_validation_failed' },
+    );
+  }
+  const valid = hasVideo && durationMatches;
   if (!valid) {
     throw Object.assign(new Error('Video output failed stream, dimension, or duration validation.'), { code: 'output_validation_failed' });
   }
@@ -315,12 +340,14 @@ export async function runRemoveVisibleWatermark(ctx: RemoveWatermarkContext, dir
         attestation: input.attestation,
         correlationId: jobId,
       };
+    const sourceVideoBitrate = source.media ? videoBitrateForSource(source.media) : undefined;
     const videoContext = input.inputKind === 'video'
       ? await runCancellableVideoEngine({
         inputPath: sourcePath,
         outputPath,
         mimeType: source.mimeType as 'video/mp4' | 'video/webm' | 'video/quicktime',
         timeoutMs: VIDEO_TIMEOUT_MS,
+        ...(sourceVideoBitrate ? { videoBitrate: sourceVideoBitrate } : {}),
         isCancelled: () => isJobCancelled(jobId),
       })
       : null;
@@ -389,6 +416,7 @@ export async function runRemoveVisibleWatermark(ctx: RemoveWatermarkContext, dir
     }
 
     await progress.setStage('FINALIZING');
+    const outputProbe = input.inputKind === 'video' ? await probeMedia(outputPath) : null;
     const assetId = await finalizeAsset({
       jobId,
       projectId,
@@ -397,9 +425,9 @@ export async function runRemoveVisibleWatermark(ctx: RemoveWatermarkContext, dir
       contentType: outputConfig.contentType,
       extension: outputConfig.extension,
       bytes: outputBytes.length,
-      width: source.width,
-      height: source.height,
-      durationMs: source.durationMs,
+      width: outputProbe?.width ?? source.width,
+      height: outputProbe?.height ?? source.height,
+      durationMs: outputProbe?.durationMs ?? source.durationMs,
       checksum: checksumBuffer(outputBytes),
       profileId: input.profileId ?? 'gemini-visible-v1',
       profileVersion: WATERMARK_POLICY_VERSION,

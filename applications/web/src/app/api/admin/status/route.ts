@@ -18,6 +18,6 @@ export async function GET(request: Request): Promise<NextResponse> {
     return NextResponse.json({ error: 'forbidden' }, { status: status === 200 ? 401 : status });
   }
 
-  const report = await collectServiceStatus();
+  const report = await collectServiceStatus({ webApiBaseUrl: new URL(request.url).origin });
   return NextResponse.json({ ok: aggregateOk(report.summary), report }, { status: aggregateOk(report.summary) ? 200 : 503 });
 }

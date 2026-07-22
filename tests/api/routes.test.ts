@@ -8,13 +8,16 @@ const prismaMock = vi.hoisted(() => ({
   provider: { create: vi.fn(), findMany: vi.fn() },
   providerModel: { create: vi.fn(), findMany: vi.fn() },
   user: { create: vi.fn(), findMany: vi.fn(), findUnique: vi.fn() },
+  subscription: { findUnique: vi.fn(), update: vi.fn() },
+  subscriptionPlan: { findMany: vi.fn(), findUnique: vi.fn(), create: vi.fn() },
   project: { create: vi.fn(), findFirst: vi.fn(), findMany: vi.fn() },
   asset: { create: vi.fn(), findMany: vi.fn() },
-  invoice: { create: vi.fn(), findMany: vi.fn() },
+  invoice: { create: vi.fn(), findFirst: vi.fn(), findMany: vi.fn() },
   auditLog: { create: vi.fn(), findMany: vi.fn() },
   creditLedger: { create: vi.fn(), findFirst: vi.fn(), findMany: vi.fn() },
   workspaceMember: { findMany: vi.fn() },
   $transaction: vi.fn(async (callback) => callback(prismaMock)),
+  $executeRaw: vi.fn(),
   $queryRaw: vi.fn(),
 }));
 
@@ -133,7 +136,7 @@ describe('api routes', () => {
     prismaMock.providerModel.findMany.mockResolvedValueOnce([{ creditCost: 8 }]);
     prismaMock.job.create.mockResolvedValueOnce({ id: 'job-1', projectId: 'project-1', status: 'QUEUED', type: 'GENERATION', modelId: 'mock', costCredits: 8, createdAt: new Date() });
     try {
-      const response = await POST(new Request('http://localhost/api/jobs', { method: 'POST', body: JSON.stringify({ projectId: 'project-1', prompt: 'hello' }) }) as never);
+      const response = await POST(new Request('http://localhost/api/jobs', { method: 'POST', body: JSON.stringify({ projectId: 'project-1', prompt: 'hello', modelId: 'mock' }) }) as never);
       expect(response.status).toBe(201);
       expect(authzMock.authorizeProject).toHaveBeenCalledWith('session-user', 'project-1', 'project.write');
       expect(queueMock.enqueue).toHaveBeenCalledWith('generation', 'generate', {
@@ -151,7 +154,7 @@ describe('api routes', () => {
     installApiAuthTestResolver(() => ({ id: 'session-user', role: 'USER', fromSession: false }));
     authzMock.authorizeProject.mockRejectedValueOnce(Object.assign(new Error('hidden'), { status: 404, code: 'RESOURCE_NOT_FOUND' }));
     try {
-      const response = await POST(new Request('http://localhost/api/jobs', { method: 'POST', body: JSON.stringify({ projectId: 'foreign-project', prompt: 'hello' }) }) as never);
+      const response = await POST(new Request('http://localhost/api/jobs', { method: 'POST', body: JSON.stringify({ projectId: 'foreign-project', prompt: 'hello', modelId: 'mock' }) }) as never);
       expect(response.status).toBe(404);
       expect(prismaMock.job.create).not.toHaveBeenCalled();
       expect(queueMock.enqueue).not.toHaveBeenCalled();
@@ -474,8 +477,11 @@ describe('api routes', () => {
         input: { prompt: 'make mountains' },
         output: { urls: ['s3://asset'] },
         error: null,
+        errorCode: null,
         costCredits: 8,
         attempts: 1,
+        stage: 'VALIDATING_OUTPUT',
+        progress: 80,
         createdAt: new Date('2026-07-12T10:00:00.000Z'),
         updatedAt: new Date('2026-07-12T10:01:00.000Z'),
       },
@@ -491,6 +497,8 @@ describe('api routes', () => {
         status: 'SUCCEEDED',
         prompt: 'make mountains',
         costCredits: 8,
+        stage: 'VALIDATING_OUTPUT',
+        progress: 80,
       }),
     ]);
   });
@@ -792,6 +800,35 @@ describe('api routes', () => {
     expect(prismaMock.creditLedger.create).not.toHaveBeenCalled();
   });
 
+  it('issues a checkout invoice until the durable payment event settles it', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/billing/checkout/route.js');
+    prismaMock.invoice.findFirst.mockResolvedValueOnce(undefined);
+    prismaMock.invoice.create.mockResolvedValueOnce({
+      id: 'invoice_checkout_1',
+      number: 'ISS-2026-0001',
+      amountMinor: 29900,
+      status: 'ISSUED',
+    });
+    prismaMock.paymentWebhookEvent.create.mockResolvedValueOnce({ id: 'webhook_checkout_1' });
+
+    const response = await POST(new Request('http://localhost/api/billing/checkout', {
+      method: 'POST',
+      body: JSON.stringify({ userId: 'user_1', amountMinor: 29900, credits: 29, currency: 'USD' }),
+    }) as never);
+
+    expect(response.status).toBe(200);
+    expect(prismaMock.invoice.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({ status: 'ISSUED', paidAt: null }),
+    });
+    expect(prismaMock.paymentWebhookEvent.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        payload: expect.objectContaining({
+          data: expect.objectContaining({ invoiceId: 'invoice_checkout_1' }),
+        }),
+      }),
+    });
+  });
+
   it('creates immutable invoice records with sequential numbers', async () => {
     const { POST } = await import('../../applications/web/src/app/api/billing/invoices/route.js');
 
@@ -1032,6 +1069,90 @@ describe('api routes', () => {
     });
   });
 
+  it('updates a subscription plan, status, and cancellation setting with an admin audit event', async () => {
+    const { PUT } = await import('../../applications/web/src/app/api/admin/subscriptions/[subscriptionId]/route.js');
+    prismaMock.subscription.findUnique.mockResolvedValueOnce({
+      id: 'sub_1',
+      userId: 'user_1',
+      planCode: 'creator',
+      status: 'ACTIVE',
+      interval: 'monthly',
+      currency: 'INR',
+      amountMinor: 199900,
+      currentPeriodStart: new Date('2026-07-01T00:00:00.000Z'),
+      currentPeriodEnd: new Date('2026-08-01T00:00:00.000Z'),
+      cancelAtPeriodEnd: false,
+      creditsPerPeriod: 1000,
+      creditsGrantedAt: null,
+      trialEndsAt: null,
+      gateway: 'stripe',
+      gatewaySubscriptionId: 'stripe_sub_1',
+      createdAt: new Date('2026-07-01T00:00:00.000Z'),
+      updatedAt: new Date('2026-07-01T00:00:00.000Z'),
+      user: { email: 'creator@example.test', name: 'Creator' },
+      plan: { code: 'creator', name: 'Creator' },
+    });
+    prismaMock.subscriptionPlan.findUnique.mockResolvedValueOnce({
+      code: 'pro', name: 'Pro', active: true, monthlyCredits: 3000,
+    });
+    prismaMock.subscription.update.mockResolvedValueOnce({
+      id: 'sub_1',
+      userId: 'user_1',
+      planCode: 'pro',
+      status: 'PAST_DUE',
+      interval: 'monthly',
+      currency: 'INR',
+      amountMinor: 499900,
+      currentPeriodStart: new Date('2026-07-01T00:00:00.000Z'),
+      currentPeriodEnd: new Date('2026-08-01T00:00:00.000Z'),
+      cancelAtPeriodEnd: true,
+      creditsPerPeriod: 3000,
+      creditsGrantedAt: null,
+      trialEndsAt: null,
+      gateway: 'stripe',
+      gatewaySubscriptionId: 'stripe_sub_1',
+      createdAt: new Date('2026-07-01T00:00:00.000Z'),
+      updatedAt: new Date('2026-07-20T00:00:00.000Z'),
+      user: { email: 'creator@example.test', name: 'Creator' },
+      plan: { code: 'pro', name: 'Pro' },
+    });
+    prismaMock.auditLog.create.mockResolvedValueOnce({ id: 'audit_sub_1' });
+
+    const response = await PUT(
+      new Request('http://localhost/api/admin/subscriptions/sub_1', {
+        method: 'PUT',
+        body: JSON.stringify({ planCode: 'pro', status: 'PAST_DUE', cancelAtPeriodEnd: true, reason: 'Payment recovery review' }),
+      }),
+      { params: Promise.resolve({ subscriptionId: 'sub_1' }) },
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(body.subscription).toEqual(expect.objectContaining({ id: 'sub_1', planCode: 'pro', status: 'PAST_DUE', cancelAtPeriodEnd: true }));
+    expect(prismaMock.subscription.update).toHaveBeenCalledWith(expect.objectContaining({
+      where: { id: 'sub_1' },
+      data: expect.objectContaining({ planCode: 'pro', status: 'PAST_DUE', cancelAtPeriodEnd: true, creditsPerPeriod: 3000 }),
+    }));
+    expect(prismaMock.auditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        actorId: 'admin_1', action: 'subscription.update', entityType: 'Subscription', entityId: 'sub_1',
+        metadata: expect.objectContaining({ reason: 'Payment recovery review' }),
+      }),
+    });
+  });
+
+  it('rejects a subscription update that does not include an audit reason', async () => {
+    const { PUT } = await import('../../applications/web/src/app/api/admin/subscriptions/[subscriptionId]/route.js');
+    const response = await PUT(
+      new Request('http://localhost/api/admin/subscriptions/sub_1', {
+        method: 'PUT', body: JSON.stringify({ status: 'CANCELED' }),
+      }),
+      { params: Promise.resolve({ subscriptionId: 'sub_1' }) },
+    );
+    expect(response.status).toBe(400);
+    expect(prismaMock.subscription.update).not.toHaveBeenCalled();
+  });
+
   it('fails closed on unauthenticated and non-admin administrative reads', async () => {
     const { installApiAuthTestResolver } = await import('../../applications/web/src/lib/api-auth');
     const { GET } = await import('../../applications/web/src/app/api/admin/users/route.js');
@@ -1047,5 +1168,85 @@ describe('api routes', () => {
     } finally {
       installApiAuthTestResolver(testIdentityResolver);
     }
+  });
+
+  it('creates a subscription plan and writes an audit log', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/admin/plans/route.js');
+    prismaMock.subscriptionPlan.findUnique.mockResolvedValueOnce(null);
+    prismaMock.subscriptionPlan.create.mockResolvedValueOnce({
+      id: 'plan_1',
+      code: 'STARTER',
+      name: 'Starter',
+      monthlyCredits: 500,
+      priceMinor: 19900,
+      currency: 'INR',
+      active: true,
+      annualCredits: 5000,
+      annualPriceMinor: 199000,
+      includedStorageBytes: 0,
+      maxProjects: 0,
+      maxExports: 0,
+      teamSeats: 1,
+      trialDays: 7,
+      position: 0,
+    });
+    prismaMock.auditLog.create.mockResolvedValueOnce({ id: 'audit_plan_1' });
+
+    const response = await POST(
+      new Request('http://localhost/api/admin/plans', {
+        method: 'POST',
+        body: JSON.stringify({
+          code: 'starter',
+          name: 'Starter',
+          currency: 'INR',
+          monthlyCredits: 500,
+          priceMinor: 19900,
+          annualCredits: 5000,
+          annualPriceMinor: 199000,
+          trialDays: 7,
+          reason: 'Launching public pricing',
+        }),
+      }) as never,
+    );
+    const body = await response.json();
+    expect(response.status).toBe(201);
+    expect(body.plan.code).toBe('STARTER');
+    expect(prismaMock.auditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        action: 'plan.create',
+        entityType: 'SubscriptionPlan',
+        entityId: 'plan_1',
+        metadata: expect.objectContaining({ reason: 'Launching public pricing' }),
+      }),
+    });
+  });
+
+  it('rejects plan creation with a duplicate code', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/admin/plans/route.js');
+    prismaMock.subscriptionPlan.findUnique.mockResolvedValueOnce({
+      id: 'plan_existing', code: 'STARTER', name: 'Starter',
+    });
+    const response = await POST(
+      new Request('http://localhost/api/admin/plans', {
+        method: 'POST',
+        body: JSON.stringify({
+          code: 'STARTER', name: 'Starter Duplicate', reason: 'duplicate trial',
+        }),
+      }) as never,
+    );
+    expect(response.status).toBe(409);
+    expect(prismaMock.subscriptionPlan.create).not.toHaveBeenCalled();
+  });
+
+  it('requires a reason for plan creation', async () => {
+    const { POST } = await import('../../applications/web/src/app/api/admin/plans/route.js');
+    const response = await POST(
+      new Request('http://localhost/api/admin/plans', {
+        method: 'POST',
+        body: JSON.stringify({ code: 'STARTER', name: 'Starter' }),
+      }) as never,
+    );
+    expect(response.status).toBe(400);
+    expect(prismaMock.subscriptionPlan.create).not.toHaveBeenCalled();
   });
 });

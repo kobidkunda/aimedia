@@ -23,7 +23,8 @@ test.describe('E2E Journeys', () => {
     });
   });
 
-  test('Journey 1: Visitor signup and onboarding wizard to first image', async ({ page }) => {
+  test('Journey 1: Visitor signup and onboarding wizard to first image', async ({ page, context }) => {
+    await context.clearCookies();
     await page.goto('/signup');
     await page.waitForSelector('form');
     

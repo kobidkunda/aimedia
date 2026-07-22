@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminSettings } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Platform settings · ISS Admin' };
+export const metadata = { title: 'Platform settings · Kalpivo Admin' };
 
 export default async function SettingsPage() {
   await requireAdminPageUser('/admin/settings');

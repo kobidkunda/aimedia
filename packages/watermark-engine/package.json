@@ -1,0 +1,42 @@
+{
+  "name": "@iss/watermark-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./image": {
+      "types": "./dist/image.d.ts",
+      "import": "./dist/image.js",
+      "default": "./dist/image.js"
+    },
+    "./browser": {
+      "types": "./dist/browser/index.d.ts",
+      "import": "./dist/browser/index.js",
+      "default": "./dist/browser/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "pnpm --dir ../.. exec vitest run packages/watermark-engine/tests",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@pilio/gemini-watermark-remover": "1.0.31",
+    "mediabunny": "1.50.9",
+    "playwright": "1.58.2",
+    "sharp": "^0.34.5",
+    "zod": "^3.24.1"
+  },
+  "peerDependencies": {
+    "@iss/contracts": "workspace:*"
+  }
+}

@@ -1,11 +1,11 @@
 export interface CostComparisonProps {
   /** Old way cost in dollars per asset. */
   oldCost: number;
-  /** ISS cost in dollars per asset. */
+  /** Kalpivo cost in dollars per asset. */
   newCost: number;
   /** Plain-language description of the old workflow. */
   oldLabel: string;
-  /** Plain-language description of the ISS workflow. */
+  /** Plain-language description of the Kalpivo workflow. */
   newLabel: string;
   unit?: string;
 }
@@ -25,7 +25,7 @@ export function CostComparison({
         <span className="ui-eyebrow">Honest value proof</span>
         <h2 className="ui-display-md">Premium output without the agency overhead.</h2>
         <p className="ui-muted">
-          Sampled production teams replacing multi-day creative loops with ISS workflows.
+          Sampled production teams replacing multi-day creative loops with Kalpivo workflows.
           Numbers shown are sample averages collected across 12 customer studies; your mileage will vary.
         </p>
       </div>

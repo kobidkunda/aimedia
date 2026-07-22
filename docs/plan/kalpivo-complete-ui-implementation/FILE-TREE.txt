@@ -1,0 +1,606 @@
+NOTICE.md	585 bytes
+START-HERE.md	2509 bytes
+assets/
+assets/README.md	936 bytes
+assets/production/
+assets/production/applications/
+assets/production/applications/web/
+assets/production/applications/web/public/
+assets/production/applications/web/public/kalpivo-v2/
+assets/production/applications/web/public/kalpivo-v2/backgrounds/
+assets/production/applications/web/public/kalpivo-v2/backgrounds/grid-dark.svg	241 bytes
+assets/production/applications/web/public/kalpivo-v2/backgrounds/spectrum-mesh-dark.svg	1039 bytes
+assets/production/applications/web/public/kalpivo-v2/backgrounds/spectrum-wave-dark.svg	1253 bytes
+assets/production/applications/web/public/kalpivo-v2/illustrations/
+assets/production/applications/web/public/kalpivo-v2/illustrations/spark-orb.svg	700 bytes
+assets/production/applications/web/public/kalpivo-v2/media/
+assets/production/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-card.jpg	137133 bytes
+assets/production/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-card.webp	87012 bytes
+assets/production/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-landscape.jpg	238347 bytes
+assets/production/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-landscape.webp	137950 bytes
+assets/production/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-source.png	400546 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-coffee-portrait.jpg	120448 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-coffee-portrait.webp	61086 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-coffee-source.png	76332 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-coffee-thumb.jpg	45808 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-coffee-thumb.webp	29080 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-headphones-portrait.jpg	100377 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-headphones-portrait.webp	46644 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-headphones-source.png	71347 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-headphones-thumb.jpg	38212 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-headphones-thumb.webp	21012 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-skincare-portrait.jpg	128275 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-skincare-portrait.webp	65536 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-skincare-source.png	83641 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-skincare-thumb.jpg	48772 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-skincare-thumb.webp	30926 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-sneaker-portrait.jpg	127546 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-sneaker-portrait.webp	65630 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-sneaker-source.png	80605 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-sneaker-thumb.jpg	48125 bytes
+assets/production/applications/web/public/kalpivo-v2/media/case-sneaker-thumb.webp	30004 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-toolbox-landscape.jpg	109901 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-toolbox-landscape.webp	54456 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-toolbox-source.png	156702 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-toolbox-square.jpg	101113 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-toolbox-square.webp	53314 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-card.jpg	119652 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-card.webp	73288 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-landscape.jpg	182777 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-landscape.webp	101562 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-source.png	241623 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-thumb.jpg	48471 bytes
+assets/production/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-thumb.webp	31728 bytes
+assets/production/applications/web/public/kalpivo-v2/media/ecommerce-workspace-card.jpg	96575 bytes
+assets/production/applications/web/public/kalpivo-v2/media/ecommerce-workspace-card.webp	58552 bytes
+assets/production/applications/web/public/kalpivo-v2/media/ecommerce-workspace-landscape.jpg	170521 bytes
+assets/production/applications/web/public/kalpivo-v2/media/ecommerce-workspace-landscape.webp	93746 bytes
+assets/production/applications/web/public/kalpivo-v2/media/ecommerce-workspace-source.png	239446 bytes
+assets/production/applications/web/public/kalpivo-v2/media/enterprise-architecture-card.jpg	77993 bytes
+assets/production/applications/web/public/kalpivo-v2/media/enterprise-architecture-card.webp	44368 bytes
+assets/production/applications/web/public/kalpivo-v2/media/enterprise-architecture-landscape.jpg	138801 bytes
+assets/production/applications/web/public/kalpivo-v2/media/enterprise-architecture-landscape.webp	73080 bytes
+assets/production/applications/web/public/kalpivo-v2/media/enterprise-architecture-source.png	196502 bytes
+assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-landscape.jpg	107221 bytes
+assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-landscape.webp	50876 bytes
+assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-source.png	73376 bytes
+assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-square.jpg	97336 bytes
+assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-square.webp	46588 bytes
+assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-thumb.jpg	33996 bytes
+assets/production/applications/web/public/kalpivo-v2/media/hydrating-cream-thumb.webp	21286 bytes
+assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-portrait.jpg	100960 bytes
+assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-portrait.webp	47988 bytes
+assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-source.png	70007 bytes
+assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-square.jpg	88121 bytes
+assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-square.webp	43324 bytes
+assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-thumb.jpg	36737 bytes
+assets/production/applications/web/public/kalpivo-v2/media/lifestyle-portrait-thumb.webp	21214 bytes
+assets/production/applications/web/public/kalpivo-v2/media/model-cubes-landscape.jpg	107041 bytes
+assets/production/applications/web/public/kalpivo-v2/media/model-cubes-landscape.webp	53804 bytes
+assets/production/applications/web/public/kalpivo-v2/media/model-cubes-source.png	142423 bytes
+assets/production/applications/web/public/kalpivo-v2/media/model-cubes-square.jpg	94129 bytes
+assets/production/applications/web/public/kalpivo-v2/media/model-cubes-square.webp	47976 bytes
+assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-landscape.jpg	95669 bytes
+assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-landscape.webp	43778 bytes
+assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-source.png	64977 bytes
+assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-square.jpg	82675 bytes
+assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-square.webp	38052 bytes
+assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-thumb.jpg	29529 bytes
+assets/production/applications/web/public/kalpivo-v2/media/night-repair-cream-thumb.webp	17090 bytes
+assets/production/applications/web/public/kalpivo-v2/media/pricing-k-cube-landscape.jpg	105256 bytes
+assets/production/applications/web/public/kalpivo-v2/media/pricing-k-cube-landscape.webp	54324 bytes
+assets/production/applications/web/public/kalpivo-v2/media/pricing-k-cube-source.png	149994 bytes
+assets/production/applications/web/public/kalpivo-v2/media/pricing-k-cube-square.jpg	91172 bytes
+assets/production/applications/web/public/kalpivo-v2/media/pricing-k-cube-square.webp	47140 bytes
+assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-landscape.jpg	182456 bytes
+assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-landscape.webp	99360 bytes
+assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-portrait.jpg	193062 bytes
+assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-portrait.webp	108396 bytes
+assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-source.png	551022 bytes
+assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-square.jpg	159218 bytes
+assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-square.webp	91248 bytes
+assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-thumb.jpg	53592 bytes
+assets/production/applications/web/public/kalpivo-v2/media/radiant-glow-serum-thumb.webp	37200 bytes
+assets/production/applications/web/public/kalpivo-v2/media/selected-product-panel-landscape.jpg	132897 bytes
+assets/production/applications/web/public/kalpivo-v2/media/selected-product-panel-landscape.webp	73218 bytes
+assets/production/applications/web/public/kalpivo-v2/media/selected-product-panel-source.png	152566 bytes
+assets/production/applications/web/public/kalpivo-v2/media/selected-product-panel-square.jpg	112499 bytes
+assets/production/applications/web/public/kalpivo-v2/media/selected-product-panel-square.webp	64988 bytes
+assets/production/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-og.jpg	99273 bytes
+assets/production/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-og.webp	55388 bytes
+assets/production/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-source.png	219634 bytes
+assets/production/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-wide.jpg	90552 bytes
+assets/production/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-wide.webp	51160 bytes
+assets/production/applications/web/public/kalpivo-v2/media/summer-collection-landscape.jpg	99455 bytes
+assets/production/applications/web/public/kalpivo-v2/media/summer-collection-landscape.webp	47280 bytes
+assets/production/applications/web/public/kalpivo-v2/media/summer-collection-source.png	66556 bytes
+assets/production/applications/web/public/kalpivo-v2/media/summer-collection-square.jpg	87637 bytes
+assets/production/applications/web/public/kalpivo-v2/media/summer-collection-square.webp	42128 bytes
+assets/production/applications/web/public/kalpivo-v2/media/summer-collection-thumb.jpg	31418 bytes
+assets/production/applications/web/public/kalpivo-v2/media/summer-collection-thumb.webp	19060 bytes
+assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-landscape.jpg	109046 bytes
+assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-landscape.webp	57028 bytes
+assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-source.png	70677 bytes
+assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-square.jpg	96259 bytes
+assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-square.webp	51278 bytes
+assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-thumb.jpg	34085 bytes
+assets/production/applications/web/public/kalpivo-v2/media/sunlit-serum-thumb.webp	22186 bytes
+assets/production/asset-inventory.json	15214 bytes
+assets/source-lineage.json	6395 bytes
+brand-assets/
+brand-assets/README.md	368 bytes
+brand-assets/png/
+brand-assets/png/kalpivo-app-icon-16.png	716 bytes
+brand-assets/png/kalpivo-app-icon-180.png	6213 bytes
+brand-assets/png/kalpivo-app-icon-192.png	6627 bytes
+brand-assets/png/kalpivo-app-icon-32.png	1027 bytes
+brand-assets/png/kalpivo-app-icon-48.png	1404 bytes
+brand-assets/png/kalpivo-app-icon-512.png	14879 bytes
+brand-assets/png/kalpivo-app-icon-light-512.png	17612 bytes
+brand-assets/png/kalpivo-category-ads-256.png	16204 bytes
+brand-assets/png/kalpivo-category-api-256.png	21057 bytes
+brand-assets/png/kalpivo-category-brand-256.png	20952 bytes
+brand-assets/png/kalpivo-category-images-256.png	17638 bytes
+brand-assets/png/kalpivo-category-video-256.png	11787 bytes
+brand-assets/png/kalpivo-category-voice-256.png	17709 bytes
+brand-assets/png/kalpivo-logo-primary@2x.png	47077 bytes
+brand-assets/png/kalpivo-logo-reversed@2x.png	31189 bytes
+brand-assets/png/kalpivo-logo-stacked-tagline@2x.png	101145 bytes
+brand-assets/png/kalpivo-mark-primary-512.png	35270 bytes
+brand-assets/png/kalpivo-mark-reversed-512.png	26116 bytes
+brand-assets/png/kalpivo-spectrum-mesh.png	452608 bytes
+brand-assets/png/kalpivo-spectrum-strip.png	2780 bytes
+brand-assets/social/
+brand-assets/social/apple-touch-icon.png	6213 bytes
+brand-assets/social/favicon-16.png	716 bytes
+brand-assets/social/favicon-32.png	1027 bytes
+brand-assets/social/icon-192.png	6627 bytes
+brand-assets/social/icon-512.png	14879 bytes
+brand-assets/social/kalpivo-email-header-1200x300.png	24998 bytes
+brand-assets/social/kalpivo-og-image-1200x630.png	56584 bytes
+brand-assets/social/kalpivo-social-avatar-1080.png	33871 bytes
+brand-assets/svg/
+brand-assets/svg/favicon.svg	925 bytes
+brand-assets/svg/kalpivo-app-icon-light.svg	1043 bytes
+brand-assets/svg/kalpivo-app-icon.svg	998 bytes
+brand-assets/svg/kalpivo-category-ads.svg	335 bytes
+brand-assets/svg/kalpivo-category-api.svg	330 bytes
+brand-assets/svg/kalpivo-category-brand.svg	301 bytes
+brand-assets/svg/kalpivo-category-images.svg	356 bytes
+brand-assets/svg/kalpivo-category-video.svg	318 bytes
+brand-assets/svg/kalpivo-category-voice.svg	361 bytes
+brand-assets/svg/kalpivo-creation-spark.svg	792 bytes
+brand-assets/svg/kalpivo-email-header.svg	1083 bytes
+brand-assets/svg/kalpivo-logo-monochrome-dark.svg	525 bytes
+brand-assets/svg/kalpivo-logo-monochrome-light.svg	525 bytes
+brand-assets/svg/kalpivo-logo-primary.svg	1008 bytes
+brand-assets/svg/kalpivo-logo-reversed.svg	1001 bytes
+brand-assets/svg/kalpivo-logo-stacked-tagline.svg	1206 bytes
+brand-assets/svg/kalpivo-mark-primary.svg	887 bytes
+brand-assets/svg/kalpivo-mark-reversed.svg	887 bytes
+brand-assets/svg/kalpivo-og-image.svg	1618 bytes
+brand-assets/svg/kalpivo-social-avatar.svg	1011 bytes
+brand-assets/svg/kalpivo-spectrum-mesh.svg	1049 bytes
+brand-assets/svg/kalpivo-spectrum-strip.svg	488 bytes
+brand-assets/tokens/
+brand-assets/tokens/kalpivo-theme.ts	663 bytes
+brand-assets/tokens/kalpivo-tokens.css	5892 bytes
+brand-assets/tokens/kalpivo-tokens.json	2031 bytes
+brand-assets/tokens/tailwind-preset.example.ts	698 bytes
+bundle-manifest.json	1115 bytes
+code/
+code/README.md	884 bytes
+code/overlay/
+code/overlay/applications/
+code/overlay/applications/web/
+code/overlay/applications/web/public/
+code/overlay/applications/web/public/brand/
+code/overlay/applications/web/public/brand/apple-touch-icon.png	6213 bytes
+code/overlay/applications/web/public/brand/favicon-16.png	716 bytes
+code/overlay/applications/web/public/brand/favicon-32.png	1027 bytes
+code/overlay/applications/web/public/brand/favicon.svg	925 bytes
+code/overlay/applications/web/public/brand/icon-192.png	6627 bytes
+code/overlay/applications/web/public/brand/icon-512.png	14879 bytes
+code/overlay/applications/web/public/brand/kalpivo-app-icon-light.svg	1043 bytes
+code/overlay/applications/web/public/brand/kalpivo-app-icon.svg	998 bytes
+code/overlay/applications/web/public/brand/kalpivo-category-ads.svg	335 bytes
+code/overlay/applications/web/public/brand/kalpivo-category-api.svg	330 bytes
+code/overlay/applications/web/public/brand/kalpivo-category-brand.svg	301 bytes
+code/overlay/applications/web/public/brand/kalpivo-category-images.svg	356 bytes
+code/overlay/applications/web/public/brand/kalpivo-category-video.svg	318 bytes
+code/overlay/applications/web/public/brand/kalpivo-category-voice.svg	361 bytes
+code/overlay/applications/web/public/brand/kalpivo-creation-spark.svg	792 bytes
+code/overlay/applications/web/public/brand/kalpivo-email-header.svg	1083 bytes
+code/overlay/applications/web/public/brand/kalpivo-logo-monochrome-dark.svg	525 bytes
+code/overlay/applications/web/public/brand/kalpivo-logo-monochrome-light.svg	525 bytes
+code/overlay/applications/web/public/brand/kalpivo-logo-primary.svg	1008 bytes
+code/overlay/applications/web/public/brand/kalpivo-logo-reversed.svg	1001 bytes
+code/overlay/applications/web/public/brand/kalpivo-logo-stacked-tagline.svg	1206 bytes
+code/overlay/applications/web/public/brand/kalpivo-mark-primary.svg	887 bytes
+code/overlay/applications/web/public/brand/kalpivo-mark-reversed.svg	887 bytes
+code/overlay/applications/web/public/brand/kalpivo-og-image-1200x630.png	56584 bytes
+code/overlay/applications/web/public/brand/kalpivo-og-image.svg	1618 bytes
+code/overlay/applications/web/public/brand/kalpivo-social-avatar.svg	1011 bytes
+code/overlay/applications/web/public/brand/kalpivo-spectrum-mesh.svg	1049 bytes
+code/overlay/applications/web/public/brand/kalpivo-spectrum-strip.svg	488 bytes
+code/overlay/applications/web/public/brand/manifest.webmanifest	441 bytes
+code/overlay/applications/web/public/kalpivo-v2/
+code/overlay/applications/web/public/kalpivo-v2/backgrounds/
+code/overlay/applications/web/public/kalpivo-v2/backgrounds/grid-dark.svg	241 bytes
+code/overlay/applications/web/public/kalpivo-v2/backgrounds/spectrum-mesh-dark.svg	1039 bytes
+code/overlay/applications/web/public/kalpivo-v2/backgrounds/spectrum-wave-dark.svg	1253 bytes
+code/overlay/applications/web/public/kalpivo-v2/illustrations/
+code/overlay/applications/web/public/kalpivo-v2/illustrations/spark-orb.svg	700 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/
+code/overlay/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-card.jpg	137133 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-card.webp	87012 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-landscape.jpg	238347 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-landscape.webp	137950 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/campaign-builder-marketing-source.png	400546 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-coffee-portrait.jpg	120448 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-coffee-portrait.webp	61086 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-coffee-source.png	76332 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-coffee-thumb.jpg	45808 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-coffee-thumb.webp	29080 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-headphones-portrait.jpg	100377 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-headphones-portrait.webp	46644 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-headphones-source.png	71347 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-headphones-thumb.jpg	38212 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-headphones-thumb.webp	21012 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-skincare-portrait.jpg	128275 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-skincare-portrait.webp	65536 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-skincare-source.png	83641 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-skincare-thumb.jpg	48772 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-skincare-thumb.webp	30926 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-sneaker-portrait.jpg	127546 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-sneaker-portrait.webp	65630 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-sneaker-source.png	80605 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-sneaker-thumb.jpg	48125 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/case-sneaker-thumb.webp	30004 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-toolbox-landscape.jpg	109901 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-toolbox-landscape.webp	54456 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-toolbox-source.png	156702 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-toolbox-square.jpg	101113 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-toolbox-square.webp	53314 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-card.jpg	119652 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-card.webp	73288 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-landscape.jpg	182777 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-landscape.webp	101562 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-source.png	241623 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-thumb.jpg	48471 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/creative-workspace-marketing-thumb.webp	31728 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/ecommerce-workspace-card.jpg	96575 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/ecommerce-workspace-card.webp	58552 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/ecommerce-workspace-landscape.jpg	170521 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/ecommerce-workspace-landscape.webp	93746 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/ecommerce-workspace-source.png	239446 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/enterprise-architecture-card.jpg	77993 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/enterprise-architecture-card.webp	44368 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/enterprise-architecture-landscape.jpg	138801 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/enterprise-architecture-landscape.webp	73080 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/enterprise-architecture-source.png	196502 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/hydrating-cream-landscape.jpg	107221 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/hydrating-cream-landscape.webp	50876 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/hydrating-cream-source.png	73376 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/hydrating-cream-square.jpg	97336 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/hydrating-cream-square.webp	46588 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/hydrating-cream-thumb.jpg	33996 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/hydrating-cream-thumb.webp	21286 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/lifestyle-portrait-portrait.jpg	100960 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/lifestyle-portrait-portrait.webp	47988 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/lifestyle-portrait-source.png	70007 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/lifestyle-portrait-square.jpg	88121 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/lifestyle-portrait-square.webp	43324 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/lifestyle-portrait-thumb.jpg	36737 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/lifestyle-portrait-thumb.webp	21214 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/model-cubes-landscape.jpg	107041 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/model-cubes-landscape.webp	53804 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/model-cubes-source.png	142423 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/model-cubes-square.jpg	94129 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/model-cubes-square.webp	47976 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/night-repair-cream-landscape.jpg	95669 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/night-repair-cream-landscape.webp	43778 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/night-repair-cream-source.png	64977 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/night-repair-cream-square.jpg	82675 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/night-repair-cream-square.webp	38052 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/night-repair-cream-thumb.jpg	29529 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/night-repair-cream-thumb.webp	17090 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/pricing-k-cube-landscape.jpg	105256 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/pricing-k-cube-landscape.webp	54324 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/pricing-k-cube-source.png	149994 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/pricing-k-cube-square.jpg	91172 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/pricing-k-cube-square.webp	47140 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/radiant-glow-serum-landscape.jpg	182456 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/radiant-glow-serum-landscape.webp	99360 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/radiant-glow-serum-portrait.jpg	193062 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/radiant-glow-serum-portrait.webp	108396 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/radiant-glow-serum-source.png	551022 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/radiant-glow-serum-square.jpg	159218 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/radiant-glow-serum-square.webp	91248 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/radiant-glow-serum-thumb.jpg	53592 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/radiant-glow-serum-thumb.webp	37200 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/selected-product-panel-landscape.jpg	132897 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/selected-product-panel-landscape.webp	73218 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/selected-product-panel-source.png	152566 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/selected-product-panel-square.jpg	112499 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/selected-product-panel-square.webp	64988 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-og.jpg	99273 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-og.webp	55388 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-source.png	219634 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-wide.jpg	90552 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/spectrum-cta-banner-wide.webp	51160 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/summer-collection-landscape.jpg	99455 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/summer-collection-landscape.webp	47280 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/summer-collection-source.png	66556 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/summer-collection-square.jpg	87637 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/summer-collection-square.webp	42128 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/summer-collection-thumb.jpg	31418 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/summer-collection-thumb.webp	19060 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/sunlit-serum-landscape.jpg	109046 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/sunlit-serum-landscape.webp	57028 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/sunlit-serum-source.png	70677 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/sunlit-serum-square.jpg	96259 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/sunlit-serum-square.webp	51278 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/sunlit-serum-thumb.jpg	34085 bytes
+code/overlay/applications/web/public/kalpivo-v2/media/sunlit-serum-thumb.webp	22186 bytes
+code/overlay/applications/web/scripts/
+code/overlay/applications/web/scripts/verify-kalpivo-v2-assets.mjs	1320 bytes
+code/overlay/applications/web/src/
+code/overlay/applications/web/src/app/
+code/overlay/applications/web/src/app/(admin)/
+code/overlay/applications/web/src/app/(admin)/admin/
+code/overlay/applications/web/src/app/(admin)/admin/abuse/
+code/overlay/applications/web/src/app/(admin)/admin/abuse/page.tsx	649 bytes
+code/overlay/applications/web/src/app/(admin)/admin/affiliates/
+code/overlay/applications/web/src/app/(admin)/admin/affiliates/page.tsx	667 bytes
+code/overlay/applications/web/src/app/(admin)/admin/analytics/
+code/overlay/applications/web/src/app/(admin)/admin/analytics/page.tsx	659 bytes
+code/overlay/applications/web/src/app/(admin)/admin/api/
+code/overlay/applications/web/src/app/(admin)/admin/api/page.tsx	625 bytes
+code/overlay/applications/web/src/app/(admin)/admin/appeals/
+code/overlay/applications/web/src/app/(admin)/admin/appeals/page.tsx	659 bytes
+code/overlay/applications/web/src/app/(admin)/admin/backups/
+code/overlay/applications/web/src/app/(admin)/admin/backups/page.tsx	645 bytes
+code/overlay/applications/web/src/app/(admin)/admin/cms/
+code/overlay/applications/web/src/app/(admin)/admin/cms/page.tsx	638 bytes
+code/overlay/applications/web/src/app/(admin)/admin/compliance/
+code/overlay/applications/web/src/app/(admin)/admin/compliance/page.tsx	678 bytes
+code/overlay/applications/web/src/app/(admin)/admin/credits/
+code/overlay/applications/web/src/app/(admin)/admin/credits/page.tsx	664 bytes
+code/overlay/applications/web/src/app/(admin)/admin/incidents/
+code/overlay/applications/web/src/app/(admin)/admin/incidents/page.tsx	661 bytes
+code/overlay/applications/web/src/app/(admin)/admin/infrastructure/
+code/overlay/applications/web/src/app/(admin)/admin/infrastructure/page.tsx	687 bytes
+code/overlay/applications/web/src/app/(admin)/admin/invitations/
+code/overlay/applications/web/src/app/(admin)/admin/invitations/page.tsx	676 bytes
+code/overlay/applications/web/src/app/(admin)/admin/invoices/
+code/overlay/applications/web/src/app/(admin)/admin/invoices/page.tsx	661 bytes
+code/overlay/applications/web/src/app/(admin)/admin/jobs/
+code/overlay/applications/web/src/app/(admin)/admin/jobs/[jobId]/
+code/overlay/applications/web/src/app/(admin)/admin/jobs/[jobId]/page.tsx	864 bytes
+code/overlay/applications/web/src/app/(admin)/admin/jobs/page.tsx	2643 bytes
+code/overlay/applications/web/src/app/(admin)/admin/media/
+code/overlay/applications/web/src/app/(admin)/admin/media/page.tsx	667 bytes
+code/overlay/applications/web/src/app/(admin)/admin/notifications/
+code/overlay/applications/web/src/app/(admin)/admin/notifications/page.tsx	682 bytes
+code/overlay/applications/web/src/app/(admin)/admin/payments/
+code/overlay/applications/web/src/app/(admin)/admin/payments/page.tsx	668 bytes
+code/overlay/applications/web/src/app/(admin)/admin/plans/
+code/overlay/applications/web/src/app/(admin)/admin/plans/page.tsx	637 bytes
+code/overlay/applications/web/src/app/(admin)/admin/projects/
+code/overlay/applications/web/src/app/(admin)/admin/projects/page.tsx	674 bytes
+code/overlay/applications/web/src/app/(admin)/admin/promotions/
+code/overlay/applications/web/src/app/(admin)/admin/promotions/page.tsx	662 bytes
+code/overlay/applications/web/src/app/(admin)/admin/queues/
+code/overlay/applications/web/src/app/(admin)/admin/queues/page.tsx	1830 bytes
+code/overlay/applications/web/src/app/(admin)/admin/reconciliation/
+code/overlay/applications/web/src/app/(admin)/admin/reconciliation/page.tsx	701 bytes
+code/overlay/applications/web/src/app/(admin)/admin/referrals/
+code/overlay/applications/web/src/app/(admin)/admin/referrals/page.tsx	651 bytes
+code/overlay/applications/web/src/app/(admin)/admin/refunds/
+code/overlay/applications/web/src/app/(admin)/admin/refunds/page.tsx	652 bytes
+code/overlay/applications/web/src/app/(admin)/admin/roles/
+code/overlay/applications/web/src/app/(admin)/admin/roles/page.tsx	667 bytes
+code/overlay/applications/web/src/app/(admin)/admin/routing/
+code/overlay/applications/web/src/app/(admin)/admin/routing/page.tsx	2240 bytes
+code/overlay/applications/web/src/app/(admin)/admin/security/
+code/overlay/applications/web/src/app/(admin)/admin/security/page.tsx	671 bytes
+code/overlay/applications/web/src/app/(admin)/admin/seo/
+code/overlay/applications/web/src/app/(admin)/admin/seo/page.tsx	644 bytes
+code/overlay/applications/web/src/app/(admin)/admin/settings/
+code/overlay/applications/web/src/app/(admin)/admin/settings/page.tsx	678 bytes
+code/overlay/applications/web/src/app/(admin)/admin/storage/
+code/overlay/applications/web/src/app/(admin)/admin/storage/page.tsx	664 bytes
+code/overlay/applications/web/src/app/(admin)/admin/subscriptions/
+code/overlay/applications/web/src/app/(admin)/admin/subscriptions/page.tsx	690 bytes
+code/overlay/applications/web/src/app/(admin)/admin/support/
+code/overlay/applications/web/src/app/(admin)/admin/support/page.tsx	650 bytes
+code/overlay/applications/web/src/app/(admin)/admin/templates/
+code/overlay/applications/web/src/app/(admin)/admin/templates/page.tsx	672 bytes
+code/overlay/applications/web/src/app/(admin)/admin/webhooks/
+code/overlay/applications/web/src/app/(admin)/admin/webhooks/page.tsx	655 bytes
+code/overlay/applications/web/src/app/(admin)/admin/workers/
+code/overlay/applications/web/src/app/(admin)/admin/workers/page.tsx	1762 bytes
+code/overlay/applications/web/src/app/(admin)/admin/workspaces/
+code/overlay/applications/web/src/app/(admin)/admin/workspaces/page.tsx	677 bytes
+code/overlay/applications/web/src/app/(app)/
+code/overlay/applications/web/src/app/(app)/app/
+code/overlay/applications/web/src/app/(app)/app/assets/
+code/overlay/applications/web/src/app/(app)/app/assets/page.tsx	3297 bytes
+code/overlay/applications/web/src/app/(app)/app/create/
+code/overlay/applications/web/src/app/(app)/app/create/director/
+code/overlay/applications/web/src/app/(app)/app/create/director/page.tsx	350 bytes
+code/overlay/applications/web/src/app/(app)/app/create/image/
+code/overlay/applications/web/src/app/(app)/app/create/image/page.tsx	312 bytes
+code/overlay/applications/web/src/app/(app)/app/create/joiner/
+code/overlay/applications/web/src/app/(app)/app/create/joiner/page.tsx	312 bytes
+code/overlay/applications/web/src/app/(app)/app/create/product-ad/
+code/overlay/applications/web/src/app/(app)/app/create/product-ad/page.tsx	340 bytes
+code/overlay/applications/web/src/app/(app)/app/create/video/
+code/overlay/applications/web/src/app/(app)/app/create/video/page.tsx	14819 bytes
+code/overlay/applications/web/src/app/(app)/app/create/voiceover/
+code/overlay/applications/web/src/app/(app)/app/create/voiceover/page.tsx	329 bytes
+code/overlay/applications/web/src/app/(app)/app/create/watermark/
+code/overlay/applications/web/src/app/(app)/app/create/watermark/page.tsx	346 bytes
+code/overlay/applications/web/src/app/(app)/app/design-system/
+code/overlay/applications/web/src/app/(app)/app/design-system/page.tsx	3014 bytes
+code/overlay/applications/web/src/app/(app)/app/editor/
+code/overlay/applications/web/src/app/(app)/app/editor/[projectId]/
+code/overlay/applications/web/src/app/(app)/app/editor/[projectId]/page.tsx	799 bytes
+code/overlay/applications/web/src/app/(auth)/
+code/overlay/applications/web/src/app/(auth)/account-restricted/
+code/overlay/applications/web/src/app/(auth)/account-restricted/page.tsx	1808 bytes
+code/overlay/applications/web/src/app/(auth)/checkout/
+code/overlay/applications/web/src/app/(auth)/checkout/page.tsx	1125 bytes
+code/overlay/applications/web/src/app/(auth)/forgot-password/
+code/overlay/applications/web/src/app/(auth)/forgot-password/ForgotPasswordForm.tsx	2227 bytes
+code/overlay/applications/web/src/app/(auth)/forgot-password/page.tsx	871 bytes
+code/overlay/applications/web/src/app/(auth)/invite/
+code/overlay/applications/web/src/app/(auth)/invite/[token]/
+code/overlay/applications/web/src/app/(auth)/invite/[token]/page.tsx	1154 bytes
+code/overlay/applications/web/src/app/(auth)/layout.tsx	480 bytes
+code/overlay/applications/web/src/app/(auth)/login/
+code/overlay/applications/web/src/app/(auth)/login/LoginForm.tsx	3632 bytes
+code/overlay/applications/web/src/app/(auth)/login/page.tsx	918 bytes
+code/overlay/applications/web/src/app/(auth)/onboarding/
+code/overlay/applications/web/src/app/(auth)/onboarding/page.tsx	964 bytes
+code/overlay/applications/web/src/app/(auth)/purchase/
+code/overlay/applications/web/src/app/(auth)/purchase/success/
+code/overlay/applications/web/src/app/(auth)/purchase/success/page.tsx	1781 bytes
+code/overlay/applications/web/src/app/(auth)/reset-password/
+code/overlay/applications/web/src/app/(auth)/reset-password/page.tsx	637 bytes
+code/overlay/applications/web/src/app/(auth)/signup/
+code/overlay/applications/web/src/app/(auth)/signup/SignupForm.tsx	3426 bytes
+code/overlay/applications/web/src/app/(auth)/signup/page.tsx	825 bytes
+code/overlay/applications/web/src/app/(auth)/two-factor/
+code/overlay/applications/web/src/app/(auth)/two-factor/page.tsx	630 bytes
+code/overlay/applications/web/src/app/(auth)/verification/
+code/overlay/applications/web/src/app/(auth)/verification/VerificationForm.tsx	2207 bytes
+code/overlay/applications/web/src/app/(auth)/verification/page.tsx	862 bytes
+code/overlay/applications/web/src/app/(public)/
+code/overlay/applications/web/src/app/(public)/layout.tsx	300 bytes
+code/overlay/applications/web/src/app/design-preview/
+code/overlay/applications/web/src/app/design-preview/[surface]/
+code/overlay/applications/web/src/app/design-preview/[surface]/[screen]/
+code/overlay/applications/web/src/app/design-preview/[surface]/[screen]/page.tsx	315 bytes
+code/overlay/applications/web/src/app/design-preview/layout.tsx	297 bytes
+code/overlay/applications/web/src/app/design-preview/page.tsx	762 bytes
+code/overlay/applications/web/src/app/design-preview/preview.css	21259 bytes
+code/overlay/applications/web/src/app/global-error.tsx	604 bytes
+code/overlay/applications/web/src/app/kalpivo-foundation.css	5892 bytes
+code/overlay/applications/web/src/app/layout.tsx	2444 bytes
+code/overlay/applications/web/src/app/page.tsx	7431 bytes
+code/overlay/applications/web/src/components/
+code/overlay/applications/web/src/components/brand/
+code/overlay/applications/web/src/components/brand/BrandMark.tsx	1811 bytes
+code/overlay/applications/web/src/components/brand/KalpivoCategoryIcon.tsx	743 bytes
+code/overlay/applications/web/src/components/brand.tsx	310 bytes
+code/overlay/applications/web/src/components/kalpivo-v2/
+code/overlay/applications/web/src/components/kalpivo-v2/AdminScreen.tsx	2263 bytes
+code/overlay/applications/web/src/components/kalpivo-v2/Brand.tsx	265 bytes
+code/overlay/applications/web/src/components/kalpivo-v2/KalpivoDesignPreview.tsx	618 bytes
+code/overlay/applications/web/src/components/kalpivo-v2/Primitives.tsx	4155 bytes
+code/overlay/applications/web/src/components/kalpivo-v2/PublicScreen.tsx	4045 bytes
+code/overlay/applications/web/src/components/kalpivo-v2/Shells.tsx	5349 bytes
+code/overlay/applications/web/src/components/kalpivo-v2/WorkspaceScreen.tsx	4317 bytes
+code/overlay/applications/web/src/components/marketing/
+code/overlay/applications/web/src/components/marketing/CostComparison.tsx	2249 bytes
+code/overlay/applications/web/src/components/marketing-renderer.tsx	5502 bytes
+code/overlay/applications/web/src/components/marketing-shell.tsx	1606 bytes
+code/overlay/applications/web/src/components/shells/
+code/overlay/applications/web/src/components/shells/AuthShell.tsx	2268 bytes
+code/overlay/applications/web/src/components/shells/PublicShell.tsx	6695 bytes
+code/overlay/applications/web/src/components/shells/WorkspaceSwitcher.tsx	2210 bytes
+code/overlay/applications/web/src/data/
+code/overlay/applications/web/src/data/dashboard-configs.ts	25431 bytes
+code/overlay/applications/web/src/data/kalpivo-v2-preview-data.ts	34898 bytes
+code/overlay/applications/web/src/data/marketing-configs.ts	10456 bytes
+code/overlay/applications/web/src/lib/
+code/overlay/applications/web/src/lib/brand-config.ts	802 bytes
+code/patches/
+code/patches/0001-kalpivo-complete-ui.patch	107650 bytes
+code/route-adapters/
+code/route-adapters/CustomerDashboardV2.tsx.example	2580 bytes
+code/route-adapters/README.md	1000 bytes
+code/route-adapters/admin-overview-page.tsx.example	1708 bytes
+code/route-adapters/customer-dashboard-page.tsx.example	632 bytes
+code/route-adapters/public-home-page.tsx.example	398 bytes
+code/scripts/
+code/scripts/__pycache__/
+code/scripts/__pycache__/build-production-assets.cpython-313.pyc	9700 bytes
+code/scripts/apply-overlay.sh	2654 bytes
+code/scripts/build-production-assets.py	8559 bytes
+code/scripts/rollback-overlay.sh	761 bytes
+code/scripts/verify-bundle.sh	574 bytes
+design/
+design/README.md	503 bytes
+design/contact-sheets/
+design/contact-sheets/admin-dashboard-10-ui.jpg	237673 bytes
+design/contact-sheets/frontend-10-ui.jpg	311529 bytes
+design/contact-sheets/user-dashboard-10-ui.jpg	249756 bytes
+design/kalpivo-brand-identity-board.png	1512324 bytes
+design/reference-branding/
+design/reference-branding/a_clean_flat_graphic_design_showcase_collage_over.png	1649513 bytes
+design/reference-branding/a_clean_graphic_design_compilation_a_large_image.png	1566364 bytes
+design/reference-branding/a_clean_graphic_design_mockup_collage_overall_sce.png	1433768 bytes
+design/reference-branding/a_clean_graphic_design_mockup_image_overall_scene.png	1429427 bytes
+design/reference-branding/a_clean_graphic_design_presentation_image_overall.png	1369660 bytes
+design/reference-branding/a_clean_graphic_design_showcase_collage_on_a_black.png	1600508 bytes
+design/reference-branding/a_clean_high_resolution_graphic_design_presentati.png	1511760 bytes
+design/reference-branding/a_clean_product_branding_style_collage_image_over.png	1616624 bytes
+design/reference-branding/a_high_resolution_graphic_design_mockup_brand_bo.png	1550774 bytes
+design/reference-branding/a_large_composite_branding_board_image_overall_sc.png	1464949 bytes
+design/reference-branding/selected-brand-guidelines.png	1512324 bytes
+design/reference-branding/selected-wordmark-source.png	203355 bytes
+design/reference-ui/
+design/reference-ui/admin-dashboard/
+design/reference-ui/admin-dashboard/01-overview.png	1561540 bytes
+design/reference-ui/admin-dashboard/02-users.png	1483552 bytes
+design/reference-ui/admin-dashboard/03-workspaces.png	1562423 bytes
+design/reference-ui/admin-dashboard/04-providers.png	1626990 bytes
+design/reference-ui/admin-dashboard/05-models.png	1602409 bytes
+design/reference-ui/admin-dashboard/06-routing.png	1505048 bytes
+design/reference-ui/admin-dashboard/07-jobs-queues.png	1606139 bytes
+design/reference-ui/admin-dashboard/08-billing-revenue.png	1646459 bytes
+design/reference-ui/admin-dashboard/09-trust-moderation-support.png	1756159 bytes
+design/reference-ui/admin-dashboard/10-infrastructure-security-audit.png	1638657 bytes
+design/reference-ui/frontend/
+design/reference-ui/frontend/01-homepage.png	1661637 bytes
+design/reference-ui/frontend/02-features.png	1899077 bytes
+design/reference-ui/frontend/03-product-ads.png	1756603 bytes
+design/reference-ui/frontend/04-models.png	1732186 bytes
+design/reference-ui/frontend/05-templates.png	1833205 bytes
+design/reference-ui/frontend/06-tools.png	1776187 bytes
+design/reference-ui/frontend/07-pricing.png	1752846 bytes
+design/reference-ui/frontend/08-ecommerce-solution.png	1728357 bytes
+design/reference-ui/frontend/09-customers-case-studies.png	1902265 bytes
+design/reference-ui/frontend/10-enterprise.png	1647780 bytes
+design/reference-ui/user-dashboard/
+design/reference-ui/user-dashboard/01-home.png	1651303 bytes
+design/reference-ui/user-dashboard/02-create-hub.png	1685693 bytes
+design/reference-ui/user-dashboard/03-projects.png	1722519 bytes
+design/reference-ui/user-dashboard/04-assets.png	1778083 bytes
+design/reference-ui/user-dashboard/05-image-studio.png	1767488 bytes
+design/reference-ui/user-dashboard/06-video-studio.png	1679339 bytes
+design/reference-ui/user-dashboard/07-product-ad-builder.png	1610976 bytes
+design/reference-ui/user-dashboard/08-templates.png	1802955 bytes
+design/reference-ui/user-dashboard/09-analytics.png	1623200 bytes
+design/reference-ui/user-dashboard/10-billing.png	1606477 bytes
+docs/
+docs/01-codebase-verification.md	3261 bytes
+docs/02-route-and-reference-map.md	3627 bytes
+docs/03-detailed-implementation-plan.md	11695 bytes
+docs/04-assets-and-path-map.md	3833 bytes
+docs/05-data-binding-guide.md	3490 bytes
+docs/06-component-and-style-architecture.md	2531 bytes
+docs/07-testing-release-and-rollback.md	2207 bytes
+docs/08-known-gaps-and-non-assumptions.md	1122 bytes
+docs/09-file-by-file-map.md	2506 bytes
+docs/Design.md	58127 bytes
+docs/previous-branding-upgrade-plan.md	48381 bytes
+qa/
+qa/file-inventory.json	95099 bytes
+qa/route-asset-manifest.json	10605 bytes
+qa/source-repository.json	163 bytes
+qa/static-validation-report.md	1373 bytes
+qa/static-validation.json	179 bytes

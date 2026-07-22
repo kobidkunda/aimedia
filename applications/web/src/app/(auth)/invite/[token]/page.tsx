@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { MailCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Workspace invitation · ISS',
-  description: 'Accept your invitation to join an ISS workspace.',
+  title: 'Workspace invitation · Kalpivo',
+  description: 'Accept your invitation to join an Kalpivo workspace.',
 };
 
 export default function InviteAcceptPage({ params }: { params: Promise<{ token: string }> }) {

@@ -5,10 +5,10 @@ vi.mock('next/server', () => ({
   NextResponse: {
     redirect: vi.fn((url: URL, status = 307) => ({
       status,
-      headers: new Map([['location', url.toString()]]),
+      headers: { get: (key: string) => key === 'location' ? url.toString() : null },
       url: url.toString(),
     })),
-    next: vi.fn(() => ({ headers: new Map() })),
+    next: vi.fn(() => ({ headers: { get: () => null } })),
   },
 }));
 

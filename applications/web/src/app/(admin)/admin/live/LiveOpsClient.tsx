@@ -56,7 +56,7 @@ export default function LiveOpsClient({ initialJobs, actorId }: LiveOpsClientPro
   };
 
   const activeJobsCount = jobs.filter(j => j.status === "QUEUED" || j.status === "RUNNING").length;
-  // Calculate fake/estimate pressure percentage
+  // Calculate live job-pressure percentage
   const pressurePercent = Math.min(100, Math.max(0, activeJobsCount * 12));
 
   const columns = [

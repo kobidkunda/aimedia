@@ -9,8 +9,9 @@ This repository contains application boundaries, infrastructure, and implementat
 2. Run `./infrastructure/scripts/bootstrap.sh` once.
 3. Start infrastructure with `./infrastructure/scripts/start.sh`.
 4. Develop applications under `applications/`; infrastructure Compose does not run application code.
-5. Validate changes with `corepack pnpm lint`, `corepack pnpm typecheck`, `corepack pnpm test`, and `corepack pnpm build`.
-6. applications frontend ui ux must be accordingly to DESIGN.md and and frontend ui ux here docs/webui* here always reference these for making any froenend changes 
+5. Start the BullMQ workers with `corepack pnpm worker:all` (loads `.env.application.local` and runs the generation, media, and system workers). Without these processes the status page reports "no workers connected" for each queue.
+6. Validate changes with `corepack pnpm lint`, `corepack pnpm typecheck`, `corepack pnpm test`, and `corepack pnpm build`.
+7. applications frontend ui ux must be accordingly to DESIGN.md and and frontend ui ux here docs/webui* here always reference these for making any froenend changes 
 
 ## Rules
 - Keep permanent data in PostgreSQL/MinIO, never Redis.

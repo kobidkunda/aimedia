@@ -40,6 +40,7 @@ export async function POST(request: Request) {
     const result = await initUploadSession({
       userId: user.id,
       projectId,
+      workspaceId: project.workspaceId,
       filename,
       mimeType,
       bytes,

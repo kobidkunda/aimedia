@@ -4,7 +4,7 @@ import { getAdminWorkers, type AdminWorkerRow } from '@/lib/route-data';
 import { Badge, Table } from '@iss/ui';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Workers · ISS Admin' };
+export const metadata = { title: 'Workers · Kalpivo Admin' };
 
 function WorkerTable({ rows }: { rows: AdminWorkerRow[] }) {
   const columns = [

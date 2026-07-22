@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { ShieldAlert } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Account restricted · ISS',
-  description: 'Your ISS account is currently restricted.',
+  title: 'Account restricted · Kalpivo',
+  description: 'Your Kalpivo account is currently restricted.',
 };
 
 export default function AccountRestrictedPage({
@@ -23,7 +23,7 @@ async function AccountRestrictedContent({ searchParams }: { searchParams: Promis
         <h1 className="ui-headline">Your account is restricted</h1>
         <p className="ui-muted">
           {params?.reason ??
-            'Your ISS account is currently restricted while we review a recent event. You can review the policy details or open an appeal below.'}
+            'Your Kalpivo account is currently restricted while we review a recent event. You can review the policy details or open an appeal below.'}
         </p>
       </header>
       <div className="ui-page-state ui-page-state--permission">

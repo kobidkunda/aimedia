@@ -11,7 +11,16 @@ export const EnvSchema = z.object({
   LOG_LEVEL: z.string().default('info'),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   S3_REGION: z.string().default('us-east-1'),
+  /**
+   * Endpoint used by application processes to read and write object storage.
+   * It may be a private service address when the app runs in containers.
+   */
   S3_ENDPOINT: z.string().url().default('http://localhost:9000'),
+  /**
+   * Endpoint embedded in presigned URLs returned to a browser. This must be
+   * reachable from the browser, which is often different from S3_ENDPOINT.
+   */
+  S3_PUBLIC_ENDPOINT: z.string().url().default('http://localhost:9000'),
   S3_ACCESS_KEY: z.string().default('minioadmin'),
   S3_SECRET_KEY: z.string().default('minioadmin'),
   S3_BUCKET: z.string().default('iss'),
@@ -32,6 +41,12 @@ export const EnvSchema = z.object({
   ENCRYPTION_KEY_BASE64: z.string().min(32),
   JOB_CONCURRENCY_GENERATION: z.coerce.number().int().positive().default(2),
   JOB_CONCURRENCY_MEDIA: z.coerce.number().int().positive().default(2),
+  WATERMARK_IMAGE_CONCURRENCY: z.coerce.number().int().positive().default(4),
+  WATERMARK_VIDEO_CONCURRENCY: z.coerce.number().int().positive().default(1),
+  WATERMARK_VIDEO_TIMEOUT_MS: z.coerce.number().int().positive().default(900_000),
+  WATERMARK_MAX_VIDEO_SECONDS: z.coerce.number().int().positive().default(60),
+  WATERMARK_MAX_VIDEO_BYTES: z.coerce.number().int().positive().default(104_857_600),
+  WATERMARK_MAX_IMAGE_BYTES: z.coerce.number().int().positive().default(26_214_400),
   JOB_CONCURRENCY_SYSTEM: z.coerce.number().int().positive().default(1),
   CREDIT_GRACE_LIMIT: z.coerce.number().int().min(0).default(0),
   FREE_TOOL_DAILY_LIMIT: z.coerce.number().int().min(0).default(20),

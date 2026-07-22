@@ -1,0 +1,6 @@
+import type { Metadata } from 'next';
+import { PageHero } from '@/components/marketing/PageHero';
+import { FeatureBand } from '@/components/marketing/FeatureBand';
+import { ConversionBand } from '@/components/marketing/ConversionBand';
+export const metadata: Metadata = { title: 'AI Media for FMCG | Kalpivo', description: 'Protect packs, product details, approved claims and review history across AI-generated campaign media.' };
+export default function FmcgPage() { return <><PageHero eyebrow="For FMCG teams" title="Campaign variation without pack drift." subtitle="Protect packaging, product geometry and approved copy while generating campaign scenes for many channels." primaryCta={{ label: 'Talk to sales', href: '/contact?intent=fmcg' }} secondaryCta={{ label: 'Read trust centre', href: '/trust' }} asset="ast9" /><FeatureBand eyebrow="Brand and governance" title="Keep approved details fixed and reviewable." body="Product locks, workspace roles, comments and audit history help creative and legal teams review the same evidence." bullets={['Pack and logo locks', 'Approved-copy context', 'Audit and approval history']} asset="ast10" /><ConversionBand cream title="Plan a governed product-media workflow." primaryCta={{ label: 'Contact sales', href: '/contact?intent=fmcg' }} /></>; }

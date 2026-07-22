@@ -7,16 +7,32 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
+    "test": "pnpm --dir ../.. exec vitest run tests/unit/watermark-finalization.test.ts tests/unit/watermark-output-analysis.test.ts",
+    "smoke:watermark:image": "pnpm --dir ../.. --filter @iss/worker-media build && node dist/smoke/watermark-image.js",
     "start": "tsx src/index.ts"
   },
   "dependencies": {
     "@iss/auth": "workspace:*",
-    "@iss/config": "file:../../packages/config",
-    "@iss/db": "file:../../packages/db",
-    "@iss/queue": "file:../../packages/queue",
     "@iss/billing": "file:../../packages/billing",
+    "@iss/contracts": "file:../../packages/contracts",
+    "@iss/config": "file:../../packages/config",
+    "@iss/credits": "workspace:*",
+    "@iss/db": "file:../../packages/db",
     "@iss/media": "workspace:*",
     "@iss/observability": "file:../../packages/observability",
-    "@prisma/client": "^6.1.0"
+    "@iss/queue": "file:../../packages/queue",
+    "@iss/security": "workspace:*",
+    "@iss/storage": "file:../../packages/storage",
+    "@iss/watermark-engine": "workspace:*",
+    "@pilio/gemini-watermark-remover": "1.0.31",
+    "@prisma/client": "^6.1.0",
+    "execa": "^9.5.2",
+    "file-type": "^21.0.0",
+    "mime-types": "^3.0.0",
+    "p-limit": "^7.1.0",
+    "playwright": "^1.58.2",
+    "sharp": "0.34.5",
+    "tmp-promise": "^3.0.3",
+    "zod": "^3.24.1"
   }
 }

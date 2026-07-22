@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminInvoices } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Invoices · ISS Admin' };
+export const metadata = { title: 'Invoices · Kalpivo Admin' };
 
 export default async function InvoicesPage() {
   await requireAdminPageUser('/admin/invoices');

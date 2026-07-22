@@ -1,0 +1,252 @@
+{
+  "generated_at": "2026-07-22",
+  "source_repository": "aimedia-codex-iss-ui-ux-upgrade (1)(1).zip",
+  "surfaces": {
+    "frontend": [
+      {
+        "key": "home",
+        "target_route": "/",
+        "preview_route": "/design-preview/frontend/home",
+        "reference_image": "design/reference-ui/frontend/01-homepage.png",
+        "reference_bytes": 1661637,
+        "sha256": "3a1293497bd8efbc9274573b8d615464f85f2e07306fc2459d967d144cace9d9"
+      },
+      {
+        "key": "features",
+        "target_route": "/features",
+        "preview_route": "/design-preview/frontend/features",
+        "reference_image": "design/reference-ui/frontend/02-features.png",
+        "reference_bytes": 1899077,
+        "sha256": "43545d04554d7916547780ad9cd8afdaad99ff5c459d16ea95baa2a45ef7407c"
+      },
+      {
+        "key": "product-ads",
+        "target_route": "/product-ads",
+        "preview_route": "/design-preview/frontend/product-ads",
+        "reference_image": "design/reference-ui/frontend/03-product-ads.png",
+        "reference_bytes": 1756603,
+        "sha256": "b0978d754394ee7df57d2102d7e518b6d0502491e4e522cf91fc8b727fc1d410"
+      },
+      {
+        "key": "models",
+        "target_route": "/models",
+        "preview_route": "/design-preview/frontend/models",
+        "reference_image": "design/reference-ui/frontend/04-models.png",
+        "reference_bytes": 1732186,
+        "sha256": "70c90f7bc7ae367716e48fd7c13f81ba102430ab0f42dba874612647cbc448c3"
+      },
+      {
+        "key": "templates",
+        "target_route": "/templates",
+        "preview_route": "/design-preview/frontend/templates",
+        "reference_image": "design/reference-ui/frontend/05-templates.png",
+        "reference_bytes": 1833205,
+        "sha256": "1c61553f80bc5eaaed731316af799d0fcc12ae6f9dc41f39a7887c68a89952e2"
+      },
+      {
+        "key": "tools",
+        "target_route": "/tools",
+        "preview_route": "/design-preview/frontend/tools",
+        "reference_image": "design/reference-ui/frontend/06-tools.png",
+        "reference_bytes": 1776187,
+        "sha256": "a9abd5ffcff71e538e0be9a820ae1f002e2c471fd86933c048907ea31cf816c4"
+      },
+      {
+        "key": "pricing",
+        "target_route": "/pricing",
+        "preview_route": "/design-preview/frontend/pricing",
+        "reference_image": "design/reference-ui/frontend/07-pricing.png",
+        "reference_bytes": 1752846,
+        "sha256": "aab7b62bedb9afb16348fc78dd40234e41840e8edacab98633e8acec311c06aa"
+      },
+      {
+        "key": "ecommerce",
+        "target_route": "/solutions/ecommerce",
+        "preview_route": "/design-preview/frontend/ecommerce",
+        "reference_image": "design/reference-ui/frontend/08-ecommerce-solution.png",
+        "reference_bytes": 1728357,
+        "sha256": "beeed9827fa02c968f0b6f1541989d9fa623426085e9df9d461edaa2950c3d44"
+      },
+      {
+        "key": "customers",
+        "target_route": "/customers",
+        "preview_route": "/design-preview/frontend/customers",
+        "reference_image": "design/reference-ui/frontend/09-customers-case-studies.png",
+        "reference_bytes": 1902265,
+        "sha256": "9ac943a6fc94f06699e926aa2597e74192a08dddaea45bd1849d10f1e0c0c1bf"
+      },
+      {
+        "key": "enterprise",
+        "target_route": "/enterprise",
+        "preview_route": "/design-preview/frontend/enterprise",
+        "reference_image": "design/reference-ui/frontend/10-enterprise.png",
+        "reference_bytes": 1647780,
+        "sha256": "0c88d00940e2fd966714b8d4f8d3a48548ae9bdddba1875204bca55235e034ef"
+      }
+    ],
+    "user": [
+      {
+        "key": "home",
+        "target_route": "/app",
+        "preview_route": "/design-preview/user/home",
+        "reference_image": "design/reference-ui/user-dashboard/01-home.png",
+        "reference_bytes": 1651303,
+        "sha256": "1bb3ad33283b27917d5ecd9bb148b9d37ded46ae58d435dcdebacb24f889282f"
+      },
+      {
+        "key": "create",
+        "target_route": "/app/create",
+        "preview_route": "/design-preview/user/create",
+        "reference_image": "design/reference-ui/user-dashboard/02-create-hub.png",
+        "reference_bytes": 1685693,
+        "sha256": "fa0de36161aee602a93e32e11d5ea974060fe38e03ad3fae684462a9d7747791"
+      },
+      {
+        "key": "projects",
+        "target_route": "/app/projects",
+        "preview_route": "/design-preview/user/projects",
+        "reference_image": "design/reference-ui/user-dashboard/03-projects.png",
+        "reference_bytes": 1722519,
+        "sha256": "7315427e55c2ed3f410b0a77eb1e5e7e58f7d3ea4b5b0024eaeb22e7c5fe6893"
+      },
+      {
+        "key": "assets",
+        "target_route": "/app/assets",
+        "preview_route": "/design-preview/user/assets",
+        "reference_image": "design/reference-ui/user-dashboard/04-assets.png",
+        "reference_bytes": 1778083,
+        "sha256": "4fa717464cee1d99000154d75c93de633f45997177857f974cbc08d87f32d85b"
+      },
+      {
+        "key": "image-studio",
+        "target_route": "/app/create/image",
+        "preview_route": "/design-preview/user/image-studio",
+        "reference_image": "design/reference-ui/user-dashboard/05-image-studio.png",
+        "reference_bytes": 1767488,
+        "sha256": "92b4f74326f77cc305d67fbeea7016b762f542ed8c8a9cb3d4bd7f78923be93a"
+      },
+      {
+        "key": "video-studio",
+        "target_route": "/app/create/video",
+        "preview_route": "/design-preview/user/video-studio",
+        "reference_image": "design/reference-ui/user-dashboard/06-video-studio.png",
+        "reference_bytes": 1679339,
+        "sha256": "50068c459b51697c4ff2f209ddf5e50d7322ac35c2119c1c644cf6783a8a110e"
+      },
+      {
+        "key": "product-ad",
+        "target_route": "/app/create/product-ad",
+        "preview_route": "/design-preview/user/product-ad",
+        "reference_image": "design/reference-ui/user-dashboard/07-product-ad-builder.png",
+        "reference_bytes": 1610976,
+        "sha256": "a45d4b983956f90fefa57051729f1ca24a8f90d5c2168a6026fae06fef80de17"
+      },
+      {
+        "key": "templates",
+        "target_route": "/app/templates",
+        "preview_route": "/design-preview/user/templates",
+        "reference_image": "design/reference-ui/user-dashboard/08-templates.png",
+        "reference_bytes": 1802955,
+        "sha256": "b14850ab82d0b7ef5a3e969b7102e6dac7a84cd9fc543163b3491143c42a8cad"
+      },
+      {
+        "key": "analytics",
+        "target_route": "/app/analytics",
+        "preview_route": "/design-preview/user/analytics",
+        "reference_image": "design/reference-ui/user-dashboard/09-analytics.png",
+        "reference_bytes": 1623200,
+        "sha256": "73c48634d2073b9927f332088fff58f327537a01c91ec4d5de706fb56095d92f"
+      },
+      {
+        "key": "billing",
+        "target_route": "/app/billing",
+        "preview_route": "/design-preview/user/billing",
+        "reference_image": "design/reference-ui/user-dashboard/10-billing.png",
+        "reference_bytes": 1606477,
+        "sha256": "e135468ecbeca5a38fcd4945897a9b0b4e8046f80885d5c095aabee8b54f8aca"
+      }
+    ],
+    "admin": [
+      {
+        "key": "overview",
+        "target_route": "/admin",
+        "preview_route": "/design-preview/admin/overview",
+        "reference_image": "design/reference-ui/admin-dashboard/01-overview.png",
+        "reference_bytes": 1561540,
+        "sha256": "e703aaa97559f32a76c6c58f29295b8a93d58f2fd4a9270bfee1e04df09cdb9d"
+      },
+      {
+        "key": "users",
+        "target_route": "/admin/users",
+        "preview_route": "/design-preview/admin/users",
+        "reference_image": "design/reference-ui/admin-dashboard/02-users.png",
+        "reference_bytes": 1483552,
+        "sha256": "1185f7a7ea7d4356f147f1b785719737eae33f0b4ee313af830a2213e92ed74d"
+      },
+      {
+        "key": "workspaces",
+        "target_route": "/admin/workspaces",
+        "preview_route": "/design-preview/admin/workspaces",
+        "reference_image": "design/reference-ui/admin-dashboard/03-workspaces.png",
+        "reference_bytes": 1562423,
+        "sha256": "bd397a7b26d41f70c63824fc5d83737168458e7784c42d403872a04a4537c9f1"
+      },
+      {
+        "key": "providers",
+        "target_route": "/admin/providers",
+        "preview_route": "/design-preview/admin/providers",
+        "reference_image": "design/reference-ui/admin-dashboard/04-providers.png",
+        "reference_bytes": 1626990,
+        "sha256": "9bc8abb3378e420a9880f3558158a50d5aac2c28b6bf3b31ff0339f385d6f02d"
+      },
+      {
+        "key": "models",
+        "target_route": "/admin/models",
+        "preview_route": "/design-preview/admin/models",
+        "reference_image": "design/reference-ui/admin-dashboard/05-models.png",
+        "reference_bytes": 1602409,
+        "sha256": "fb08601aba760339ff11582343f480cf2c386d6d9bb1ab5fb69c7eb05f67be0b"
+      },
+      {
+        "key": "routing",
+        "target_route": "/admin/routing",
+        "preview_route": "/design-preview/admin/routing",
+        "reference_image": "design/reference-ui/admin-dashboard/06-routing.png",
+        "reference_bytes": 1505048,
+        "sha256": "192205ba4f29a92f4a316d23e348b411c464e46c16124d23e0a27cfcb5474de1"
+      },
+      {
+        "key": "jobs-queues",
+        "target_route": "/admin/jobs",
+        "preview_route": "/design-preview/admin/jobs-queues",
+        "reference_image": "design/reference-ui/admin-dashboard/07-jobs-queues.png",
+        "reference_bytes": 1606139,
+        "sha256": "47707cdb69150dfe494f406b64a2f3f2e5d39d86632a11d22ee5919279a656b9"
+      },
+      {
+        "key": "revenue",
+        "target_route": "/admin/plans",
+        "preview_route": "/design-preview/admin/revenue",
+        "reference_image": "design/reference-ui/admin-dashboard/08-billing-revenue.png",
+        "reference_bytes": 1646459,
+        "sha256": "53cb3e103d566d572efd3c36dd13728e07f7a740b95560046e0bd177bf430b13"
+      },
+      {
+        "key": "trust",
+        "target_route": "/admin/moderation",
+        "preview_route": "/design-preview/admin/trust",
+        "reference_image": "design/reference-ui/admin-dashboard/09-trust-moderation-support.png",
+        "reference_bytes": 1756159,
+        "sha256": "f90fa909f72677a51b44b10fda21f6d6bd64ed5d2691f2eea7dc35b42a5a55cd"
+      },
+      {
+        "key": "infrastructure",
+        "target_route": "/admin/infrastructure",
+        "preview_route": "/design-preview/admin/infrastructure",
+        "reference_image": "design/reference-ui/admin-dashboard/10-infrastructure-security-audit.png",
+        "reference_bytes": 1638657,
+        "sha256": "ecadc35e3e8fb7af0b963a0b3273b54b37bd426bf3e2685512d9d714f7a00db1"
+      }
+    ]
+  }
+}

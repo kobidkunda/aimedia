@@ -1,0 +1,29 @@
+{
+  "name": "Kalpivo Complete UI/UX Implementation Bundle",
+  "version": "2026-07-22",
+  "source_repository": {
+    "filename": "aimedia-codex-iss-ui-ux-upgrade (1)(1).zip",
+    "bytes": 31084756,
+    "sha256": "a65a29b85661cba9a04a7d5fd52ee232120e49fcc9112b129356131b42c49d60"
+  },
+  "contents": {
+    "frontend_ui_references": 10,
+    "user_ui_references": 10,
+    "admin_ui_references": 10,
+    "branding_reference_images": 12,
+    "production_asset_files": 115,
+    "overlay_files": 237,
+    "documentation_files": 11
+  },
+  "installation": {
+    "safe_mode": "bash code/scripts/apply-overlay.sh /path/to/repository --mode preview",
+    "full_mode": "bash code/scripts/apply-overlay.sh /path/to/repository --mode full",
+    "preview_index": "/design-preview"
+  },
+  "limitations": [
+    "Runtime build and browser QA require the repository owner's installed dependencies and services.",
+    "Demo business values in preview data are not production facts.",
+    "Generated/cropped product imagery must be replaced with approved commercial assets before public launch.",
+    "No font binaries are included."
+  ]
+}

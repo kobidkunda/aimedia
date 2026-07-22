@@ -236,6 +236,28 @@ export async function availableBalance(userId: string, client: Tx = prisma): Pro
   return latestBalance(userId, client);
 }
 
+/**
+ * Finds PENDING reservations that have passed their expiry and releases them,
+ * refunding the reserved funds once each. Safe to run on a schedule; each
+ * release is guarded by the same advisory lock and idempotency rules.
+ */
+export async function expireStaleReservations(now: Date = new Date()): Promise<number> {
+  const stale = await prisma.creditReservation.findMany({
+    where: { status: 'PENDING', expiresAt: { lt: now } },
+    take: 500,
+  });
+  let released = 0;
+  for (const reservation of stale) {
+    try {
+      await expireReservation(reservation.userId, reservation.idempotencyKey);
+      released += 1;
+    } catch (err) {
+      console.warn('failed to expire reservation', reservation.id, err);
+    }
+  }
+  return released;
+}
+
 export const reservationCompat = {
   reserveSpend: reserveCredits,
   settleReservation,

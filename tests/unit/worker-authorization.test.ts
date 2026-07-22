@@ -7,6 +7,13 @@ const state = vi.hoisted(() => ({
 const prismaMock = vi.hoisted(() => ({
   job: { findUnique: vi.fn(), update: vi.fn() },
   queueEvent: { create: vi.fn() },
+  $transaction: vi.fn(async (callback) => {
+    const tx = {
+      asset: { create: vi.fn().mockResolvedValue({ id: 'mock-asset-id' }) },
+      assetVersion: { create: vi.fn() },
+    };
+    return callback(tx);
+  }),
 }));
 const authorizeJob = vi.hoisted(() => vi.fn());
 const authorizeAndClaimQueuedJob = vi.hoisted(() => vi.fn());
@@ -22,11 +29,28 @@ const ai = vi.hoisted(() => ({
 }));
 const media = vi.hoisted(() => ({
   withTempDir: vi.fn(async (callback: (dir: string) => unknown) => callback('/tmp/test')),
-  transcodeVideo: vi.fn(async () => '/tmp/output.mp4'),
+  transcodeVideo: vi.fn(async (inputPath, outputPath) => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const target = outputPath || '/tmp/output.mp4';
+    const dir = path.dirname(target);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(target, 'dummy');
+    return target;
+  }),
   exportToPreset: vi.fn(), generateThumbnail: vi.fn(), imageMetadata: vi.fn(), probeMedia: vi.fn(), resizeImage: vi.fn(), trimVideo: vi.fn(),
+  WatermarkEngineClient: class WatermarkEngineClient {
+    detect = vi.fn();
+    process = vi.fn();
+  },
 }));
 
-vi.mock('@iss/config', () => ({ default: () => ({ JOB_CONCURRENCY_GENERATION: 1, JOB_CONCURRENCY_MEDIA: 1 }) }));
+vi.mock('@iss/config', () => {
+  const configFn = () => ({ JOB_CONCURRENCY_GENERATION: 1, JOB_CONCURRENCY_MEDIA: 1 });
+  return { default: configFn, loadEnv: configFn };
+});
 vi.mock('@iss/db', () => ({ default: prismaMock }));
 vi.mock('@iss/auth', () => ({
   authorizeJob,
@@ -40,6 +64,16 @@ vi.mock('@iss/auth', () => ({
 vi.mock('@iss/billing', () => billing);
 vi.mock('@iss/ai-gateway', () => ai);
 vi.mock('@iss/media', () => media);
+vi.mock('@iss/media/watermark/engine-client', () => ({
+  WatermarkEngineClient: class WatermarkEngineClient {
+    process = vi.fn();
+  },
+}));
+vi.mock('@iss/storage', () => ({
+  getObject: vi.fn(),
+  putObject: vi.fn(),
+  sha256: vi.fn(() => 'checksum'),
+}));
 vi.mock('@iss/observability', () => ({ default: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
 vi.mock('@iss/queue', () => ({
   QueueName: { generation: 'generation', media: 'media' },
@@ -64,6 +98,7 @@ describe.each([['generation', 'GENERATION'], ['media', 'MEDIA']] as const)('%s w
     prismaMock.job.findUnique.mockResolvedValue(record(type));
     authorizeJob.mockResolvedValue(record(type));
     authorizeAndClaimQueuedJob.mockResolvedValue(true);
+    media.probeMedia.mockResolvedValue({ width: 720, height: 1280, durationMs: 10_005 });
   });
 
   it('rechecks authorization before RUNNING and processing side effects', async () => {
@@ -71,7 +106,10 @@ describe.each([['generation', 'GENERATION'], ['media', 'MEDIA']] as const)('%s w
 
     expect(authorizeAndClaimQueuedJob).toHaveBeenCalledWith(expect.objectContaining({ jobId: 'job-1', authorization }));
     if (queue === 'generation') expect(generate).toHaveBeenCalledOnce();
-    else expect(media.withTempDir).toHaveBeenCalledOnce();
+    else {
+      expect(media.withTempDir).toHaveBeenCalledOnce();
+      expect(media.probeMedia).toHaveBeenCalledWith('/tmp/test/output-job-1.mp4');
+    }
   });
 
   it('stops revoked work without RUNNING, credit, provider, media, or output side effects', async () => {

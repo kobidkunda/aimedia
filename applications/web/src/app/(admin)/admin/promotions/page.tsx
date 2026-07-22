@@ -3,7 +3,7 @@ import { requireAdminPageUser } from '@/lib/page-auth';
 import { getAdminPromotions } from '@/lib/route-data';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Promotions · ISS Admin' };
+export const metadata = { title: 'Promotions · Kalpivo Admin' };
 
 export default async function PromotionsPage() {
   await requireAdminPageUser('/admin/promotions');

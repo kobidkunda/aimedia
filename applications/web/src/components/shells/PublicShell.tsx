@@ -6,16 +6,29 @@ import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { BrandMark } from '@/components/brand/BrandMark';
+import { KALPIVO_BRAND } from '@/lib/brand-config';
+import { publicNavigation, type PublicNavigationItem } from '@/data/public-navigation';
+import { useRef } from 'react';
 
-const PRIMARY_NAV: Array<[label: string, href: string]> = [
-  ['Product', '/features'],
-  ['Solutions', '/solutions'],
-  ['Models', '/models'],
-  ['Templates', '/templates'],
-  ['Tools', '/tools'],
-  ['Pricing', '/pricing'],
-  ['Resources', '/resources'],
-];
+function PublicNavigationLinks({
+  items,
+  className = "publicNav__link",
+  onNavigate,
+}: {
+  items: readonly PublicNavigationItem[];
+  className?: string;
+  onNavigate?: () => void;
+}) {
+  return (
+    <>
+      {items.map(({ label, href }) => (
+        <Link href={href} key={href} onClick={onNavigate} className={className}>
+          {label}
+        </Link>
+      ))}
+    </>
+  );
+}
 
 const FOOTER_GROUPS: Array<{
   heading: string;
@@ -92,6 +105,59 @@ export interface PublicShellProps {
 export function PublicShell({ children, mesh = false, bare = false }: PublicShellProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const shouldRestoreMobileMenuFocus = useRef(false);
+
+  useEffect(() => {
+    if (!mobileOpen) {
+      if (shouldRestoreMobileMenuFocus.current) {
+        mobileMenuTriggerRef.current?.focus();
+        shouldRestoreMobileMenuFocus.current = false;
+      }
+      return;
+    }
+
+    const firstFocusable = mobileMenuRef.current?.querySelector<HTMLElement>(
+      'a[href], button:not([disabled])',
+    );
+    firstFocusable?.focus();
+  }, [mobileOpen]);
+
+  function closeMobileMenu() {
+    shouldRestoreMobileMenuFocus.current = true;
+    setMobileOpen(false);
+  }
+
+  function handleMobileMenuKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMobileMenu();
+      return;
+    }
+
+    if (event.key !== 'Tab') {
+      return;
+    }
+
+    const focusableElements = Array.from(
+      mobileMenuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []
+    );
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements.at(-1);
+
+    if (!firstElement || !lastElement) {
+      return;
+    }
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -107,15 +173,11 @@ export function PublicShell({ children, mesh = false, bare = false }: PublicShel
         data-bare={bare || undefined}
       >
         <div className="publicNav__inner">
-          <Link href="/" aria-label="ISS home" className="publicNav__brand">
+          <Link href="/" aria-label={`${KALPIVO_BRAND.name} home`} className="publicNav__brand">
             <BrandMark variant="auto" size="md" />
           </Link>
           <nav aria-label="Primary" className="publicNav__links">
-            {PRIMARY_NAV.map(([label, href]) => (
-              <Link key={href} href={href} className="publicNav__link">
-                {label}
-              </Link>
-            ))}
+            <PublicNavigationLinks items={publicNavigation} />
           </nav>
           <div className="publicNav__actions">
             <Link href="/login" className="ui-link-btn ui-link-btn--ghost publicNav__signin">
@@ -126,6 +188,7 @@ export function PublicShell({ children, mesh = false, bare = false }: PublicShel
             </Link>
             <button
               type="button"
+              ref={mobileMenuTriggerRef}
               className="ui-icon-btn ui-icon-btn--ghost publicNav__menuButton"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
@@ -149,26 +212,28 @@ export function PublicShell({ children, mesh = false, bare = false }: PublicShel
       </main>
 
       {mobileOpen && (
-        <div className="publicSheet" role="dialog" aria-label="Site navigation">
+        <div
+          ref={mobileMenuRef}
+          className="publicSheet"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          onKeyDown={handleMobileMenuKeyDown}
+        >
           <nav aria-label="Mobile primary">
-            {PRIMARY_NAV.map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                className="publicSheet__link"
-                onClick={() => setMobileOpen(false)}
-              >
-                {label}
-              </Link>
-            ))}
+            <PublicNavigationLinks
+              items={publicNavigation}
+              className="publicSheet__link"
+              onNavigate={closeMobileMenu}
+            />
             <hr className="ui-menu__separator" />
-            <Link href="/login" className="publicSheet__link" onClick={() => setMobileOpen(false)}>
+            <Link href="/login" className="publicSheet__link" onClick={closeMobileMenu}>
               Sign in
             </Link>
             <Link
               href="/signup"
               className="ui-btn ui-btn--primary ui-btn--md ui-btn--block"
-              onClick={() => setMobileOpen(false)}
+              onClick={closeMobileMenu}
             >
               Start creating
             </Link>
@@ -180,7 +245,7 @@ export function PublicShell({ children, mesh = false, bare = false }: PublicShel
         <div className="publicFooter__inner">
           <div className="publicFooter__brand">
             <BrandMark variant="auto" size="lg" showWordmark />
-            <p>One product. An entire campaign. Premium AI media generation, organisation and export for ambitious teams.</p>
+            <p>{KALPIVO_BRAND.description}</p>
             <span className="ui-eyebrow ui-eyebrow--muted">Status</span>
             <span className="ui-badge ui-badge--good" aria-label="All systems operational">
               <span className="ui-pill__dot" /> All systems operational
@@ -200,7 +265,7 @@ export function PublicShell({ children, mesh = false, bare = false }: PublicShel
           </div>
         </div>
         <div className="publicFooter__bottom">
-          <small>(c) {new Date().getFullYear()} ISS. Crafted with care.</small>
+          <small>(c) {new Date().getFullYear()} {KALPIVO_BRAND.name}. Crafted with care.</small>
           <small>SOC 2 Type II. GDPR ready. Built for creative teams.</small>
         </div>
       </footer>

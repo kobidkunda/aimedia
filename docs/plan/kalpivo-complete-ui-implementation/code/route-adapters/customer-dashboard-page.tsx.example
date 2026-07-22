@@ -1,0 +1,21 @@
+import { requirePageUser } from '@/lib/page-auth';
+import { getDashboardData, getShellData } from '@/lib/route-data';
+import { CustomerDashboardV2 } from '@/components/customer/CustomerDashboardV2';
+
+export const dynamic = 'force-dynamic';
+
+export default async function AppHome() {
+  const user = await requirePageUser('/app');
+  const [data, shell] = await Promise.all([
+    getDashboardData(user.id),
+    getShellData(user.id),
+  ]);
+
+  return (
+    <CustomerDashboardV2
+      user={{ id: user.id, name: user.name ?? user.email, email: user.email, role: user.role }}
+      data={data}
+      credits={shell.credits}
+    />
+  );
+}

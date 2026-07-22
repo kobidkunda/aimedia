@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { TwoFactorForm } from './TwoFactorForm';
 
 export const metadata: Metadata = {
-  title: 'Two-factor authentication · ISS',
+  title: 'Two-factor authentication · Kalpivo',
   description: 'Confirm a one-time code from your authenticator app.',
 };
 
